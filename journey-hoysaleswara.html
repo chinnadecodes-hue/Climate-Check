@@ -1,0 +1,223 @@
+<!-- ==========================================================================
+  THE JOURNEY  (Elementor HTML widget) - Hoysaleswara Temple, Halebidu
+  Same layout as the Brihadeshwara Temple journey section.
+  Paste this whole file into ONE HTML widget.
+  Replace MONUMENT_ICON_URL below with your temple icon (same style as the Brihadeshwara one);
+  if the image fails to load, a drawn temple icon is shown instead.
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+#journey { --jr-ivory:#FAF9F6; --jr-card:#F7ECE5; --jr-line:#D9DED9; --jr-ink:#181818; --jr-body:#66635F; --jr-teal:#005656; --jr-orange:#E46D40;
+  background: var(--jr-ivory); padding: 32px 20px 56px; width: 100%; box-sizing: border-box; }
+#journey *, #journey *::before, #journey *::after { box-sizing: border-box; }
+#journey .jr-inner { max-width: 1264px; margin: 0 auto; }
+
+/* heading */
+#journey .jr-head { text-align: center; margin: 0 0 44px; }
+#journey .jr-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: 54px; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--jr-ink); }
+#journey .jr-rule { display: block; width: 98px; height: 1px; margin: 26px auto 0; background: #8A9A98; border: 0; }
+
+/* layout */
+#journey .jr-grid { display: grid; grid-template-columns: 512px 1fr; gap: 44px; align-items: start; }
+
+/* routes (left) */
+#journey .jr-routes { position: relative; margin: 0; padding: 0; list-style: none; }
+#journey .jr-routes::before { content: ""; position: absolute; left: 43px; top: 40px; bottom: 40px; width: 1px; background: var(--jr-line); }
+#journey .jr-item { position: relative; margin: 0 0 12px; border-radius: 14px; border-left: 3px solid transparent; transition: background .25s ease, border-color .25s ease; }
+#journey .jr-item.is-open { background: var(--jr-card); border-left-color: var(--jr-orange); }
+#journey .jr-btn { display: flex; align-items: center; gap: 18px; width: 100%; margin: 0; padding: 10px 16px 10px 13px; background: none; border: 0; border-radius: 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+#journey .jr-btn:focus-visible { outline: 2px solid var(--jr-teal); outline-offset: 2px; }
+#journey .jr-ico { position: relative; z-index: 1; flex: none; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 1px solid #E4E1DC; box-shadow: 0 4px 12px -6px rgba(60, 40, 20, .25); display: flex; align-items: center; justify-content: center; color: var(--jr-ink); transition: border-color .25s ease, box-shadow .25s ease; }
+#journey .jr-ico svg { width: 28px; height: 28px; display: block; }
+#journey .is-open .jr-ico { border-color: var(--jr-orange); box-shadow: 0 0 0 4px rgba(228, 109, 64, .12), 0 4px 12px -6px rgba(60, 40, 20, .25); }
+#journey .jr-txt { display: flex; flex-direction: column; gap: 2px; }
+#journey .jr-kick { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--jr-orange); }
+#journey .jr-kick.jr-teal { color: var(--jr-teal); }
+#journey .jr-name { font-family: 'Cinzel', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: .4px; text-transform: uppercase; color: var(--jr-ink); transition: color .25s ease; }
+#journey .is-open .jr-name { color: var(--jr-orange); }
+#journey .jr-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+#journey .is-open .jr-panel { grid-template-rows: 1fr; }
+#journey .jr-panel > div { overflow: hidden; }
+#journey .jr-panel p { margin: 0; padding: 4px 20px 16px 87px; font-family: 'Playfair Display', serif; font-size: 15px; line-height: 1.8; color: var(--jr-body); }
+#journey .jr-panel strong { font-weight: 600; color: var(--jr-ink); }
+
+/* map (right) */
+#journey .jr-map { margin: 0; }
+#journey .jr-frame { padding: 8px; background: #fff; box-shadow: 0 18px 40px -22px rgba(60, 40, 20, .28); }
+#journey .jr-frame svg { display: block; width: 100%; height: auto; }
+#journey .jr-cap { margin: 18px 0 0 8px; font-family: 'Poppins', sans-serif; font-style: italic; font-size: 11px; letter-spacing: .3px; color: #5E7A78; }
+
+@media (max-width: 1100px) {
+  #journey .jr-grid { grid-template-columns: 1fr; gap: 32px; }
+  #journey .jr-map { max-width: 708px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 767px) {
+  #journey { padding: 28px 16px 40px; }
+  #journey .jr-title { font-size: 36px; }
+  #journey .jr-head { margin-bottom: 28px; }
+  #journey .jr-rule { margin-top: 18px; }
+  #journey .jr-name { font-size: 20px; }
+  #journey .jr-ico { width: 48px; height: 48px; }
+  #journey .jr-ico svg { width: 24px; height: 24px; }
+  #journey .jr-routes::before { left: 39px; }
+  #journey .jr-panel p { padding: 2px 14px 14px 79px; font-size: 14.5px; }
+}
+@media (max-width: 420px) {
+  #journey .jr-panel p { padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #journey * { transition: none !important; } }
+</style>
+
+<section id="journey" aria-labelledby="jr-title">
+  <div class="jr-inner">
+    <header class="jr-head">
+      <h2 class="jr-title" id="jr-title">The Journey</h2>
+      <span class="jr-rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="jr-grid">
+      <ul class="jr-routes">
+        <li class="jr-item is-open">
+          <button class="jr-btn" type="button" aria-expanded="true" aria-controls="jr-p1" id="jr-b1">
+            <span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
+            <span class="jr-txt"><span class="jr-kick">Route 01</span><span class="jr-name">By Air</span></span>
+          </button>
+          <div class="jr-panel" id="jr-p1" role="region" aria-labelledby="jr-b1"><div>
+            <p><strong>Mangaluru International Airport</strong> is approximately <strong>168 km</strong> away via Belur. <strong>Bengaluru</strong> (about <strong>210 km</strong>) has the widest choice of flights.</p>
+          </div></div>
+        </li>
+        <li class="jr-item">
+          <button class="jr-btn" type="button" aria-expanded="false" aria-controls="jr-p2" id="jr-b2">
+            <span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M9 3v8M15 3v8"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="m8 18-2 3M16 18l2 3"/></svg></span>
+            <span class="jr-txt"><span class="jr-kick">Route 02</span><span class="jr-name">By Train</span></span>
+          </button>
+          <div class="jr-panel" id="jr-p2" role="region" aria-labelledby="jr-b2"><div>
+            <p>The nearest railhead is <strong>Hassan Junction</strong>, about <strong>31 km</strong> away, with trains from Bengaluru and Mangaluru. Taxis and buses run from Hassan to Halebidu.</p>
+          </div></div>
+        </li>
+        <li class="jr-item">
+          <button class="jr-btn" type="button" aria-expanded="false" aria-controls="jr-p3" id="jr-b3">
+            <span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 12h16M4 7h16"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M7 18v2M17 18v2M2 8v3M22 8v3"/></svg></span>
+            <span class="jr-txt"><span class="jr-kick">Route 03</span><span class="jr-name">By Road</span></span>
+          </button>
+          <div class="jr-panel" id="jr-p3" role="region" aria-labelledby="jr-b3"><div>
+            <p>Halebidu is <strong>16 km</strong> from <strong>Belur</strong> and <strong>31 km</strong> from <strong>Hassan</strong>. From Bengaluru, take NH 75 to Hassan (about 4 to 5 hours by car); KSRTC buses also connect Hassan and Belur to Halebidu.</p>
+          </div></div>
+        </li>
+        <li class="jr-item">
+          <button class="jr-btn" type="button" aria-expanded="false" aria-controls="jr-p4" id="jr-b4">
+            <span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l9-2v18"/><path d="M13 9h6v12"/><path d="M2 21h20"/><path d="M7 7h2M7 10h2M7 13h2M7 16h2M16 12h1M16 15h1M16 18h1"/></svg></span>
+            <span class="jr-txt"><span class="jr-kick jr-teal">Lodging</span><span class="jr-name">To Stay</span></span>
+          </button>
+          <div class="jr-panel" id="jr-p4" role="region" aria-labelledby="jr-b4"><div>
+            <p>Halebidu has only a few simple stays. Most visitors stay in <strong>Belur</strong> or <strong>Hassan</strong>, which offer government (KSTDC) and private hotels across budgets.</p>
+          </div></div>
+        </li>
+      </ul>
+
+      <figure class="jr-map">
+        <div class="jr-frame">
+          <svg viewBox="0 0 692 450" role="img" aria-labelledby="jr-map-t">
+            <title id="jr-map-t">Schematic map: road from Mangaluru Airport via Belur to Hoysaleswara Temple, Halebidu</title>
+            <defs>
+              <clipPath id="jr-clip"><rect width="692" height="450"/></clipPath>
+              <clipPath id="jr-mono"><circle cx="505" cy="152" r="24"/></clipPath>
+            </defs>
+            <g clip-path="url(#jr-clip)">
+              <rect width="692" height="450" fill="#F7EFE4"/>
+              <!-- grid -->
+              <g stroke="#E9E2D6" stroke-width="1">
+                <path d="M60 0V450M140 0V450M220 0V450M300 0V450M380 0V450M460 0V450M540 0V450M620 0V450"/>
+                <path d="M0 50H692M0 130H692M0 210H692M0 290H692M0 370H692"/>
+              </g>
+              <!-- rings around monument -->
+              <g fill="none" stroke="#E3DACB" stroke-width="1">
+                <ellipse cx="505" cy="152" rx="56" ry="46"/>
+                <ellipse cx="505" cy="152" rx="110" ry="92"/>
+                <ellipse cx="505" cy="152" rx="170" ry="140"/>
+                <ellipse cx="505" cy="152" rx="235" ry="190"/>
+                <ellipse cx="505" cy="152" rx="305" ry="245"/>
+                <ellipse cx="505" cy="152" rx="380" ry="300"/>
+              </g>
+              <!-- river -->
+              <path d="M0 210 C120 204 200 222 320 220 S520 208 692 205 L692 225 C520 228 420 238 320 238 S120 226 0 230 Z" fill="#DCEAE7"/>
+              <g fill="none" stroke="#8FB5AF" stroke-width="1.2" stroke-linecap="round">
+                <path d="M60 213q9-6 18 0t18 0"/><path d="M190 225q9-6 18 0t18 0"/><path d="M280 226q9-6 18 0t18 0"/>
+                <path d="M385 215q9-6 18 0t18 0"/><path d="M475 216q9-6 18 0t18 0"/><path d="M590 216q9-6 18 0t18 0"/>
+              </g>
+              <text x="155" y="205" font-family="Poppins, sans-serif" font-style="italic" font-size="13" letter-spacing=".6" fill="#5E8E88" text-anchor="middle">Yagachi River</text>
+
+              <!-- reference town -->
+              <circle cx="240" cy="122" r="5" fill="#FAF9F6" stroke="#005656" stroke-width="2"/>
+              <text x="240" y="106" font-family="Poppins, sans-serif" font-size="14" fill="#5E7A78" text-anchor="middle">Chikkamagaluru</text>
+
+              <!-- flight -->
+              <path d="M0 348 C50 340 95 330 128 309" fill="none" stroke="#4E8F86" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+
+              <!-- road -->
+              <path d="M130 305 C210 318 330 322 411 305 C470 292 517 245 515 178" fill="none" stroke="#E46D40" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- distance pill (on the road, clear of labels) -->
+              <g transform="translate(272 318)">
+                <rect x="-38" y="-13" width="76" height="26" rx="13" fill="#FFFBF5" stroke="#E46D40" stroke-width="1.4"/>
+                <text y="5" font-family="Poppins, sans-serif" font-weight="500" font-size="13" fill="#B8553D" text-anchor="middle">168 km</text>
+              </g>
+
+              <!-- airport -->
+              <circle cx="130" cy="305" r="11" fill="#E46D40" opacity=".18"/>
+              <circle cx="130" cy="305" r="5.5" fill="#E46D40" stroke="#fff" stroke-width="2"/>
+              <text x="130" y="288" font-family="Poppins, sans-serif" font-weight="500" font-size="14.5" fill="#E46D40" text-anchor="middle">Mangaluru Airport</text>
+
+              <!-- Belur (via) -->
+              <circle cx="411" cy="305" r="11" fill="#E46D40" opacity=".18"/>
+              <circle cx="411" cy="305" r="5.5" fill="#E46D40" stroke="#fff" stroke-width="2"/>
+              <text x="426" y="310" font-family="Poppins, sans-serif" font-weight="500" font-size="14.5" fill="#E46D40">Belur</text>
+
+              <!-- monument -->
+              <text x="506" y="111" font-family="Cinzel, serif" font-weight="600" font-size="19" letter-spacing=".5" fill="#005656" text-anchor="middle">Hoysaleswara Temple</text>
+              <circle cx="505" cy="152" r="34" fill="#E46D40" opacity=".10"/>
+              <circle cx="505" cy="152" r="28" fill="#fff" stroke="#E9C9B8" stroke-width="3"/>
+              <!-- fallback drawn temple (covered by the image when it loads) -->
+              <g fill="#6E9F98" stroke="#005656" stroke-width=".8">
+                <rect x="489" y="154" width="32" height="12" rx="1"/>
+                <path d="M492 154 L497 142 H513 L518 154 Z"/>
+                <path d="M499 142 L505 132 L511 142 Z"/>
+                <path d="M486 166 H524 V170 H486 Z"/>
+              </g>
+              <image href="MONUMENT_ICON_URL" x="481" y="128" width="48" height="48" clip-path="url(#jr-mono)" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>
+
+              <!-- legend -->
+              <g font-family="Poppins, sans-serif" font-size="11.5" fill="#5E7A78">
+                <path d="M20 433H38" stroke="#4E8F86" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+                <text x="45" y="437">Flight</text>
+                <path d="M92 433H112" stroke="#E46D40" stroke-width="2.6" stroke-linecap="round"/>
+                <text x="119" y="437">Road</text>
+                <rect x="160" y="430.5" width="22" height="5" rx="2.5" fill="none" stroke="#3C4A48" stroke-width="1.3"/>
+                <text x="188" y="437">Rail</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="jr-cap">Schematic map, not to scale · distances are to Hoysaleswara Temple</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('journey');
+  if (!root) return;
+  var items = root.querySelectorAll('.jr-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.jr-btn');
+    btn.addEventListener('click', function () {
+      items.forEach(function (other) {
+        var open = other === item;
+        other.classList.toggle('is-open', open);
+        other.querySelector('.jr-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
