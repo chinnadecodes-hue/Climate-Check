@@ -3,6 +3,8 @@
   Paste this whole file into ONE HTML widget.
   Click "View the reading list" to open / close the four books (2 per row,
   1 per row on phones). To change a book, edit its <li class="bb-book"> block.
+  No JavaScript: the toggle uses the built-in <details> element, so it still
+  works when a template / shortcode strips script tags.
   ========================================================================== -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
@@ -10,51 +12,50 @@
   background: var(--bb-ivory); padding: 56px 20px; width: 100%; box-sizing: border-box; }
 #biblio *, #biblio *::before, #biblio *::after { box-sizing: border-box; }
 #biblio .bb-inner { max-width: 1324px; margin: 0 auto; }
-
 /* heading */
 #biblio .bb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 0 20px 28px; border-bottom: 1px solid var(--bb-line); }
 #biblio .bb-kick { margin: 0 0 14px; font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--bb-teal); }
 #biblio .bb-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 50px; line-height: 1.1; letter-spacing: .5px; color: var(--bb-teal); }
 #biblio .bb-sub { margin: 6px 0 0; font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.5; color: var(--bb-body); }
-
-/* toggle */
-#biblio .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 4px; padding: 12px 14px 12px 22px; background: transparent; border: 1px solid var(--bb-teal); border-radius: 999px; cursor: pointer;
+/* toggle (built-in <details>, no JavaScript) */
+#biblio .bb-wrap { margin: 0; padding: 0; border: 0; }
+#biblio summary.bb-head { list-style: none; cursor: pointer; outline: none; }
+#biblio summary.bb-head::-webkit-details-marker { display: none; }
+#biblio summary.bb-head::marker { content: ""; }
+#biblio .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 4px; padding: 12px 14px 12px 22px; background: transparent; border: 1px solid var(--bb-teal); border-radius: 999px;
   font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--bb-teal); transition: background .25s ease, color .25s ease; }
-#biblio .bb-toggle:hover { background: var(--bb-teal-soft); }
-#biblio .bb-toggle:focus-visible { outline: 2px solid var(--bb-orange); outline-offset: 3px; }
-#biblio .bb-toggle[aria-expanded="true"] { background: var(--bb-teal); color: #fff; }
+#biblio summary.bb-head:hover .bb-toggle { background: var(--bb-teal-soft); }
+#biblio summary.bb-head:focus-visible .bb-toggle { outline: 2px solid var(--bb-orange); outline-offset: 3px; }
+#biblio .bb-label-open { display: none; }
+#biblio .bb-wrap[open] .bb-label-open { display: inline; }
+#biblio .bb-wrap[open] .bb-label-closed { display: none; }
+#biblio .bb-wrap[open] summary.bb-head .bb-toggle { background: var(--bb-teal); color: #fff; }
 #biblio .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bb-teal); color: #fff; transition: transform .3s ease, background .25s ease, color .25s ease; }
 #biblio .bb-chev svg { width: 12px; height: 12px; display: block; }
-#biblio .bb-toggle[aria-expanded="true"] .bb-chev { transform: rotate(180deg); background: #fff; color: var(--bb-teal); }
-
+#biblio .bb-wrap[open] .bb-chev { transform: rotate(180deg); background: #fff; color: var(--bb-teal); }
 /* panel */
-#biblio .bb-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
-#biblio .bb-panel.is-open { grid-template-rows: 1fr; }
-#biblio .bb-panel > div { overflow: hidden; }
+#biblio .bb-panel { margin: 0; padding: 0; }
 #biblio .bb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 36px 20px 4px; list-style: none; }
-
 /* book card */
 #biblio .bb-book { position: relative; display: flex; gap: 22px; align-items: stretch; padding: 26px 28px 26px 24px; background: var(--bb-card); border: 1px solid var(--bb-line); border-radius: 14px;
-  box-shadow: 0 14px 32px -24px rgba(60, 40, 20, .35); opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease, border-color .25s ease, box-shadow .25s ease; }
-#biblio .bb-panel.is-open .bb-book { opacity: 1; transform: none; }
-#biblio .bb-panel.is-open .bb-book:nth-child(2) { transition-delay: .06s; }
-#biblio .bb-panel.is-open .bb-book:nth-child(3) { transition-delay: .12s; }
-#biblio .bb-panel.is-open .bb-book:nth-child(4) { transition-delay: .18s; }
+  box-shadow: 0 14px 32px -24px rgba(60, 40, 20, .35); transition: border-color .25s ease, box-shadow .25s ease; }
+#biblio .bb-wrap[open] .bb-book { animation: bbIn .45s ease both; }
+#biblio .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: .06s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: .12s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: .18s; }
+@keyframes bbIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 #biblio .bb-book:hover { border-color: #C9D6D4; box-shadow: 0 18px 36px -22px rgba(0, 86, 86, .35); }
-
 #biblio .bb-spine { flex: none; width: 54px; border-radius: 4px 8px 8px 4px; background: linear-gradient(90deg, #003E3E 0, #005656 22%, #0A6A68 100%); position: relative; display: flex; align-items: center; justify-content: center; }
 #biblio .bb-spine::before, #biblio .bb-spine::after { content: ""; position: absolute; left: 8px; right: 8px; height: 1px; background: rgba(255, 255, 255, .35); }
 #biblio .bb-spine::before { top: 14px; }
 #biblio .bb-spine::after { bottom: 14px; }
 #biblio .bb-num { font-family: 'Cinzel', serif; font-weight: 600; font-size: 18px; color: #fff; letter-spacing: 1px; }
-
 #biblio .bb-info { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; flex: 1; }
 #biblio .bb-name { margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 21px; line-height: 1.35; color: var(--bb-ink); }
 #biblio .bb-meta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 12px; border-top: 1px dashed var(--bb-line); }
 #biblio .bb-author { margin: 0; font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--bb-body); }
 #biblio .bb-author span { display: block; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bb-orange); font-weight: 600; margin-bottom: 2px; }
 #biblio .bb-year { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--bb-teal-soft); font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .5px; color: var(--bb-teal); }
-
 @media (max-width: 1024px) {
   #biblio .bb-title { font-size: 42px; }
 }
@@ -73,28 +74,28 @@
   #biblio .bb-name { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #biblio .bb-panel, #biblio .bb-book, #biblio .bb-chev { transition: none; }
+  #biblio .bb-book, #biblio .bb-chev { transition: none; animation: none !important; }
 }
 </style>
 
 <section id="biblio" aria-labelledby="bb-title">
   <div class="bb-inner">
-    <header class="bb-head">
+    <details class="bb-wrap">
+    <summary class="bb-head">
       <div>
         <p class="bb-kick">Curated Bibliography</p>
         <h2 class="bb-title" id="bb-title">For the serious reader</h2>
         <p class="bb-sub">&ldquo;A collection of authoritative texts exploring the architectural, political and cultural legacy of the Cholas.&rdquo;</p>
       </div>
-      <button type="button" class="bb-toggle" aria-expanded="false" aria-controls="bb-panel">
-        <span class="bb-label">View the reading list</span>
+      <span class="bb-toggle">
+        <span class="bb-label bb-label-closed">View the reading list</span>
+        <span class="bb-label bb-label-open">Hide the reading list</span>
         <span class="bb-chev" aria-hidden="true">
           <svg viewBox="0 0 12 12" fill="none"><path d="M2 4.25 6 8l4-3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-      </button>
-    </header>
-
-    <div class="bb-panel" id="bb-panel">
-      <div>
+      </span>
+    </summary>
+    <div class="bb-panel">
         <ol class="bb-list">
           <li class="bb-book">
             <div class="bb-spine" aria-hidden="true"><span class="bb-num">01</span></div>
@@ -137,23 +138,7 @@
             </div>
           </li>
         </ol>
-      </div>
     </div>
+    </details>
   </div>
 </section>
-
-<script>
-(function () {
-  var root = document.getElementById('biblio');
-  if (!root) return;
-  var btn = root.querySelector('.bb-toggle');
-  var panel = root.querySelector('.bb-panel');
-  var label = root.querySelector('.bb-label');
-  btn.addEventListener('click', function () {
-    var open = !panel.classList.contains('is-open');
-    panel.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    label.textContent = open ? 'Hide the reading list' : 'View the reading list';
-  });
-})();
-</script>
