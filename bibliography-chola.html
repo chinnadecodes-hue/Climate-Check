@@ -14,49 +14,51 @@
 #biblio .bb-inner { max-width: 1324px; margin: 0 auto; }
 /* heading: title left, toggle right */
 #biblio .bb-wrap { margin: 0; padding: 0; border: 0; }
-#biblio summary.bb-head { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 20px; list-style: none; cursor: pointer; outline: none; }
+#biblio summary.bb-head { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 22px 32px; background: #fff; border: 1px solid #E2E0DB; border-left: 4px solid var(--bb-orange); border-radius: 14px; box-shadow: 0 14px 32px -26px rgba(60, 40, 20, .35); list-style: none; cursor: pointer; outline: none; }
 #biblio summary.bb-head::-webkit-details-marker { display: none; }
 #biblio summary.bb-head::marker { content: ""; }
-#biblio .bb-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 50px; line-height: 1.1; letter-spacing: .5px; color: var(--bb-teal); }
+#biblio .bb-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: .5px; color: var(--bb-orange); }
 /* toggle */
-#biblio .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; background: transparent; border: 1px solid var(--bb-teal); border-radius: 999px;
-  font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--bb-teal); transition: background .25s ease, color .25s ease; }
-#biblio summary.bb-head:hover .bb-toggle { background: var(--bb-teal-soft); }
-#biblio summary.bb-head:focus-visible .bb-toggle { outline: 2px solid var(--bb-orange); outline-offset: 3px; }
+#biblio .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; background: var(--bb-orange); border: 0; border-radius: 999px;
+  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #fff; transition: background .25s ease; }
+#biblio summary.bb-head:hover .bb-toggle { background: #C9572D; }
+#biblio summary.bb-head:focus-visible .bb-toggle { outline: 2px solid var(--bb-teal); outline-offset: 3px; }
 #biblio .bb-label-open { display: none; }
 #biblio .bb-wrap[open] .bb-label-open { display: inline; }
 #biblio .bb-wrap[open] .bb-label-closed { display: none; }
-#biblio .bb-wrap[open] summary.bb-head .bb-toggle { background: var(--bb-teal); color: #fff; }
-#biblio .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bb-teal); color: #fff; transition: transform .3s ease, background .25s ease, color .25s ease; }
+
+#biblio .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--bb-orange); transition: transform .3s ease, background .25s ease, color .25s ease; }
 #biblio .bb-chev svg { width: 12px; height: 12px; display: block; }
-#biblio .bb-wrap[open] .bb-chev { transform: rotate(180deg); background: #fff; color: var(--bb-teal); }
+#biblio .bb-wrap[open] .bb-chev { transform: rotate(180deg); }
 /* books: one per row, no borders */
-#biblio .bb-list { margin: 0; padding: 32px 20px 0; list-style: none; }
-#biblio .bb-book { display: flex; align-items: baseline; gap: 8px; padding: 18px 0; margin: 0; }
+#biblio .bb-list { margin: 0; padding: 28px 36px 0; list-style: none; }
+#biblio .bb-book { display: flex; align-items: flex-start; gap: 14px; padding: 18px 0; margin: 0; }
 #biblio .bb-wrap[open] .bb-book { animation: bbIn .45s ease both; }
 #biblio .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: .06s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: .12s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: .18s; }
 @keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-#biblio .bb-num { flex: none; min-width: 22px; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; line-height: 1.35; color: var(--bb-teal); }
+#biblio .bb-petal { flex: none; width: 22px; height: 26px; margin-top: 2px; display: block; color: var(--bb-orange); }
+#biblio .bb-petal path { fill: transparent; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill .25s ease; }
+#biblio .bb-book:hover .bb-petal path { fill: currentColor; }
 #biblio .bb-info { flex: 1; min-width: 0; margin-right: 24px; }
 #biblio .bb-name { margin: 0 0 6px; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; line-height: 1.35; color: var(--bb-ink); }
 #biblio .bb-author { margin: 0; font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 1.5; color: var(--bb-body); }
 #biblio .bb-author span { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bb-orange); }
-#biblio .bb-year { flex: none; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .5px; color: var(--bb-teal); }
+#biblio .bb-year { flex: none; padding-top: 4px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .5px; color: var(--bb-teal); }
 @media (max-width: 1024px) {
-  #biblio .bb-title { font-size: 42px; }
+  #biblio .bb-title { font-size: 38px; }
 }
 @media (max-width: 767px) {
   #biblio { padding: 40px 16px; }
-  #biblio summary.bb-head { flex-direction: column; align-items: flex-start; gap: 20px; padding: 0 4px; }
-  #biblio .bb-title { font-size: 32px; }
-  #biblio .bb-list { padding: 24px 4px 0; }
-  #biblio .bb-book { flex-wrap: wrap; gap: 4px 6px; padding: 14px 0; }
-  #biblio .bb-num { min-width: 18px; font-size: 18px; }
+  #biblio summary.bb-head { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; }
+  #biblio .bb-title { font-size: 30px; }
+  #biblio .bb-list { padding: 22px 6px 0; }
+  #biblio .bb-book { flex-wrap: wrap; gap: 4px 12px; padding: 14px 0; }
+  #biblio .bb-petal { width: 18px; height: 22px; }
   #biblio .bb-info { margin-right: 0; }
   #biblio .bb-name { font-size: 18px; }
-  #biblio .bb-year { width: 100%; padding-left: 24px; font-size: 14px; }
+  #biblio .bb-year { width: 100%; padding-top: 0; padding-left: 30px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #biblio .bb-book, #biblio .bb-chev { transition: none; animation: none !important; }
@@ -76,8 +78,9 @@
       </span>
     </summary>
     <ol class="bb-list">
+      <!-- petal icon: swap the <path d="..."> in each book for the exact Pleach petal shape if you have it -->
       <li class="bb-book">
-        <span class="bb-num">1.</span>
+        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
         <div class="bb-info">
           <h3 class="bb-name">The C&#333;&#7735;as</h3>
           <p class="bb-author"><span>Author</span>K. A. Nilakanta Sastri</p>
@@ -85,7 +88,7 @@
         <span class="bb-year">1935</span>
       </li>
       <li class="bb-book">
-        <span class="bb-num">2.</span>
+        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
         <div class="bb-info">
           <h3 class="bb-name">Art of the Imperial Cholas</h3>
           <p class="bb-author"><span>Author</span>Vidya Dehejia</p>
@@ -93,7 +96,7 @@
         <span class="bb-year">1990</span>
       </li>
       <li class="bb-book">
-        <span class="bb-num">3.</span>
+        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
         <div class="bb-info">
           <h3 class="bb-name">Chola Temples: Thanjavur, Gangaikondacholapuram &amp; Darasuram</h3>
           <p class="bb-author"><span>Author</span>C. Sivaramamurti</p>
@@ -101,7 +104,7 @@
         <span class="bb-year">1960</span>
       </li>
       <li class="bb-book">
-        <span class="bb-num">4.</span>
+        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
         <div class="bb-info">
           <h3 class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia</h3>
           <p class="bb-author"><span>Editors</span>Hermann Kulke, K. Kesavapany &amp; Vijay Sakhuja</p>
