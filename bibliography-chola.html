@@ -27,20 +27,30 @@
 #biblio .bb-wrap[open] .bb-label-open { display: inline; }
 #biblio .bb-wrap[open] .bb-label-closed { display: none; }
 
-#biblio .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--bb-orange); transition: transform .3s ease, background .25s ease, color .25s ease; }
+#biblio .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--bb-orange); transition: transform .45s cubic-bezier(.4, 0, .2, 1), background .25s ease, color .25s ease; }
 #biblio .bb-chev svg { width: 12px; height: 12px; display: block; }
 #biblio .bb-wrap[open] .bb-chev { transform: rotate(180deg); }
 /* books: one per row, no borders */
 /* when open, the list continues the strip as one bordered card */
-#biblio .bb-wrap[open] summary.bb-head { border-radius: 14px 14px 0 0; }
+#biblio summary.bb-head { transition: border-radius 0s .55s; }
+#biblio .bb-wrap[open] summary.bb-head { border-radius: 14px 14px 0 0; transition-delay: 0s; }
+/* smooth open / close: height animates where the browser supports it (Chrome, Edge, Safari 18.4+) */
+#biblio .bb-wrap { interpolate-size: allow-keywords; }
+#biblio .bb-wrap::details-content { height: 0; overflow: clip; transition: height .55s cubic-bezier(.4, 0, .2, 1), content-visibility .55s allow-discrete; }
+#biblio .bb-wrap[open]::details-content { height: auto; }
+/* other browsers: the list fades and slides down instead */
+@supports not selector(::details-content) {
+  #biblio .bb-wrap[open] .bb-list { animation: bbDrop .5s cubic-bezier(.4, 0, .2, 1) both; }
+}
+@keyframes bbDrop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 #biblio .bb-list { margin: 0; padding: 18px 36px 22px; list-style: none; background: #fff; border: 1px solid #E2E0DB; border-top: 0; border-left: 4px solid var(--bb-orange); border-radius: 0 0 14px 14px; }
 #biblio .bb-book { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; margin: 0; }
-#biblio .bb-wrap[open] .bb-book { animation: bbIn .45s ease both; }
-#biblio .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: .06s; }
-#biblio .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: .12s; }
-#biblio .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: .18s; }
-#biblio .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: .24s; }
-#biblio .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: .30s; }
+#biblio .bb-wrap[open] .bb-book { animation: bbIn .5s ease both; animation-delay: .1s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: 0.17s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: 0.24s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: 0.31s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: 0.38s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: 0.45s; }
 @keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 /* petal: the Pleach petal image is used as a mask, so it is drawn in our orange.
    Outline = orange petal with a smaller ivory petal on top; on hover the ivory one shrinks away = filled. */
@@ -64,7 +74,7 @@
   #biblio .bb-text { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #biblio .bb-book, #biblio .bb-chev, #biblio .bb-petal::after { transition: none; animation: none !important; }
+  #biblio .bb-book, #biblio .bb-list, #biblio .bb-chev, #biblio .bb-petal::after, #biblio summary.bb-head, #biblio .bb-wrap::details-content { transition: none; animation: none !important; }
 }
 </style>
 <section id="biblio" aria-labelledby="bb-title">
