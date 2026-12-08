@@ -2,7 +2,7 @@
   CURATED BIBLIOGRAPHY  (Elementor HTML widget) - The Cholas
   Paste this whole file into ONE HTML widget.
   Title on the left, toggle button on the right. Click it to open / close the
-  four books, one per row (1-4). To change a book, edit its <li class="bb-book"> block.
+  six books, one per row. To change a book, edit its <li class="bb-book"> block.
   No JavaScript: the toggle uses the built-in <details> element, so it still
   works when a template / shortcode strips script tags.
   ========================================================================== -->
@@ -32,20 +32,19 @@
 #biblio .bb-wrap[open] .bb-chev { transform: rotate(180deg); }
 /* books: one per row, no borders */
 #biblio .bb-list { margin: 0; padding: 28px 36px 0; list-style: none; }
-#biblio .bb-book { display: flex; align-items: flex-start; gap: 14px; padding: 18px 0; margin: 0; }
+#biblio .bb-book { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; margin: 0; }
 #biblio .bb-wrap[open] .bb-book { animation: bbIn .45s ease both; }
 #biblio .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: .06s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: .12s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: .18s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: .24s; }
+#biblio .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: .30s; }
 @keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-#biblio .bb-petal { flex: none; width: 22px; height: 26px; margin-top: 2px; display: block; color: var(--bb-orange); }
+#biblio .bb-petal { flex: none; width: 20px; height: 24px; margin-top: 3px; display: block; color: var(--bb-orange); }
 #biblio .bb-petal path { fill: transparent; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill .25s ease; }
 #biblio .bb-book:hover .bb-petal path { fill: currentColor; }
-#biblio .bb-info { flex: 1; min-width: 0; margin-right: 24px; }
-#biblio .bb-name { margin: 0 0 6px; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; line-height: 1.35; color: var(--bb-ink); }
-#biblio .bb-author { margin: 0; font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 1.5; color: var(--bb-body); }
-#biblio .bb-author span { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bb-orange); }
-#biblio .bb-year { flex: none; padding-top: 4px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .5px; color: var(--bb-teal); }
+#biblio .bb-text { flex: 1; min-width: 0; margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; line-height: 1.5; color: var(--bb-body); }
+#biblio .bb-name { font-weight: 600; color: var(--bb-ink); }
 @media (max-width: 1024px) {
   #biblio .bb-title { font-size: 38px; }
 }
@@ -54,11 +53,9 @@
   #biblio summary.bb-head { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; }
   #biblio .bb-title { font-size: 30px; }
   #biblio .bb-list { padding: 22px 6px 0; }
-  #biblio .bb-book { flex-wrap: wrap; gap: 4px 12px; padding: 14px 0; }
-  #biblio .bb-petal { width: 18px; height: 22px; }
-  #biblio .bb-info { margin-right: 0; }
-  #biblio .bb-name { font-size: 18px; }
-  #biblio .bb-year { width: 100%; padding-top: 0; padding-left: 30px; font-size: 14px; }
+  #biblio .bb-book { gap: 12px; padding: 12px 0; }
+  #biblio .bb-petal { width: 16px; height: 20px; margin-top: 4px; }
+  #biblio .bb-text { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #biblio .bb-book, #biblio .bb-chev { transition: none; animation: none !important; }
@@ -81,35 +78,27 @@
       <!-- petal icon: swap the <path d="..."> in each book for the exact Pleach petal shape if you have it -->
       <li class="bb-book">
         <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
-        <div class="bb-info">
-          <h3 class="bb-name">The C&#333;&#7735;as</h3>
-          <p class="bb-author"><span>Author</span>K. A. Nilakanta Sastri</p>
-        </div>
-        <span class="bb-year">1935</span>
+        <p class="bb-text"><span class="bb-name">The Cholas</span> by K. A. Nilakanta Sastri, 1935</p>
       </li>
       <li class="bb-book">
         <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
-        <div class="bb-info">
-          <h3 class="bb-name">Art of the Imperial Cholas</h3>
-          <p class="bb-author"><span>Author</span>Vidya Dehejia</p>
-        </div>
-        <span class="bb-year">1990</span>
+        <p class="bb-text"><span class="bb-name">Rajendra Chola</span> by Balram Srivastava, 1973</p>
       </li>
       <li class="bb-book">
         <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
-        <div class="bb-info">
-          <h3 class="bb-name">Chola Temples: Thanjavur, Gangaikondacholapuram &amp; Darasuram</h3>
-          <p class="bb-author"><span>Author</span>C. Sivaramamurti</p>
-        </div>
-        <span class="bb-year">1960</span>
+        <p class="bb-text"><span class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia.</span> by Hermann Kulke, K. Kesavapany and Vijay Sakhuja, 2022</p>
       </li>
       <li class="bb-book">
         <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
-        <div class="bb-info">
-          <h3 class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia</h3>
-          <p class="bb-author"><span>Editors</span>Hermann Kulke, K. Kesavapany &amp; Vijay Sakhuja</p>
-        </div>
-        <span class="bb-year">2009</span>
+        <p class="bb-text"><span class="bb-name">South India under the Cholas</span> by Y. Subbarayalu, 2012</p>
+      </li>
+      <li class="bb-book">
+        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <p class="bb-text"><span class="bb-name">The Early Ch&#333;&#7735;as: History, Art, and Culture</span> by S. Swaminathan, 1998</p>
+      </li>
+      <li class="bb-book">
+        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <p class="bb-text"><span class="bb-name">Studies in Chola History and Administration</span> by K. A. Nilakanta Sastri, 1932</p>
       </li>
     </ol>
     </details>
