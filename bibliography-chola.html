@@ -1,28 +1,25 @@
 <!-- ==========================================================================
   CURATED BIBLIOGRAPHY  (Elementor HTML widget) - The Cholas
   Paste this whole file into ONE HTML widget.
-  Click "View the reading list" to open / close the four books (2 per row,
-  1 per row on phones). To change a book, edit its <li class="bb-book"> block.
+  Title on the left, toggle button on the right. Click it to open / close the
+  four books, one per row (1-4). To change a book, edit its <li class="bb-book"> block.
   No JavaScript: the toggle uses the built-in <details> element, so it still
   works when a template / shortcode strips script tags.
   ========================================================================== -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
-#biblio { --bb-ivory:#FAF9F6; --bb-card:#FFFFFF; --bb-line:#E2E0DB; --bb-ink:#181818; --bb-body:#66635F; --bb-teal:#005656; --bb-teal-soft:#E6EFEE; --bb-orange:#E46D40;
+#biblio { --bb-ivory:#FAF9F6; --bb-ink:#181818; --bb-body:#66635F; --bb-teal:#005656; --bb-teal-soft:#E6EFEE; --bb-orange:#E46D40;
   background: var(--bb-ivory); padding: 56px 20px; width: 100%; box-sizing: border-box; }
 #biblio *, #biblio *::before, #biblio *::after { box-sizing: border-box; }
 #biblio .bb-inner { max-width: 1324px; margin: 0 auto; }
-/* heading */
-#biblio .bb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 0 20px 28px; border-bottom: 1px solid var(--bb-line); }
-#biblio .bb-kick { margin: 0 0 14px; font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--bb-teal); }
-#biblio .bb-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 50px; line-height: 1.1; letter-spacing: .5px; color: var(--bb-teal); }
-#biblio .bb-sub { margin: 6px 0 0; font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.5; color: var(--bb-body); }
-/* toggle (built-in <details>, no JavaScript) */
+/* heading: title left, toggle right */
 #biblio .bb-wrap { margin: 0; padding: 0; border: 0; }
-#biblio summary.bb-head { list-style: none; cursor: pointer; outline: none; }
+#biblio summary.bb-head { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 20px; list-style: none; cursor: pointer; outline: none; }
 #biblio summary.bb-head::-webkit-details-marker { display: none; }
 #biblio summary.bb-head::marker { content: ""; }
-#biblio .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 4px; padding: 12px 14px 12px 22px; background: transparent; border: 1px solid var(--bb-teal); border-radius: 999px;
+#biblio .bb-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 50px; line-height: 1.1; letter-spacing: .5px; color: var(--bb-teal); }
+/* toggle */
+#biblio .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; background: transparent; border: 1px solid var(--bb-teal); border-radius: 999px;
   font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--bb-teal); transition: background .25s ease, color .25s ease; }
 #biblio summary.bb-head:hover .bb-toggle { background: var(--bb-teal-soft); }
 #biblio summary.bb-head:focus-visible .bb-toggle { outline: 2px solid var(--bb-orange); outline-offset: 3px; }
@@ -33,60 +30,42 @@
 #biblio .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bb-teal); color: #fff; transition: transform .3s ease, background .25s ease, color .25s ease; }
 #biblio .bb-chev svg { width: 12px; height: 12px; display: block; }
 #biblio .bb-wrap[open] .bb-chev { transform: rotate(180deg); background: #fff; color: var(--bb-teal); }
-/* panel */
-#biblio .bb-panel { margin: 0; padding: 0; }
-#biblio .bb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 36px 20px 4px; list-style: none; }
-/* book card */
-#biblio .bb-book { position: relative; display: flex; gap: 22px; align-items: stretch; padding: 26px 28px 26px 24px; background: var(--bb-card); border: 1px solid var(--bb-line); border-radius: 14px;
-  box-shadow: 0 14px 32px -24px rgba(60, 40, 20, .35); transition: border-color .25s ease, box-shadow .25s ease; }
+/* books: one per row, no borders */
+#biblio .bb-list { margin: 0; padding: 32px 20px 0; list-style: none; }
+#biblio .bb-book { display: flex; align-items: baseline; gap: 28px; padding: 18px 0; margin: 0; }
 #biblio .bb-wrap[open] .bb-book { animation: bbIn .45s ease both; }
 #biblio .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: .06s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: .12s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: .18s; }
-@keyframes bbIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-#biblio .bb-book:hover { border-color: #C9D6D4; box-shadow: 0 18px 36px -22px rgba(0, 86, 86, .35); }
-#biblio .bb-spine { flex: none; width: 54px; border-radius: 4px 8px 8px 4px; background: linear-gradient(90deg, #003E3E 0, #005656 22%, #0A6A68 100%); position: relative; display: flex; align-items: center; justify-content: center; }
-#biblio .bb-spine::before, #biblio .bb-spine::after { content: ""; position: absolute; left: 8px; right: 8px; height: 1px; background: rgba(255, 255, 255, .35); }
-#biblio .bb-spine::before { top: 14px; }
-#biblio .bb-spine::after { bottom: 14px; }
-#biblio .bb-num { font-family: 'Cinzel', serif; font-weight: 600; font-size: 18px; color: #fff; letter-spacing: 1px; }
-#biblio .bb-info { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; flex: 1; }
-#biblio .bb-name { margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 21px; line-height: 1.35; color: var(--bb-ink); }
-#biblio .bb-meta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 12px; border-top: 1px dashed var(--bb-line); }
-#biblio .bb-author { margin: 0; font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--bb-body); }
-#biblio .bb-author span { display: block; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bb-orange); font-weight: 600; margin-bottom: 2px; }
-#biblio .bb-year { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--bb-teal-soft); font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .5px; color: var(--bb-teal); }
+@keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#biblio .bb-num { flex: none; width: 44px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 26px; line-height: 1; color: var(--bb-teal); }
+#biblio .bb-info { flex: 1; min-width: 0; }
+#biblio .bb-name { margin: 0 0 6px; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; line-height: 1.35; color: var(--bb-ink); }
+#biblio .bb-author { margin: 0; font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 1.5; color: var(--bb-body); }
+#biblio .bb-author span { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bb-orange); }
+#biblio .bb-year { flex: none; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .5px; color: var(--bb-teal); }
 @media (max-width: 1024px) {
   #biblio .bb-title { font-size: 42px; }
 }
-@media (max-width: 860px) {
-  #biblio .bb-head { flex-direction: column; align-items: flex-start; gap: 22px; }
-  #biblio .bb-list { grid-template-columns: 1fr; }
-}
 @media (max-width: 767px) {
   #biblio { padding: 40px 16px; }
-  #biblio .bb-head { padding: 0 4px 24px; }
+  #biblio summary.bb-head { flex-direction: column; align-items: flex-start; gap: 20px; padding: 0 4px; }
   #biblio .bb-title { font-size: 32px; }
-  #biblio .bb-sub { font-size: 16px; }
-  #biblio .bb-list { padding: 28px 4px 4px; gap: 16px; }
-  #biblio .bb-book { padding: 20px; gap: 16px; }
-  #biblio .bb-spine { width: 42px; }
+  #biblio .bb-list { padding: 24px 4px 0; }
+  #biblio .bb-book { flex-wrap: wrap; gap: 6px 16px; padding: 14px 0; }
+  #biblio .bb-num { width: 32px; font-size: 20px; }
   #biblio .bb-name { font-size: 18px; }
+  #biblio .bb-year { width: 100%; padding-left: 48px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #biblio .bb-book, #biblio .bb-chev { transition: none; animation: none !important; }
 }
 </style>
-
 <section id="biblio" aria-labelledby="bb-title">
   <div class="bb-inner">
     <details class="bb-wrap">
     <summary class="bb-head">
-      <div>
-        <p class="bb-kick">Curated Bibliography</p>
-        <h2 class="bb-title" id="bb-title">For the serious reader</h2>
-        <p class="bb-sub">&ldquo;A collection of authoritative texts exploring the architectural, political and cultural legacy of the Cholas.&rdquo;</p>
-      </div>
+      <h2 class="bb-title" id="bb-title">For the serious reader</h2>
       <span class="bb-toggle">
         <span class="bb-label bb-label-closed">View the reading list</span>
         <span class="bb-label bb-label-open">Hide the reading list</span>
@@ -95,50 +74,40 @@
         </span>
       </span>
     </summary>
-    <div class="bb-panel">
-        <ol class="bb-list">
-          <li class="bb-book">
-            <div class="bb-spine" aria-hidden="true"><span class="bb-num">01</span></div>
-            <div class="bb-info">
-              <h3 class="bb-name">The C&#333;&#7735;as</h3>
-              <div class="bb-meta">
-                <p class="bb-author"><span>Author</span>K. A. Nilakanta Sastri</p>
-                <span class="bb-year">1935</span>
-              </div>
-            </div>
-          </li>
-          <li class="bb-book">
-            <div class="bb-spine" aria-hidden="true"><span class="bb-num">02</span></div>
-            <div class="bb-info">
-              <h3 class="bb-name">Art of the Imperial Cholas</h3>
-              <div class="bb-meta">
-                <p class="bb-author"><span>Author</span>Vidya Dehejia</p>
-                <span class="bb-year">1990</span>
-              </div>
-            </div>
-          </li>
-          <li class="bb-book">
-            <div class="bb-spine" aria-hidden="true"><span class="bb-num">03</span></div>
-            <div class="bb-info">
-              <h3 class="bb-name">Chola Temples: Thanjavur, Gangaikondacholapuram &amp; Darasuram</h3>
-              <div class="bb-meta">
-                <p class="bb-author"><span>Author</span>C. Sivaramamurti</p>
-                <span class="bb-year">1960</span>
-              </div>
-            </div>
-          </li>
-          <li class="bb-book">
-            <div class="bb-spine" aria-hidden="true"><span class="bb-num">04</span></div>
-            <div class="bb-info">
-              <h3 class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia</h3>
-              <div class="bb-meta">
-                <p class="bb-author"><span>Editors</span>Hermann Kulke, K. Kesavapany &amp; Vijay Sakhuja</p>
-                <span class="bb-year">2009</span>
-              </div>
-            </div>
-          </li>
-        </ol>
-    </div>
+    <ol class="bb-list">
+      <li class="bb-book">
+        <span class="bb-num">01</span>
+        <div class="bb-info">
+          <h3 class="bb-name">The C&#333;&#7735;as</h3>
+          <p class="bb-author"><span>Author</span>K. A. Nilakanta Sastri</p>
+        </div>
+        <span class="bb-year">1935</span>
+      </li>
+      <li class="bb-book">
+        <span class="bb-num">02</span>
+        <div class="bb-info">
+          <h3 class="bb-name">Art of the Imperial Cholas</h3>
+          <p class="bb-author"><span>Author</span>Vidya Dehejia</p>
+        </div>
+        <span class="bb-year">1990</span>
+      </li>
+      <li class="bb-book">
+        <span class="bb-num">03</span>
+        <div class="bb-info">
+          <h3 class="bb-name">Chola Temples: Thanjavur, Gangaikondacholapuram &amp; Darasuram</h3>
+          <p class="bb-author"><span>Author</span>C. Sivaramamurti</p>
+        </div>
+        <span class="bb-year">1960</span>
+      </li>
+      <li class="bb-book">
+        <span class="bb-num">04</span>
+        <div class="bb-info">
+          <h3 class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia</h3>
+          <p class="bb-author"><span>Editors</span>Hermann Kulke, K. Kesavapany &amp; Vijay Sakhuja</p>
+        </div>
+        <span class="bb-year">2009</span>
+      </li>
+    </ol>
     </details>
   </div>
 </section>
