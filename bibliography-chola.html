@@ -40,9 +40,13 @@
 #biblio .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: .24s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: .30s; }
 @keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-#biblio .bb-petal { flex: none; width: 20px; height: 24px; margin-top: 3px; display: block; color: var(--bb-orange); }
-#biblio .bb-petal path { fill: transparent; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill .25s ease; }
-#biblio .bb-book:hover .bb-petal path { fill: currentColor; }
+/* petal: the Pleach petal image is used as a mask, so it is drawn in our orange.
+   Outline = orange petal with a smaller ivory petal on top; on hover the ivory one shrinks away = filled. */
+#biblio .bb-petal { --bb-petal-img: url('https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png'); flex: none; position: relative; width: 22px; height: 26px; margin-top: 3px; background: var(--bb-orange);
+  -webkit-mask: var(--bb-petal-img) center / contain no-repeat; mask: var(--bb-petal-img) center / contain no-repeat; }
+#biblio .bb-petal::after { content: ""; position: absolute; inset: 0; background: var(--bb-ivory); transform: scale(.68); transition: transform .3s ease;
+  -webkit-mask: var(--bb-petal-img) center / contain no-repeat; mask: var(--bb-petal-img) center / contain no-repeat; }
+#biblio .bb-book:hover .bb-petal::after { transform: scale(0); }
 #biblio .bb-text { flex: 1; min-width: 0; margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; line-height: 1.5; color: var(--bb-body); }
 #biblio .bb-name { font-weight: 600; color: var(--bb-ink); }
 @media (max-width: 1024px) {
@@ -54,11 +58,11 @@
   #biblio .bb-title { font-size: 30px; }
   #biblio .bb-list { padding: 22px 6px 0; }
   #biblio .bb-book { gap: 12px; padding: 12px 0; }
-  #biblio .bb-petal { width: 16px; height: 20px; margin-top: 4px; }
+  #biblio .bb-petal { width: 18px; height: 22px; margin-top: 3px; }
   #biblio .bb-text { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #biblio .bb-book, #biblio .bb-chev { transition: none; animation: none !important; }
+  #biblio .bb-book, #biblio .bb-chev, #biblio .bb-petal::after { transition: none; animation: none !important; }
 }
 </style>
 <section id="biblio" aria-labelledby="bb-title">
@@ -75,29 +79,29 @@
       </span>
     </summary>
     <ol class="bb-list">
-      <!-- petal icon: swap the <path d="..."> in each book for the exact Pleach petal shape if you have it -->
+      <!-- petal icon: the image URL is set once in the CSS (--bb-petal-img) -->
       <li class="bb-book">
-        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <span class="bb-petal" aria-hidden="true"></span>
         <p class="bb-text"><span class="bb-name">The Cholas</span> by K. A. Nilakanta Sastri, 1935</p>
       </li>
       <li class="bb-book">
-        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <span class="bb-petal" aria-hidden="true"></span>
         <p class="bb-text"><span class="bb-name">Rajendra Chola</span> by Balram Srivastava, 1973</p>
       </li>
       <li class="bb-book">
-        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <span class="bb-petal" aria-hidden="true"></span>
         <p class="bb-text"><span class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia.</span> by Hermann Kulke, K. Kesavapany and Vijay Sakhuja, 2022</p>
       </li>
       <li class="bb-book">
-        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <span class="bb-petal" aria-hidden="true"></span>
         <p class="bb-text"><span class="bb-name">South India under the Cholas</span> by Y. Subbarayalu, 2012</p>
       </li>
       <li class="bb-book">
-        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <span class="bb-petal" aria-hidden="true"></span>
         <p class="bb-text"><span class="bb-name">The Early Ch&#333;&#7735;as: History, Art, and Culture</span> by S. Swaminathan, 1998</p>
       </li>
       <li class="bb-book">
-        <svg class="bb-petal" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5C16.8 6.4 19.6 11.6 18 16.6C16.8 20.4 14 23 11 24.5C8 23 5.2 20.4 4 16.6C2.4 11.6 5.2 6.4 11 1.5Z"/></svg>
+        <span class="bb-petal" aria-hidden="true"></span>
         <p class="bb-text"><span class="bb-name">Studies in Chola History and Administration</span> by K. A. Nilakanta Sastri, 1932</p>
       </li>
     </ol>
