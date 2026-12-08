@@ -1,0 +1,114 @@
+<!-- ==========================================================================
+  CURATED BIBLIOGRAPHY  (Elementor HTML widget) - Chola Temples (art & architecture)
+  Paste this whole file into ONE HTML widget.
+  Title on the left, toggle button on the right. Click it to open / close the
+  four books, one per row. To change a book, edit its <li class="bb-book"> block.
+  No JavaScript: the toggle uses the built-in <details> element, so it still
+  works when a template / shortcode strips script tags.
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+#biblio-temples { --bb-ivory:#FAF9F6; --bb-ink:#181818; --bb-body:#66635F; --bb-teal:#005656; --bb-teal-soft:#E6EFEE; --bb-orange:#E46D40;
+  background: var(--bb-ivory); padding: 56px 20px; width: 100%; box-sizing: border-box; }
+#biblio-temples *, #biblio-temples *::before, #biblio-temples *::after { box-sizing: border-box; }
+#biblio-temples .bb-inner { max-width: 1324px; margin: 0 auto; }
+/* heading: title left, toggle right */
+#biblio-temples .bb-wrap { margin: 0; padding: 0; border: 0; border-radius: 14px; box-shadow: 0 14px 32px -26px rgba(60, 40, 20, .35); }
+#biblio-temples summary.bb-head { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 22px 32px; background: #fff; border: 1px solid #E2E0DB; border-left: 4px solid var(--bb-orange); border-radius: 14px; list-style: none; cursor: pointer; outline: none; }
+#biblio-temples summary.bb-head::-webkit-details-marker { display: none; }
+#biblio-temples summary.bb-head::marker { content: ""; }
+#biblio-temples .bb-title { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: .5px; color: var(--bb-orange); }
+/* toggle */
+#biblio-temples .bb-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; background: var(--bb-orange); border: 0; border-radius: 999px;
+  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #fff; transition: background .25s ease; }
+#biblio-temples summary.bb-head:hover .bb-toggle { background: #C9572D; }
+#biblio-temples summary.bb-head:focus-visible .bb-toggle { outline: 2px solid var(--bb-teal); outline-offset: 3px; }
+#biblio-temples .bb-label-open { display: none; }
+#biblio-temples .bb-wrap[open] .bb-label-open { display: inline; }
+#biblio-temples .bb-wrap[open] .bb-label-closed { display: none; }
+
+#biblio-temples .bb-chev { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--bb-orange); transition: transform .45s cubic-bezier(.4, 0, .2, 1), background .25s ease, color .25s ease; }
+#biblio-temples .bb-chev svg { width: 12px; height: 12px; display: block; }
+#biblio-temples .bb-wrap[open] .bb-chev { transform: rotate(180deg); }
+/* books: one per row, no borders */
+/* when open, the list continues the strip as one bordered card */
+#biblio-temples summary.bb-head { transition: border-radius 0s .55s; }
+#biblio-temples .bb-wrap[open] summary.bb-head { border-radius: 14px 14px 0 0; transition-delay: 0s; }
+/* smooth open / close: height animates where the browser supports it (Chrome, Edge, Safari 18.4+) */
+#biblio-temples .bb-wrap { interpolate-size: allow-keywords; }
+#biblio-temples .bb-wrap::details-content { height: 0; overflow: clip; transition: height .55s cubic-bezier(.4, 0, .2, 1), content-visibility .55s allow-discrete; }
+#biblio-temples .bb-wrap[open]::details-content { height: auto; }
+/* other browsers: the list fades and slides down instead */
+@supports not selector(::details-content) {
+  #biblio-temples .bb-wrap[open] .bb-list { animation: bbDrop .5s cubic-bezier(.4, 0, .2, 1) both; }
+}
+@keyframes bbDrop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+#biblio-temples .bb-list { margin: 0; padding: 18px 36px 22px; list-style: none; background: #fff; border: 1px solid #E2E0DB; border-top: 0; border-left: 4px solid var(--bb-orange); border-radius: 0 0 14px 14px; }
+#biblio-temples .bb-book { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; margin: 0; }
+#biblio-temples .bb-wrap[open] .bb-book { animation: bbIn .5s ease both; animation-delay: .1s; }
+#biblio-temples .bb-wrap[open] .bb-book:nth-child(2) { animation-delay: 0.17s; }
+#biblio-temples .bb-wrap[open] .bb-book:nth-child(3) { animation-delay: 0.24s; }
+#biblio-temples .bb-wrap[open] .bb-book:nth-child(4) { animation-delay: 0.31s; }
+#biblio-temples .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: 0.38s; }
+#biblio-temples .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: 0.45s; }
+@keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* petal: the Pleach petal image is used as a mask, so it is drawn in our orange.
+   Outline = orange petal with a smaller ivory petal on top; on hover the ivory one shrinks away = filled. */
+#biblio-temples .bb-petal { --bb-petal-img: url('https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png'); flex: none; position: relative; width: 22px; height: 26px; margin-top: 3px; background: var(--bb-orange);
+  -webkit-mask: var(--bb-petal-img) center / contain no-repeat; mask: var(--bb-petal-img) center / contain no-repeat; }
+#biblio-temples .bb-petal::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scale(.68); transition: transform .3s ease;
+  -webkit-mask: var(--bb-petal-img) center / contain no-repeat; mask: var(--bb-petal-img) center / contain no-repeat; }
+#biblio-temples .bb-book:hover .bb-petal::after { transform: scale(0); }
+#biblio-temples .bb-text { flex: 1; min-width: 0; margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; line-height: 1.5; color: var(--bb-body); }
+#biblio-temples .bb-name { font-weight: 600; color: var(--bb-ink); }
+@media (max-width: 1024px) {
+  #biblio-temples .bb-title { font-size: 38px; }
+}
+@media (max-width: 767px) {
+  #biblio-temples { padding: 40px 16px; }
+  #biblio-temples summary.bb-head { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; }
+  #biblio-temples .bb-title { font-size: 30px; }
+  #biblio-temples .bb-list { padding: 12px 20px 16px; }
+  #biblio-temples .bb-book { gap: 12px; padding: 12px 0; }
+  #biblio-temples .bb-petal { width: 18px; height: 22px; margin-top: 3px; }
+  #biblio-temples .bb-text { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #biblio-temples .bb-book, #biblio-temples .bb-list, #biblio-temples .bb-chev, #biblio-temples .bb-petal::after, #biblio-temples summary.bb-head, #biblio-temples .bb-wrap::details-content { transition: none; animation: none !important; }
+}
+</style>
+<section id="biblio-temples" aria-labelledby="bbt-title">
+  <div class="bb-inner">
+    <details class="bb-wrap">
+    <summary class="bb-head">
+      <h2 class="bb-title" id="bbt-title">For the serious reader</h2>
+      <span class="bb-toggle">
+        <span class="bb-label bb-label-closed">View the reading list</span>
+        <span class="bb-label bb-label-open">Hide the reading list</span>
+        <span class="bb-chev" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 4.25 6 8l4-3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </span>
+    </summary>
+    <ol class="bb-list">
+      <!-- petal icon: the image URL is set once in the CSS (--bb-petal-img) -->
+      <li class="bb-book">
+        <span class="bb-petal" aria-hidden="true"></span>
+        <p class="bb-text"><span class="bb-name">The Chola Temples: Thanjavur, Gangaikondacholapuram &amp; Darasuram</span> by C. Sivaramamurti, 1973</p>
+      </li>
+      <li class="bb-book">
+        <span class="bb-petal" aria-hidden="true"></span>
+        <p class="bb-text"><span class="bb-name">The Great Chola Temples: Thanjavur, Gangaikondacholapuram, Darasuram</span> by C. Sivaramamurti, 2007</p>
+      </li>
+      <li class="bb-book">
+        <span class="bb-petal" aria-hidden="true"></span>
+        <p class="bb-text"><span class="bb-name">Early Chola Temples</span> by S. R. Balasubrahmanyam, 1971</p>
+      </li>
+      <li class="bb-book">
+        <span class="bb-petal" aria-hidden="true"></span>
+        <p class="bb-text"><span class="bb-name">Facets of South Indian Art and Architecture</span> by R Nagaswamy, 2003</p>
+      </li>
+    </ol>
+    </details>
+  </div>
+</section>
