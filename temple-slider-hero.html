@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temple Slider – Hero</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap');
+
+#thero { --th-orange:#F08A5D; --th-teal:#8FD3CB; --th-white:#FFFFFF; --th-soft:rgba(255,255,255,.82);
+  position: relative; width: 100%; height: 100vh; min-height: 580px; max-height: 760px; overflow: hidden; background: #1a1612; color: var(--th-white); }
+#thero *, #thero *::before, #thero *::after { box-sizing: border-box; }
+
+/* Background images (crossfade) */
+#thero .th-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 6s ease; }
+#thero .th-bg.is-active { opacity: 1; transform: scale(1); }
+#thero .th-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,12,10,.82) 0%, rgba(15,12,10,.55) 45%, rgba(15,12,10,.15) 100%), linear-gradient(0deg, rgba(15,12,10,.6) 0%, transparent 35%); }
+
+/* Left content */
+#thero .th-content { position: absolute; left: 6%; top: 50%; transform: translateY(-55%); width: min(520px, 42%); }
+#thero .th-content > * { animation: thUp .7s ease both; }
+#thero .th-content > *:nth-child(2) { animation-delay: .08s; }
+#thero .th-content > *:nth-child(3) { animation-delay: .16s; }
+#thero .th-content > *:nth-child(4) { animation-delay: .24s; }
+#thero .th-kick { display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--th-orange); }
+#thero .th-kick::before { content: ""; width: 32px; height: 2px; background: var(--th-orange); }
+#thero .th-title { margin: 10px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(42px, 6vw, 84px); line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
+#thero .th-info { margin: 22px 0 0; font-family: 'Playfair Display', serif; font-size: 16px; line-height: 1.75; color: var(--th-soft); }
+#thero .th-cap { margin: 18px 0 0; padding-left: 16px; border-left: 2px solid var(--th-orange); font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; line-height: 1.7; color: var(--th-soft); }
+#thero .t { color: var(--th-teal); }
+#thero .o { color: var(--th-orange); }
+
+/* Right: upcoming cards */
+#thero .th-cards { position: absolute; left: 52%; right: 0; bottom: 110px; display: flex; gap: 22px; }
+#thero .th-card { position: relative; flex: none; width: 210px; height: 300px; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #333 center / cover no-repeat; box-shadow: 0 20px 40px -18px rgba(0,0,0,.7); text-align: left; color: #fff; font: inherit; animation: thCard .6s ease both; transition: transform .3s ease; }
+#thero .th-card:hover { transform: translateY(-8px); }
+#thero .th-card:nth-child(2) { animation-delay: .1s; }
+#thero .th-card:nth-child(3) { animation-delay: .2s; }
+#thero .th-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.8) 0%, transparent 55%); }
+#thero .th-card-text { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; }
+#thero .th-card-kick { display: block; padding-top: 8px; border-top: 2px solid var(--th-orange); width: fit-content; font-family: 'Poppins', sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--th-soft); }
+#thero .th-card-title { display: block; margin-top: 6px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
+
+/* Bottom bar */
+#thero .th-bar { position: absolute; left: 52%; right: 6%; bottom: 40px; display: flex; align-items: center; gap: 22px; }
+#thero .th-arrow { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff; font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s; }
+#thero .th-arrow:hover { background: var(--th-orange); border-color: var(--th-orange); }
+#thero .th-progress { flex: 1; height: 2px; background: rgba(255,255,255,.25); }
+#thero .th-progress span { display: block; height: 100%; background: var(--th-orange); transition: width .6s ease; }
+#thero .th-num { flex: none; font-family: 'Cinzel', serif; font-weight: 600; font-size: 44px; line-height: 1; }
+
+@keyframes thUp { from { opacity: 0; transform: translateY(24px); } }
+@keyframes thCard { from { opacity: 0; transform: translateX(60px); } }
+
+@media (max-width: 900px) {
+  #thero { height: auto; max-height: none; min-height: 0; padding: 70px 6% 30px; }
+  #thero .th-content { position: relative; left: 0; top: 0; transform: none; width: 100%; }
+  #thero .th-cards { position: relative; left: 0; bottom: 0; margin-top: 32px; overflow-x: auto; }
+  #thero .th-card { width: 160px; height: 220px; }
+  #thero .th-bar { position: relative; left: 0; right: 0; bottom: 0; margin-top: 24px; }
+}
+</style>
+</head>
+<body style="margin:0">
+
+<section id="thero" aria-roledescription="carousel" aria-label="Temple highlights">
+
+  <!-- Slide data: add more <template> blocks to add slides -->
+  <template class="th-slide" data-img="https://heritejindia.com/wp-content/uploads/2026/11/SIDE-STEPS.jpg">
+    <p class="th-kick">An approach that changes direction</p>
+    <h2 class="th-title">Side Steps</h2>
+    <p class="th-info">
+      <span class="t">Flights of steps</span> climb from the courtyard on the <span class="o">north and south</span>.
+      You turn towards a <span class="t">side entrance</span>, then ascend between <span class="o">projecting walls</span>
+      to reach the <span class="t">raised threshold</span>. From here, the route continues into the <span class="o">hall</span>.
+    </p>
+    <p class="th-cap">
+      The <span class="t">dvarapalas</span> stand on <span class="o">either side of the doorway</span>. Notice their
+      <span class="t">bent knees, heavy ornaments</span> and the way each body <span class="o">turns towards the entrance</span>.
+    </p>
+  </template>
+
+  <template class="th-slide" data-img="https://heritejindia.com/wp-content/uploads/2026/11/59.jpeg">
+    <p class="th-kick">Each niche becomes a small shrine</p>
+    <h2 class="th-title">The Walls</h2>
+    <p class="th-info">
+      The <span class="t">sanctuary walls</span> carry sculptures in <span class="o">two horizontal registers</span>.
+      Each large niche has a frame of <span class="t">pilasters and cornices</span>, giving the deity a small
+      <span class="o">architectural setting</span> of its own. <span class="t">Dakshinamurti, Shiva as teacher</span>,
+      occupies the <span class="o">central southern niche</span>; <span class="t">Brahma</span> appears on the north.
+      <span class="o">Smaller figures</span> flank several principal images.
+    </p>
+    <p class="th-cap">
+      Read one <span class="t">complete frame</span> before <span class="o">moving to the next</span>.
+    </p>
+  </template>
+
+  <div class="th-bgs"></div>
+  <div class="th-shade"></div>
+  <div class="th-content" aria-live="polite"></div>
+  <div class="th-cards"></div>
+
+  <div class="th-bar">
+    <button class="th-arrow th-prev" type="button" aria-label="Previous slide">&#8592;</button>
+    <button class="th-arrow th-next" type="button" aria-label="Next slide">&#8594;</button>
+    <div class="th-progress"><span></span></div>
+    <div class="th-num"></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('thero');
+  var slides = Array.prototype.map.call(root.querySelectorAll('template.th-slide'), function (t) {
+    return {
+      img: t.dataset.img,
+      html: t.innerHTML,
+      kick: t.content.querySelector('.th-kick').textContent.trim(),
+      title: t.content.querySelector('.th-title').textContent.trim()
+    };
+  });
+  var bgsBox = root.querySelector('.th-bgs');
+  var content = root.querySelector('.th-content');
+  var cards = root.querySelector('.th-cards');
+  var bar = root.querySelector('.th-progress span');
+  var num = root.querySelector('.th-num');
+  var index = 0;
+
+  var bgs = slides.map(function (s) {
+    var d = document.createElement('div');
+    d.className = 'th-bg';
+    d.style.backgroundImage = 'url("' + s.img + '")';
+    bgsBox.appendChild(d);
+    return d;
+  });
+
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    var s = slides[index];
+
+    bgs.forEach(function (b, n) { b.classList.toggle('is-active', n === index); });
+    content.innerHTML = s.html;
+
+    // Upcoming slides, starting with the next one
+    cards.innerHTML = '';
+    for (var k = 1; k < slides.length && k <= 3; k++) {
+      var n = (index + k) % slides.length;
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'th-card';
+      c.style.backgroundImage = 'url("' + slides[n].img + '")';
+      c.setAttribute('aria-label', 'Go to ' + slides[n].title);
+      c.innerHTML = '<span class="th-card-text"><span class="th-card-kick"></span><span class="th-card-title"></span></span>';
+      c.querySelector('.th-card-kick').textContent = slides[n].kick;
+      c.querySelector('.th-card-title').textContent = slides[n].title;
+      (function (target) { c.addEventListener('click', function () { go(target); }); })(n);
+      cards.appendChild(c);
+    }
+
+    bar.style.width = ((index + 1) / slides.length * 100) + '%';
+    num.textContent = String(index + 1).padStart(2, '0');
+  }
+
+  root.querySelector('.th-prev').addEventListener('click', function () { go(index - 1); });
+  root.querySelector('.th-next').addEventListener('click', function () { go(index + 1); });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(index - 1);
+    if (e.key === 'ArrowRight') go(index + 1);
+  });
+
+  var startX = null;
+  root.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
