@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temple Slider</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@500;600&display=swap');
+
+#tslider { --ts-bg:#FAF9F6; --ts-ink:#181818; --ts-body:#3A3936; --ts-teal:#005656; --ts-orange:#E46D40; --ts-line:#C9CFCC;
+  background: var(--ts-bg); padding: 40px 20px 48px; width: 100%; box-sizing: border-box; }
+#tslider *, #tslider *::before, #tslider *::after { box-sizing: border-box; }
+#tslider .ts-wrap { max-width: 1000px; margin: 0 auto; position: relative; }
+#tslider .ts-viewport { overflow: hidden; }
+#tslider .ts-track { display: flex; transition: transform .5s ease; }
+#tslider .ts-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 8px 4px; }
+
+/* Left: text */
+#tslider .ts-title { margin: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: 46px; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--ts-ink); }
+#tslider .ts-sub { margin: 14px 0 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ts-orange); }
+#tslider .ts-rule { display: block; width: 64px; height: 1px; margin: 14px 0 22px; background: var(--ts-teal); border: 0; }
+#tslider .ts-info { margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.85; color: var(--ts-body); }
+#tslider .ts-cap { margin: 24px 0 0; padding-left: 20px; border-left: 1px solid var(--ts-line); font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; line-height: 1.9; color: var(--ts-body); }
+#tslider .t { color: var(--ts-teal); }
+#tslider .o { color: var(--ts-orange); }
+
+/* Right: image */
+#tslider .ts-frame { margin: 0; padding: 18px; background: #fff; }
+#tslider .ts-frame img { display: block; width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; }
+
+/* Controls */
+#tslider .ts-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
+#tslider .ts-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ts-line); background: transparent; color: var(--ts-ink); font-size: 18px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; }
+#tslider .ts-arrow:hover { border-color: var(--ts-orange); color: var(--ts-orange); }
+#tslider .ts-dots { display: flex; gap: 10px; }
+#tslider .ts-dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--ts-line); cursor: pointer; transition: background .2s, width .2s; }
+#tslider .ts-dot.is-active { width: 24px; border-radius: 4px; background: var(--ts-orange); }
+
+@media (max-width: 820px) {
+  #tslider .ts-slide { grid-template-columns: 1fr; gap: 24px; }
+  #tslider .ts-title { font-size: 34px; }
+  #tslider .ts-info { font-size: 17px; }
+}
+</style>
+</head>
+<body style="margin:0">
+
+<section id="tslider" aria-roledescription="carousel" aria-label="Temple highlights">
+  <div class="ts-wrap">
+    <div class="ts-viewport">
+      <div class="ts-track">
+
+        <!-- Slide 1 -->
+        <article class="ts-slide" aria-roledescription="slide" aria-label="1 of 2">
+          <div class="ts-text">
+            <h2 class="ts-title">Side Steps</h2>
+            <p class="ts-sub">An approach that changes direction</p>
+            <span class="ts-rule"></span>
+            <p class="ts-info">
+              <span class="t">Flights of steps</span> climb from the courtyard on the <span class="o">north and south</span>.
+              You turn towards a <span class="t">side entrance</span>, then ascend between <span class="o">projecting walls</span>
+              to reach the <span class="t">raised threshold</span>. From here, the route continues into the <span class="o">hall</span>.
+            </p>
+            <p class="ts-cap">
+              The <span class="t">dvarapalas</span> stand on <span class="o">either side of the doorway</span>. Notice their
+              <span class="t">bent knees, heavy ornaments</span> and the way each body <span class="o">turns towards the entrance</span>.
+            </p>
+          </div>
+          <figure class="ts-frame">
+            <img src="images/side-steps.jpg" alt="Stone steps rising between carved walls to a temple doorway guarded by dvarapalas">
+          </figure>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="ts-slide" aria-roledescription="slide" aria-label="2 of 2">
+          <div class="ts-text">
+            <h2 class="ts-title">The Walls</h2>
+            <p class="ts-sub">Each niche becomes a small shrine</p>
+            <span class="ts-rule"></span>
+            <p class="ts-info">
+              The <span class="t">sanctuary walls</span> carry sculptures in <span class="o">two horizontal registers</span>.
+              Each large niche has a frame of <span class="t">pilasters and cornices</span>, giving the deity a small
+              <span class="o">architectural setting</span> of its own. <span class="t">Dakshinamurti, Shiva as teacher</span>,
+              occupies the <span class="o">central southern niche</span>; <span class="t">Brahma</span> appears on the north.
+              <span class="o">Smaller figures</span> flank several principal images.
+            </p>
+            <p class="ts-cap">
+              Read one <span class="t">complete frame</span> before <span class="o">moving to the next</span>.
+            </p>
+          </div>
+          <figure class="ts-frame">
+            <img src="images/the-walls.jpg" alt="Temple wall with sculpted niches framed by pilasters and cornices in two registers">
+          </figure>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="ts-nav">
+      <button class="ts-arrow ts-prev" type="button" aria-label="Previous slide">&#8592;</button>
+      <div class="ts-dots"></div>
+      <button class="ts-arrow ts-next" type="button" aria-label="Next slide">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('tslider');
+  var track = root.querySelector('.ts-track');
+  var slides = root.querySelectorAll('.ts-slide');
+  var dotsBox = root.querySelector('.ts-dots');
+  var index = 0;
+
+  slides.forEach(function (_, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'ts-dot';
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    d.addEventListener('click', function () { go(i); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.querySelectorAll('.ts-dot');
+
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + index * 100 + '%)';
+    dots.forEach(function (d, n) { d.classList.toggle('is-active', n === index); });
+    slides.forEach(function (s, n) { s.setAttribute('aria-hidden', n !== index); });
+  }
+
+  root.querySelector('.ts-prev').addEventListener('click', function () { go(index - 1); });
+  root.querySelector('.ts-next').addEventListener('click', function () { go(index + 1); });
+
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(index - 1);
+    if (e.key === 'ArrowRight') go(index + 1);
+  });
+
+  // Swipe on touch devices
+  var startX = null;
+  track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
