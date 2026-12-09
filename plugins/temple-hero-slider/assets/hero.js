@@ -43,6 +43,7 @@
 
     function restart() {
       clearTimeout(timer);
+      if (!root.isConnected) { return; }
       if (!paused && slides.length > 1 && !document.hidden) {
         timer = setTimeout(function () { go(index + 1); }, delay);
       }
@@ -130,6 +131,20 @@
     initAll();
   }
   window.addEventListener('load', initAll);
+
+  /* Sliders added to the page later (page transitions, AJAX, page builders):
+     watch the page and start any new slider as soon as it appears. */
+  if (window.MutationObserver) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) { return; }
+      queued = true;
+      setTimeout(function () {
+        queued = false;
+        if (document.querySelector('.thero:not([data-ready])')) { initAll(); }
+      }, 50);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   /* Elementor and similar builders that load widgets later */
   if (window.jQuery) {

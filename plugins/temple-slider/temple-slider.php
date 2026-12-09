@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Slider
  * Description: Light temple slider (text left, framed image right, dots, auto slide, image hover zoom). Edit slides under "Temple Slider" in the admin menu, then add the shortcode [temple_slider].
- * Version:     2.0.1
+ * Version:     2.1.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSL_VERSION', '2.0.1' );
+define( 'TSL_VERSION', '2.1.0' );
 define( 'TSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'TSL_OPTION', 'temple_slider_options' );
@@ -74,6 +74,30 @@ function tsl_shortcode( $atts = array() ) {
 		. tsl_assets_js( 'slider.js', 'tsl-js' );
 }
 add_shortcode( TSL_SHORTCODE, 'tsl_shortcode' );
+
+/**
+ * Load the CSS and JS on every front-end page from the start (small files: about 4 KB
+ * CSS + 4 KB JS). This makes the slider work even when the theme loads pages without a
+ * full reload (page transitions/AJAX), or strips scripts from page content.
+ */
+add_action( 'wp_enqueue_scripts', 'tsl_enqueue_assets' );
+function tsl_enqueue_assets() {
+	$o = tsl_get_options();
+	if ( ! empty( $o['fonts'] ) ) {
+		wp_enqueue_style( 'tsl-fonts', TSL_FONTS, array(), null );
+	}
+	wp_enqueue_style( 'tsl-style', TSL_URL . 'assets/slider.css', array(), TSL_VERSION );
+	wp_enqueue_script( 'tsl-script', TSL_URL . 'assets/slider.js', array(), TSL_VERSION, true );
+}
+
+/* Tell caching/optimisation tools to leave the slider script alone. */
+add_filter( 'script_loader_tag', 'tsl_script_tag', 10, 2 );
+function tsl_script_tag( $tag, $handle ) {
+	if ( 'tsl-script' === $handle && false === strpos( $tag, 'nowprocket' ) ) {
+		$tag = str_replace( '<script ', '<script' . tsl_script_attrs() . ' ', $tag );
+	}
+	return $tag;
+}
 
 register_activation_hook( __FILE__, 'tsl_activate' );
 function tsl_activate() {

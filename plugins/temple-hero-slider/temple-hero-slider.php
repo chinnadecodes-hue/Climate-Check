@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Hero Slider
  * Description: Dark hero slider (full photo background, upcoming slide cards, arrows, progress, auto slide). Edit slides under "Temple Hero Slider" in the admin menu, then add the shortcode [temple_hero_slider].
- * Version:     2.0.1
+ * Version:     2.1.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-hero-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THSL_VERSION', '2.0.1' );
+define( 'THSL_VERSION', '2.1.0' );
 define( 'THSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'THSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'THSL_OPTION', 'temple_hero_slider_options' );
@@ -72,6 +72,30 @@ function thsl_shortcode( $atts = array() ) {
 		. thsl_assets_js( 'hero.js', 'thsl-js' );
 }
 add_shortcode( THSL_SHORTCODE, 'thsl_shortcode' );
+
+/**
+ * Load the CSS and JS on every front-end page from the start (small files: about 4 KB
+ * CSS + 4 KB JS). This makes the slider work even when the theme loads pages without a
+ * full reload (page transitions/AJAX), or strips scripts from page content.
+ */
+add_action( 'wp_enqueue_scripts', 'thsl_enqueue_assets' );
+function thsl_enqueue_assets() {
+	$o = thsl_get_options();
+	if ( ! empty( $o['fonts'] ) ) {
+		wp_enqueue_style( 'thsl-fonts', THSL_FONTS, array(), null );
+	}
+	wp_enqueue_style( 'thsl-style', THSL_URL . 'assets/hero.css', array(), THSL_VERSION );
+	wp_enqueue_script( 'thsl-script', THSL_URL . 'assets/hero.js', array(), THSL_VERSION, true );
+}
+
+/* Tell caching/optimisation tools to leave the slider script alone. */
+add_filter( 'script_loader_tag', 'thsl_script_tag', 10, 2 );
+function thsl_script_tag( $tag, $handle ) {
+	if ( 'thsl-script' === $handle && false === strpos( $tag, 'nowprocket' ) ) {
+		$tag = str_replace( '<script ', '<script' . thsl_script_attrs() . ' ', $tag );
+	}
+	return $tag;
+}
 
 register_activation_hook( __FILE__, 'thsl_activate' );
 function thsl_activate() {

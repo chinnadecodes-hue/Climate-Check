@@ -85,7 +85,7 @@ function tsl_compact( $html ) {
  */
 function tsl_assets_css( $file, $id, $fonts ) {
 	static $done = false;
-	if ( $done ) {
+	if ( $done || ! tsl_print_assets_inline() ) {
 		return '';
 	}
 	$done = true;
@@ -118,9 +118,18 @@ function tsl_assets_js( $file, $id ) {
 		. 'if(document.readyState==="complete"){go();}else{window.addEventListener("load",go);}})();</script>';
 
 	static $done = false;
-	if ( $done ) {
+	if ( $done || ! tsl_print_assets_inline() ) {
 		return $kick;
 	}
 	$done = true;
 	return '<script id="' . esc_attr( $id ) . '" src="' . $src . '"' . tsl_script_attrs() . '></script>' . $kick;
+}
+
+/**
+ * The CSS/JS are normally loaded by WordPress for every page (tsl_enqueue_assets).
+ * The shortcode prints them itself only when that is too late or not available:
+ * after the page footer was already sent, or in AJAX/REST previews of page builders.
+ */
+function tsl_print_assets_inline() {
+	return did_action( 'wp_footer' ) || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 }
