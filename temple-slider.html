@@ -10,10 +10,10 @@
 #tslider { --ts-bg:#FAF9F6; --ts-ink:#181818; --ts-body:#3A3936; --ts-teal:#005656; --ts-orange:#E46D40; --ts-line:#C9CFCC;
   background: var(--ts-bg); padding: 40px 20px 48px; width: 100%; box-sizing: border-box; }
 #tslider *, #tslider *::before, #tslider *::after { box-sizing: border-box; }
-#tslider .ts-wrap { max-width: 1000px; margin: 0 auto; position: relative; }
+#tslider .ts-wrap { max-width: 1080px; margin: 0 auto; position: relative; }
 #tslider .ts-viewport { overflow: hidden; }
 #tslider .ts-track { display: flex; transition: transform .5s ease; }
-#tslider .ts-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 8px 4px; }
+#tslider .ts-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: center; padding: 8px 4px; }
 
 /* Left: text */
 #tslider .ts-title { margin: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: 46px; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--ts-ink); }
@@ -27,7 +27,7 @@
 /* Right: image */
 #tslider .ts-frame { margin: 0; padding: 6px; background: #fff; border: 1px solid #005656; }
 #tslider .ts-img { overflow: hidden; }
-#tslider .ts-frame img { display: block; width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; transform: scale(1); transition: transform 1.6s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+#tslider .ts-frame img { display: block; width: 100%; aspect-ratio: 1 / 0.85; object-fit: cover; transform: scale(1); transition: transform 1.6s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
 #tslider .ts-frame:hover img { transform: scale(1.08); }
 @media (prefers-reduced-motion: reduce) { #tslider .ts-frame img { transition: none; } }
 
@@ -129,18 +129,14 @@
     restart();
   }
 
-  // Auto slide: every 6 seconds, paused while the mouse is over the slider
-  // or keyboard focus is inside it. Clicking a dot restarts the timer.
+  // Auto slide: every 6 seconds, always running. Clicking a dot restarts the timer.
+  // It only waits while the browser tab is in the background.
   var DELAY = 6000;
   var timer = null, paused = false;
   function restart() {
     clearTimeout(timer);
     if (!paused && slides.length > 1) timer = setTimeout(function () { go(index + 1); }, DELAY);
   }
-  root.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
-  root.addEventListener('mouseleave', function () { paused = false; restart(); });
-  root.addEventListener('focusin', function () { paused = true; clearTimeout(timer); });
-  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { paused = false; restart(); } });
   document.addEventListener('visibilitychange', function () { document.hidden ? clearTimeout(timer) : restart(); });
 
   root.addEventListener('keydown', function (e) {
