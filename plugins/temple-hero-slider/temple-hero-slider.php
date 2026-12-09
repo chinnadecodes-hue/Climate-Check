@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Hero Slider
  * Description: Dark hero slider (full photo background, upcoming slide cards, arrows, progress, auto slide). Edit slides under "Temple Hero Slider" in the admin menu, then add the shortcode [temple_hero_slider].
- * Version:     2.2.0
+ * Version:     2.3.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-hero-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THSL_VERSION', '2.2.0' );
+define( 'THSL_VERSION', '2.3.0' );
 define( 'THSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'THSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'THSL_OPTION', 'temple_hero_slider_options' );
@@ -24,24 +24,27 @@ require_once THSL_DIR . 'includes/common.php';
 require_once THSL_DIR . 'includes/admin.php';
 
 /**
- * Shortcode: [temple_hero_slider]. Options: delay="8" (seconds), width="full" (full screen width).
+ * Shortcode: [temple_hero_slider]. Options: id="..." (which slider), delay="8" (seconds), width="full" (full screen width).
  */
 function thsl_shortcode( $atts = array() ) {
 	$o     = thsl_get_options();
-	$atts  = shortcode_atts( array( 'delay' => '', 'width' => '' ), $atts, THSL_SHORTCODE );
+	$atts  = shortcode_atts( array( 'id' => 'default', 'delay' => '', 'width' => '' ), $atts, THSL_SHORTCODE );
 	$full  = ( 'full' === strtolower( trim( (string) $atts['width'] ) ) );
 	$delay = thsl_delay_ms( $atts['delay'], $o['delay'] );
 
-	if ( empty( $o['slides'] ) ) {
-		return current_user_can( 'manage_options' )
-			? '<p><em>' . esc_html( THSL_NAME ) . ': no slides yet. Add them in the admin menu.</em></p>'
-			: '';
+	$slides = thsl_get_slides( $atts['id'] );
+	if ( empty( $slides ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return '';
+		}
+		$msg = null === $slides ? 'there is no slider with id "' . $atts['id'] . '".' : 'this slider has no slides yet.';
+		return '<p><em>' . esc_html( THSL_NAME . ': ' . $msg . ' Check it in the admin menu.' ) . '</em></p>';
 	}
 
 	/* Slides go to the script as JSON data, not as HTML on the page, so theme
 	   scripts that rewrite headings and paragraphs cannot change them. */
 	$data = array();
-	foreach ( $o['slides'] as $s ) {
+	foreach ( $slides as $s ) {
 		$data[] = array(
 			'img'   => esc_url_raw( $s['image'] ),
 			'kick'  => $s['subtitle'],
@@ -50,7 +53,7 @@ function thsl_shortcode( $atts = array() ) {
 			'cap'   => thsl_paragraphs( $s['caption'], 'th-cap' ),
 		);
 	}
-	$first = $o['slides'][0];
+	$first = $slides[0];
 
 	ob_start();
 	?>

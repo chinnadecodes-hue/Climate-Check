@@ -65,6 +65,13 @@ jQuery(function ($) {
     frame.open();
   });
 
+  $wrap.on('click', '.thsl-copy', function () {
+    var $b = $(this), text = $b.data('copy');
+    function done() { $b.text('Copied'); setTimeout(function () { $b.text('Copy'); }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done); }
+    else { var $t = $('<textarea>').val(text).appendTo('body').select(); document.execCommand('copy'); $t.remove(); done(); }
+  });
+
   if ($.fn.sortable) {
     $list.sortable({ handle: '.thsl-handle', items: '> .thsl-slide', update: renumber });
   }

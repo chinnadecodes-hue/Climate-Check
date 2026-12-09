@@ -7,22 +7,59 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Saved settings, merged with safe defaults.
+ *
+ * Structure: delay, fonts and 'sets' (one entry per slider):
+ *   'sets' => array( 'default' => array( 'name' => 'Default slider', 'slides' => array( ... ) ), ... )
+ * Version 2.2 and earlier stored a single 'slides' list: it becomes the "default" slider.
  */
 function tsl_get_options() {
 	$o = get_option( TSL_OPTION );
 	if ( ! is_array( $o ) ) {
 		$o = tsl_default_options();
 	}
-	$o = wp_parse_args( $o, array( 'delay' => 6, 'fonts' => 1, 'slides' => array() ) );
+	return tsl_normalize( $o );
+}
 
-	$clean = array();
-	foreach ( (array) $o['slides'] as $s ) {
-		if ( is_array( $s ) ) {
-			$clean[] = wp_parse_args( $s, tsl_empty_slide() );
-		}
+function tsl_normalize( $o ) {
+	$o = wp_parse_args( (array) $o, array( 'delay' => 6, 'fonts' => 1, 'sets' => array() ) );
+
+	if ( empty( $o['sets'] ) && isset( $o['slides'] ) ) {
+		$o['sets'] = array( 'default' => array( 'name' => 'Default slider', 'slides' => $o['slides'] ) );
 	}
-	$o['slides'] = $clean;
+	unset( $o['slides'] );
+
+	$sets = array();
+	foreach ( (array) $o['sets'] as $key => $set ) {
+		$key = sanitize_key( $key );
+		if ( '' === $key || ! is_array( $set ) ) {
+			continue;
+		}
+		$slides = array();
+		foreach ( (array) ( isset( $set['slides'] ) ? $set['slides'] : array() ) as $sl ) {
+			if ( is_array( $sl ) ) {
+				$slides[] = wp_parse_args( $sl, tsl_empty_slide() );
+			}
+		}
+		$name         = isset( $set['name'] ) ? trim( (string) $set['name'] ) : '';
+		$sets[ $key ] = array( 'name' => '' !== $name ? $name : $key, 'slides' => $slides );
+	}
+	if ( ! isset( $sets['default'] ) ) {
+		$sets = array( 'default' => array( 'name' => 'Default slider', 'slides' => array() ) ) + $sets;
+	}
+	$o['sets'] = $sets;
 	return $o;
+}
+
+/**
+ * Slides of one slider, or null when there is no slider with that id.
+ */
+function tsl_get_slides( $id ) {
+	$o  = tsl_get_options();
+	$id = sanitize_key( (string) $id );
+	if ( '' === $id ) {
+		$id = 'default';
+	}
+	return isset( $o['sets'][ $id ] ) ? $o['sets'][ $id ]['slides'] : null;
 }
 
 function tsl_empty_slide() {

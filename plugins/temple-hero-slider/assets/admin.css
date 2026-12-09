@@ -13,3 +13,10 @@
 .thsl-admin .thsl-pick { margin: 0 0 10px; }
 .thsl-admin .ui-sortable-placeholder { border: 2px dashed #c3c4c7; visibility: visible !important; height: 120px; margin: 0 0 16px; }
 @media (max-width: 782px) { .thsl-admin .thsl-slide-body { grid-template-columns: 1fr; } }
+.thsl-admin .thsl-tabs { margin-bottom: 12px; }
+.thsl-admin .thsl-count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #dcdcde; font-size: 11px; line-height: 18px; text-align: center; color: #50575e; }
+.thsl-admin .thsl-new { margin: 0 0 12px; }
+.thsl-admin .thsl-new summary { list-style: none; }
+.thsl-admin .thsl-new summary::-webkit-details-marker { display: none; }
+.thsl-admin .thsl-new form { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; padding: 12px 14px; background: #fff; border: 1px solid #dcdcde; max-width: 952px; }
+.thsl-admin .thsl-delete { margin-top: 24px; }

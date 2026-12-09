@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Slider
  * Description: Light temple slider (text left, framed image right, dots, auto slide, image hover zoom). Edit slides under "Temple Slider" in the admin menu, then add the shortcode [temple_slider].
- * Version:     2.2.0
+ * Version:     2.3.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSL_VERSION', '2.2.0' );
+define( 'TSL_VERSION', '2.3.0' );
 define( 'TSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'TSL_OPTION', 'temple_slider_options' );
@@ -24,28 +24,31 @@ require_once TSL_DIR . 'includes/common.php';
 require_once TSL_DIR . 'includes/admin.php';
 
 /**
- * Shortcode: [temple_slider]. Options: delay="8" (seconds), width="full" (full screen width).
+ * Shortcode: [temple_slider]. Options: id="..." (which slider), delay="8" (seconds), width="full" (full screen width).
  */
 function tsl_shortcode( $atts = array() ) {
 	$o     = tsl_get_options();
-	$atts  = shortcode_atts( array( 'delay' => '', 'width' => '' ), $atts, TSL_SHORTCODE );
+	$atts  = shortcode_atts( array( 'id' => 'default', 'delay' => '', 'width' => '' ), $atts, TSL_SHORTCODE );
 	$full  = ( 'full' === strtolower( trim( (string) $atts['width'] ) ) );
 	$delay = tsl_delay_ms( $atts['delay'], $o['delay'] );
 
-	if ( empty( $o['slides'] ) ) {
-		return current_user_can( 'manage_options' )
-			? '<p><em>' . esc_html( TSL_NAME ) . ': no slides yet. Add them in the admin menu.</em></p>'
-			: '';
+	$slides = tsl_get_slides( $atts['id'] );
+	if ( empty( $slides ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return '';
+		}
+		$msg = null === $slides ? 'there is no slider with id "' . $atts['id'] . '".' : 'this slider has no slides yet.';
+		return '<p><em>' . esc_html( TSL_NAME . ': ' . $msg . ' Check it in the admin menu.' ) . '</em></p>';
 	}
 
-	$n = count( $o['slides'] );
+	$n = count( $slides );
 	ob_start();
 	?>
 <section class="tslider<?php echo $full ? ' ts-full' : ''; ?>" data-delay="<?php echo (int) $delay; ?>" aria-roledescription="carousel" aria-label="Temple highlights">
 	<div class="ts-wrap">
 		<div class="ts-viewport">
 			<div class="ts-track">
-				<?php foreach ( $o['slides'] as $i => $s ) : ?>
+				<?php foreach ( $slides as $i => $s ) : ?>
 				<article class="ts-slide" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . $n ); ?>">
 					<div class="ts-text">
 						<?php if ( '' !== $s['title'] ) : ?><div class="ts-title" role="heading" aria-level="2"><?php echo esc_html( $s['title'] ); ?></div><?php endif; ?>
