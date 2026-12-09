@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Temple Sliders
  * Description: Two temple sliders as shortcodes: [temple_slider] and [temple_hero_slider].
- * Version:     1.0.0
+ * Version:     1.0.1
  * Requires at least: 5.0
  * Requires PHP: 7.0
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TEMPLE_SLIDERS_VERSION', '1.0.0' );
+define( 'TEMPLE_SLIDERS_VERSION', '1.0.1' );
 define( 'TEMPLE_SLIDERS_URL', plugin_dir_url( __FILE__ ) );
 define( 'TEMPLE_SLIDERS_DIR', plugin_dir_path( __FILE__ ) );
 

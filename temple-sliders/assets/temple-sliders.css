@@ -51,7 +51,7 @@
 
 /* Left content */
 .thero .th-content { position: absolute; left: 6%; top: 50%; transform: translateY(-58%); width: min(500px, 44%); }
-.thero .th-content > * { animation: thUp .7s ease both; }
+.thero .th-content > * { animation: templeSlidersUp .7s ease both; }
 .thero .th-content > *:nth-child(2) { animation-delay: .08s; }
 .thero .th-content > *:nth-child(3) { animation-delay: .16s; }
 .thero .th-content > *:nth-child(4) { animation-delay: .24s; }
@@ -65,7 +65,7 @@
 
 /* Right: upcoming cards */
 .thero .th-cards { position: absolute; left: 56%; right: 0; bottom: 120px; display: flex; gap: 22px; }
-.thero .th-card { position: relative; flex: none; width: 210px; height: 300px; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #333 center / cover no-repeat; box-shadow: 0 20px 40px -18px rgba(0,0,0,.7); text-align: left; color: #fff; font: inherit; animation: thCard .6s ease both; transition: transform .3s ease; }
+.thero .th-card { position: relative; flex: none; width: 210px; height: 300px; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #333 center / cover no-repeat; box-shadow: 0 20px 40px -18px rgba(0,0,0,.7); text-align: left; color: #fff; font: inherit; animation: templeSlidersCard .6s ease both; transition: transform .3s ease; }
 .thero .th-card:hover { transform: translateY(-8px); }
 .thero .th-card:nth-child(2) { animation-delay: .1s; }
 .thero .th-card:nth-child(3) { animation-delay: .2s; }
@@ -82,8 +82,8 @@
 .thero .th-progress span { display: block; height: 100%; background: var(--th-orange); transition: width .6s ease; }
 .thero .th-num { flex: none; font-family: 'Cinzel', serif; font-weight: 600; font-size: 44px; line-height: 1; }
 
-@keyframes thUp { from { opacity: 0; transform: translateY(24px); } }
-@keyframes thCard { from { opacity: 0; transform: translateX(60px); } }
+@keyframes templeSlidersUp { from { opacity: 0; transform: translateY(24px); } }
+@keyframes templeSlidersCard { from { opacity: 0; transform: translateX(60px); } }
 
 @media (max-width: 900px) {
   .thero-section { padding: 32px 14px; }
