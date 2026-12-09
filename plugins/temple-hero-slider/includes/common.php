@@ -98,11 +98,29 @@ function thsl_assets_css( $file, $id, $fonts ) {
 	return $out;
 }
 
+/**
+ * Attributes that tell speed/caching tools to leave the slider script alone:
+ * Cloudflare Rocket Loader, LiteSpeed Cache, WP Rocket (Delay JS), Autoptimize,
+ * WP Fastest Cache, PageSpeed. Without them, these tools often delay or bundle the
+ * script for logged-out visitors, and the slider stays on its first slide.
+ */
+function thsl_script_attrs() {
+	return ' data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-noptimize="1" data-pagespeed-no-defer data-wpfc-render="false" nowprocket';
+}
+
 function thsl_assets_js( $file, $id ) {
+	$src = esc_url( THSL_URL . 'assets/' . $file . '?ver=' . THSL_VERSION );
+
+	/* After every slider: start it. If an optimisation tool removed or delayed the
+	   main script, load it again once the page has finished loading. */
+	$kick = '<script' . thsl_script_attrs() . '>(function(){function go(){if(window.templeHeroSliderInit){window.templeHeroSliderInit();return;}'
+		. 'var s=document.createElement("script");s.src="' . $src . '";document.body.appendChild(s);}'
+		. 'if(document.readyState==="complete"){go();}else{window.addEventListener("load",go);}})();</script>';
+
 	static $done = false;
 	if ( $done ) {
-		return '';
+		return $kick;
 	}
 	$done = true;
-	return '<script id="' . esc_attr( $id ) . '" src="' . esc_url( THSL_URL . 'assets/' . $file . '?ver=' . THSL_VERSION ) . '"></script>';
+	return '<script id="' . esc_attr( $id ) . '" src="' . $src . '"' . thsl_script_attrs() . '></script>' . $kick;
 }

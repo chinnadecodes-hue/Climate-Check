@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Slider
  * Description: Light temple slider (text left, framed image right, dots, auto slide, image hover zoom). Edit slides under "Temple Slider" in the admin menu, then add the shortcode [temple_slider].
- * Version:     2.0.0
+ * Version:     2.0.1
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSL_VERSION', '2.0.0' );
+define( 'TSL_VERSION', '2.0.1' );
 define( 'TSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'TSL_OPTION', 'temple_slider_options' );
@@ -63,7 +63,7 @@ function tsl_shortcode( $atts = array() ) {
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<div class="ts-nav"><div class="ts-dots"></div></div>
+		<div class="ts-nav"><div class="ts-dots"><?php for ( $k = 0; $k < $n; $k++ ) : ?><button type="button" class="ts-dot<?php echo 0 === $k ? ' is-active' : ''; ?>" aria-label="Go to slide <?php echo (int) ( $k + 1 ); ?>"></button><?php endfor; ?></div></div>
 	</div>
 </section>
 	<?php

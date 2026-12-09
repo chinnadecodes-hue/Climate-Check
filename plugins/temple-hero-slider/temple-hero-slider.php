@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Hero Slider
  * Description: Dark hero slider (full photo background, upcoming slide cards, arrows, progress, auto slide). Edit slides under "Temple Hero Slider" in the admin menu, then add the shortcode [temple_hero_slider].
- * Version:     2.0.0
+ * Version:     2.0.1
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-hero-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THSL_VERSION', '2.0.0' );
+define( 'THSL_VERSION', '2.0.1' );
 define( 'THSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'THSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'THSL_OPTION', 'temple_hero_slider_options' );
