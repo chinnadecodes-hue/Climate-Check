@@ -10,15 +10,15 @@
 #tslider { --ts-bg:#FAF9F6; --ts-ink:#181818; --ts-body:#3A3936; --ts-teal:#005656; --ts-orange:#E46D40; --ts-line:#C9CFCC;
   background: var(--ts-bg); padding: 40px 20px 48px; width: 100%; box-sizing: border-box; }
 #tslider *, #tslider *::before, #tslider *::after { box-sizing: border-box; }
-#tslider .ts-wrap { max-width: 1000px; margin: 0 auto; position: relative; }
-#tslider .ts-viewport { overflow: hidden; }
+#tslider .ts-wrap { max-width: 1200px; margin: 0 auto; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 190px; column-gap: 48px; align-items: center; }
+#tslider .ts-viewport { overflow: hidden; grid-column: 1; grid-row: 1; }
 #tslider .ts-track { display: flex; transition: transform .5s ease; }
 #tslider .ts-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 8px 4px; }
 
 /* Left: text */
 #tslider .ts-title { margin: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: 46px; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--ts-ink); }
-#tslider .ts-sub { margin: 14px 0 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ts-orange); }
-#tslider .ts-rule { display: block; width: 64px; height: 1px; margin: 14px 0 22px; background: var(--ts-teal); border: 0; }
+#tslider .ts-sub { margin: 6px 0 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ts-orange); }
+#tslider .ts-rule { display: block; width: 64px; height: 1px; margin: 6px 0 22px; background: var(--ts-teal); border: 0; }
 #tslider .ts-info { margin: 0; font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.85; color: var(--ts-body); }
 #tslider .ts-cap { margin: 24px 0 0; padding-left: 20px; border-left: 1px solid var(--ts-line); font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; line-height: 1.9; color: var(--ts-body); }
 #tslider .t { color: var(--ts-teal); }
@@ -29,13 +29,31 @@
 #tslider .ts-frame img { display: block; width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; }
 
 /* Controls */
-#tslider .ts-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
+#tslider .ts-nav { grid-column: 1; grid-row: 2; display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
 #tslider .ts-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ts-line); background: transparent; color: var(--ts-ink); font-size: 18px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; }
 #tslider .ts-arrow:hover { border-color: var(--ts-orange); color: var(--ts-orange); }
 #tslider .ts-dots { display: flex; gap: 10px; }
 #tslider .ts-dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--ts-line); cursor: pointer; transition: background .2s, width .2s; }
 #tslider .ts-dot.is-active { width: 24px; border-radius: 4px; background: var(--ts-orange); }
 
+/* Right: vertical stack (current + next glimpse) */
+#tslider .ts-stack { grid-column: 2; grid-row: 1; height: 460px; display: flex; flex-direction: column; gap: 16px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+#tslider .ts-card { flex: none; display: block; width: 100%; padding: 8px; background: #fff; border: 0; border-left: 2px solid transparent; text-align: left; cursor: pointer; font: inherit; animation: tsUp .45s ease both; transition: opacity .2s; }
+#tslider .ts-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+#tslider .ts-card-label { display: block; margin: 10px 2px 2px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ts-orange); }
+#tslider .ts-card-title { display: block; margin: 0 2px 4px; font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: .5px; text-transform: uppercase; color: var(--ts-ink); }
+#tslider .ts-card.is-current { border-left-color: var(--ts-orange); cursor: default; }
+#tslider .ts-card.is-next { opacity: .6; }
+#tslider .ts-card.is-next:hover { opacity: 1; }
+#tslider .ts-card:nth-child(2) { animation-delay: .06s; }
+#tslider .ts-card:nth-child(3) { animation-delay: .12s; }
+@keyframes tsUp { from { opacity: 0; transform: translateY(24px); } }
+
+@media (max-width: 1000px) {
+  #tslider .ts-wrap { grid-template-columns: 1fr; }
+  #tslider .ts-stack { display: none; }
+}
 @media (max-width: 820px) {
   #tslider .ts-slide { grid-template-columns: 1fr; gap: 24px; }
   #tslider .ts-title { font-size: 34px; }
@@ -96,6 +114,8 @@
       </div>
     </div>
 
+    <aside class="ts-stack" aria-label="Current and next slide"></aside>
+
     <div class="ts-nav">
       <button class="ts-arrow ts-prev" type="button" aria-label="Previous slide">&#8592;</button>
       <div class="ts-dots"></div>
@@ -121,12 +141,34 @@
     dotsBox.appendChild(d);
   });
   var dots = dotsBox.querySelectorAll('.ts-dot');
+  var stack = root.querySelector('.ts-stack');
+
+  function renderStack() {
+    stack.innerHTML = '';
+    var count = Math.min(slides.length, 3);
+    for (var k = 0; k < count; k++) {
+      var n = (index + k) % slides.length;
+      var slide = slides[n];
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ts-card ' + (k === 0 ? 'is-current' : 'is-next');
+      card.innerHTML = '<img alt="">' +
+        '<span class="ts-card-label">' + (k === 0 ? 'Now viewing' : 'Up next') + '</span>' +
+        '<span class="ts-card-title"></span>';
+      card.querySelector('img').src = slide.querySelector('.ts-frame img').src;
+      card.querySelector('.ts-card-title').textContent = slide.querySelector('.ts-title').textContent;
+      card.setAttribute('aria-label', (k === 0 ? 'Current: ' : 'Go to ') + slide.querySelector('.ts-title').textContent);
+      if (k > 0) (function (target) { card.addEventListener('click', function () { go(target); }); })(n);
+      stack.appendChild(card);
+    }
+  }
 
   function go(i) {
     index = (i + slides.length) % slides.length;
     track.style.transform = 'translateX(-' + index * 100 + '%)';
     dots.forEach(function (d, n) { d.classList.toggle('is-active', n === index); });
     slides.forEach(function (s, n) { s.setAttribute('aria-hidden', n !== index); });
+    renderStack();
   }
 
   root.querySelector('.ts-prev').addEventListener('click', function () { go(index - 1); });
