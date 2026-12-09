@@ -27,8 +27,8 @@
 #thero .th-kick { display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--th-orange); }
 #thero .th-kick::before { content: ""; width: 32px; height: 2px; background: var(--th-orange); }
 #thero .th-title { margin: 10px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
-#thero .th-info { margin: 22px 0 0; font-family: 'Playfair Display', serif; font-size: 16px; line-height: 1.75; color: var(--th-soft); }
-#thero .th-cap { margin: 18px 0 0; padding-left: 16px; border-left: 2px solid var(--th-orange); font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; line-height: 1.7; color: var(--th-soft); }
+#thero .th-info { margin: 22px 0 0; font-family: 'Playfair Display', serif; font-size: 18px; line-height: 1.75; color: var(--th-soft); }
+#thero .th-cap { margin: 18px 0 0; padding-left: 16px; border-left: 2px solid var(--th-orange); font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; line-height: 1.7; color: var(--th-soft); }
 #thero .t { color: var(--th-teal); }
 #thero .o { color: var(--th-orange); }
 
@@ -164,7 +164,24 @@
 
     bar.style.width = ((index + 1) / slides.length * 100) + '%';
     num.textContent = String(index + 1).padStart(2, '0');
+    restart();
   }
+
+  // Auto slide: every 6 seconds, paused while the mouse is over the slider
+  // or keyboard focus is inside it. Manual navigation restarts the timer.
+  var DELAY = 6000;
+  var timer = null, paused = false;
+  function restart() {
+    clearTimeout(timer);
+    if (!paused && slides.length > 1) timer = setTimeout(function () { go(index + 1); }, DELAY);
+  }
+  function pause() { paused = true; clearTimeout(timer); }
+  function resume() { paused = false; restart(); }
+  root.addEventListener('mouseenter', pause);
+  root.addEventListener('mouseleave', resume);
+  root.addEventListener('focusin', pause);
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) resume(); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? clearTimeout(timer) : restart(); });
 
   root.querySelector('.th-prev').addEventListener('click', function () { go(index - 1); });
   root.querySelector('.th-next').addEventListener('click', function () { go(index + 1); });
