@@ -1,0 +1,108 @@
+<?php
+/**
+ * Helpers shared by the shortcode and the admin screen.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Saved settings, merged with safe defaults.
+ */
+function thsl_get_options() {
+	$o = get_option( THSL_OPTION );
+	if ( ! is_array( $o ) ) {
+		$o = thsl_default_options();
+	}
+	$o = wp_parse_args( $o, array( 'delay' => 6, 'fonts' => 1, 'slides' => array() ) );
+
+	$clean = array();
+	foreach ( (array) $o['slides'] as $s ) {
+		if ( is_array( $s ) ) {
+			$clean[] = wp_parse_args( $s, thsl_empty_slide() );
+		}
+	}
+	$o['slides'] = $clean;
+	return $o;
+}
+
+function thsl_empty_slide() {
+	return array( 'image' => '', 'alt' => '', 'title' => '', 'subtitle' => '', 'description' => '', 'caption' => '' );
+}
+
+/**
+ * Delay in milliseconds. The shortcode value wins over the saved one.
+ * Numbers under 100 are read as seconds, larger ones as milliseconds.
+ */
+function thsl_delay_ms( $attr, $saved_seconds ) {
+	$v = ( '' !== (string) $attr ) ? (float) $attr : (float) $saved_seconds;
+	if ( $v > 0 && $v < 100 ) {
+		$v *= 1000;
+	}
+	return (int) max( 1500, $v ? $v : 6000 );
+}
+
+/**
+ * Escape text, then turn [t]..[/t] into teal and [o]..[/o] into orange highlights.
+ */
+function thsl_format_text( $text ) {
+	$html = esc_html( $text );
+	$html = preg_replace( '#\[t\](.*?)\[/t\]#s', '<span class="t">$1</span>', $html );
+	$html = preg_replace( '#\[o\](.*?)\[/o\]#s', '<span class="o">$1</span>', $html );
+	return $html;
+}
+
+/**
+ * Text split into paragraphs on blank lines. Single line breaks become spaces.
+ */
+function thsl_paragraphs( $text, $class ) {
+	$text = trim( str_replace( "\r", '', (string) $text ) );
+	if ( '' === $text ) {
+		return '';
+	}
+	$out = '';
+	foreach ( preg_split( "/\n\s*\n/", $text ) as $para ) {
+		$para = trim( preg_replace( '/\s+/', ' ', $para ) );
+		if ( '' !== $para ) {
+			$out .= '<p class="' . esc_attr( $class ) . '">' . thsl_format_text( $para ) . '</p>';
+		}
+	}
+	return $out;
+}
+
+/**
+ * Remove line breaks between tags so editors and wpautop cannot add <p> or <br>.
+ */
+function thsl_compact( $html ) {
+	return trim( preg_replace( '/>\s*\n\s*</', '><', $html ) );
+}
+
+/**
+ * Load the plugin's CSS and JS together with the first slider on the page, as normal
+ * <link> and <script src> tags pointing at the plugin's files. Loading them with the
+ * slider means the effects work everywhere the shortcode works: pages, posts, theme
+ * templates, widgets, Elementor and other builders. Because they are separate files,
+ * WordPress text filters (curly quotes, &#038; and so on) can never change them.
+ */
+function thsl_assets_css( $file, $id, $fonts ) {
+	static $done = false;
+	if ( $done ) {
+		return '';
+	}
+	$done = true;
+
+	$out = '';
+	if ( $fonts ) {
+		$out .= '<link rel="stylesheet" id="' . esc_attr( $id ) . '-fonts" href="' . esc_url( THSL_FONTS ) . '" media="all">';
+	}
+	$out .= '<link rel="stylesheet" id="' . esc_attr( $id ) . '" href="' . esc_url( THSL_URL . 'assets/' . $file . '?ver=' . THSL_VERSION ) . '" media="all">';
+	return $out;
+}
+
+function thsl_assets_js( $file, $id ) {
+	static $done = false;
+	if ( $done ) {
+		return '';
+	}
+	$done = true;
+	return '<script id="' . esc_attr( $id ) . '" src="' . esc_url( THSL_URL . 'assets/' . $file . '?ver=' . THSL_VERSION ) . '"></script>';
+}

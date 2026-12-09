@@ -1,0 +1,89 @@
+<?php
+/**
+ * Plugin Name: Temple Slider
+ * Description: Light temple slider (text left, framed image right, dots, auto slide, image hover zoom). Edit slides under "Temple Slider" in the admin menu, then add the shortcode [temple_slider].
+ * Version:     2.0.0
+ * Requires at least: 5.0
+ * Requires PHP: 7.0
+ * Text Domain: temple-slider
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'TSL_VERSION', '2.0.0' );
+define( 'TSL_DIR', plugin_dir_path( __FILE__ ) );
+define( 'TSL_URL', plugin_dir_url( __FILE__ ) );
+define( 'TSL_OPTION', 'temple_slider_options' );
+define( 'TSL_SHORTCODE', 'temple_slider' );
+define( 'TSL_PAGE', 'temple-slider' );
+define( 'TSL_NAME', 'Temple Slider' );
+define( 'TSL_FONTS', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap' );
+
+require_once TSL_DIR . 'includes/defaults.php';
+require_once TSL_DIR . 'includes/common.php';
+require_once TSL_DIR . 'includes/admin.php';
+
+/**
+ * Shortcode: [temple_slider]. Options: delay="8" (seconds), width="full" (full screen width).
+ */
+function tsl_shortcode( $atts = array() ) {
+	$o     = tsl_get_options();
+	$atts  = shortcode_atts( array( 'delay' => '', 'width' => '' ), $atts, TSL_SHORTCODE );
+	$full  = ( 'full' === strtolower( trim( (string) $atts['width'] ) ) );
+	$delay = tsl_delay_ms( $atts['delay'], $o['delay'] );
+
+	if ( empty( $o['slides'] ) ) {
+		return current_user_can( 'manage_options' )
+			? '<p><em>' . esc_html( TSL_NAME ) . ': no slides yet. Add them in the admin menu.</em></p>'
+			: '';
+	}
+
+	$n = count( $o['slides'] );
+	ob_start();
+	?>
+<section class="tslider<?php echo $full ? ' ts-full' : ''; ?>" data-delay="<?php echo (int) $delay; ?>" aria-roledescription="carousel" aria-label="Temple highlights">
+	<div class="ts-wrap">
+		<div class="ts-viewport">
+			<div class="ts-track">
+				<?php foreach ( $o['slides'] as $i => $s ) : ?>
+				<article class="ts-slide" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . $n ); ?>">
+					<div class="ts-text">
+						<?php if ( '' !== $s['title'] ) : ?><h2 class="ts-title"><?php echo esc_html( $s['title'] ); ?></h2><?php endif; ?>
+						<?php if ( '' !== $s['subtitle'] ) : ?><p class="ts-sub"><?php echo esc_html( $s['subtitle'] ); ?></p><?php endif; ?>
+						<span class="ts-rule"></span>
+						<?php echo tsl_paragraphs( $s['description'], 'ts-info' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+						<?php echo tsl_paragraphs( $s['caption'], 'ts-cap' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+					</div>
+					<?php if ( '' !== $s['image'] ) : ?>
+					<figure class="ts-frame">
+						<div class="ts-img"><img src="<?php echo esc_url( $s['image'] ); ?>" alt="<?php echo esc_attr( $s['alt'] ); ?>" decoding="async"></div>
+					</figure>
+					<?php endif; ?>
+				</article>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<div class="ts-nav"><div class="ts-dots"></div></div>
+	</div>
+</section>
+	<?php
+	$html = tsl_compact( ob_get_clean() );
+
+	return tsl_assets_css( 'slider.css', 'tsl-css', ! empty( $o['fonts'] ) )
+		. $html
+		. tsl_assets_js( 'slider.js', 'tsl-js' );
+}
+add_shortcode( TSL_SHORTCODE, 'tsl_shortcode' );
+
+register_activation_hook( __FILE__, 'tsl_activate' );
+function tsl_activate() {
+	if ( false === get_option( TSL_OPTION ) ) {
+		add_option( TSL_OPTION, tsl_default_options() );
+	}
+}
+
+/* "Edit slides" link on the Plugins screen */
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . TSL_PAGE ) ) . '">Edit slides</a>' );
+	return $links;
+} );

@@ -1,0 +1,15 @@
+.tsl-admin .tsl-help { background: #fff; border-left: 4px solid #005656; padding: 4px 14px; margin: 16px 0; max-width: 980px; }
+.tsl-admin .tsl-slides { max-width: 980px; }
+.tsl-admin .tsl-slide { background: #fff; border: 1px solid #dcdcde; margin: 0 0 16px; }
+.tsl-admin .tsl-slide-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #f0f0f1; background: #f6f7f7; }
+.tsl-admin .tsl-slide-name { flex: 1; color: #646970; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tsl-admin .tsl-handle { cursor: move; color: #8c8f94; }
+.tsl-admin .tsl-up, .tsl-admin .tsl-down { font-size: 16px; text-decoration: none; }
+.tsl-admin .tsl-slide-body { display: grid; grid-template-columns: 260px 1fr; gap: 20px; padding: 14px; }
+.tsl-admin .tsl-slide-body label { display: block; margin: 0 0 10px; font-weight: 600; }
+.tsl-admin .tsl-slide-body input, .tsl-admin .tsl-slide-body textarea { margin-top: 4px; font-weight: 400; }
+.tsl-admin .tsl-preview { aspect-ratio: 4 / 3; background: #f0f0f1 center / cover; margin: 0 0 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tsl-admin .tsl-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tsl-admin .tsl-pick { margin: 0 0 10px; }
+.tsl-admin .ui-sortable-placeholder { border: 2px dashed #c3c4c7; visibility: visible !important; height: 120px; margin: 0 0 16px; }
+@media (max-width: 782px) { .tsl-admin .tsl-slide-body { grid-template-columns: 1fr; } }

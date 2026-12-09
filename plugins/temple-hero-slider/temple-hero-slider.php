@@ -1,0 +1,87 @@
+<?php
+/**
+ * Plugin Name: Temple Hero Slider
+ * Description: Dark hero slider (full photo background, upcoming slide cards, arrows, progress, auto slide). Edit slides under "Temple Hero Slider" in the admin menu, then add the shortcode [temple_hero_slider].
+ * Version:     2.0.0
+ * Requires at least: 5.0
+ * Requires PHP: 7.0
+ * Text Domain: temple-hero-slider
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'THSL_VERSION', '2.0.0' );
+define( 'THSL_DIR', plugin_dir_path( __FILE__ ) );
+define( 'THSL_URL', plugin_dir_url( __FILE__ ) );
+define( 'THSL_OPTION', 'temple_hero_slider_options' );
+define( 'THSL_SHORTCODE', 'temple_hero_slider' );
+define( 'THSL_PAGE', 'temple-hero-slider' );
+define( 'THSL_NAME', 'Temple Hero Slider' );
+define( 'THSL_FONTS', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap' );
+
+require_once THSL_DIR . 'includes/defaults.php';
+require_once THSL_DIR . 'includes/common.php';
+require_once THSL_DIR . 'includes/admin.php';
+
+/**
+ * Shortcode: [temple_hero_slider]. Options: delay="8" (seconds), width="full" (full screen width).
+ */
+function thsl_shortcode( $atts = array() ) {
+	$o     = thsl_get_options();
+	$atts  = shortcode_atts( array( 'delay' => '', 'width' => '' ), $atts, THSL_SHORTCODE );
+	$full  = ( 'full' === strtolower( trim( (string) $atts['width'] ) ) );
+	$delay = thsl_delay_ms( $atts['delay'], $o['delay'] );
+
+	if ( empty( $o['slides'] ) ) {
+		return current_user_can( 'manage_options' )
+			? '<p><em>' . esc_html( THSL_NAME ) . ': no slides yet. Add them in the admin menu.</em></p>'
+			: '';
+	}
+
+	ob_start();
+	?>
+<div class="thero-section<?php echo $full ? ' th-full' : ''; ?>">
+	<section class="thero" data-delay="<?php echo (int) $delay; ?>" aria-roledescription="carousel" aria-label="Temple highlights">
+		<?php foreach ( $o['slides'] as $s ) : ?>
+		<div class="th-slide" hidden data-img="<?php echo esc_url( $s['image'] ); ?>">
+			<?php if ( '' !== $s['subtitle'] ) : ?><p class="th-kick"><?php echo esc_html( $s['subtitle'] ); ?></p><?php endif; ?>
+			<?php if ( '' !== $s['title'] ) : ?><h2 class="th-title"><?php echo esc_html( $s['title'] ); ?></h2><?php endif; ?>
+			<?php echo thsl_paragraphs( $s['description'], 'th-info' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+			<?php echo thsl_paragraphs( $s['caption'], 'th-cap' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+		</div>
+		<?php endforeach; ?>
+
+		<div class="th-bgs"></div>
+		<div class="th-shade"></div>
+		<div class="th-content" aria-live="polite"></div>
+		<div class="th-cards"></div>
+
+		<div class="th-bar">
+			<button class="th-arrow th-prev" type="button" aria-label="Previous slide">&#8592;</button>
+			<button class="th-arrow th-next" type="button" aria-label="Next slide">&#8594;</button>
+			<div class="th-progress"><span></span></div>
+			<div class="th-num"></div>
+		</div>
+	</section>
+</div>
+	<?php
+	$html = thsl_compact( ob_get_clean() );
+
+	return thsl_assets_css( 'hero.css', 'thsl-css', ! empty( $o['fonts'] ) )
+		. $html
+		. thsl_assets_js( 'hero.js', 'thsl-js' );
+}
+add_shortcode( THSL_SHORTCODE, 'thsl_shortcode' );
+
+register_activation_hook( __FILE__, 'thsl_activate' );
+function thsl_activate() {
+	if ( false === get_option( THSL_OPTION ) ) {
+		add_option( THSL_OPTION, thsl_default_options() );
+	}
+}
+
+/* "Edit slides" link on the Plugins screen */
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . THSL_PAGE ) ) . '">Edit slides</a>' );
+	return $links;
+} );
