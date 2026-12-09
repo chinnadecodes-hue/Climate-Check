@@ -8,7 +8,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap');
 
 #thero { --th-orange:#F08A5D; --th-teal:#8FD3CB; --th-white:#FFFFFF; --th-soft:rgba(255,255,255,.82);
-  position: relative; width: 100%; height: 100vh; min-height: 580px; max-height: 760px; overflow: hidden; background: #1a1612; color: var(--th-white); }
+  position: relative; width: 100%; max-width: 1200px; height: 640px; margin: 0 auto; border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: #1a1612; color: var(--th-white); box-shadow: 0 40px 80px -40px rgba(40, 25, 10, .55); }
+.th-section { background: #FAF9F6; padding: 72px 24px; display: flex; align-items: center; justify-content: center; }
 #thero *, #thero *::before, #thero *::after { box-sizing: border-box; }
 
 /* Background images (crossfade) */
@@ -17,21 +19,21 @@
 #thero .th-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,12,10,.82) 0%, rgba(15,12,10,.55) 45%, rgba(15,12,10,.15) 100%), linear-gradient(0deg, rgba(15,12,10,.6) 0%, transparent 35%); }
 
 /* Left content */
-#thero .th-content { position: absolute; left: 6%; top: 50%; transform: translateY(-55%); width: min(520px, 42%); }
+#thero .th-content { position: absolute; left: 6%; top: 50%; transform: translateY(-58%); width: min(500px, 44%); }
 #thero .th-content > * { animation: thUp .7s ease both; }
 #thero .th-content > *:nth-child(2) { animation-delay: .08s; }
 #thero .th-content > *:nth-child(3) { animation-delay: .16s; }
 #thero .th-content > *:nth-child(4) { animation-delay: .24s; }
 #thero .th-kick { display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--th-orange); }
 #thero .th-kick::before { content: ""; width: 32px; height: 2px; background: var(--th-orange); }
-#thero .th-title { margin: 10px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(42px, 6vw, 84px); line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
+#thero .th-title { margin: 10px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
 #thero .th-info { margin: 22px 0 0; font-family: 'Playfair Display', serif; font-size: 16px; line-height: 1.75; color: var(--th-soft); }
 #thero .th-cap { margin: 18px 0 0; padding-left: 16px; border-left: 2px solid var(--th-orange); font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; line-height: 1.7; color: var(--th-soft); }
 #thero .t { color: var(--th-teal); }
 #thero .o { color: var(--th-orange); }
 
 /* Right: upcoming cards */
-#thero .th-cards { position: absolute; left: 52%; right: 0; bottom: 110px; display: flex; gap: 22px; }
+#thero .th-cards { position: absolute; left: 56%; right: 0; bottom: 120px; display: flex; gap: 22px; }
 #thero .th-card { position: relative; flex: none; width: 210px; height: 300px; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #333 center / cover no-repeat; box-shadow: 0 20px 40px -18px rgba(0,0,0,.7); text-align: left; color: #fff; font: inherit; animation: thCard .6s ease both; transition: transform .3s ease; }
 #thero .th-card:hover { transform: translateY(-8px); }
 #thero .th-card:nth-child(2) { animation-delay: .1s; }
@@ -42,7 +44,7 @@
 #thero .th-card-title { display: block; margin-top: 6px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
 
 /* Bottom bar */
-#thero .th-bar { position: absolute; left: 52%; right: 6%; bottom: 40px; display: flex; align-items: center; gap: 22px; }
+#thero .th-bar { position: absolute; left: 56%; right: 5%; bottom: 44px; display: flex; align-items: center; gap: 22px; }
 #thero .th-arrow { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff; font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s; }
 #thero .th-arrow:hover { background: var(--th-orange); border-color: var(--th-orange); }
 #thero .th-progress { flex: 1; height: 2px; background: rgba(255,255,255,.25); }
@@ -53,7 +55,8 @@
 @keyframes thCard { from { opacity: 0; transform: translateX(60px); } }
 
 @media (max-width: 900px) {
-  #thero { height: auto; max-height: none; min-height: 0; padding: 70px 6% 30px; }
+  .th-section { padding: 32px 14px; }
+  #thero { height: auto; border-radius: 18px; padding: 56px 6% 30px; }
   #thero .th-content { position: relative; left: 0; top: 0; transform: none; width: 100%; }
   #thero .th-cards { position: relative; left: 0; bottom: 0; margin-top: 32px; overflow-x: auto; }
   #thero .th-card { width: 160px; height: 220px; }
@@ -63,10 +66,11 @@
 </head>
 <body style="margin:0">
 
+<div class="th-section">
 <section id="thero" aria-roledescription="carousel" aria-label="Temple highlights">
 
   <!-- Slide data: add more <template> blocks to add slides -->
-  <template class="th-slide" data-img="https://heritejindia.com/wp-content/uploads/2026/11/SIDE-STEPS.jpg">
+  <template class="th-slide" data-img="https://upload.wikimedia.org/wikipedia/commons/8/80/11th_century_Gangaikonda_cholapuram_Temple%2C_dedicated_to_Shiva%2C_built_by_the_Chola_king_Rajendra_I_Tamil_Nadu_India_%2867%29.jpg">
     <p class="th-kick">An approach that changes direction</p>
     <h2 class="th-title">Side Steps</h2>
     <p class="th-info">
@@ -107,6 +111,7 @@
     <div class="th-num"></div>
   </div>
 </section>
+</div>
 
 <script>
 (function () {
