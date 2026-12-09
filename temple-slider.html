@@ -25,8 +25,11 @@
 #tslider .o { color: var(--ts-orange); }
 
 /* Right: image */
-#tslider .ts-frame { margin: 0; padding: 18px; background: #fff; }
-#tslider .ts-frame img { display: block; width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; }
+#tslider .ts-frame { margin: 0; padding: 6px; background: #fff; border: 1px solid #005656; }
+#tslider .ts-img { overflow: hidden; }
+#tslider .ts-frame img { display: block; width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; transform: scale(1); transition: transform 1.6s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+#tslider .ts-frame:hover img { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { #tslider .ts-frame img { transition: none; } }
 
 /* Controls */
 #tslider .ts-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
@@ -65,7 +68,7 @@
             </p>
           </div>
           <figure class="ts-frame">
-            <img src="https://heritejindia.com/wp-content/uploads/2026/11/SIDE-STEPS.jpg" alt="Stone steps rising between carved walls to a temple doorway guarded by dvarapalas">
+            <div class="ts-img"><img src="https://heritejindia.com/wp-content/uploads/2026/11/SIDE-STEPS.jpg" alt="Stone steps rising between carved walls to a temple doorway guarded by dvarapalas"></div>
           </figure>
         </article>
 
@@ -87,7 +90,7 @@
             </p>
           </div>
           <figure class="ts-frame">
-            <img src="https://heritejindia.com/wp-content/uploads/2026/11/59.jpeg" alt="Temple wall with sculpted niches framed by pilasters and cornices in two registers">
+            <div class="ts-img"><img src="https://heritejindia.com/wp-content/uploads/2026/11/59.jpeg" alt="Temple wall with sculpted niches framed by pilasters and cornices in two registers"></div>
           </figure>
         </article>
 
