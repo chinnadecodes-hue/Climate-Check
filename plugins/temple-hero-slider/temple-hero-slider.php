@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Hero Slider
  * Description: Dark hero slider (full photo background, upcoming slide cards, arrows, progress, auto slide). Edit slides under "Temple Hero Slider" in the admin menu, then add the shortcode [temple_hero_slider].
- * Version:     2.1.0
+ * Version:     2.2.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-hero-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THSL_VERSION', '2.1.0' );
+define( 'THSL_VERSION', '2.2.0' );
 define( 'THSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'THSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'THSL_OPTION', 'temple_hero_slider_options' );
@@ -38,22 +38,31 @@ function thsl_shortcode( $atts = array() ) {
 			: '';
 	}
 
+	/* Slides go to the script as JSON data, not as HTML on the page, so theme
+	   scripts that rewrite headings and paragraphs cannot change them. */
+	$data = array();
+	foreach ( $o['slides'] as $s ) {
+		$data[] = array(
+			'img'   => esc_url_raw( $s['image'] ),
+			'kick'  => $s['subtitle'],
+			'title' => $s['title'],
+			'info'  => thsl_paragraphs( $s['description'], 'th-info' ),
+			'cap'   => thsl_paragraphs( $s['caption'], 'th-cap' ),
+		);
+	}
+	$first = $o['slides'][0];
+
 	ob_start();
 	?>
 <div class="thero-section<?php echo $full ? ' th-full' : ''; ?>">
-	<section class="thero" data-delay="<?php echo (int) $delay; ?>" aria-roledescription="carousel" aria-label="Temple highlights">
-		<?php foreach ( $o['slides'] as $s ) : ?>
-		<div class="th-slide" hidden data-img="<?php echo esc_url( $s['image'] ); ?>">
-			<?php if ( '' !== $s['subtitle'] ) : ?><p class="th-kick"><?php echo esc_html( $s['subtitle'] ); ?></p><?php endif; ?>
-			<?php if ( '' !== $s['title'] ) : ?><h2 class="th-title"><?php echo esc_html( $s['title'] ); ?></h2><?php endif; ?>
-			<?php echo thsl_paragraphs( $s['description'], 'th-info' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
-			<?php echo thsl_paragraphs( $s['caption'], 'th-cap' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
-		</div>
-		<?php endforeach; ?>
-
+	<section class="thero" data-delay="<?php echo (int) $delay; ?>" data-slides="<?php echo esc_attr( wp_json_encode( $data ) ); ?>" aria-roledescription="carousel" aria-label="Temple highlights">
 		<div class="th-bgs"></div>
 		<div class="th-shade"></div>
-		<div class="th-content" aria-live="polite"></div>
+		<div class="th-content" aria-live="polite">
+			<?php if ( '' !== $first['subtitle'] ) : ?><div class="th-kick"><?php echo esc_html( $first['subtitle'] ); ?></div><?php endif; ?>
+			<?php if ( '' !== $first['title'] ) : ?><div class="th-title" role="heading" aria-level="2"><?php echo esc_html( $first['title'] ); ?></div><?php endif; ?>
+			<?php echo $data[0]['info'] . $data[0]['cap']; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in thsl_paragraphs(). ?>
+		</div>
 		<div class="th-cards"></div>
 
 		<div class="th-bar">

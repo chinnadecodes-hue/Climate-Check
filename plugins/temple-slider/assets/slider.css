@@ -39,3 +39,11 @@
   .tslider .ts-info { font-size: 17px; }
 }
 
+
+/* Keep the slider's own text colours even if the theme styles headings or text
+   with stronger rules, gradients or text effects. */
+.tslider .ts-title { color: var(--ts-ink) !important; -webkit-text-fill-color: var(--ts-ink) !important; background: none !important; text-shadow: none !important; -webkit-text-stroke: 0 !important; opacity: 1 !important; }
+.tslider .ts-sub { color: var(--ts-orange) !important; -webkit-text-fill-color: var(--ts-orange) !important; }
+.tslider .ts-info, .tslider .ts-cap { color: var(--ts-body) !important; -webkit-text-fill-color: var(--ts-body) !important; }
+.tslider .ts-text .t { color: var(--ts-teal) !important; -webkit-text-fill-color: var(--ts-teal) !important; }
+.tslider .ts-text .o { color: var(--ts-orange) !important; -webkit-text-fill-color: var(--ts-orange) !important; }

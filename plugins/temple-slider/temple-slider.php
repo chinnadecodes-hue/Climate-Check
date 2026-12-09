@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Temple Slider
  * Description: Light temple slider (text left, framed image right, dots, auto slide, image hover zoom). Edit slides under "Temple Slider" in the admin menu, then add the shortcode [temple_slider].
- * Version:     2.1.0
+ * Version:     2.2.0
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Text Domain: temple-slider
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSL_VERSION', '2.1.0' );
+define( 'TSL_VERSION', '2.2.0' );
 define( 'TSL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSL_URL', plugin_dir_url( __FILE__ ) );
 define( 'TSL_OPTION', 'temple_slider_options' );
@@ -48,8 +48,8 @@ function tsl_shortcode( $atts = array() ) {
 				<?php foreach ( $o['slides'] as $i => $s ) : ?>
 				<article class="ts-slide" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . $n ); ?>">
 					<div class="ts-text">
-						<?php if ( '' !== $s['title'] ) : ?><h2 class="ts-title"><?php echo esc_html( $s['title'] ); ?></h2><?php endif; ?>
-						<?php if ( '' !== $s['subtitle'] ) : ?><p class="ts-sub"><?php echo esc_html( $s['subtitle'] ); ?></p><?php endif; ?>
+						<?php if ( '' !== $s['title'] ) : ?><div class="ts-title" role="heading" aria-level="2"><?php echo esc_html( $s['title'] ); ?></div><?php endif; ?>
+						<?php if ( '' !== $s['subtitle'] ) : ?><div class="ts-sub"><?php echo esc_html( $s['subtitle'] ); ?></div><?php endif; ?>
 						<span class="ts-rule"></span>
 						<?php echo tsl_paragraphs( $s['description'], 'ts-info' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 						<?php echo tsl_paragraphs( $s['caption'], 'ts-cap' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>

@@ -62,3 +62,12 @@
   .thero .th-card { width: 160px; height: 220px; }
   .thero .th-bar { position: relative; left: 0; right: 0; bottom: 0; margin-top: 24px; }
 }
+
+/* Keep the slider's own text colours even if the theme styles headings or text
+   with stronger rules, gradients or text effects. */
+.thero .th-title { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; text-shadow: none !important; -webkit-text-stroke: 0 !important; opacity: 1 !important; }
+.thero .th-kick { color: var(--th-orange) !important; -webkit-text-fill-color: var(--th-orange) !important; }
+.thero .th-info, .thero .th-cap { color: var(--th-soft) !important; -webkit-text-fill-color: var(--th-soft) !important; }
+.thero .th-content .t { color: var(--th-teal) !important; -webkit-text-fill-color: var(--th-teal) !important; }
+.thero .th-content .o { color: var(--th-orange) !important; -webkit-text-fill-color: var(--th-orange) !important; }
+.thero .th-card-title, .thero .th-num { color: #fff !important; -webkit-text-fill-color: #fff !important; }

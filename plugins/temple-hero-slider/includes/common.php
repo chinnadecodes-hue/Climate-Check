@@ -53,6 +53,7 @@ function thsl_format_text( $text ) {
 
 /**
  * Text split into paragraphs on blank lines. Single line breaks become spaces.
+ * Uses <div> rather than <p> so theme text effects that rewrite paragraphs leave it alone.
  */
 function thsl_paragraphs( $text, $class ) {
 	$text = trim( str_replace( "\r", '', (string) $text ) );
@@ -63,7 +64,7 @@ function thsl_paragraphs( $text, $class ) {
 	foreach ( preg_split( "/\n\s*\n/", $text ) as $para ) {
 		$para = trim( preg_replace( '/\s+/', ' ', $para ) );
 		if ( '' !== $para ) {
-			$out .= '<p class="' . esc_attr( $class ) . '">' . thsl_format_text( $para ) . '</p>';
+			$out .= '<div class="' . esc_attr( $class ) . '">' . thsl_format_text( $para ) . '</div>';
 		}
 	}
 	return $out;
@@ -109,20 +110,12 @@ function thsl_script_attrs() {
 }
 
 function thsl_assets_js( $file, $id ) {
-	$src = esc_url( THSL_URL . 'assets/' . $file . '?ver=' . THSL_VERSION );
-
-	/* After every slider: start it. If an optimisation tool removed or delayed the
-	   main script, load it again once the page has finished loading. */
-	$kick = '<script' . thsl_script_attrs() . '>(function(){function go(){if(window.templeHeroSliderInit){window.templeHeroSliderInit();return;}'
-		. 'var s=document.createElement("script");s.src="' . $src . '";document.body.appendChild(s);}'
-		. 'if(document.readyState==="complete"){go();}else{window.addEventListener("load",go);}})();</script>';
-
 	static $done = false;
 	if ( $done || ! thsl_print_assets_inline() ) {
-		return $kick;
+		return '';
 	}
 	$done = true;
-	return '<script id="' . esc_attr( $id ) . '" src="' . $src . '"' . thsl_script_attrs() . '></script>' . $kick;
+	return '<script id="' . esc_attr( $id ) . '" src="' . esc_url( THSL_URL . 'assets/' . $file . '?ver=' . THSL_VERSION ) . '"' . thsl_script_attrs() . '></script>';
 }
 
 /**

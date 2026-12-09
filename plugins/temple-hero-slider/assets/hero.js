@@ -9,16 +9,34 @@
 
   function init(root) {
     var slides = [];
-    each(root.querySelectorAll('.th-slide'), function (el) {
-      var kick = el.querySelector('.th-kick');
-      var title = el.querySelector('.th-title');
-      slides.push({
-        img: el.getAttribute('data-img') || '',
-        html: el.innerHTML,
-        kick: kick ? kick.textContent.trim() : '',
-        title: title ? title.textContent.trim() : ''
+    function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+    var raw = root.getAttribute('data-slides');
+    if (raw) {
+      try {
+        JSON.parse(raw).forEach(function (d) {
+          slides.push({
+            img: d.img || '',
+            kick: d.kick || '',
+            title: d.title || '',
+            html: (d.kick ? '<div class="th-kick">' + esc(d.kick) + '</div>' : '') +
+              (d.title ? '<div class="th-title" role="heading" aria-level="2">' + esc(d.title) + '</div>' : '') +
+              (d.info || '') + (d.cap || '')
+          });
+        });
+      } catch (err) { slides = []; }
+    }
+    if (!slides.length) {
+      each(root.querySelectorAll('.th-slide'), function (el) {
+        var kick = el.querySelector('.th-kick');
+        var title = el.querySelector('.th-title');
+        slides.push({
+          img: el.getAttribute('data-img') || '',
+          html: el.innerHTML,
+          kick: kick ? kick.textContent.trim() : '',
+          title: title ? title.textContent.trim() : ''
+        });
       });
-    });
+    }
     var bgsBox = root.querySelector('.th-bgs');
     var content = root.querySelector('.th-content');
     var cards = root.querySelector('.th-cards');
