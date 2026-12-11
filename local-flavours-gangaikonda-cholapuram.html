@@ -3,49 +3,17 @@
      Pure CSS: no <script> tags, so it also works inside Elementor Shortcodes.
      All styles are scoped to #hi-local-flavours.
 
-     Active-tab highlighting while scrolling uses CSS scroll-driven animations
-     (Chrome/Edge 115+, Safari 26+). Other browsers highlight the tab you
-     click instead.
+     Shown as a slideshow: one slide at a time (Festival first). The round
+     arrows at the right end of each card move to the previous / next slide.
+     To add a slide: add a radio input at the top of #hi-local-flavours, a
+     matching <section class="hi-lf-section">, and one "show" rule in the
+     SLIDESHOW block below.
 ========================================================================= -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-  /* =========================================================================
-     STICKY UNLOCK
-     position: sticky stops working when any ancestor has overflow hidden/auto.
-     Only the wrappers that contain this widget are reset, and only overflow
-     and containment, so Elementor motion effects and animations keep working.
-  ========================================================================= */
-  html:has(#hi-local-flavours),
-  body:has(#hi-local-flavours) {
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-  }
-
-  .elementor:has(#hi-local-flavours),
-  .elementor-section-wrap:has(#hi-local-flavours),
-  .elementor-section:has(#hi-local-flavours),
-  .elementor-container:has(#hi-local-flavours),
-  .elementor-column:has(#hi-local-flavours),
-  .elementor-widget-wrap:has(#hi-local-flavours),
-  .e-con:has(#hi-local-flavours),
-  .e-con-inner:has(#hi-local-flavours),
-  .elementor-widget-shortcode:has(#hi-local-flavours),
-  .elementor-widget-html:has(#hi-local-flavours),
-  .elementor-widget-container:has(#hi-local-flavours),
-  .elementor-shortcode:has(#hi-local-flavours),
-  #page:has(#hi-local-flavours),
-  .site:has(#hi-local-flavours),
-  #content:has(#hi-local-flavours),
-  .site-content:has(#hi-local-flavours),
-  .entry-content:has(#hi-local-flavours),
-  .wp-site-blocks:has(#hi-local-flavours) {
-    overflow: visible !important;
-    contain: none !important;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     html:has(#hi-local-flavours) { scroll-behavior: smooth; }
   }
@@ -67,7 +35,6 @@
     padding: 56px 16px 96px;
     box-sizing: border-box;
     overflow: visible !important;
-    timeline-scope: --hi-tl-festival, --hi-tl-crafts, --hi-tl-food;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -131,156 +98,124 @@
   }
 
   /* =========================================================================
-     STICKY FLOATING PILL NAVIGATION BAR
+     SLIDESHOW (pure CSS: hidden radio buttons decide which slide is shown)
   ========================================================================= */
-  #hi-local-flavours .hi-lf-nav-wrap {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: 20px !important;
-    z-index: 999 !important;
-    display: flex;
-    justify-content: center;
-    padding: 0 16px;
-    margin-bottom: 56px;
+  #hi-local-flavours .hi-lf-slide-radio {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
   }
 
-  body.admin-bar #hi-local-flavours .hi-lf-nav-wrap {
-    top: 52px !important;
-  }
-
-  #hi-local-flavours .hi-lf-nav-capsule {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 9999px;
-    padding: 6px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid #DCEBE2;
-    box-shadow: 0 10px 30px rgba(16, 82, 68, 0.14);
-  }
-
-  #hi-local-flavours .hi-lf-nav-pill {
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 26px;
-    border-radius: 9999px;
-    background-color: transparent;
-    color: #333333;
-    text-decoration: none !important;
-    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-    line-height: 1.3;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  #hi-local-flavours .hi-lf-nav-pill:hover {
-    color: var(--hi-lf-emerald);
-  }
-
-  #hi-local-flavours .hi-lf-nav-pill:focus-visible {
-    outline: 2px solid var(--hi-lf-emerald);
-    outline-offset: 2px;
-  }
-
-  /* -------------------------------------------------------------------------
-     Scroll-spy: each pill lights up while its section crosses a thin
-     "reading line" 35% down the screen (view-timeline-inset narrows the
-     viewport to that line). Sections are stacked without gaps, so exactly
-     one pill is active at a time.
-  ------------------------------------------------------------------------- */
-  @keyframes hiLfPillActive {
-    from, to {
-      background-color: var(--hi-lf-emerald);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(22, 105, 88, 0.25);
-    }
-  }
-
-  @supports (timeline-scope: --hi-tl-festival) and (view-timeline-inset: 35% 64%) {
-    #hi-lf-festival { view-timeline: --hi-tl-festival block; }
-    #hi-lf-crafts   { view-timeline: --hi-tl-crafts block; }
-    #hi-lf-food     { view-timeline: --hi-tl-food block; }
-
-    #hi-lf-festival,
-    #hi-lf-crafts,
-    #hi-lf-food {
-      view-timeline-inset: 35% 64%;
-    }
-
-    #hi-local-flavours .hi-lf-nav-pill {
-      animation: hiLfPillActive linear none;
-      animation-range: cover 0% cover 100%;
-    }
-    /* Festival stays lit above the first section, Food below the last */
-    #hi-local-flavours .hi-lf-nav-pill[href="#hi-lf-festival"] { animation-timeline: --hi-tl-festival; animation-fill-mode: backwards; }
-    #hi-local-flavours .hi-lf-nav-pill[href="#hi-lf-crafts"]   { animation-timeline: --hi-tl-crafts; }
-    #hi-local-flavours .hi-lf-nav-pill[href="#hi-lf-food"]     { animation-timeline: --hi-tl-food; animation-fill-mode: forwards; }
-  }
-
-  /* Fallback for browsers without scroll-driven animations: highlight the
-     clicked section (Festival until another tab is clicked). */
-  @supports not ((timeline-scope: --hi-tl-festival) and (view-timeline-inset: 35% 64%)) {
-    #hi-local-flavours:not(:has(#hi-lf-crafts:target)):not(:has(#hi-lf-food:target)) .hi-lf-nav-pill[href="#hi-lf-festival"],
-    #hi-local-flavours:has(#hi-lf-crafts:target) .hi-lf-nav-pill[href="#hi-lf-crafts"],
-    #hi-local-flavours:has(#hi-lf-food:target) .hi-lf-nav-pill[href="#hi-lf-food"] {
-      background-color: var(--hi-lf-emerald);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(22, 105, 88, 0.25);
-    }
-  }
-
-  /* =========================================================================
-     MAIN WIDE CONTAINER & TWO-COLUMN EDITORIAL GRID (2 : 10 RATIO)
-     Spacing between sections is padding (not flex gap) so the sections touch
-     and the scroll-spy has no dead zones.
-  ========================================================================= */
   #hi-local-flavours .hi-lf-main {
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 16px;
-    display: flex;
-    flex-direction: column;
-    overflow: visible !important;
   }
 
   #hi-local-flavours .hi-lf-section {
-    display: grid;
+    display: none;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 36px;
-    align-items: stretch;
-    padding-bottom: 88px;
-    scroll-margin-top: 108px !important;
-    overflow: visible !important;
+    align-items: start;
   }
 
-  #hi-local-flavours .hi-lf-section:last-child {
-    padding-bottom: 0;
+  #hi-lf-slide-1:checked ~ .hi-lf-main #hi-lf-festival,
+  #hi-lf-slide-2:checked ~ .hi-lf-main #hi-lf-crafts,
+  #hi-lf-slide-3:checked ~ .hi-lf-main #hi-lf-food {
+    display: grid;
+    animation: hiLfSlideIn 0.45s ease both;
   }
 
-  body.admin-bar #hi-local-flavours .hi-lf-section {
-    scroll-margin-top: 140px !important;
+  @keyframes hiLfSlideIn {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: none; }
   }
 
-  /* Left Sticky Heading Column */
+  /* Left Heading Column */
   #hi-local-flavours .hi-lf-left-col {
     grid-column: span 2 / span 2;
-    position: relative;
-    z-index: 20;
     padding-top: 4px;
-    overflow: visible !important;
   }
 
-  #hi-local-flavours .hi-lf-sticky-box {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: 104px !important;
+  #hi-local-flavours .hi-lf-counter {
+    display: block;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #5D7A6E;
   }
 
-  body.admin-bar #hi-local-flavours .hi-lf-sticky-box {
-    top: 136px !important;
+  #hi-local-flavours .hi-lf-counter b {
+    font-weight: 600;
+    color: var(--hi-lf-emerald);
+  }
+
+  /* Slide arrows (right end of the button bar) */
+  #hi-local-flavours .hi-lf-arrows {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #hi-local-flavours .hi-lf-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid var(--hi-lf-mint-border);
+    background-color: #FFFFFF;
+    color: var(--hi-lf-emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #hi-local-flavours .hi-lf-arrow svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  #hi-local-flavours .hi-lf-arrow:hover {
+    background-color: var(--hi-lf-emerald);
+    border-color: var(--hi-lf-emerald);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(22, 105, 88, 0.25);
+  }
+
+  #hi-local-flavours .hi-lf-arrow.is-next {
+    background-color: var(--hi-lf-emerald);
+    border-color: var(--hi-lf-emerald);
+    color: #FFFFFF;
+  }
+
+  #hi-local-flavours .hi-lf-arrow.is-next:hover {
+    background-color: var(--hi-lf-emerald-dark);
+    border-color: var(--hi-lf-emerald-dark);
+  }
+
+  #hi-local-flavours .hi-lf-arrow.is-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+    background-color: #FFFFFF;
+    border-color: var(--hi-lf-mint-border);
+    color: var(--hi-lf-emerald);
+  }
+
+  /* Keyboard: the slide radios are focusable; arrow keys switch slides */
+  #hi-lf-slide-1:focus-visible ~ .hi-lf-main #hi-lf-festival .hi-lf-arrows,
+  #hi-lf-slide-2:focus-visible ~ .hi-lf-main #hi-lf-crafts .hi-lf-arrows,
+  #hi-lf-slide-3:focus-visible ~ .hi-lf-main #hi-lf-food .hi-lf-arrows {
+    outline: 2px solid var(--hi-lf-emerald);
+    outline-offset: 4px;
+    border-radius: 9999px;
   }
 
   #hi-local-flavours .hi-lf-sec-title {
@@ -339,6 +274,7 @@
     margin-top: 16px;
     display: flex;
     align-items: center;
+    gap: 12px;
   }
 
   #hi-local-flavours .hi-lf-toggle-btn {
@@ -403,29 +339,6 @@
   }
 
   /* FESTIVAL POSTER LAYOUT */
-  #hi-local-flavours .hi-lf-fest-top {
-    height: 52px;
-    border-bottom: 1px solid var(--hi-lf-line);
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    position: relative;
-    z-index: 2;
-  }
-
-  #hi-local-flavours .hi-lf-fest-top-c1 {
-    grid-column: span 3 / span 3;
-    border-right: 1px solid var(--hi-lf-line);
-  }
-
-  #hi-local-flavours .hi-lf-fest-top-c2 {
-    grid-column: span 5 / span 5;
-    border-right: 1px solid var(--hi-lf-line);
-  }
-
-  #hi-local-flavours .hi-lf-fest-top-c3 {
-    grid-column: span 4 / span 4;
-  }
-
   #hi-local-flavours .hi-lf-fest-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -912,8 +825,14 @@
     #hi-local-flavours .hi-lf-left-col {
       grid-column: span 1 / span 1;
     }
-    #hi-local-flavours .hi-lf-sticky-box {
-      position: static !important;
+    #hi-local-flavours .hi-lf-left-col {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #hi-local-flavours .hi-lf-counter {
+      margin-top: 0;
     }
     #hi-local-flavours .hi-lf-shell {
       grid-column: span 1 / span 1;
@@ -921,7 +840,6 @@
   }
 
   @media (max-width: 768px) {
-    #hi-local-flavours .hi-lf-fest-top,
     #hi-local-flavours .hi-lf-crafts-bg-col,
     #hi-local-flavours .hi-lf-crafts-hline,
     #hi-local-flavours .hi-lf-crafts-vline,
@@ -989,12 +907,9 @@
       letter-spacing: 0.24em;
       font-size: 11px;
     }
-    #hi-local-flavours .hi-lf-nav-pill {
-      padding: 7px 18px;
-      font-size: 12px;
-    }
-    #hi-local-flavours .hi-lf-section {
-      padding-bottom: 56px;
+    #hi-local-flavours .hi-lf-arrow {
+      width: 40px;
+      height: 40px;
     }
     #hi-local-flavours .hi-lf-shell {
       padding: 14px;
@@ -1010,6 +925,7 @@
     #hi-local-flavours *::before,
     #hi-local-flavours *::after {
       transition: none !important;
+      animation: none !important;
     }
   }
 </style>
@@ -1026,28 +942,25 @@
     <p class="hi-lf-subtitle">An elaborately executed masterpiece</p>
   </header>
 
-  <!-- STICKY FLOATING PILL NAVIGATION BAR -->
-  <div class="hi-lf-nav-wrap">
-    <nav aria-label="Local Flavours Sections" class="hi-lf-nav-capsule">
-      <a href="#hi-lf-festival" class="hi-lf-nav-pill">Festival</a>
-      <a href="#hi-lf-crafts" class="hi-lf-nav-pill">Crafts</a>
-      <a href="#hi-lf-food" class="hi-lf-nav-pill">Food</a>
-    </nav>
-  </div>
+  <!-- SLIDE SWITCHES (hidden; the arrows below change them) -->
+  <input type="radio" name="hi-lf-slide" id="hi-lf-slide-1" class="hi-lf-slide-radio" aria-label="Slide 1: Festival" checked>
+  <input type="radio" name="hi-lf-slide" id="hi-lf-slide-2" class="hi-lf-slide-radio" aria-label="Slide 2: Crafts">
+  <input type="radio" name="hi-lf-slide" id="hi-lf-slide-3" class="hi-lf-slide-radio" aria-label="Slide 3: Food">
 
-  <!-- MAIN TWO-COLUMN EDITORIAL CONTENT -->
+  <!-- SLIDES -->
   <div class="hi-lf-main">
 
     <!-- =================================================================
          SECTION 1: FESTIVAL
     ================================================================== -->
-    <section id="hi-lf-festival" class="hi-lf-section">
-      <!-- Left Sticky Heading -->
+    <section id="hi-lf-festival" class="hi-lf-section" aria-roledescription="slide" aria-label="1 of 3: Festival">
+      <!-- Left Heading -->
       <div class="hi-lf-left-col">
-        <div class="hi-lf-sticky-box">
+        <div>
           <h3 class="hi-lf-sec-title">Festival</h3>
           <div class="hi-lf-sec-underline"></div>
         </div>
+        <span class="hi-lf-counter"><b>01</b> / 03</span>
       </div>
 
       <!-- Right White Gallery Card -->
@@ -1058,13 +971,6 @@
         <div class="hi-lf-visual-view">
           <div class="hi-lf-board">
             <div class="hi-lf-arc"></div>
-
-            <!-- Top Architectural Header Band -->
-            <div class="hi-lf-fest-top">
-              <div class="hi-lf-fest-top-c1"></div>
-              <div class="hi-lf-fest-top-c2"></div>
-              <div class="hi-lf-fest-top-c3"></div>
-            </div>
 
             <!-- 3-Column Poster Grid -->
             <div class="hi-lf-fest-grid">
@@ -1160,6 +1066,10 @@
             <span class="lbl-text">Read Text Version</span>
             <span class="lbl-poster">View Visual Poster</span>
           </label>
+          <div class="hi-lf-arrows">
+            <span class="hi-lf-arrow is-disabled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span>
+            <label for="hi-lf-slide-2" class="hi-lf-arrow is-next" title="Next: Crafts" aria-label="Next slide: Crafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></label>
+          </div>
         </div>
       </div>
     </section>
@@ -1167,13 +1077,14 @@
     <!-- =================================================================
          SECTION 2: CRAFTS
     ================================================================== -->
-    <section id="hi-lf-crafts" class="hi-lf-section">
-      <!-- Left Sticky Heading -->
+    <section id="hi-lf-crafts" class="hi-lf-section" aria-roledescription="slide" aria-label="2 of 3: Crafts">
+      <!-- Left Heading -->
       <div class="hi-lf-left-col">
-        <div class="hi-lf-sticky-box">
+        <div>
           <h3 class="hi-lf-sec-title">Crafts</h3>
           <div class="hi-lf-sec-underline"></div>
         </div>
+        <span class="hi-lf-counter"><b>02</b> / 03</span>
       </div>
 
       <!-- Right White Gallery Card -->
@@ -1258,6 +1169,10 @@
             <span class="lbl-text">Read Text Version</span>
             <span class="lbl-poster">View Visual Poster</span>
           </label>
+          <div class="hi-lf-arrows">
+            <label for="hi-lf-slide-1" class="hi-lf-arrow" title="Previous: Festival" aria-label="Previous slide: Festival"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></label>
+            <label for="hi-lf-slide-3" class="hi-lf-arrow is-next" title="Next: Food" aria-label="Next slide: Food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></label>
+          </div>
         </div>
       </div>
     </section>
@@ -1265,13 +1180,14 @@
     <!-- =================================================================
          SECTION 3: FOOD
     ================================================================== -->
-    <section id="hi-lf-food" class="hi-lf-section">
-      <!-- Left Sticky Heading -->
+    <section id="hi-lf-food" class="hi-lf-section" aria-roledescription="slide" aria-label="3 of 3: Food">
+      <!-- Left Heading -->
       <div class="hi-lf-left-col">
-        <div class="hi-lf-sticky-box">
+        <div>
           <h3 class="hi-lf-sec-title">Food</h3>
           <div class="hi-lf-sec-underline"></div>
         </div>
+        <span class="hi-lf-counter"><b>03</b> / 03</span>
       </div>
 
       <!-- Right White Gallery Card -->
@@ -1379,6 +1295,10 @@
             <span class="lbl-text">Read Text Version</span>
             <span class="lbl-poster">View Visual Poster</span>
           </label>
+          <div class="hi-lf-arrows">
+            <label for="hi-lf-slide-2" class="hi-lf-arrow" title="Previous: Crafts" aria-label="Previous slide: Crafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></label>
+            <span class="hi-lf-arrow is-next is-disabled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+          </div>
         </div>
       </div>
     </section>
