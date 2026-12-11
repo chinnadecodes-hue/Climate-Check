@@ -50,9 +50,14 @@
     padding: 0;
   }
 
-  /* Hidden Radio Controllers (Zero-JS Slider State) */
+  /* Hidden Radio Controllers (Zero-JS Slider State)
+     position: fixed keeps them inside the screen at all times, so when an
+     arrow is clicked and the browser focuses the radio, it has nothing to
+     scroll to and the page stays where it is. */
   #hi-local-flavours .hi-lf-radio {
-    position: absolute !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 0 !important;
     opacity: 0 !important;
     pointer-events: none !important;
     width: 1px !important;
@@ -346,6 +351,7 @@
     grid-column: span 3 / span 3;
     border-right: 1px solid var(--hi-lf-line);
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -361,19 +367,22 @@
     object-fit: cover;
     opacity: 0.78;
     pointer-events: none;
+    z-index: 0 !important;
+    margin: 0 !important;
   }
 
   #hi-local-flavours .hi-lf-fest-col1-grad {
     display: block !important;
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 45, 45, 0.72), rgba(0, 65, 65, 0.32) 45%, rgba(0, 86, 86, 0.92));
+    background: linear-gradient(to top, rgba(0, 40, 40, 0.82), rgba(0, 60, 60, 0.5) 45%, rgba(0, 86, 86, 0.92));
     pointer-events: none;
+    z-index: 1 !important;
   }
 
   #hi-local-flavours .hi-lf-fest-vtitle-wrap {
-    position: relative;
-    z-index: 3;
+    position: relative !important;
+    z-index: 3 !important;
     padding: 34px 22px;
     display: flex;
     justify-content: flex-end;
@@ -389,6 +398,8 @@
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: #FFFFFF !important;
+    opacity: 1 !important;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
     user-select: none;
   }
 
