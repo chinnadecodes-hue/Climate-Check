@@ -1,40 +1,31 @@
 <!-- =========================================================================
-     LOCAL FLAVOURS: READY-TO-PASTE WORDPRESS ELEMENTOR HTML WIDGET
-     Pure CSS: no <script> tags, so it also works inside Elementor Shortcodes.
-     All styles are scoped to #hi-local-flavours.
-
-     Shown as a slideshow: one slide at a time (Festival first). The round
-     arrows at the right end of each card move to the previous / next slide.
-     To add a slide: add a radio input at the top of #hi-local-flavours, a
-     matching <section class="hi-lf-section">, and one "show" rule in the
-     SLIDESHOW block below.
+     LOCAL FLAVOURS — READY-TO-PASTE WORDPRESS ELEMENTOR HTML WIDGET
+     Interactive 3-Slide Showcase (Festival -> Crafts -> Food)
+     100% Pure CSS (Zero <script> tags — safe for Elementor Shortcodes!)
+     All styles are strictly scoped to #hi-local-flavours.
 ========================================================================= -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-  @media (prefers-reduced-motion: no-preference) {
-    html:has(#hi-local-flavours) { scroll-behavior: smooth; }
-  }
-
   #hi-local-flavours {
-    --hi-lf-bg: #EAF4EE;
-    --hi-lf-emerald: #166958;
-    --hi-lf-emerald-dark: #105244;
-    --hi-lf-mint-pill: #EBF5EF;
-    --hi-lf-mint-border: #B9D8C7;
-    --hi-lf-poster: #343434;
+    --hi-lf-bg: #FAF9F6;
+    --hi-lf-emerald: #005656;
+    --hi-lf-emerald-dark: #004040;
+    --hi-lf-poster: #005656;
+    --hi-lf-inner-border: #E46D40;
     --hi-lf-line: rgba(255, 255, 255, 0.16);
 
     position: relative;
     width: 100%;
-    background-color: var(--hi-lf-bg);
+    max-width: 100%;
+    background-color: #FAF9F6;
     color: #1F2E28;
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-    padding: 56px 16px 96px;
+    padding: 56px 16px 84px;
     box-sizing: border-box;
-    overflow: visible !important;
+    isolation: isolate;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -42,6 +33,12 @@
   #hi-local-flavours *::before,
   #hi-local-flavours *::after {
     box-sizing: border-box;
+  }
+
+  #hi-local-flavours > p {
+    display: contents !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   #hi-local-flavours h1,
@@ -53,12 +50,26 @@
     padding: 0;
   }
 
+  /* Hidden Radio Controllers (Zero-JS Slider State) */
+  #hi-local-flavours .hi-lf-radio {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   /* =========================================================================
-     TOP HEADER WITH FLANKING RULES
+     TOP HEADER
   ========================================================================= */
   #hi-local-flavours .hi-lf-header {
     max-width: 1024px;
-    margin: 0 auto 28px;
+    margin: 0 auto 40px;
     padding: 0 16px;
     text-align: center;
   }
@@ -67,258 +78,241 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
-    margin-bottom: 10px;
-  }
-
-  #hi-local-flavours .hi-lf-rule {
-    display: block !important;
-    height: 1px;
-    flex-grow: 1;
-    max-width: 240px;
-    background: linear-gradient(90deg, transparent, #96C2AC 30%, #96C2AC 70%, transparent);
   }
 
   #hi-local-flavours .hi-lf-main-title {
-    font-family: 'Poppins', sans-serif !important;
+    font-family: 'Cinzel', serif !important;
     font-size: 52px !important;
-    font-weight: 400 !important;
+    font-weight: 500 !important;
     color: #000000 !important;
-    letter-spacing: -0.015em;
+    letter-spacing: 0.04em;
     line-height: 1.15;
-    flex-shrink: 0;
-  }
-
-  #hi-local-flavours .hi-lf-subtitle {
-    font-family: 'Poppins', sans-serif;
-    font-size: 13.5px;
-    color: #2C473B;
-    font-weight: 400;
-    letter-spacing: 0.02em;
   }
 
   /* =========================================================================
-     SLIDESHOW (pure CSS: hidden radio buttons decide which slide is shown)
+     SLIDER CONTAINER & TOP-RIGHT NAVIGATION BAR
   ========================================================================= */
-  #hi-local-flavours .hi-lf-slide-radio {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    pointer-events: none;
-  }
-
-  #hi-local-flavours .hi-lf-main {
-    max-width: 1400px;
+  #hi-local-flavours .hi-lf-slider-wrap {
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 16px;
+    position: relative;
   }
 
-  #hi-local-flavours .hi-lf-section {
-    display: none;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 36px;
-    align-items: start;
+  #hi-local-flavours .hi-lf-controls-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 8px 22px;
   }
 
-  #hi-lf-slide-1:checked ~ .hi-lf-main #hi-lf-festival,
-  #hi-lf-slide-2:checked ~ .hi-lf-main #hi-lf-crafts,
-  #hi-lf-slide-3:checked ~ .hi-lf-main #hi-lf-food {
+  /* Left Active Slide Heading (Smooth Crossfade & Vertical Glide) */
+  #hi-local-flavours .hi-lf-heads-stack {
     display: grid;
-    animation: hiLfSlideIn 0.45s ease both;
+    align-items: end;
   }
 
-  @keyframes hiLfSlideIn {
-    from { opacity: 0; transform: translateX(24px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  /* Left Heading Column */
-  #hi-local-flavours .hi-lf-left-col {
-    grid-column: span 2 / span 2;
-    padding-top: 4px;
-  }
-
-  #hi-local-flavours .hi-lf-counter {
-    display: block;
-    margin-top: 18px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    color: #5D7A6E;
-  }
-
-  #hi-local-flavours .hi-lf-counter b {
-    font-weight: 600;
-    color: var(--hi-lf-emerald);
-  }
-
-  /* Slide arrows (right end of the button bar) */
-  #hi-local-flavours .hi-lf-arrows {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  #hi-local-flavours .hi-lf-arrow {
-    width: 44px;
-    height: 44px;
-    border-radius: 9999px;
-    border: 1px solid var(--hi-lf-mint-border);
-    background-color: #FFFFFF;
-    color: var(--hi-lf-emerald);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    user-select: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  #hi-local-flavours .hi-lf-arrow svg {
-    width: 18px;
-    height: 18px;
-    display: block;
-  }
-
-  #hi-local-flavours .hi-lf-arrow:hover {
-    background-color: var(--hi-lf-emerald);
-    border-color: var(--hi-lf-emerald);
-    color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(22, 105, 88, 0.25);
-  }
-
-  #hi-local-flavours .hi-lf-arrow.is-next {
-    background-color: var(--hi-lf-emerald);
-    border-color: var(--hi-lf-emerald);
-    color: #FFFFFF;
-  }
-
-  #hi-local-flavours .hi-lf-arrow.is-next:hover {
-    background-color: var(--hi-lf-emerald-dark);
-    border-color: var(--hi-lf-emerald-dark);
-  }
-
-  #hi-local-flavours .hi-lf-arrow.is-disabled {
-    opacity: 0.35;
+  #hi-local-flavours .hi-lf-active-head {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(10px);
+    visibility: hidden;
     pointer-events: none;
-    background-color: #FFFFFF;
-    border-color: var(--hi-lf-mint-border);
-    color: var(--hi-lf-emerald);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.48s;
   }
 
-  /* Keyboard: the slide radios are focusable; arrow keys switch slides */
-  #hi-lf-slide-1:focus-visible ~ .hi-lf-main #hi-lf-festival .hi-lf-arrows,
-  #hi-lf-slide-2:focus-visible ~ .hi-lf-main #hi-lf-crafts .hi-lf-arrows,
-  #hi-lf-slide-3:focus-visible ~ .hi-lf-main #hi-lf-food .hi-lf-arrows {
-    outline: 2px solid var(--hi-lf-emerald);
-    outline-offset: 4px;
-    border-radius: 9999px;
+  #hi-lf-s1:checked ~ .hi-lf-slider-wrap .hi-lf-head-s1,
+  #hi-lf-s2:checked ~ .hi-lf-slider-wrap .hi-lf-head-s2,
+  #hi-lf-s3:checked ~ .hi-lf-slider-wrap .hi-lf-head-s3,
+  #hi-local-flavours:has(#hi-lf-s1:checked) .hi-lf-head-s1,
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-head-s2,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-head-s3 {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #hi-local-flavours .hi-lf-step-tag {
+    font-family: 'Cinzel', serif !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #000000 !important;
+    opacity: 0.82;
+    display: block;
+    margin-bottom: 4px;
   }
 
   #hi-local-flavours .hi-lf-sec-title {
-    font-family: 'Poppins', sans-serif !important;
-    font-size: clamp(32px, 3.2vw, 42px) !important;
-    font-weight: 400 !important;
-    color: var(--hi-lf-emerald) !important;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    font-family: 'Cinzel', serif !important;
+    font-size: clamp(30px, 3.2vw, 40px) !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+    letter-spacing: 0.03em;
+    line-height: 1.08;
   }
 
   #hi-local-flavours .hi-lf-sec-underline {
     display: block !important;
     width: 48px;
     height: 2.5px;
-    background-color: var(--hi-lf-emerald);
-    margin-top: 12px;
+    background-color: #000000;
+    margin-top: 10px;
     border-radius: 9999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Right White Gallery Card */
-  #hi-local-flavours .hi-lf-shell {
-    grid-column: span 10 / span 10;
-    background-color: #FFFFFF;
-    border-radius: 26px;
-    padding: 22px;
-    box-shadow: 0 14px 40px rgba(19, 84, 68, 0.07);
-  }
-
-  /* Pure-CSS Read Text Version Toggle */
-  #hi-local-flavours .hi-lf-toggle-input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    width: 0;
-    height: 0;
-  }
-
-  #hi-local-flavours .hi-lf-text-view {
-    display: none;
-    background-color: #FAFDFB;
-    border: 1px solid rgba(185, 216, 199, 0.65);
-    border-radius: 18px;
-    padding: 28px 32px;
-  }
-
-  #hi-local-flavours .hi-lf-toggle-input:checked ~ .hi-lf-visual-view {
-    display: none;
-  }
-
-  #hi-local-flavours .hi-lf-toggle-input:checked ~ .hi-lf-text-view {
-    display: block;
-  }
-
-  #hi-local-flavours .hi-lf-btn-bar {
-    margin-top: 16px;
+  /* Right-End Navigation Arrows */
+  #hi-local-flavours .hi-lf-right-nav {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
-  #hi-local-flavours .hi-lf-toggle-btn {
-    display: inline-block;
-    background-color: var(--hi-lf-mint-pill);
-    color: var(--hi-lf-emerald);
-    border: 1px solid var(--hi-lf-mint-border);
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 16px;
+  #hi-local-flavours .hi-lf-arrow-group {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #hi-lf-s1:checked ~ .hi-lf-slider-wrap .hi-lf-arrows-s1,
+  #hi-lf-s2:checked ~ .hi-lf-slider-wrap .hi-lf-arrows-s2,
+  #hi-lf-s3:checked ~ .hi-lf-slider-wrap .hi-lf-arrows-s3,
+  #hi-local-flavours:has(#hi-lf-s1:checked) .hi-lf-arrows-s1,
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-arrows-s2,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-arrows-s3 {
+    display: inline-flex !important;
+  }
+
+  #hi-local-flavours .hi-lf-arrow-btn {
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
     border-radius: 9999px;
+    background-color: #FFFFFF;
+    color: #005656;
+    border: 1px solid rgba(0, 86, 86, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 86, 86, 0.08);
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     user-select: none;
   }
 
-  #hi-local-flavours .hi-lf-toggle-btn:hover {
-    background-color: #DCEEE3;
+  #hi-local-flavours .hi-lf-arrow-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block;
+    flex-shrink: 0;
   }
 
-  /* Keyboard users: show focus on the pill when the hidden checkbox is focused */
-  #hi-local-flavours .hi-lf-toggle-input:focus-visible ~ .hi-lf-btn-bar .hi-lf-toggle-btn {
-    outline: 2px solid var(--hi-lf-emerald);
-    outline-offset: 2px;
+  #hi-local-flavours .hi-lf-arrow-btn:hover {
+    background-color: #005656;
+    border-color: #005656;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 86, 86, 0.16);
   }
 
-  #hi-local-flavours .hi-lf-toggle-btn .lbl-poster {
-    display: none;
-  }
-
-  #hi-local-flavours .hi-lf-toggle-input:checked ~ .hi-lf-btn-bar .hi-lf-toggle-btn .lbl-text {
-    display: none;
-  }
-
-  #hi-local-flavours .hi-lf-toggle-input:checked ~ .hi-lf-btn-bar .hi-lf-toggle-btn .lbl-poster {
-    display: inline;
+  #hi-local-flavours .hi-lf-arrow-btn:active {
+    transform: scale(0.94);
   }
 
   /* =========================================================================
-     DARK ARCHITECTURAL POSTER BOARDS
+     SLIDES VIEWPORT & SMOOTH HORIZONTAL CAROUSEL TRANSITION
+  ========================================================================= */
+  #hi-local-flavours .hi-lf-slides-viewport {
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+    overflow: hidden;
+    padding: 8px 8px 26px;
+  }
+
+  #hi-local-flavours .hi-lf-slides-track {
+    display: flex;
+    align-items: stretch;
+    width: 300%;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #hi-lf-s1:checked ~ .hi-lf-slider-wrap .hi-lf-slides-track,
+  #hi-local-flavours:has(#hi-lf-s1:checked) .hi-lf-slides-track {
+    transform: translate3d(0%, 0, 0);
+  }
+
+  #hi-lf-s2:checked ~ .hi-lf-slider-wrap .hi-lf-slides-track,
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-slides-track {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+
+  #hi-lf-s3:checked ~ .hi-lf-slider-wrap .hi-lf-slides-track,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-slides-track {
+    transform: translate3d(-66.666667%, 0, 0);
+  }
+
+  #hi-local-flavours .hi-lf-slide {
+    width: 33.333333%;
+    flex: 0 0 33.333333%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 6px;
+    opacity: 0.42;
+    transform: scale(0.985);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #hi-lf-s1:checked ~ .hi-lf-slider-wrap .hi-lf-slide-1,
+  #hi-lf-s2:checked ~ .hi-lf-slider-wrap .hi-lf-slide-2,
+  #hi-lf-s3:checked ~ .hi-lf-slider-wrap .hi-lf-slide-3,
+  #hi-local-flavours:has(#hi-lf-s1:checked) .hi-lf-slide-1,
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-slide-2,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-slide-3 {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Outer White Gallery Card Shell (Clean neutral border; #E46D40 reserved for inner #005656 bg) */
+  #hi-local-flavours .hi-lf-shell {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 86, 86, 0.12);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 14px 40px rgba(0, 86, 86, 0.07);
+    transition: box-shadow 0.4s ease;
+  }
+
+  #hi-local-flavours .hi-lf-visual-view {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* =========================================================================
+     INNER DETAILED POSTER BOARDS (#005656 BG + #E46D40 OUTER BORDER ONLY)
   ========================================================================= */
   #hi-local-flavours .hi-lf-board {
-    background-color: var(--hi-lf-poster);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #005656;
+    border: 2px solid #E46D40;
     border-radius: 18px;
     position: relative;
     overflow: hidden;
@@ -338,11 +332,12 @@
     pointer-events: none;
   }
 
-  /* FESTIVAL POSTER LAYOUT */
+  /* SLIDE 1: FESTIVAL POSTER LAYOUT */
   #hi-local-flavours .hi-lf-fest-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    min-height: 530px;
+    min-height: 640px;
+    flex-grow: 1;
     position: relative;
     z-index: 2;
   }
@@ -362,7 +357,7 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 180px;
+    height: 235px;
     object-fit: cover;
     opacity: 0.78;
     pointer-events: none;
@@ -372,14 +367,14 @@
     display: block !important;
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2) 45%, rgba(52, 52, 52, 0.88));
+    background: linear-gradient(to top, rgba(0, 45, 45, 0.72), rgba(0, 65, 65, 0.32) 45%, rgba(0, 86, 86, 0.92));
     pointer-events: none;
   }
 
   #hi-local-flavours .hi-lf-fest-vtitle-wrap {
     position: relative;
     z-index: 3;
-    padding: 24px 18px;
+    padding: 34px 22px;
     display: flex;
     justify-content: flex-end;
   }
@@ -389,7 +384,7 @@
     transform: rotate(180deg);
     font-family: 'Montserrat', sans-serif !important;
     font-weight: 800 !important;
-    font-size: 46px !important;
+    font-size: 56px !important;
     line-height: 0.94 !important;
     letter-spacing: -0.02em;
     text-transform: uppercase;
@@ -400,16 +395,16 @@
   #hi-local-flavours .hi-lf-fest-col2 {
     grid-column: span 5 / span 5;
     border-right: 1px solid var(--hi-lf-line);
-    padding: 28px;
+    padding: 40px 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 16px;
+    gap: 22px;
   }
 
   #hi-local-flavours .hi-lf-item-divider {
-    border-top: 1px solid rgba(255, 255, 255, 0.11);
-    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 15px;
   }
 
   #hi-local-flavours .hi-lf-poster-h3 {
@@ -442,7 +437,7 @@
     grid-column: span 4 / span 4;
     position: relative;
     overflow: hidden;
-    background-color: #262626;
+    background-color: #004444;
   }
 
   #hi-local-flavours .hi-lf-fest-col3 img {
@@ -452,10 +447,10 @@
     display: block;
   }
 
-  /* CRAFTS POSTER LAYOUT */
+  /* SLIDE 2: CRAFTS POSTER LAYOUT */
   #hi-local-flavours .hi-lf-crafts-board {
-    padding: 34px 36px;
-    min-height: 570px;
+    padding: 42px 38px;
+    min-height: 640px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -507,23 +502,44 @@
     position: relative;
     z-index: 3;
     margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px;
+    padding-right: 48px;
+    align-items: end;
+  }
+
+  #hi-local-flavours .hi-lf-crafts-head-title {
+    grid-column: span 5 / span 5;
+  }
+
+  /* Thanjavur text sits in the empty top-right space, lined up with the image column */
+  #hi-local-flavours .hi-lf-crafts-head-text {
+    grid-column: span 7 / span 7;
+    padding-left: 24px;
+    max-width: calc(88% + 24px);
+    font-size: 14px;
+  }
+
+  #hi-local-flavours .hi-lf-crafts-mobile-text {
+    display: none;
   }
 
   #hi-local-flavours .hi-lf-crafts-for {
     font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.75);
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   #hi-local-flavours .hi-lf-crafts-display {
     font-family: 'Montserrat', sans-serif !important;
     font-weight: 800 !important;
-    font-size: clamp(28px, 3.2vw, 40px) !important;
-    line-height: 1.05 !important;
+    font-size: clamp(34px, 4.1vw, 52px) !important;
+    line-height: 1.04 !important;
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: #FFFFFF !important;
@@ -565,20 +581,20 @@
 
   #hi-local-flavours .hi-lf-crafts-photo-l {
     width: 100%;
-    height: 205px;
+    height: 245px;
     object-fit: cover;
     border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     display: block;
   }
 
   #hi-local-flavours .hi-lf-crafts-photo-r {
     width: 88%;
-    height: 225px;
+    height: 265px;
     object-fit: cover;
     border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     display: block;
   }
@@ -607,7 +623,7 @@
     white-space: nowrap;
   }
 
-  /* FOOD POSTER LAYOUT */
+  /* SLIDE 3: FOOD POSTER LAYOUT */
   #hi-local-flavours .hi-lf-food-top,
   #hi-local-flavours .hi-lf-food-bot {
     padding: 15px 28px;
@@ -645,6 +661,8 @@
   #hi-local-flavours .hi-lf-food-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    min-height: 540px;
+    flex-grow: 1;
   }
 
   #hi-local-flavours .hi-lf-food-left {
@@ -656,10 +674,10 @@
 
   #hi-local-flavours .hi-lf-food-photo-col {
     width: 46%;
-    min-height: 410px;
+    min-height: 540px;
     position: relative;
     overflow: hidden;
-    background-color: #262626;
+    background-color: #004444;
   }
 
   #hi-local-flavours .hi-lf-food-photo-col img {
@@ -679,24 +697,24 @@
 
   #hi-local-flavours .hi-lf-food-text-col {
     width: 54%;
-    padding: 28px;
+    padding: 38px 30px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
+    gap: 26px;
     position: relative;
   }
 
   #hi-local-flavours .hi-lf-you-need {
-    margin-left: -108px;
+    margin-left: -175px;
     position: relative;
     z-index: 5;
     pointer-events: none;
     user-select: none;
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
-    font-size: clamp(34px, 3.8vw, 48px);
-    line-height: 0.95;
+    font-size: 80px !important;
+    line-height: 0.94;
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: #FFFFFF;
@@ -710,7 +728,7 @@
   }
 
   #hi-local-flavours .hi-lf-food-coffee {
-    padding: 28px;
+    padding: 36px 30px;
     border-bottom: 1px solid var(--hi-lf-line);
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -723,7 +741,7 @@
     aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   #hi-local-flavours .hi-lf-food-coffee-img img {
@@ -738,11 +756,11 @@
   }
 
   #hi-local-flavours .hi-lf-food-note {
-    padding: 28px;
+    padding: 36px 30px;
     flex-grow: 1;
     display: flex;
     align-items: center;
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 48, 48, 0.45);
   }
 
   #hi-local-flavours .hi-lf-food-note p {
@@ -754,94 +772,25 @@
     font-weight: 300;
   }
 
-  /* Accessible Light-Mode Text Version Typography */
-  #hi-local-flavours .hi-lf-tv-eyebrow {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--hi-lf-emerald);
-    display: block;
-    margin-bottom: 14px;
-  }
-
-  #hi-local-flavours .hi-lf-tv-item + .hi-lf-tv-item {
-    border-top: 1px solid rgba(185, 216, 199, 0.65);
-    padding-top: 16px;
-    margin-top: 16px;
-  }
-
-  #hi-local-flavours .hi-lf-tv-h3 {
-    font-size: 18px !important;
-    font-weight: 600 !important;
-    color: #162922 !important;
-    margin-bottom: 4px !important;
-  }
-
-  #hi-local-flavours .hi-lf-tv-p {
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: #354A41;
-  }
-
-  /* Floating Scroll-to-Top Button */
-  #hi-local-flavours .hi-lf-scrolltop {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    z-index: 9990;
-    width: 42px;
-    height: 42px;
-    border-radius: 9999px;
-    background-color: var(--hi-lf-emerald);
-    color: #FFFFFF !important;
-    box-shadow: 0 8px 22px rgba(16, 82, 68, 0.28);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none !important;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    cursor: pointer;
-  }
-
-  #hi-local-flavours .hi-lf-scrolltop:hover {
-    background-color: var(--hi-lf-emerald-dark);
-    transform: translateY(-2px);
-  }
-
-  #hi-local-flavours .hi-lf-scrolltop:focus-visible {
-    outline: 2px solid var(--hi-lf-emerald-dark);
-    outline-offset: 3px;
-  }
-
   /* =========================================================================
      RESPONSIVE BREAKPOINTS
   ========================================================================= */
-  @media (max-width: 1024px) {
-    #hi-local-flavours .hi-lf-section {
-      grid-template-columns: 1fr;
-      gap: 20px;
+  @media (max-width: 1080px) {
+    #hi-local-flavours .hi-lf-you-need {
+      margin-left: -115px;
+      font-size: 56px !important;
     }
-    #hi-local-flavours .hi-lf-left-col {
-      grid-column: span 1 / span 1;
-    }
-    #hi-local-flavours .hi-lf-left-col {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    #hi-local-flavours .hi-lf-counter {
-      margin-top: 0;
-    }
-    #hi-local-flavours .hi-lf-shell {
-      grid-column: span 1 / span 1;
+    #hi-local-flavours .hi-lf-vtitle {
+      font-size: 44px !important;
     }
   }
 
   @media (max-width: 768px) {
     #hi-local-flavours .hi-lf-main-title {
       font-size: 36px !important;
+    }
+    #hi-local-flavours .hi-lf-controls-bar {
+      align-items: center;
     }
     #hi-local-flavours .hi-lf-crafts-bg-col,
     #hi-local-flavours .hi-lf-crafts-hline,
@@ -874,7 +823,7 @@
     #hi-local-flavours .hi-lf-vtitle {
       writing-mode: horizontal-tb;
       transform: none;
-      font-size: 32px !important;
+      font-size: 38px !important;
     }
     #hi-local-flavours .hi-lf-fest-col3 {
       height: 280px;
@@ -882,8 +831,21 @@
     #hi-local-flavours .hi-lf-crafts-board {
       padding: 24px;
     }
-    #hi-local-flavours .hi-lf-crafts-grid {
+    #hi-local-flavours .hi-lf-crafts-grid,
+    #hi-local-flavours .hi-lf-crafts-head {
       padding-right: 0;
+    }
+    #hi-local-flavours .hi-lf-crafts-head {
+      grid-template-columns: 1fr;
+    }
+    #hi-local-flavours .hi-lf-crafts-head-title {
+      grid-column: span 1 / span 1;
+    }
+    #hi-local-flavours .hi-lf-crafts-head-text {
+      display: none;
+    }
+    #hi-local-flavours .hi-lf-crafts-mobile-text {
+      display: block;
     }
     #hi-local-flavours .hi-lf-crafts-right {
       padding-left: 0;
@@ -905,414 +867,280 @@
     }
     #hi-local-flavours .hi-lf-you-need {
       margin-left: 0;
+      font-size: 42px !important;
     }
     #hi-local-flavours .hi-lf-spaced {
       letter-spacing: 0.24em;
       font-size: 11px;
     }
-    #hi-local-flavours .hi-lf-arrow {
-      width: 40px;
-      height: 40px;
-    }
-    #hi-local-flavours .hi-lf-shell {
-      padding: 14px;
-      border-radius: 20px;
-    }
-    #hi-local-flavours .hi-lf-text-view {
-      padding: 20px 18px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #hi-local-flavours *,
-    #hi-local-flavours *::before,
-    #hi-local-flavours *::after {
-      transition: none !important;
-      animation: none !important;
-    }
   }
 </style>
 
 <div id="hi-local-flavours">
-
-  <!-- TOP HEADER WITH FLANKING RULES -->
+  <!-- PURE-CSS SLIDER STATE RADIOS (Starts with Slide 1: Festival) -->
+  <input type="radio" name="hi-lf-slide" id="hi-lf-s1" class="hi-lf-radio" checked>
+  <input type="radio" name="hi-lf-slide" id="hi-lf-s2" class="hi-lf-radio">
+  <input type="radio" name="hi-lf-slide" id="hi-lf-s3" class="hi-lf-radio">
+  <!-- TOP HEADER -->
   <header class="hi-lf-header">
     <div class="hi-lf-header-row">
-      <div class="hi-lf-rule"></div>
       <h2 class="hi-lf-main-title">Local Flavours</h2>
-      <div class="hi-lf-rule"></div>
     </div>
-    <p class="hi-lf-subtitle">An elaborately executed masterpiece</p>
   </header>
-
-  <!-- SLIDE SWITCHES (hidden; the arrows below change them) -->
-  <input type="radio" name="hi-lf-slide" id="hi-lf-slide-1" class="hi-lf-slide-radio" aria-label="Slide 1: Festival" checked>
-  <input type="radio" name="hi-lf-slide" id="hi-lf-slide-2" class="hi-lf-slide-radio" aria-label="Slide 2: Crafts">
-  <input type="radio" name="hi-lf-slide" id="hi-lf-slide-3" class="hi-lf-slide-radio" aria-label="Slide 3: Food">
-
-  <!-- SLIDES -->
-  <div class="hi-lf-main">
-
-    <!-- =================================================================
-         SECTION 1: FESTIVAL
-    ================================================================== -->
-    <section id="hi-lf-festival" class="hi-lf-section" aria-roledescription="slide" aria-label="1 of 3: Festival">
-      <!-- Left Heading -->
-      <div class="hi-lf-left-col">
-        <div>
+  <!-- SLIDER STAGE -->
+  <div class="hi-lf-slider-wrap">
+    <!-- SLIDER HEADER BAR: Active Section Title on Left, Navigation Arrows at Right End -->
+    <div class="hi-lf-controls-bar">
+      <!-- Stacked Active Titles for Smooth Crossfade -->
+      <div class="hi-lf-heads-stack">
+        <!-- Active Title 1: Festival -->
+        <div class="hi-lf-active-head hi-lf-head-s1">
+          <span class="hi-lf-step-tag">01 / 03 &bull; Sacred Calendar</span>
           <h3 class="hi-lf-sec-title">Festival</h3>
           <div class="hi-lf-sec-underline"></div>
         </div>
-        <span class="hi-lf-counter"><b>01</b> / 03</span>
-      </div>
-
-      <!-- Right White Gallery Card -->
-      <div class="hi-lf-shell">
-        <input type="checkbox" id="hi-lf-toggle-festival" class="hi-lf-toggle-input">
-
-        <!-- Visual Poster Board -->
-        <div class="hi-lf-visual-view">
-          <div class="hi-lf-board">
-            <div class="hi-lf-arc"></div>
-
-            <!-- 3-Column Poster Grid -->
-            <div class="hi-lf-fest-grid">
-              <!-- Column 1: Vertical Rotated Title + Procession Photo -->
-              <div class="hi-lf-fest-col1">
-                <img src="https://heritejindia.com/wp-content/uploads/2026/10/Fairs_and_Festivals2.jpeg"
-                     loading="lazy" decoding="async"
-                     onerror="this.onerror=null;this.src='https://placehold.co/600x450/2a2a2a/999999?text=Temple+Festival+Procession'"
-                     alt="Fairs and Festivals at Gangaikonda Cholapuram"
-                     class="hi-lf-fest-col1-img"
-                     data-elementor-open-lightbox="no">
-                <div class="hi-lf-fest-col1-grad"></div>
-                <div class="hi-lf-fest-vtitle-wrap">
-                  <div class="hi-lf-vtitle">FAIRS<br>&amp; FESTIVALS</div>
-                </div>
-              </div>
-
-              <!-- Column 2: Sacred Festivals Calendar -->
-              <div class="hi-lf-fest-col2">
-                <div>
-                  <h4 class="hi-lf-poster-h3">
-                    Maha Shivaratri <span class="hi-lf-poster-date">(February–March)</span>
-                  </h4>
-                  <p class="hi-lf-poster-p">
-                    Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.
-                  </p>
-                </div>
-
-                <div class="hi-lf-item-divider">
-                  <h4 class="hi-lf-poster-h3">
-                    Aadi Thiruvathirai <span class="hi-lf-poster-date">(July–August)</span>
-                  </h4>
-                  <p class="hi-lf-poster-p">
-                    At Gangaikonda Cholapuram, join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.
-                  </p>
-                </div>
-
-                <div class="hi-lf-item-divider">
-                  <h4 class="hi-lf-poster-h3">
-                    Aipasi Pournami / Annabhishekam <span class="hi-lf-poster-date">(October–November)</span>
-                  </h4>
-                  <p class="hi-lf-poster-p">
-                    Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice—a distinctive offering symbolising devotion and abundance.
-                  </p>
-                </div>
-
-                <div class="hi-lf-item-divider">
-                  <h4 class="hi-lf-poster-h3">
-                    Margazhi Thiruvathirai / Arudra Darshan <span class="hi-lf-poster-date">(December–January)</span>
-                  </h4>
-                  <p class="hi-lf-poster-p">
-                    Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Column 3: Tall Temple Festival Portrait -->
-              <div class="hi-lf-fest-col3">
-                <img src="https://heritejindia.com/wp-content/uploads/2026/10/Fairs_and_Festivals1.jpeg"
-                     loading="lazy" decoding="async"
-                     onerror="this.onerror=null;this.src='https://placehold.co/600x850/262626/EAEAEA?text=Sacred+Temple+Rituals'"
-                     alt="Temple Rituals and Festival Celebrations at Gangaikonda Cholapuram"
-                     data-elementor-open-lightbox="no">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Accessible Light-Mode Text Version -->
-        <div class="hi-lf-text-view">
-          <span class="hi-lf-tv-eyebrow">Fairs &amp; Festivals</span>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Maha Shivaratri (February–March)</h4>
-            <p class="hi-lf-tv-p">Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.</p>
-          </div>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Aadi Thiruvathirai (July–August)</h4>
-            <p class="hi-lf-tv-p">At Gangaikonda Cholapuram, join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.</p>
-          </div>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Aipasi Pournami / Annabhishekam (October–November)</h4>
-            <p class="hi-lf-tv-p">Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice—a distinctive offering symbolising devotion and abundance.</p>
-          </div>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Margazhi Thiruvathirai / Arudra Darshan (December–January)</h4>
-            <p class="hi-lf-tv-p">Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.</p>
-          </div>
-        </div>
-
-        <!-- Bottom Action Pill -->
-        <div class="hi-lf-btn-bar">
-          <label for="hi-lf-toggle-festival" class="hi-lf-toggle-btn">
-            <span class="lbl-text">Read Text Version</span>
-            <span class="lbl-poster">View Visual Poster</span>
-          </label>
-          <div class="hi-lf-arrows">
-            <span class="hi-lf-arrow is-disabled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span>
-            <label for="hi-lf-slide-2" class="hi-lf-arrow is-next" title="Next: Crafts" aria-label="Next slide: Crafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         SECTION 2: CRAFTS
-    ================================================================== -->
-    <section id="hi-lf-crafts" class="hi-lf-section" aria-roledescription="slide" aria-label="2 of 3: Crafts">
-      <!-- Left Heading -->
-      <div class="hi-lf-left-col">
-        <div>
+        <!-- Active Title 2: Crafts -->
+        <div class="hi-lf-active-head hi-lf-head-s2">
+          <span class="hi-lf-step-tag">02 / 03 &bull; Living Traditions</span>
           <h3 class="hi-lf-sec-title">Crafts</h3>
           <div class="hi-lf-sec-underline"></div>
         </div>
-        <span class="hi-lf-counter"><b>02</b> / 03</span>
-      </div>
-
-      <!-- Right White Gallery Card -->
-      <div class="hi-lf-shell">
-        <input type="checkbox" id="hi-lf-toggle-crafts" class="hi-lf-toggle-input">
-
-        <!-- Visual Poster Board -->
-        <div class="hi-lf-visual-view">
-          <div class="hi-lf-board hi-lf-crafts-board">
-            <!-- Background Sculptural Column & Architectural Hairlines -->
-            <div class="hi-lf-crafts-bg-col">
-              <img src="https://heritejindia.com/wp-content/uploads/2026/10/Art-and-Craft-Enthusiasts1.jpeg"
-                     loading="lazy" decoding="async"
-                   onerror="this.onerror=null;this.src='https://placehold.co/600x1000/242424/BDBDBD?text=Chola+Sculptural+Craft'"
-                   alt="Traditional Chola Bronze and Sculptural Craft"
-                   data-elementor-open-lightbox="no">
-            </div>
-            <div class="hi-lf-crafts-hline"></div>
-            <div class="hi-lf-crafts-vline"></div>
-
-            <!-- Headline -->
-            <div class="hi-lf-crafts-head">
-              <span class="hi-lf-crafts-for">FOR</span>
-              <h4 class="hi-lf-crafts-display">ART &amp; CRAFT<br>ENTHUSIASTS</h4>
-            </div>
-
-            <!-- 2-Column Craft Showcase -->
-            <div class="hi-lf-crafts-grid">
-              <!-- Left Craft: Bronze-Casting -->
-              <div class="hi-lf-crafts-left">
-                <div>
-                  <h4 class="hi-lf-crafts-sub">BRONZE-CASTING</h4>
-                  <p class="hi-lf-poster-p">
-                    Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.
-                  </p>
-                </div>
-                <img src="https://heritejindia.com/wp-content/uploads/2026/10/Art-and-Craft-Enthusiasts4.jpeg"
-                     loading="lazy" decoding="async"
-                     onerror="this.onerror=null;this.src='https://placehold.co/600x360/4a3525/FAF9F6?text=Bronze+Casting+Workshop'"
-                     alt="Artisans inside a traditional bronze-casting workshop"
-                     class="hi-lf-crafts-photo-l"
-                     data-elementor-open-lightbox="no">
-              </div>
-
-              <!-- Right Craft: Thanjavur Painting -->
-              <div class="hi-lf-crafts-right">
-                <img src="https://heritejindia.com/wp-content/uploads/2026/10/Art-and-Craft-Enthusiasts3.jpeg"
-                     loading="lazy" decoding="async"
-                     onerror="this.onerror=null;this.src='https://placehold.co/650x380/593a24/FAF9F6?text=Thanjavur+Gold+Foil+Painting'"
-                     alt="Traditional Thanjavur painting with vivid colours and gold foil"
-                     class="hi-lf-crafts-photo-r"
-                     data-elementor-open-lightbox="no">
-                <p class="hi-lf-poster-p">
-                  Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
-                </p>
-              </div>
-            </div>
-
-            <!-- Far-Right Vertical Label -->
-            <div class="hi-lf-crafts-vlabel">
-              <span class="hi-lf-crafts-vtext">THANJAVUR PAINTING</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Accessible Light-Mode Text Version -->
-        <div class="hi-lf-text-view">
-          <span class="hi-lf-tv-eyebrow">For Art &amp; Craft Enthusiasts</span>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Bronze-Casting Workshops</h4>
-            <p class="hi-lf-tv-p">Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.</p>
-          </div>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Thanjavur Painting</h4>
-            <p class="hi-lf-tv-p">Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.</p>
-          </div>
-        </div>
-
-        <!-- Bottom Action Pill -->
-        <div class="hi-lf-btn-bar">
-          <label for="hi-lf-toggle-crafts" class="hi-lf-toggle-btn">
-            <span class="lbl-text">Read Text Version</span>
-            <span class="lbl-poster">View Visual Poster</span>
-          </label>
-          <div class="hi-lf-arrows">
-            <label for="hi-lf-slide-1" class="hi-lf-arrow" title="Previous: Festival" aria-label="Previous slide: Festival"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></label>
-            <label for="hi-lf-slide-3" class="hi-lf-arrow is-next" title="Next: Food" aria-label="Next slide: Food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         SECTION 3: FOOD
-    ================================================================== -->
-    <section id="hi-lf-food" class="hi-lf-section" aria-roledescription="slide" aria-label="3 of 3: Food">
-      <!-- Left Heading -->
-      <div class="hi-lf-left-col">
-        <div>
+        <!-- Active Title 3: Food -->
+        <div class="hi-lf-active-head hi-lf-head-s3">
+          <span class="hi-lf-step-tag">03 / 03 &bull; Regional Tastes</span>
           <h3 class="hi-lf-sec-title">Food</h3>
           <div class="hi-lf-sec-underline"></div>
         </div>
-        <span class="hi-lf-counter"><b>03</b> / 03</span>
       </div>
-
-      <!-- Right White Gallery Card -->
-      <div class="hi-lf-shell">
-        <input type="checkbox" id="hi-lf-toggle-food" class="hi-lf-toggle-input">
-
-        <!-- Visual Poster Board -->
-        <div class="hi-lf-visual-view">
-          <div class="hi-lf-board">
-            <!-- Top Spaced Caption Bar -->
-            <div class="hi-lf-food-top">
-              <span class="hi-lf-food-kicker">Culinary Experiences</span>
-              <span class="hi-lf-spaced">KUMBAKONAM DEGREE COFFEE</span>
-            </div>
-
-            <!-- Main Culinary Grid -->
-            <div class="hi-lf-food-grid">
-              <!-- Left 7-Col Block -->
-              <div class="hi-lf-food-left">
-                <div class="hi-lf-food-photo-col">
-                  <img src="https://heritejindia.com/wp-content/uploads/2026/10/idly-Kadappa.webp"
-                     loading="lazy" decoding="async"
-                       onerror="this.onerror=null;this.src='https://placehold.co/650x750/6e4222/FAF9F6?text=Idli+with+Kadappa'"
-                       alt="Soft Idlis served with Kumbakonam Kadappa"
-                       data-elementor-open-lightbox="no">
-                  <div class="hi-lf-food-photo-grad"></div>
-                </div>
-
-                <div class="hi-lf-food-text-col">
-                  <div>
-                    <h4 class="hi-lf-poster-h3">A banana-leaf lunch near the temple</h4>
-                    <p class="hi-lf-poster-p">
-                      After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle—a meal available at vegetarian eateries near the temple entrance.
-                    </p>
+      <!-- Right-End Prev/Next Navigation Arrows -->
+      <div class="hi-lf-right-nav">
+        <!-- Arrows when Slide 1 (Festival) is active -->
+        <div class="hi-lf-arrow-group hi-lf-arrows-s1">
+          <label for="hi-lf-s3" class="hi-lf-arrow-btn" title="Previous: Food" aria-label="Previous slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </label>
+          <label for="hi-lf-s2" class="hi-lf-arrow-btn" title="Next: Crafts" aria-label="Next slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </label>
+        </div>
+        <!-- Arrows when Slide 2 (Crafts) is active -->
+        <div class="hi-lf-arrow-group hi-lf-arrows-s2">
+          <label for="hi-lf-s1" class="hi-lf-arrow-btn" title="Previous: Festival" aria-label="Previous slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </label>
+          <label for="hi-lf-s3" class="hi-lf-arrow-btn" title="Next: Food" aria-label="Next slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </label>
+        </div>
+        <!-- Arrows when Slide 3 (Food) is active -->
+        <div class="hi-lf-arrow-group hi-lf-arrows-s3">
+          <label for="hi-lf-s2" class="hi-lf-arrow-btn" title="Previous: Crafts" aria-label="Previous slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </label>
+          <label for="hi-lf-s1" class="hi-lf-arrow-btn" title="Next: Festival" aria-label="Next slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </label>
+        </div>
+      </div>
+    </div>
+    <!-- SMOOTH SLIDING VIEWPORT & TRACK -->
+    <div class="hi-lf-slides-viewport">
+      <div class="hi-lf-slides-track">
+        <!-- SLIDE 1: FESTIVAL (Default Starting Slide) -->
+        <section class="hi-lf-slide hi-lf-slide-1">
+          <div class="hi-lf-shell">
+            <div class="hi-lf-visual-view">
+              <div class="hi-lf-board">
+                <div class="hi-lf-arc"></div>
+                <div class="hi-lf-fest-grid">
+                  <div class="hi-lf-fest-col1">
+                    <img src="https://heritejindia.com/wp-content/uploads/2026/10/Fairs_and_Festivals2.jpeg"
+                         onerror="this.src='https://placehold.co/600x450/2a2a2a/999999?text=Temple+Festival+Procession'"
+                         alt="Fairs and Festivals at Gangaikonda Cholapuram"
+                         class="hi-lf-fest-col1-img"
+                         data-elementor-open-lightbox="no">
+                    <div class="hi-lf-fest-col1-grad"></div>
+                    <div class="hi-lf-fest-vtitle-wrap">
+                      <div class="hi-lf-vtitle">FAIRS<br>&amp; FESTIVALS</div>
+                    </div>
                   </div>
-
-                  <div class="hi-lf-you-need">YOU NEED<br>TO TRY</div>
-
-                  <div>
-                    <h4 class="hi-lf-poster-h3">Idli with kadappa in Kumbakonam</h4>
-                    <p class="hi-lf-poster-p">
-                      If your route includes Kumbakonam, order idli with kadappa—a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.
-                    </p>
+                  <div class="hi-lf-fest-col2">
+                    <div>
+                      <h4 class="hi-lf-poster-h3">
+                        Maha Shivaratri <span class="hi-lf-poster-date">(February–March)</span>
+                      </h4>
+                      <p class="hi-lf-poster-p">
+                        Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.
+                      </p>
+                    </div>
+                    <div class="hi-lf-item-divider">
+                      <h4 class="hi-lf-poster-h3">
+                        Aadi Thiruvathirai <span class="hi-lf-poster-date">(July–August)</span>
+                      </h4>
+                      <p class="hi-lf-poster-p">
+                        At Gangaikonda Cholapuram, join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.
+                      </p>
+                    </div>
+                    <div class="hi-lf-item-divider">
+                      <h4 class="hi-lf-poster-h3">
+                        Aipasi Pournami / Annabhishekam <span class="hi-lf-poster-date">(October–November)</span>
+                      </h4>
+                      <p class="hi-lf-poster-p">
+                        Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice—a distinctive offering symbolising devotion and abundance.
+                      </p>
+                    </div>
+                    <div class="hi-lf-item-divider">
+                      <h4 class="hi-lf-poster-h3">
+                        Margazhi Thiruvathirai / Arudra Darshan <span class="hi-lf-poster-date">(December–January)</span>
+                      </h4>
+                      <p class="hi-lf-poster-p">
+                        Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </div>
-
-              <!-- Right 5-Col Block -->
-              <div class="hi-lf-food-right">
-                <div class="hi-lf-food-coffee">
-                  <div class="hi-lf-food-coffee-img">
-                    <img src="https://heritejindia.com/wp-content/uploads/2026/10/Kumbakonam-degree-coffee.webp"
-                     loading="lazy" decoding="async"
-                         onerror="this.onerror=null;this.src='https://placehold.co/400x400/5c4938/FAF9F6?text=Degree+Coffee'"
-                         alt="Steaming tumbler of Kumbakonam degree coffee"
+                  <div class="hi-lf-fest-col3">
+                    <img src="https://heritejindia.com/wp-content/uploads/2026/10/Fairs_and_Festivals1.jpeg"
+                         onerror="this.src='https://placehold.co/600x850/262626/EAEAEA?text=Sacred+Temple+Rituals'"
+                         alt="Temple Rituals and Festival Celebrations at Gangaikonda Cholapuram"
                          data-elementor-open-lightbox="no">
                   </div>
-                  <div class="hi-lf-food-coffee-txt">
-                    <h4 class="hi-lf-poster-h3">Kumbakonam degree coffee</h4>
-                    <p class="hi-lf-poster-p">
-                      Finish your Kumbakonam stop with a tumbler of degree coffee, made with strong filter-coffee decoction and milk.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="hi-lf-food-note">
-                  <p>
-                    Rice-based meals reflect the surrounding paddy-growing landscape, prasadam accompanies temple worship, and kadappa and degree coffee belong to Kumbakonam’s food traditions.
-                  </p>
                 </div>
               </div>
             </div>
-
-            <!-- Bottom Spaced Caption Bar -->
-            <div class="hi-lf-food-bot">
-              <span class="hi-lf-spaced">IDLI WITH KADAPPA</span>
-              <span class="hi-lf-spaced">BANANA-LEAF LUNCH</span>
+          </div>
+        </section>
+        <!-- SLIDE 2: CRAFTS -->
+        <section class="hi-lf-slide hi-lf-slide-2">
+          <div class="hi-lf-shell">
+            <div class="hi-lf-visual-view">
+              <div class="hi-lf-board hi-lf-crafts-board">
+                <div class="hi-lf-crafts-bg-col">
+                  <img src="https://heritejindia.com/wp-content/uploads/2026/10/Art-and-Craft-Enthusiasts1.jpeg"
+                       onerror="this.src='https://placehold.co/600x1000/242424/BDBDBD?text=Chola+Sculptural+Craft'"
+                       alt="Traditional Chola Bronze and Sculptural Craft"
+                       data-elementor-open-lightbox="no">
+                </div>
+                <div class="hi-lf-crafts-hline"></div>
+                <div class="hi-lf-crafts-vline"></div>
+                <div class="hi-lf-crafts-head">
+                  <div class="hi-lf-crafts-head-title">
+                    <span class="hi-lf-crafts-for">FOR</span>
+                    <h4 class="hi-lf-crafts-display">ART &amp; CRAFT<br>ENTHUSIASTS</h4>
+                  </div>
+                  <p class="hi-lf-poster-p hi-lf-crafts-head-text">
+                    Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
+                  </p>
+                </div>
+                <div class="hi-lf-crafts-grid">
+                  <div class="hi-lf-crafts-left">
+                    <div>
+                      <h4 class="hi-lf-crafts-sub">BRONZE-CASTING</h4>
+                      <p class="hi-lf-poster-p">
+                        Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.
+                      </p>
+                    </div>
+                    <img src="https://heritejindia.com/wp-content/uploads/2026/10/Art-and-Craft-Enthusiasts4.jpeg"
+                         onerror="this.src='https://placehold.co/600x360/4a3525/FAF9F6?text=Bronze+Casting+Workshop'"
+                         alt="Artisans inside a traditional bronze-casting workshop"
+                         class="hi-lf-crafts-photo-l"
+                         data-elementor-open-lightbox="no">
+                  </div>
+                  <div class="hi-lf-crafts-right">
+                    <img src="https://heritejindia.com/wp-content/uploads/2026/10/Art-and-Craft-Enthusiasts3.jpeg"
+                         onerror="this.src='https://placehold.co/650x380/593a24/FAF9F6?text=Thanjavur+Gold+Foil+Painting'"
+                         alt="Traditional Thanjavur painting with vivid colours and gold foil"
+                         class="hi-lf-crafts-photo-r"
+                         data-elementor-open-lightbox="no">
+                    <!-- Same text, shown under the photo on phones only -->
+                    <p class="hi-lf-poster-p hi-lf-crafts-mobile-text">
+                      Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
+                    </p>
+                  </div>
+                </div>
+                <div class="hi-lf-crafts-vlabel">
+                  <span class="hi-lf-crafts-vtext">THANJAVUR PAINTING</span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- Accessible Light-Mode Text Version -->
-        <div class="hi-lf-text-view">
-          <span class="hi-lf-tv-eyebrow">Culinary Experiences</span>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">A banana-leaf lunch near the temple</h4>
-            <p class="hi-lf-tv-p">After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle—a meal available at vegetarian eateries near the temple entrance.</p>
+        </section>
+        <!-- SLIDE 3: FOOD -->
+        <section class="hi-lf-slide hi-lf-slide-3">
+          <div class="hi-lf-shell">
+            <div class="hi-lf-visual-view">
+              <div class="hi-lf-board">
+                <div class="hi-lf-food-top">
+                  <span class="hi-lf-food-kicker">Culinary Experiences</span>
+                  <span class="hi-lf-spaced">KUMBAKONAM DEGREE COFFEE</span>
+                </div>
+                <div class="hi-lf-food-grid">
+                  <div class="hi-lf-food-left">
+                    <div class="hi-lf-food-photo-col">
+                      <img src="https://heritejindia.com/wp-content/uploads/2026/10/idly-Kadappa.webp"
+                           onerror="this.src='https://placehold.co/650x750/6e4222/FAF9F6?text=Idli+with+Kadappa'"
+                           alt="Soft Idlis served with Kumbakonam Kadappa"
+                           data-elementor-open-lightbox="no">
+                      <div class="hi-lf-food-photo-grad"></div>
+                    </div>
+                    <div class="hi-lf-food-text-col">
+                      <div>
+                        <h4 class="hi-lf-poster-h3">A banana-leaf lunch near the temple</h4>
+                        <p class="hi-lf-poster-p">
+                          After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle—a meal available at vegetarian eateries near the temple entrance.
+                        </p>
+                      </div>
+                      <div class="hi-lf-you-need">YOU NEED<br>TO TRY</div>
+                      <div>
+                        <h4 class="hi-lf-poster-h3">Idli with kadappa in Kumbakonam</h4>
+                        <p class="hi-lf-poster-p">
+                          If your route includes Kumbakonam, order idli with kadappa—a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hi-lf-food-right">
+                    <div class="hi-lf-food-coffee">
+                      <div class="hi-lf-food-coffee-img">
+                        <img src="https://heritejindia.com/wp-content/uploads/2026/10/Kumbakonam-degree-coffee.webp"
+                             onerror="this.src='https://placehold.co/400x400/5c4938/FAF9F6?text=Degree+Coffee'"
+                             alt="Steaming tumbler of Kumbakonam degree coffee"
+                             data-elementor-open-lightbox="no">
+                      </div>
+                      <div class="hi-lf-food-coffee-txt">
+                        <h4 class="hi-lf-poster-h3">Kumbakonam degree coffee</h4>
+                        <p class="hi-lf-poster-p">
+                          Finish your Kumbakonam stop with a tumbler of degree coffee, made with strong filter-coffee decoction and milk.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="hi-lf-food-note">
+                      <p>
+                        Rice-based meals reflect the surrounding paddy-growing landscape, prasadam accompanies temple worship, and kadappa and degree coffee belong to Kumbakonam’s food traditions.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="hi-lf-food-bot">
+                  <span class="hi-lf-spaced">IDLI WITH KADAPPA</span>
+                  <span class="hi-lf-spaced">BANANA-LEAF LUNCH</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Idli with kadappa in Kumbakonam</h4>
-            <p class="hi-lf-tv-p">If your route includes Kumbakonam, order idli with kadappa—a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.</p>
-          </div>
-          <div class="hi-lf-tv-item">
-            <h4 class="hi-lf-tv-h3">Kumbakonam degree coffee</h4>
-            <p class="hi-lf-tv-p">Finish your Kumbakonam stop with a tumbler of degree coffee, made with strong filter-coffee decoction and milk.</p>
-          </div>
-          <div class="hi-lf-tv-item">
-            <p class="hi-lf-tv-p" style="font-style: italic;">Rice-based meals reflect the surrounding paddy-growing landscape, prasadam accompanies temple worship, and kadappa and degree coffee belong to Kumbakonam’s food traditions.</p>
-          </div>
-        </div>
-
-        <!-- Bottom Action Pill -->
-        <div class="hi-lf-btn-bar">
-          <label for="hi-lf-toggle-food" class="hi-lf-toggle-btn">
-            <span class="lbl-text">Read Text Version</span>
-            <span class="lbl-poster">View Visual Poster</span>
-          </label>
-          <div class="hi-lf-arrows">
-            <label for="hi-lf-slide-2" class="hi-lf-arrow" title="Previous: Crafts" aria-label="Previous slide: Crafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></label>
-            <span class="hi-lf-arrow is-next is-disabled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
-
+    </div>
   </div>
-
-  <!-- FLOATING SCROLL-TO-TOP ANCHOR -->
-  <a href="#hi-local-flavours" class="hi-lf-scrolltop" aria-label="Scroll to top">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
-  </a>
-
 </div>
