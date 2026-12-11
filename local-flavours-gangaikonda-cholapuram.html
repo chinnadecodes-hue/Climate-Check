@@ -502,27 +502,13 @@
     position: relative;
     z-index: 3;
     margin-bottom: 28px;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 28px;
-    padding-right: 48px;
-    align-items: end;
   }
 
-  #hi-local-flavours .hi-lf-crafts-head-title {
-    grid-column: span 5 / span 5;
-  }
-
-  /* Thanjavur text sits in the empty top-right space, lined up with the image column */
-  #hi-local-flavours .hi-lf-crafts-head-text {
-    grid-column: span 7 / span 7;
-    padding-left: 24px;
-    max-width: calc(88% + 24px);
-    font-size: 14px;
-  }
-
-  #hi-local-flavours .hi-lf-crafts-mobile-text {
-    display: none;
+  /* Thanjavur text: under the photo, starting right of the faded middle
+     strip and ending at the photo's right edge (photo is 88% wide) */
+  #hi-local-flavours .hi-lf-crafts-thanjavur-text {
+    margin-left: calc(45% + 20px);
+    width: calc(43% - 20px);
   }
 
   #hi-local-flavours .hi-lf-crafts-for {
@@ -831,21 +817,12 @@
     #hi-local-flavours .hi-lf-crafts-board {
       padding: 24px;
     }
-    #hi-local-flavours .hi-lf-crafts-grid,
-    #hi-local-flavours .hi-lf-crafts-head {
+    #hi-local-flavours .hi-lf-crafts-grid {
       padding-right: 0;
     }
-    #hi-local-flavours .hi-lf-crafts-head {
-      grid-template-columns: 1fr;
-    }
-    #hi-local-flavours .hi-lf-crafts-head-title {
-      grid-column: span 1 / span 1;
-    }
-    #hi-local-flavours .hi-lf-crafts-head-text {
-      display: none;
-    }
-    #hi-local-flavours .hi-lf-crafts-mobile-text {
-      display: block;
+    #hi-local-flavours .hi-lf-crafts-thanjavur-text {
+      margin-left: 0;
+      width: 100%;
     }
     #hi-local-flavours .hi-lf-crafts-right {
       padding-left: 0;
@@ -1035,13 +1012,8 @@
                 <div class="hi-lf-crafts-hline"></div>
                 <div class="hi-lf-crafts-vline"></div>
                 <div class="hi-lf-crafts-head">
-                  <div class="hi-lf-crafts-head-title">
-                    <span class="hi-lf-crafts-for">FOR</span>
-                    <h4 class="hi-lf-crafts-display">ART &amp; CRAFT<br>ENTHUSIASTS</h4>
-                  </div>
-                  <p class="hi-lf-poster-p hi-lf-crafts-head-text">
-                    Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
-                  </p>
+                  <span class="hi-lf-crafts-for">FOR</span>
+                  <h4 class="hi-lf-crafts-display">ART &amp; CRAFT<br>ENTHUSIASTS</h4>
                 </div>
                 <div class="hi-lf-crafts-grid">
                   <div class="hi-lf-crafts-left">
@@ -1063,8 +1035,8 @@
                          alt="Traditional Thanjavur painting with vivid colours and gold foil"
                          class="hi-lf-crafts-photo-r"
                          data-elementor-open-lightbox="no">
-                    <!-- Same text, shown under the photo on phones only -->
-                    <p class="hi-lf-poster-p hi-lf-crafts-mobile-text">
+                    <!-- Under the photo, to the right of the faded middle strip -->
+                    <p class="hi-lf-poster-p hi-lf-crafts-thanjavur-text">
                       Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
                     </p>
                   </div>
