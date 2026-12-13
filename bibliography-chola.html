@@ -51,14 +51,14 @@
 #biblio .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: 0.38s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: 0.45s; }
 @keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-/* petal: the Pleach petal image as a plain background (no CORS needed, works from any domain).
-   ::before = solid orange petal (a drop-shadow of the image, so it is exactly our orange whatever the PNG colour);
-   ::after  = smaller white petal on top -> outline. On hover the white one shrinks away -> filled. */
-#biblio .bb-petal { --bb-petal-img: url('https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png'); flex: none; position: relative; overflow: hidden; width: 22px; height: 26px; margin-top: 3px; }
-#biblio .bb-petal::before, #biblio .bb-petal::after { content: ""; position: absolute; inset: 0; background: var(--bb-petal-img) center / contain no-repeat; }
-#biblio .bb-petal::before { transform: translateX(-60px); filter: drop-shadow(60px 0 0 var(--bb-orange)); }
-#biblio .bb-petal::after { filter: brightness(0) invert(1); transform: scale(.68); transition: transform .3s ease; }
-#biblio .bb-book:hover .bb-petal::after { transform: scale(0); }
+/* petal: two copies of the Pleach petal <img> (no CSS url, so no plugin or CORS can block it).
+   .bb-p-fill = solid orange petal (a drop-shadow of the image, exactly our orange whatever the PNG colour);
+   .bb-p-hole = smaller white petal on top -> outline. On hover it shrinks away -> filled. */
+#biblio .bb-petal { flex: none; position: relative; display: block; overflow: hidden; width: 22px; height: 26px; margin-top: 3px; }
+#biblio .bb-petal img { position: absolute !important; top: 0 !important; left: 0 !important; display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; opacity: 1 !important; object-fit: contain; }
+#biblio .bb-petal .bb-p-fill { transform: translateX(-60px); filter: drop-shadow(60px 0 0 var(--bb-orange)); }
+#biblio .bb-petal .bb-p-hole { filter: brightness(0) invert(1); transform: scale(.68); transition: transform .3s ease; }
+#biblio .bb-book:hover .bb-petal .bb-p-hole { transform: scale(0); }
 #biblio .bb-text { flex: 1; min-width: 0; margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; line-height: 1.5; color: var(--bb-body); }
 #biblio .bb-name { font-weight: 600; color: var(--bb-ink); }
 @media (max-width: 1024px) {
@@ -75,7 +75,7 @@
   #biblio .bb-text { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #biblio .bb-book, #biblio .bb-list, #biblio .bb-chev, #biblio .bb-petal::after, #biblio summary.bb-head, #biblio .bb-wrap::details-content { transition: none; animation: none !important; }
+  #biblio .bb-book, #biblio .bb-list, #biblio .bb-chev, #biblio .bb-petal .bb-p-hole, #biblio summary.bb-head, #biblio .bb-wrap::details-content { transition: none; animation: none !important; }
 }
 </style>
 <section id="biblio" aria-labelledby="bb-title">
@@ -92,29 +92,29 @@
       </span>
     </summary>
     <ol class="bb-list">
-      <!-- petal icon: the image URL is set once in the CSS (--bb-petal-img) -->
+      <!-- petal icon: to change it, replace the image URL in both <img> tags of every book -->
       <li class="bb-book">
-        <span class="bb-petal" aria-hidden="true"></span>
+        <span class="bb-petal" aria-hidden="true"><img class="bb-p-fill skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""><img class="bb-p-hole skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""></span>
         <p class="bb-text"><span class="bb-name">The Cholas</span> by K. A. Nilakanta Sastri, 1935</p>
       </li>
       <li class="bb-book">
-        <span class="bb-petal" aria-hidden="true"></span>
+        <span class="bb-petal" aria-hidden="true"><img class="bb-p-fill skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""><img class="bb-p-hole skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""></span>
         <p class="bb-text"><span class="bb-name">Rajendra Chola</span> by Balram Srivastava, 1973</p>
       </li>
       <li class="bb-book">
-        <span class="bb-petal" aria-hidden="true"></span>
+        <span class="bb-petal" aria-hidden="true"><img class="bb-p-fill skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""><img class="bb-p-hole skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""></span>
         <p class="bb-text"><span class="bb-name">Nagapattinam to Suvarnadwipa: Reflections on the Chola Naval Expeditions to Southeast Asia.</span> by Hermann Kulke, K. Kesavapany and Vijay Sakhuja, 2022</p>
       </li>
       <li class="bb-book">
-        <span class="bb-petal" aria-hidden="true"></span>
+        <span class="bb-petal" aria-hidden="true"><img class="bb-p-fill skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""><img class="bb-p-hole skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""></span>
         <p class="bb-text"><span class="bb-name">South India under the Cholas</span> by Y. Subbarayalu, 2012</p>
       </li>
       <li class="bb-book">
-        <span class="bb-petal" aria-hidden="true"></span>
+        <span class="bb-petal" aria-hidden="true"><img class="bb-p-fill skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""><img class="bb-p-hole skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""></span>
         <p class="bb-text"><span class="bb-name">The Early Ch&#333;&#7735;as: History, Art, and Culture</span> by S. Swaminathan, 1998</p>
       </li>
       <li class="bb-book">
-        <span class="bb-petal" aria-hidden="true"></span>
+        <span class="bb-petal" aria-hidden="true"><img class="bb-p-fill skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""><img class="bb-p-hole skip-lazy no-lazyload" data-no-lazy="1" loading="eager" src="https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png" alt=""></span>
         <p class="bb-text"><span class="bb-name">Studies in Chola History and Administration</span> by K. A. Nilakanta Sastri, 1932</p>
       </li>
     </ol>
