@@ -1,7 +1,7 @@
 <!-- ==========================================================================
   CURATED BIBLIOGRAPHY  (Elementor HTML widget) - The Cholas
   Paste this whole file into ONE HTML widget.
-  Title on the left, toggle button on the right. Click it to open / close the
+  Title on the left, toggle button on the right. Click View / Hide to open / close the
   six books, one per row. To change a book, edit its <li class="bb-book"> block.
   No JavaScript: the toggle uses the built-in <details> element, so it still
   works when a template / shortcode strips script tags.
@@ -52,12 +52,13 @@
 #biblio .bb-wrap[open] .bb-book:nth-child(5) { animation-delay: 0.38s; }
 #biblio .bb-wrap[open] .bb-book:nth-child(6) { animation-delay: 0.45s; }
 @keyframes bbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-/* petal: the Pleach petal image is used as a mask, so it is drawn in our orange.
-   Outline = orange petal with a smaller ivory petal on top; on hover the ivory one shrinks away = filled. */
-#biblio .bb-petal { --bb-petal-img: url('https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png'); flex: none; position: relative; width: 22px; height: 26px; margin-top: 3px; background: var(--bb-orange);
-  -webkit-mask: var(--bb-petal-img) center / contain no-repeat; mask: var(--bb-petal-img) center / contain no-repeat; }
-#biblio .bb-petal::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scale(.68); transition: transform .3s ease;
-  -webkit-mask: var(--bb-petal-img) center / contain no-repeat; mask: var(--bb-petal-img) center / contain no-repeat; }
+/* petal: the Pleach petal image as a plain background (no CORS needed, works from any domain).
+   ::before = solid orange petal (a drop-shadow of the image, so it is exactly our orange whatever the PNG colour);
+   ::after  = smaller white petal on top -> outline. On hover the white one shrinks away -> filled. */
+#biblio .bb-petal { --bb-petal-img: url('https://heritejindia.com/wp-content/uploads/2026/12/pleach-new-logo-petal-1.png'); flex: none; position: relative; overflow: hidden; width: 22px; height: 26px; margin-top: 3px; }
+#biblio .bb-petal::before, #biblio .bb-petal::after { content: ""; position: absolute; inset: 0; background: var(--bb-petal-img) center / contain no-repeat; }
+#biblio .bb-petal::before { transform: translateX(-60px); filter: drop-shadow(60px 0 0 var(--bb-orange)); }
+#biblio .bb-petal::after { filter: brightness(0) invert(1); transform: scale(.68); transition: transform .3s ease; }
 #biblio .bb-book:hover .bb-petal::after { transform: scale(0); }
 #biblio .bb-text { flex: 1; min-width: 0; margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; line-height: 1.5; color: var(--bb-body); }
 #biblio .bb-name { font-weight: 600; color: var(--bb-ink); }
@@ -84,8 +85,8 @@
     <summary class="bb-head">
       <h2 class="bb-title" id="bb-title">For the serious reader</h2>
       <span class="bb-toggle">
-        <span class="bb-label bb-label-closed">View the reading list</span>
-        <span class="bb-label bb-label-open">Hide the reading list</span>
+        <span class="bb-label bb-label-closed">View</span>
+        <span class="bb-label bb-label-open">Hide</span>
         <span class="bb-chev" aria-hidden="true">
           <svg viewBox="0 0 12 12" fill="none"><path d="M2 4.25 6 8l4-3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
