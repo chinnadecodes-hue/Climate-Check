@@ -1,0 +1,76 @@
+<!-- ==========================================================================
+  DID YOU KNOW? POPUP  (Elementor HTML widget) - The Crown
+  Paste this whole file into ONE HTML widget.
+  The photo shows a "Did you know?" button; click it to open / close the card.
+  No JavaScript: uses the built-in <details> element, so it still works when a
+  template / shortcode strips script tags.
+  To move the button on the photo, change "left" / "bottom" in  #dyk-crown .dk { ... }
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+#dyk-crown { --dk-ivory:#FAF9F6; --dk-ink:#181818; --dk-body:#66635F; --dk-orange:#E46D40;
+  background: var(--dk-ivory); padding: 40px 20px; width: 100%; box-sizing: border-box; }
+#dyk-crown *, #dyk-crown *::before, #dyk-crown *::after { box-sizing: border-box; }
+#dyk-crown .dk-figure { position: relative; max-width: 1100px; margin: 0 auto; }
+#dyk-crown .dk-photo { display: block !important; width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; border: 0 !important; border-radius: 14px !important; box-shadow: 0 18px 40px -24px rgba(60, 40, 20, .45) !important; }
+/* button on the photo */
+#dyk-crown .dk { position: absolute; left: 24px; bottom: 24px; z-index: 2; margin: 0; padding: 0; border: 0; }
+#dyk-crown .dk-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 9px; background: var(--dk-orange); border-radius: 999px; list-style: none; cursor: pointer; outline: none;
+  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .55); transition: background .25s ease, transform .25s ease; }
+#dyk-crown .dk-btn::-webkit-details-marker { display: none; }
+#dyk-crown .dk-btn::marker { content: ""; }
+#dyk-crown .dk-btn:hover { background: #C9572D; transform: translateY(-1px); }
+#dyk-crown .dk-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#dyk-crown .dk-icon { position: relative; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--dk-orange);
+  font-family: 'Playfair Display', serif; font-weight: 600; font-size: 16px; line-height: 1; text-transform: none; }
+/* soft pulse so the button is noticed */
+#dyk-crown .dk-icon::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); animation: dkPulse 2.2s ease-out infinite; }
+#dyk-crown .dk[open] .dk-icon::after { animation: none; opacity: 0; }
+@keyframes dkPulse { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+#dyk-crown .dk-close { display: none; }
+#dyk-crown .dk[open] .dk-close { display: inline; }
+#dyk-crown .dk[open] .dk-open { display: none; }
+#dyk-crown .dk-x { display: none; }
+#dyk-crown .dk[open] .dk-q { display: none; }
+#dyk-crown .dk[open] .dk-x { display: inline; }
+/* popup card (opens above the button) */
+#dyk-crown .dk-card { position: absolute; left: 0; bottom: calc(100% + 14px); width: 400px; padding: 24px 26px 22px; background: #fff; border-radius: 14px; border-top: 4px solid var(--dk-orange);
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .45); }
+#dyk-crown .dk-card::after { content: ""; position: absolute; left: 26px; top: 100%; border: 9px solid transparent; border-top-color: #fff; }
+#dyk-crown .dk[open] .dk-card { animation: dkIn .35s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes dkIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+#dyk-crown .dk-kick { margin: 0 0 6px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--dk-orange); }
+#dyk-crown .dk-title { margin: 0 0 12px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: .5px; color: var(--dk-ink); }
+#dyk-crown .dk-card p.dk-p { margin: 0 0 12px; font-family: 'Playfair Display', serif; font-size: 16px; line-height: 1.7; color: var(--dk-body); }
+#dyk-crown .dk-card p.dk-quote { margin: 0; padding-left: 14px; border-left: 2px solid var(--dk-orange); font-style: italic; }
+@media (max-width: 640px) {
+  #dyk-crown { padding: 28px 16px; }
+  /* on phones the button sits under the photo and the card opens below it */
+  #dyk-crown .dk { position: static; margin-top: 14px; }
+  #dyk-crown .dk-card { position: relative; left: auto; bottom: auto; width: auto; margin-top: 14px; padding: 20px; }
+  #dyk-crown .dk-card::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--dk-orange); }
+  #dyk-crown .dk-title { font-size: 21px; }
+  #dyk-crown .dk-card p.dk-p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dyk-crown .dk-icon::after, #dyk-crown .dk[open] .dk-card { animation: none; }
+}
+</style>
+<section id="dyk-crown" aria-label="Did you know: The Crown">
+  <figure class="dk-figure">
+    <img class="dk-photo" src="https://heritejindia.com/wp-content/uploads/2026/11/95ff289addc4b1b6bca333e2017a5598.jpg" alt="The crown of the temple tower with its gilded finial">
+    <details class="dk">
+      <summary class="dk-btn">
+        <span class="dk-icon" aria-hidden="true"><span class="dk-q">?</span><span class="dk-x">&times;</span></span>
+        <span class="dk-open">Did you know?</span><span class="dk-close">Close</span>
+      </summary>
+      <div class="dk-card">
+        <p class="dk-kick">Did you know?</p>
+        <h3 class="dk-title">The Crown</h3>
+        <p class="dk-p">Near the summit, the neck of the tower carries niches facing the four cardinal directions, with bulls at the corners.</p>
+        <p class="dk-p dk-quote">&ldquo;The rounded crown above is assembled from dressed stone blocks. A gilded metal finial, shaped as a vase with a lotus-bud tip, completes the upward sequence.&rdquo;</p>
+      </div>
+    </details>
+  </figure>
+</section>
