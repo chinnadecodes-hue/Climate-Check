@@ -27,10 +27,14 @@
     isolation: isolate;
     width: 100%;
     margin: 0;
-    padding: 72px 0 4px;
+    padding: 120px 0 4px;
     box-sizing: border-box;
     background-color: #FAF8F4;   /* ivory shown while the picture loads */
     overflow: clip;
+    /* the top edge fades in, so the block blends into the section above instead of starting with a hard line */
+    --hi-page-fade: 110px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--hi-page-fade));
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--hi-page-fade));
   }
   /* the picture, as wide as the page, at its own proportions (never stretched), starting at the top */
   #hi-gcp-page > .hi-page-bg {
@@ -54,7 +58,7 @@
       top: 0;
       width: 100%;
       height: 100vh;
-      margin: -48px 0 calc(48px - 100vh);
+      margin: -84px 0 calc(84px - 100vh);
       background-size: 100% auto;
     }
   }
@@ -713,12 +717,18 @@
   /* ==========================================================
      7. ORNAMENTAL DIVIDER
      ========================================================== */
-  #hi-gcp-page .hi-end-rule { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 500px; margin: 60px auto; padding: 0 24px; box-sizing: border-box; clear: both; }
+  #hi-gcp-page .hi-closing {
+    margin: 88px auto 0; padding: 0 20px; max-width: 1200px; box-sizing: border-box; text-align: center;
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-style: normal;
+    font-size: clamp(22px, 2.4vw, 32px); line-height: 1.35; letter-spacing: .01em; color: #0B4F4F;
+  }
+  #hi-gcp-page .hi-end-rule { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 500px; margin: 26px auto 60px; padding: 0 24px; box-sizing: border-box; clear: both; }
+  @media (max-width: 599px) { #hi-gcp-page .hi-closing { margin-top: 64px; } }
   #hi-gcp-page .hi-end-rule span { flex-grow: 1; height: 1px; }
   #hi-gcp-page .hi-end-rule .is-l { background: linear-gradient(to left, rgba(228,109,64,0.5), transparent); }
   #hi-gcp-page .hi-end-rule .is-r { background: linear-gradient(to right, rgba(228,109,64,0.5), transparent); }
 
-  @media (max-width: 767px) { #hi-gcp-page { padding-top: 48px; } }
+  @media (max-width: 767px) { #hi-gcp-page { padding-top: 84px; --hi-page-fade: 76px; } }
 </style>
 
 <div id="hi-gcp-page">
@@ -1285,7 +1295,7 @@
     <div class="bela-form__stage">
       <div class="bela-form__inner">
         <div class="bela-form__figure">
-          <img class="bela-form__img" src="https://heritejindia.com/wp-content/uploads/2026/12/bela-feedback-form.png" alt="Bela holding a feedback board" loading="lazy" decoding="async">
+          <img class="bela-form__img" src="https://heritejindia.com/wp-content/uploads/2026/12/bela-feedback-form.png" alt="Bela holding a feedback board" decoding="async">
         </div>
         <!-- Change action="" to where the form should be sent. -->
         <form class="bela-form__board" action="#" method="post">
@@ -1305,7 +1315,8 @@
   </div>
 </section>
 
-<!-- ===================== 7. DIVIDER ===================== -->
+<!-- ===================== 7. CLOSING LINE + DIVIDER ===================== -->
+<p class="hi-closing">Let us Cherish &amp; Preserve our Heritage!</p>
 <div class="hi-end-rule" aria-hidden="true"><span class="is-l"></span><span class="is-r"></span></div>
 
 </div>
