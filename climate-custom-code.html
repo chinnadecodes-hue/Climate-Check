@@ -1,0 +1,215 @@
+<!-- ==========================================================================
+  CLIMATE CHECK  (Elementor Custom Code)
+  Elementor > Custom Code > Add New  ·  Location: </body> - End  ·  Conditions: Entire Site
+  Does nothing on pages without the weather section, so Entire Site is safe and never misses a page.
+  Works with the combined sections file (gangaikonda-cholapuram-sections.html), shortcode templates included.
+  ========================================================================== -->
+<script data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-pagespeed-no-defer nowprocket>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     DATA SOURCE. Everything shown comes from this one function.
+     Default: Open-Meteo (free, no API key). To use another weather API,
+     replace the body of getForecast() so it resolves to:
+       { current: °C | null, currentCode, humidity: % | null, wind: km/h | null, windDir: degrees | null, aqi: US AQI | null,
+         days: [ { date:'YYYY-MM-DD', code:<WMO weather code>, max, min, pop, uv }, x3 ] }
+     ------------------------------------------------------------------ */
+  function getForecast(lat, lon, signal) {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) +
+      '&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max' +
+      '&timezone=auto&forecast_days=3';
+    var aqUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=us_aqi&timezone=auto';
+    var aq = fetch(aqUrl, { signal: signal }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      return j && j.current && typeof j.current.us_aqi === 'number' ? j.current.us_aqi : null;
+    }).catch(function () { return null; });
+    return Promise.all([fetch(url, { signal: signal }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }), aq]).then(function (res) {
+      var j = res[0], aqi = res[1];
+      var d = j && j.daily;
+      if (!d || !d.time || !d.time.length) throw new Error('No forecast data');
+      var days = d.time.slice(0, 3).map(function (t, i) {
+        return { date: t, code: d.weather_code ? d.weather_code[i] : null, max: d.temperature_2m_max ? d.temperature_2m_max[i] : null,
+                 min: d.temperature_2m_min ? d.temperature_2m_min[i] : null, pop: d.precipitation_probability_max ? d.precipitation_probability_max[i] : null,
+                 uv: d.uv_index_max ? d.uv_index_max[i] : null };
+      });
+      return { current: j.current && typeof j.current.temperature_2m === 'number' ? j.current.temperature_2m : null,
+               currentCode: j.current && j.current.weather_code != null ? j.current.weather_code : null,
+               humidity: j.current && typeof j.current.relative_humidity_2m === 'number' ? j.current.relative_humidity_2m : null,
+               wind: j.current && typeof j.current.wind_speed_10m === 'number' ? j.current.wind_speed_10m : null,
+               windDir: j.current && typeof j.current.wind_direction_10m === 'number' ? j.current.wind_direction_10m : null,
+               aqi: aqi, days: days };
+    });
+  }
+
+  /* ---------- weather code -> words + icon (WMO codes) ---------- */
+  function describe(code) {
+    if (code == null) return { kind: 'cloud', text: '' };
+    if (code === 0) return { kind: 'sun', text: 'Clear sky' };
+    if (code === 1) return { kind: 'sun', text: 'Mainly clear' };
+    if (code === 2) return { kind: 'partly', text: 'Partly cloudy' };
+    if (code === 3) return { kind: 'cloud', text: 'Overcast' };
+    if (code === 45 || code === 48) return { kind: 'fog', text: 'Fog' };
+    if (code >= 51 && code <= 57) return { kind: 'rain', text: 'Drizzle' };
+    if (code === 61 || code === 66) return { kind: 'rain', text: 'Light rain' };
+    if (code === 63 || code === 67) return { kind: 'rain', text: 'Rain' };
+    if (code === 65) return { kind: 'rain', text: 'Heavy rain' };
+    if (code >= 71 && code <= 77) return { kind: 'snow', text: 'Snow' };
+    if (code === 80 || code === 81) return { kind: 'rain', text: 'Rain showers' };
+    if (code === 82) return { kind: 'rain', text: 'Heavy showers' };
+    if (code === 85 || code === 86) return { kind: 'snow', text: 'Snow showers' };
+    if (code === 95) return { kind: 'storm', text: 'Thunderstorm' };
+    if (code === 96 || code === 99) return { kind: 'storm', text: 'Thunderstorm with hail' };
+    return { kind: 'cloud', text: '' };
+  }
+  var CLOUD = '<path d="M16 50a10 10 0 0 1 1.3-19.9A14.5 14.5 0 0 1 45 33a9 9 0 0 1 .5 17z" fill="#A9C2BF" stroke="#005656" stroke-width="2.5" stroke-linejoin="round"/>';
+  var ICON = {
+    sun: '<circle cx="32" cy="32" r="11" fill="#E46D40"/><g stroke="#E46D40" stroke-width="3.2" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g>',
+    partly: '<circle cx="42" cy="22" r="9" fill="#E46D40"/><g stroke="#E46D40" stroke-width="3" stroke-linecap="round"><path d="M42 6v4M56 22h4M52 12l3-3M32 12l-3-3"/></g>' + CLOUD,
+    cloud: CLOUD,
+    fog: '<g transform="translate(0 -6)">' + CLOUD + '</g><g stroke="#5F8F8C" stroke-width="3" stroke-linecap="round"><path d="M14 48h30M20 55h30"/></g>',
+    rain: CLOUD + '<g stroke="#005656" stroke-width="3" stroke-linecap="round"><path d="M22 54l-2 6M32 54l-2 6M42 54l-2 6"/></g>',
+    storm: CLOUD + '<path d="M33 46l-7 9h6l-3 8 10-12h-6l3-5z" fill="#E46D40"/>',
+    snow: CLOUD + '<g fill="#005656"><circle cx="22" cy="57" r="2"/><circle cx="32" cy="59" r="2"/><circle cx="42" cy="57" r="2"/></g>'
+  };
+  function icon(kind) { return '<svg viewBox="0 0 64 64" fill="none" role="img" focusable="false">' + (ICON[kind] || ICON.cloud) + '</svg>'; }
+
+  /* ---------- formatting ---------- */
+  function parts(ds) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ds || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+  function fmt(d, opts) { try { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'UTC' }, opts)).format(d); } catch (e) { return ''; } }
+  function deg(n) { return n == null || isNaN(n) ? '–' : Math.round(n) + '°'; }
+
+  var COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  function compass(d) { return d == null || isNaN(d) ? '' : COMPASS[Math.round(((d % 360) + 360) % 360 / 22.5) % 16]; }
+  function aqiBand(v) {
+    if (v == null || isNaN(v)) return null;
+    if (v <= 50) return { level: 'good', text: 'Good' };
+    if (v <= 100) return { level: 'moderate', text: 'Moderate' };
+    if (v <= 150) return { level: 'sensitive', text: 'Unhealthy for sensitive groups' };
+    if (v <= 200) return { level: 'unhealthy', text: 'Unhealthy' };
+    if (v <= 300) return { level: 'very', text: 'Very unhealthy' };
+    return { level: 'hazard', text: 'Hazardous' };
+  }
+
+  /* ---------- travel note: derived only from the forecast actually returned ---------- */
+  function advice(days, labels, now) {
+    var out = [], has = function (v) { return v != null && !isNaN(v); };
+    function when(list) { list = list.map(function (i) { return labels[i]; }); return list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0]; }
+    var storm = [], wet = [], shower = [], hot = [], uvHigh = [];
+    days.forEach(function (d, i) {
+      if (d.code != null && d.code >= 95) storm.push(i);
+      if ((d.code != null && (d.code === 65 || d.code === 82)) || (has(d.pop) && d.pop >= 70)) wet.push(i);
+      else if ((d.code != null && ((d.code >= 51 && d.code <= 67) || (d.code >= 80 && d.code <= 82))) || (has(d.pop) && d.pop >= 40)) shower.push(i);
+      if (has(d.max) && d.max >= 35) hot.push(i);
+      if (has(d.uv) && d.uv >= 8) uvHigh.push(i);
+    });
+    if (storm.length) out.push('Thunderstorms are forecast ' + when(storm) + '. Plan covered or indoor sightseeing and keep clear of open courtyards while lightning is around.');
+    else if (wet.length) out.push('Rain is likely ' + when(wet) + '. Carry an umbrella and wear non-slip footwear, as stone floors can be slippery when wet.');
+    else if (shower.length) out.push('There is a chance of showers ' + when(shower) + '. Keep a light rain cover handy.');
+    if (hot.length) {
+      var mx = Math.max.apply(null, hot.map(function (i) { return days[i].max; }));
+      out.push('Highs reach ' + Math.round(mx) + '°C ' + when(hot) + '. Visit in the early morning or late afternoon and carry drinking water.');
+    } else if (uvHigh.length) out.push('UV levels are high ' + when(uvHigh) + '. Use sun protection around midday.');
+    if (now) {
+      var band = aqiBand(now.aqi);
+      if (band && now.aqi > 100) out.push('Air quality is ' + band.text.toLowerCase() + ' today (US AQI ' + Math.round(now.aqi) + '). Sensitive visitors may prefer shorter outdoor stays.');
+      if (now.wind != null && now.wind >= 40) out.push('It is windy today (' + Math.round(now.wind) + ' km/h), so secure hats and loose items in open areas.');
+    }
+    if (!out.length && days.some(function (d) { return has(d.max) || d.code != null; })) out.push('Conditions look comfortable for sightseeing over these three days.');
+    return out.slice(0, 3).join(' ');
+  }
+
+  /* ---------- one weather section ---------- */
+  function setup(root) {
+    if (root.__ccInit) return;
+    root.__ccInit = true;
+
+    var q = function (sel, el) { return (el || root).querySelector(sel); };
+    var nameEl = q('[data-cc="name"]'), placeEl = q('[data-cc="place"]');
+    if (nameEl && root.getAttribute('data-name')) nameEl.textContent = root.getAttribute('data-name');
+    if (placeEl && root.getAttribute('data-place')) placeEl.textContent = root.getAttribute('data-place');
+    var cards = [].slice.call(root.querySelectorAll('.cc-card'));
+    var advBox = q('[data-cc="advice"]'), advText = q('[data-cc="advice-text"]'), list = q('.cc-cards') || q('.cc-panel') || root;
+    var lat = root.getAttribute('data-lat'), lon = root.getAttribute('data-lon');
+    if (!lat || !lon || !cards.length) return;
+
+    cards.forEach(function (c) { var e = q('[data-cc="ico"]', c); if (e) e.innerHTML = icon('cloud'); });
+
+    function set(c, key, text) { if (!c) return; var e = q('[data-cc="' + key + '"]', c); if (e) e.textContent = text; }
+    function note(text) { if (!advBox || !advText) return; if (text) { advText.textContent = text; advBox.hidden = false; } else { advBox.hidden = true; } }
+    function fill(data) {
+      var labels = [];
+      var mins = data.days.map(function (d) { return d.min; }).filter(function (v) { return v != null; });
+      var maxs = data.days.map(function (d) { return d.max; }).filter(function (v) { return v != null; });
+      var gMin = Math.min.apply(null, mins), gMax = Math.max.apply(null, maxs), span = gMax - gMin;
+      data.days.forEach(function (d, i) {
+        var c = cards[i]; if (!c) return;
+        var dt = parts(d.date), wd = dt ? fmt(dt, { weekday: 'long' }) : '';
+        var fullDate = dt ? wd + ', ' + dt.getUTCDate() + ' ' + fmt(dt, { month: 'long' }) : '';
+        var dayMonth = dt ? dt.getUTCDate() + ' ' + fmt(dt, { month: 'long' }) : '';
+        var label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : (root.getAttribute('data-date') === 'full' ? 'Day after tomorrow' : wd);
+        labels.push(i === 0 ? 'today' : i === 1 ? 'tomorrow' : wd);
+        set(c, 'day', label);
+        set(c, 'date', (i === 2 && root.getAttribute('data-date') !== 'full') ? dayMonth : fullDate);
+        var info = describe(i === 0 && data.currentCode != null ? data.currentCode : d.code);
+        var ie = q('[data-cc="ico"]', c); if (ie) ie.innerHTML = icon(info.kind);
+        set(c, 'cond', info.text || ' ');
+        if (i === 0) {
+          set(c, 'temp', deg(data.current != null ? data.current : d.max));
+          set(c, 'range', 'High ' + deg(d.max) + '  ·  Low ' + deg(d.min));
+        } else {
+          set(c, 'temp', deg(d.max) + ' / ' + deg(d.min));
+          set(c, 'range', '');
+        }
+        var bar = q('[data-cc="bar"]', c);
+        if (bar && d.max != null && d.min != null && span > 0) {
+          var lo = (d.min - gMin) / span * 100, hi = (d.max - gMin) / span * 100;
+          if (hi - lo < 10) hi = lo + 10;
+          bar.style.setProperty('--lo', lo.toFixed(1)); bar.style.setProperty('--hi', Math.min(hi, 100).toFixed(1));
+        }
+      });
+      var humEl = q('[data-cc="hum"]'), windEl = q('[data-cc="wind"]'), aqiEl = q('[data-cc="aqi"]'), catEl = q('[data-cc="aqicat"]'), aqBox = q('[data-cc="aqi-box"]');
+      if (humEl) humEl.textContent = data.humidity != null ? Math.round(data.humidity) + '%' : '–';
+      if (windEl) windEl.innerHTML = data.wind != null ? Math.round(data.wind) + '<small>km/h' + (compass(data.windDir) ? ' · ' + compass(data.windDir) : '') + '</small>' : '–';
+      var band = aqiBand(data.aqi);
+      if (aqiEl) aqiEl.textContent = band ? String(Math.round(data.aqi)) : '–';
+      if (catEl) catEl.textContent = band ? band.text : 'Unavailable';
+      if (aqBox) aqBox.setAttribute('data-level', band ? band.level : '');
+      note(advice(data.days, labels, data));
+      root.setAttribute('data-state', 'ready'); list.setAttribute('aria-busy', 'false');
+    }
+    function fail() {
+      root.setAttribute('data-state', 'error'); list.setAttribute('aria-busy', 'false');
+      cards.forEach(function (c) { set(c, 'cond', ' '); });
+      set(cards[0], 'cond', 'Forecast unavailable');
+      note('The live forecast could not be loaded just now. Please check again in a moment.');
+    }
+
+    var tries = 0;
+    function load() {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
+      getForecast(lat, lon, ctrl ? ctrl.signal : undefined).then(function (data) { clearTimeout(timer); fill(data); })
+        .catch(function () { clearTimeout(timer); if (++tries < 3) setTimeout(load, 2500 * tries); else fail(); });
+    }
+    load();
+    setInterval(function () { if (root.isConnected && document.visibilityState === 'visible') { tries = 0; load(); } }, 30 * 60 * 1000);
+  }
+
+  /* every weather section on the page: also a second copy with the same id, or one inside a template
+     added later (a shortcode, popup or tab). Before, only the first one was filled. */
+  function start() {
+    var roots = document.querySelectorAll('#climate-check, [id="climate-check"], section.cc-section[data-lat]');
+    for (var i = 0; i < roots.length; i++) { try { setup(roots[i]); } catch (e) { if (window.console) console.warn('Climate check:', e); } }
+  }
+
+  var timer = 0;
+  function schedule() { if (timer) return; timer = setTimeout(function () { timer = 0; start(); }, 40); }
+  ['DOMContentLoaded', 'load', 'pageshow', 'popstate', 'elementor/frontend/init'].forEach(function (n) { document.addEventListener(n, schedule); window.addEventListener(n, schedule); });
+  if (window.MutationObserver) new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  [0, 300, 1200, 3500].forEach(function (ms) { setTimeout(schedule, ms); });
+  schedule();
+})();
+</script>
