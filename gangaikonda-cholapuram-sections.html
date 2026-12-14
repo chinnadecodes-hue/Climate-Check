@@ -689,7 +689,7 @@
   .bela-form__input:focus { box-shadow: 0 0 0 3px rgba(255,122,29,.25); }
   .bela-form__actions { display: flex; align-items: center; justify-content: flex-end; gap: 1.2cqw; margin-top: 1.1cqw; }
   .bela-form__name {
-    flex: 1 1 auto; min-width: 0; max-width: 34cqw; margin: 0; height: auto;
+    flex: 1 1 0; width: 0; min-width: 0; max-width: none; margin: 0; height: auto;
     padding: .85cqw 1.8cqw; font-family: "Poppins", system-ui, sans-serif; font-weight: 400;
     font-size: clamp(13px, 1.35cqw, 17px); line-height: 1.5; color: var(--bf-ink);
     background: #fff; border: max(1.5px, .12cqw) solid var(--bf-orange); border-radius: 999px; outline: none; box-shadow: none;
@@ -1321,6 +1321,8 @@
           <div class="bela-form__actions">
             <label for="bela-name" class="bela-form__sr">Your name</label>
             <input id="bela-name" name="name" type="text" class="bela-form__name" placeholder="Your name" autocomplete="name" maxlength="80" required>
+            <label for="bela-email" class="bela-form__sr">Your email</label>
+            <input id="bela-email" name="email" type="email" class="bela-form__name" placeholder="Your email" autocomplete="email" inputmode="email" maxlength="120" required>
             <button type="submit" class="bela-form__btn">Submit</button>
           </div>
         </form>
