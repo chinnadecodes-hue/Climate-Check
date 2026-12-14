@@ -1,27 +1,29 @@
 <!-- =========================================================================
-     LOCAL FLAVOURS: 3D PAGE-FLIP BOOK SLIDER (Elementor HTML widget)
-     Paste this whole file into ONE Elementor "HTML" widget.
-     (It uses a small script for the page-turn sound, so use the HTML widget,
-     not a Shortcode widget.)
+     LOCAL FLAVOURS: 3D PAGE-FLIP BOOK (pure HTML + CSS, no <script>)
+     Safe for Elementor templates used through a shortcode: nothing in here
+     is a script, so nothing gets stripped or printed as text.
 
-     IMAGES: the three spreads come from the Media Library (data-src="..."
-     on each <li> near the bottom). Order = order of pages in the book.
+     PAGE-TURN SOUND (optional): add local-flavours-book-sound.html once to
+     Elementor > Custom Code (or a header/footer scripts plugin). Without it
+     the book works the same, just silently, and the speaker button hides.
+
+     IMAGES: set in the "PAGE IMAGES" block of the CSS below.
        01  Fairs & Festivals   Fairs-Festivals.jpeg
        02  Art & Craft         Art-Craft.jpeg
        03  Cuisines            Culinary-Items.jpeg
-     To swap an image, change its data-src URL.
-
-     SOUND: the page-turn sound is the MP3 in data-sound="..." on the
-     #hi-local-flavours div (flipping-book-sound.mp3). If it ever fails to
-     load, a built-in paper sound is played instead. Visitors can switch the
-     sound off with the speaker button.
 ========================================================================= -->
 <style>
+  /* -------------------------------------------------------------------------
+     PAGE IMAGES (each spread is one image; the book shows its two halves)
+  ------------------------------------------------------------------------- */
+  #hi-local-flavours .hi-lf-img-1 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Fairs-Festivals.jpeg"); }
+  #hi-local-flavours .hi-lf-img-2 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Art-Craft.jpeg"); }
+  #hi-local-flavours .hi-lf-img-3 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Culinary-Items.jpeg"); }
+
   #hi-local-flavours {
     --hi-lf-teal: #005656;
-    --hi-lf-teal-dark: #004040;
-    --hi-lf-orange: #E46D40;
     --hi-lf-ratio: 1728 / 910;
+    --hi-lf-turn: 0.9s;
     position: relative;
     width: 100%;
     background-color: #FAF9F6;
@@ -37,17 +39,26 @@
     box-sizing: border-box;
   }
 
+  /* WordPress sometimes wraps pasted HTML in <p> / <br>: neutralise them */
+  #hi-local-flavours p:empty,
+  #hi-local-flavours .hi-lf-book > br,
+  #hi-local-flavours .hi-lf-nav > br,
+  #hi-local-flavours .hi-lf-bar > br {
+    display: none !important;
+  }
+
   #hi-local-flavours .hi-lf-wrap {
     max-width: 1280px;
     margin: 0 auto;
   }
 
   /* -------------------------------------------------------------------------
-     TOP-RIGHT CONTROLS: sound toggle + prev / next arrows
+     CONTROLS (top right). Hidden radios hold the current page; they sit
+     inside the arrow area so clicking an arrow never scrolls the page.
   ------------------------------------------------------------------------- */
   #hi-local-flavours .hi-lf-bar {
     position: relative;
-    z-index: 10; /* keep the buttons above the page while it turns */
+    z-index: 30;
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -55,11 +66,44 @@
     padding: 0 4px 20px;
   }
 
+  #hi-local-flavours .hi-lf-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #hi-local-flavours .hi-lf-state {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+  }
+
+  #hi-local-flavours .hi-lf-arrows {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s1:checked) .hi-lf-arrows-1,
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-arrows-2,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-arrows-3 {
+    display: flex;
+  }
+
   #hi-local-flavours .hi-lf-btn {
     width: 44px;
     height: 44px;
-    margin: 0;
-    padding: 0;
+    margin: 0 !important;
+    padding: 0 !important;
     border-radius: 9999px;
     background-color: #FFFFFF;
     color: var(--hi-lf-teal);
@@ -69,10 +113,9 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font: inherit;
-    line-height: 1;
+    user-select: none;
     transition: background-color .28s ease, color .28s ease, border-color .28s ease,
-                box-shadow .28s ease, transform .28s ease, opacity .28s ease;
+                box-shadow .28s ease, transform .28s ease;
   }
 
   #hi-local-flavours .hi-lf-btn svg {
@@ -82,7 +125,7 @@
     flex-shrink: 0;
   }
 
-  #hi-local-flavours .hi-lf-btn:hover:not(:disabled) {
+  #hi-local-flavours label.hi-lf-btn:hover {
     background-color: var(--hi-lf-teal);
     border-color: var(--hi-lf-teal);
     color: #FFFFFF;
@@ -90,24 +133,32 @@
     box-shadow: 0 10px 22px rgba(0, 86, 86, 0.16);
   }
 
-  #hi-local-flavours .hi-lf-btn:active:not(:disabled) {
+  #hi-local-flavours label.hi-lf-btn:active {
     transform: scale(0.94);
   }
 
-  #hi-local-flavours .hi-lf-btn:focus-visible {
-    outline: 2px solid var(--hi-lf-teal);
-    outline-offset: 3px;
-  }
-
-  #hi-local-flavours .hi-lf-btn:disabled {
+  #hi-local-flavours .hi-lf-btn.is-off {
     opacity: 0.35;
     cursor: default;
   }
 
+  /* Keyboard: Tab to the arrows, then use the arrow keys */
+  #hi-local-flavours:has(.hi-lf-state:focus-visible) .hi-lf-nav {
+    outline: 2px solid var(--hi-lf-teal);
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
+
+  /* Speaker button: only shown when the optional sound script is installed */
   #hi-local-flavours .hi-lf-sound {
-    margin-right: 6px;
+    display: none;
     width: 38px;
     height: 38px;
+    margin-right: 6px !important;
+  }
+
+  #hi-local-flavours.hi-lf-has-sound .hi-lf-sound {
+    display: inline-flex;
   }
 
   #hi-local-flavours .hi-lf-sound svg {
@@ -116,11 +167,14 @@
   }
 
   #hi-local-flavours .hi-lf-sound .ico-off { display: none; }
-  #hi-local-flavours .hi-lf-sound[aria-pressed="false"] .ico-on { display: none; }
-  #hi-local-flavours .hi-lf-sound[aria-pressed="false"] .ico-off { display: block; }
+  #hi-local-flavours:has(#hi-lf-mute:checked) .hi-lf-sound .ico-on { display: none; }
+  #hi-local-flavours:has(#hi-lf-mute:checked) .hi-lf-sound .ico-off { display: block; }
 
   /* -------------------------------------------------------------------------
      THE BOOK
+     Leaf 1 = right half of spread 1 (front) / left half of spread 2 (back)
+     Leaf 2 = right half of spread 2 (front) / left half of spread 3 (back)
+     Turning to page N flips every leaf before N over to the left.
   ------------------------------------------------------------------------- */
   #hi-local-flavours .hi-lf-book {
     position: relative;
@@ -132,25 +186,20 @@
     box-shadow:
       0 30px 60px -30px rgba(40, 30, 20, 0.45),
       0 12px 24px -12px rgba(40, 30, 20, 0.25);
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
   }
 
-  #hi-local-flavours .hi-lf-book:focus-visible {
-    outline: 2px solid var(--hi-lf-teal);
-    outline-offset: 4px;
+  #hi-local-flavours .hi-lf-half,
+  #hi-local-flavours .hi-lf-face {
+    background-color: #F7F3EC;
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
   }
 
-  /* A half page: shows the left or right half of a spread image */
   #hi-local-flavours .hi-lf-half {
     position: absolute;
     top: 0;
     bottom: 0;
     width: 50%;
-    background-color: #F7F3EC;
-    background-repeat: no-repeat;
-    background-size: 200% 100%;
   }
 
   #hi-local-flavours .hi-lf-half.is-left {
@@ -165,74 +214,85 @@
     border-radius: 0 6px 6px 0;
   }
 
-  /* Shadow cast by the turning page onto the page underneath */
-  #hi-local-flavours .hi-lf-cast {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    pointer-events: none;
-    opacity: 0;
-    z-index: 2;
-  }
-
-  #hi-local-flavours .hi-lf-cast.is-left {
-    left: 0;
-    background: linear-gradient(to left, rgba(30, 20, 10, 0.38), rgba(30, 20, 10, 0) 70%);
-  }
-
-  #hi-local-flavours .hi-lf-cast.is-right {
-    right: 0;
-    background: linear-gradient(to right, rgba(30, 20, 10, 0.38), rgba(30, 20, 10, 0) 70%);
-  }
-
-  /* The turning leaf (front + back face) */
   #hi-local-flavours .hi-lf-leaf {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 50%;
-    z-index: 5;
-    transform-style: preserve-3d;
-    display: none;
-    will-change: transform;
-  }
-
-  #hi-local-flavours .hi-lf-leaf.is-on-right {
     left: 50%;
+    width: 50%;
     transform-origin: 0% 50%;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    /* z-index switches halfway through the turn, when the page is upright */
+    transition: transform var(--hi-lf-turn) cubic-bezier(0.45, 0.05, 0.25, 1),
+                z-index 0s linear calc(var(--hi-lf-turn) / 2);
   }
 
-  #hi-local-flavours .hi-lf-leaf.is-on-left {
-    left: 0;
-    transform-origin: 100% 50%;
+  #hi-local-flavours .hi-lf-leaf-1 { z-index: 9; }
+  #hi-local-flavours .hi-lf-leaf-2 { z-index: 8; }
+
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-leaf-1,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-1 {
+    transform: rotateY(-180deg);
+    z-index: 11;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-2 {
+    transform: rotateY(-180deg);
+    z-index: 12;
   }
 
   #hi-local-flavours .hi-lf-face {
     position: absolute;
     inset: 0;
-    width: 100%;
-    background-color: #F7F3EC;
-    background-repeat: no-repeat;
-    background-size: 200% 100%;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     overflow: hidden;
   }
 
-  #hi-local-flavours .hi-lf-face.is-back {
-    transform: rotateY(180deg);
+  #hi-local-flavours .hi-lf-face.is-front {
+    background-position: 100% 0;
+    border-radius: 0 6px 6px 0;
   }
 
-  /* Light/shade on the turning page so it reads as curved paper */
-  #hi-local-flavours .hi-lf-shade {
+  #hi-local-flavours .hi-lf-face.is-back {
+    transform: rotateY(180deg);
+    background-position: 0 0;
+    border-radius: 6px 0 0 6px;
+  }
+
+  /* Light and shade on the turning page */
+  #hi-local-flavours .hi-lf-face::after {
+    content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
+    transition: opacity var(--hi-lf-turn) ease;
+  }
+
+  #hi-local-flavours .hi-lf-face.is-front::after {
+    background: linear-gradient(to left, rgba(0,0,0,0.30), rgba(0,0,0,0.05) 60%, rgba(255,255,255,0.10));
     opacity: 0;
   }
 
-  /* Centre gutter: soft fold shadow down the middle of the book */
+  #hi-local-flavours .hi-lf-face.is-back::after {
+    background: linear-gradient(to right, rgba(0,0,0,0.28), rgba(0,0,0,0.06) 60%, rgba(255,255,255,0.12));
+    opacity: 0.9;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-leaf-1 .is-front::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-1 .is-front::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-2 .is-front::after {
+    opacity: 0.9;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-leaf-1 .is-back::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-1 .is-back::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-2 .is-back::after {
+    opacity: 0;
+  }
+
+  /* Centre gutter: soft fold shadow down the middle */
   #hi-local-flavours .hi-lf-gutter {
     position: absolute;
     top: 0;
@@ -241,7 +301,7 @@
     width: 9%;
     transform: translateX(-50%);
     pointer-events: none;
-    z-index: 4;
+    z-index: 20;
     background: linear-gradient(to right,
       rgba(0, 0, 0, 0) 0%,
       rgba(60, 40, 20, 0.10) 38%,
@@ -251,26 +311,7 @@
       rgba(0, 0, 0, 0) 100%);
   }
 
-  /* Shown only if an image URL has not been filled in yet */
-  #hi-local-flavours .hi-lf-missing {
-    position: absolute;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #7A5A44;
-    z-index: 6;
-  }
-
-  #hi-local-flavours.has-missing .hi-lf-missing {
-    display: flex;
-  }
-
-  /* Screen-reader text for each spread */
+  /* Screen-reader text */
   #hi-local-flavours .hi-lf-sr {
     position: absolute !important;
     width: 1px !important;
@@ -299,322 +340,76 @@
       height: 36px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hi-local-flavours .hi-lf-leaf,
+    #hi-local-flavours .hi-lf-face::after,
+    #hi-local-flavours .hi-lf-btn {
+      transition: none !important;
+    }
+  }
 </style>
 
 <div id="hi-local-flavours" data-sound="https://heritejindia.com/wp-content/uploads/2026/12/flipping-book-sound.mp3">
   <div class="hi-lf-wrap">
 
-    <!-- Controls: sound on/off, previous, next (top right) -->
     <div class="hi-lf-bar">
-      <button type="button" class="hi-lf-btn hi-lf-sound" aria-pressed="true" aria-label="Page-turn sound" title="Page-turn sound on/off">
+      <label for="hi-lf-mute" class="hi-lf-btn hi-lf-sound" title="Page-turn sound on/off">
         <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
         <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-      </button>
-      <button type="button" class="hi-lf-btn hi-lf-prev" aria-label="Previous page" title="Previous page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-      <button type="button" class="hi-lf-btn hi-lf-next" aria-label="Next page" title="Next page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
+        <span class="hi-lf-sr">Mute page-turn sound</span>
+      </label>
+
+      <div class="hi-lf-nav">
+        <input type="checkbox" id="hi-lf-mute" class="hi-lf-state" aria-label="Mute page-turn sound">
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s1" class="hi-lf-state" aria-label="Page 1: Fairs and Festivals" checked>
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s2" class="hi-lf-state" aria-label="Page 2: Art and Craft">
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s3" class="hi-lf-state" aria-label="Page 3: Cuisines">
+
+        <div class="hi-lf-arrows hi-lf-arrows-1">
+          <span class="hi-lf-btn is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
+          <label for="hi-lf-s2" class="hi-lf-btn" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg><span class="hi-lf-sr">Next page</span></label>
+        </div>
+        <div class="hi-lf-arrows hi-lf-arrows-2">
+          <label for="hi-lf-s1" class="hi-lf-btn" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hi-lf-sr">Previous page</span></label>
+          <label for="hi-lf-s3" class="hi-lf-btn" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg><span class="hi-lf-sr">Next page</span></label>
+        </div>
+        <div class="hi-lf-arrows hi-lf-arrows-3">
+          <label for="hi-lf-s2" class="hi-lf-btn" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hi-lf-sr">Previous page</span></label>
+          <span class="hi-lf-btn is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </div>
+      </div>
     </div>
 
-    <!-- The book -->
-    <div class="hi-lf-book" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Local Flavours: use the arrow keys to turn the pages">
-      <div class="hi-lf-half is-left"></div>
-      <div class="hi-lf-half is-right"></div>
-      <div class="hi-lf-cast is-left"></div>
-      <div class="hi-lf-cast is-right"></div>
-      <div class="hi-lf-leaf">
-        <div class="hi-lf-face is-front"><div class="hi-lf-shade"></div></div>
-        <div class="hi-lf-face is-back"><div class="hi-lf-shade"></div></div>
+    <div class="hi-lf-book" role="img" aria-label="Local Flavours booklet: Fairs and Festivals, Art and Craft, and Cuisines">
+      <div class="hi-lf-half is-left hi-lf-img-1"></div>
+      <div class="hi-lf-half is-right hi-lf-img-3"></div>
+      <div class="hi-lf-leaf hi-lf-leaf-1">
+        <div class="hi-lf-face is-front hi-lf-img-1"></div>
+        <div class="hi-lf-face is-back hi-lf-img-2"></div>
+      </div>
+      <div class="hi-lf-leaf hi-lf-leaf-2">
+        <div class="hi-lf-face is-front hi-lf-img-2"></div>
+        <div class="hi-lf-face is-back hi-lf-img-3"></div>
       </div>
       <div class="hi-lf-gutter"></div>
-      <div class="hi-lf-missing">Add the image URLs: replace the PASTE_..._URL values in this widget's code with your uploaded images.</div>
     </div>
 
-    <!-- Announces the current page to screen readers -->
-    <p class="hi-lf-sr hi-lf-status" aria-live="polite"></p>
-
-    <!-- PAGES: one <li> per spread, in book order. data-src = image URL.
-         The text inside each <li> is read out by screen readers (the images contain the same text). -->
-    <ol class="hi-lf-pages hi-lf-sr">
-      <li data-src="https://heritejindia.com/wp-content/uploads/2026/12/Fairs-Festivals.jpeg" data-title="Fairs &amp; Festivals">
-        Fairs &amp; Festivals.
-        Maha Shivaratri (February–March): Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.
-        Aadi Thiruvathirai (July–August): Join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.
-        Aipasi Pournami / Annabhishekam (October–November): Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice, a distinctive offering symbolising devotion and abundance.
-        Margazhi Thiruvathirai / Arudra Darshan (December–January): Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.
-      </li>
-      <li data-src="https://heritejindia.com/wp-content/uploads/2026/12/Art-Craft.jpeg" data-title="Art &amp; Craft">
-        Art &amp; Craft.
-        Bronze casting: Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.
-        Thanjavur painting: Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
-      </li>
-      <li data-src="https://heritejindia.com/wp-content/uploads/2026/12/Culinary-Items.jpeg" data-title="Cuisines">
-        Cuisines.
-        A banana-leaf lunch near the temple: After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle, a meal available at vegetarian eateries near the temple entrance.
-        Idli with kadappa in Kumbakonam: If your route includes Kumbakonam, order idli with kadappa, a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.
-        Kumbakonam degree coffee: Finish your Kumbakonam stop with a tumbler of degree coffee, made with strong filter-coffee decoction and milk.
-        Rice-based meals reflect the surrounding paddy-growing landscape, prasadam accompanies temple worship, and kadappa and degree coffee belong to Kumbakonam’s food traditions.
-      </li>
-    </ol>
+    <div class="hi-lf-sr">
+      <h3>Fairs &amp; Festivals</h3>
+      <p>Maha Shivaratri (February–March): Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.</p>
+      <p>Aadi Thiruvathirai (July–August): Join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.</p>
+      <p>Aipasi Pournami / Annabhishekam (October–November): Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice, a distinctive offering symbolising devotion and abundance.</p>
+      <p>Margazhi Thiruvathirai / Arudra Darshan (December–January): Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.</p>
+      <h3>Art &amp; Craft</h3>
+      <p>Bronze casting: Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.</p>
+      <p>Thanjavur painting: Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.</p>
+      <h3>Cuisines</h3>
+      <p>A banana-leaf lunch near the temple: After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle, a meal available at vegetarian eateries near the temple entrance.</p>
+      <p>Idli with kadappa in Kumbakonam: If your route includes Kumbakonam, order idli with kadappa, a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.</p>
+      <p>Kumbakonam degree coffee: Finish your Kumbakonam stop with a tumbler of degree coffee, made with strong filter-coffee decoction and milk.</p>
+      <p>Rice-based meals reflect the surrounding paddy-growing landscape, prasadam accompanies temple worship, and kadappa and degree coffee belong to Kumbakonam’s food traditions.</p>
+    </div>
 
   </div>
 </div>
-
-<script>
-(function () {
-  var root = document.getElementById('hi-local-flavours');
-  if (!root || root.dataset.ready) return;
-  root.dataset.ready = '1';
-
-  var book = root.querySelector('.hi-lf-book');
-  var baseL = root.querySelector('.hi-lf-half.is-left');
-  var baseR = root.querySelector('.hi-lf-half.is-right');
-  var castL = root.querySelector('.hi-lf-cast.is-left');
-  var castR = root.querySelector('.hi-lf-cast.is-right');
-  var leaf = root.querySelector('.hi-lf-leaf');
-  var front = leaf.querySelector('.is-front');
-  var back = leaf.querySelector('.is-back');
-  var shadeF = front.querySelector('.hi-lf-shade');
-  var shadeB = back.querySelector('.hi-lf-shade');
-  var prevBtn = root.querySelector('.hi-lf-prev');
-  var nextBtn = root.querySelector('.hi-lf-next');
-  var soundBtn = root.querySelector('.hi-lf-sound');
-  var status = root.querySelector('.hi-lf-status');
-
-  var pages = Array.prototype.map.call(root.querySelectorAll('.hi-lf-pages li'), function (li) {
-    return { src: li.getAttribute('data-src') || '', title: li.getAttribute('data-title') || '' };
-  });
-  if (!pages.length) return;
-
-  if (pages.some(function (p) { return !p.src || /^PASTE_/.test(p.src); })) {
-    root.classList.add('has-missing');
-  }
-
-  // Preload every spread so a turn never shows a blank page
-  pages.forEach(function (p) { if (p.src && !/^PASTE_/.test(p.src)) { var im = new Image(); im.src = p.src; } });
-
-  var current = 0;
-  var busy = false;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DURATION = reduceMotion ? 0 : 900;
-
-  function bg(el, page, side) {
-    el.style.backgroundImage = page && page.src && !/^PASTE_/.test(page.src) ? 'url("' + page.src.replace(/"/g, '%22') + '")' : 'none';
-    el.style.backgroundPosition = side === 'left' ? '0 0' : '100% 0';
-  }
-
-  function show(i) {
-    bg(baseL, pages[i], 'left');
-    bg(baseR, pages[i], 'right');
-    prevBtn.disabled = i === 0;
-    nextBtn.disabled = i === pages.length - 1;
-    status.textContent = 'Page ' + (i + 1) + ' of ' + pages.length + ': ' + pages[i].title;
-  }
-
-  /* ---------------------------------------------------------------------
-     Page-turn sound: the MP3 from data-sound, restarted on every turn.
-  --------------------------------------------------------------------- */
-  var soundOn = true;
-  var SOUND_URL = root.getAttribute('data-sound') || '';
-  var flipAudio = null;
-  var audioFailed = !SOUND_URL;
-
-  if (SOUND_URL) {
-    flipAudio = new Audio(SOUND_URL);
-    flipAudio.preload = 'auto';
-    flipAudio.volume = 0.9;
-    flipAudio.addEventListener('error', function () { audioFailed = true; });
-  }
-
-  function stopFlip() {
-    if (flipAudio) { try { flipAudio.pause(); } catch (e) {} }
-  }
-
-  function playFlip() {
-    if (!soundOn) return;
-    if (flipAudio && !audioFailed) {
-      try {
-        flipAudio.pause();
-        flipAudio.currentTime = 0;
-        var played = flipAudio.play();
-        if (played && played.catch) {
-          played.catch(function (err) {
-            // Autoplay refusal: stay quiet. Any other failure: use the backup sound.
-            if (!err || err.name !== 'NotAllowedError') { audioFailed = true; playSynthFlip(); }
-          });
-        }
-        return;
-      } catch (e) { audioFailed = true; }
-    }
-    playSynthFlip();
-  }
-
-  /* Backup sound if the MP3 cannot be loaded, synthesised with the Web Audio
-     API: a filtered paper "swish" followed by a soft "flap" as the page lands. */
-  var audioCtx = null;
-
-  function playSynthFlip() {
-    if (!soundOn) return;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try {
-      audioCtx = audioCtx || new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var ctx = audioCtx, sr = ctx.sampleRate, now = ctx.currentTime;
-
-      // 1. Swish: rustling noise with a rising-then-falling envelope
-      var len = Math.floor(sr * 0.62);
-      var buf = ctx.createBuffer(1, len, sr);
-      var d = buf.getChannelData(0);
-      var last = 0;
-      for (var n = 0; n < len; n++) {
-        var t = n / len;
-        var env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6);
-        var flutter = 0.65 + 0.35 * Math.sin(2 * Math.PI * (18 + 14 * t) * (n / sr));
-        var crackle = Math.random() < 0.004 ? (Math.random() * 2 - 1) * 2.2 : 0;
-        var white = Math.random() * 2 - 1;
-        last = 0.82 * last + 0.18 * white;            // softer, papery noise
-        d[n] = (last * 2.4 + crackle) * env * flutter;
-      }
-      var src = ctx.createBufferSource();
-      src.buffer = buf;
-      var bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.Q.value = 0.7;
-      bp.frequency.setValueAtTime(900, now);
-      bp.frequency.linearRampToValueAtTime(3200, now + 0.28);
-      bp.frequency.linearRampToValueAtTime(1500, now + 0.6);
-      var hp = ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 280;
-      var g = ctx.createGain();
-      g.gain.value = 0.55;
-      src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(ctx.destination);
-      src.start(now);
-
-      // 2. Flap: short low thud when the page settles
-      var flen = Math.floor(sr * 0.09);
-      var fbuf = ctx.createBuffer(1, flen, sr);
-      var fd = fbuf.getChannelData(0);
-      for (var k = 0; k < flen; k++) {
-        fd[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / flen, 3);
-      }
-      var fsrc = ctx.createBufferSource();
-      fsrc.buffer = fbuf;
-      var lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 900;
-      var fg = ctx.createGain();
-      fg.gain.value = 0.45;
-      fsrc.connect(lp); lp.connect(fg); fg.connect(ctx.destination);
-      fsrc.start(now + Math.max(0.05, (DURATION / 1000) * 0.78));
-    } catch (e) { /* sound is optional */ }
-  }
-
-  /* ---------------------------------------------------------------------
-     Page turn
-  --------------------------------------------------------------------- */
-  function animate(el, frames, opts) {
-    if (el.animate && DURATION) return el.animate(frames, opts);
-    return null;
-  }
-
-  function turn(dir) {
-    var target = current + dir;
-    if (busy || target < 0 || target >= pages.length) return;
-    busy = true;
-    playFlip();
-
-    var from = pages[current], to = pages[target];
-    var forward = dir > 0;
-
-    // Page revealed underneath, and the two faces of the turning leaf
-    if (forward) {
-      bg(baseR, to, 'right');
-      bg(front, from, 'right');
-      bg(back, to, 'left');
-      leaf.className = 'hi-lf-leaf is-on-right';
-    } else {
-      bg(baseL, to, 'left');
-      bg(front, from, 'left');
-      bg(back, to, 'right');
-      leaf.className = 'hi-lf-leaf is-on-left';
-    }
-    leaf.style.display = 'block';
-
-    var endAngle = forward ? -180 : 180;
-    var opts = { duration: DURATION, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)', fill: 'forwards' };
-
-    var a = animate(leaf, [
-      { transform: 'rotateY(0deg)' },
-      { transform: 'rotateY(' + endAngle * 0.5 + 'deg) translateZ(14px)', offset: 0.5 },
-      { transform: 'rotateY(' + endAngle + 'deg)' }
-    ], opts);
-
-    // Shading: front darkens as it lifts, back lightens as it lands
-    var fShade = forward
-      ? 'linear-gradient(to left, rgba(0,0,0,0.30), rgba(0,0,0,0.05) 60%, rgba(255,255,255,0.10))'
-      : 'linear-gradient(to right, rgba(0,0,0,0.30), rgba(0,0,0,0.05) 60%, rgba(255,255,255,0.10))';
-    var bShade = forward
-      ? 'linear-gradient(to left, rgba(255,255,255,0.12), rgba(0,0,0,0.06) 40%, rgba(0,0,0,0.28))'
-      : 'linear-gradient(to right, rgba(255,255,255,0.12), rgba(0,0,0,0.06) 40%, rgba(0,0,0,0.28))';
-    shadeF.style.background = fShade;
-    shadeB.style.background = bShade;
-    animate(shadeF, [{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], opts);
-    animate(shadeB, [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], opts);
-
-    // Shadow the leaf casts on the page underneath, then on the page it lands on
-    var under = forward ? castR : castL;
-    var land = forward ? castL : castR;
-    animate(under, [{ opacity: 0.9 }, { opacity: 0.25, offset: 0.5 }, { opacity: 0 }], opts);
-    animate(land, [{ opacity: 0 }, { opacity: 0.35, offset: 0.55 }, { opacity: 0 }], opts);
-
-    function done() {
-      current = target;
-      show(current);
-      leaf.style.display = 'none';
-      [leaf, shadeF, shadeB, castL, castR].forEach(function (el) {
-        if (el.getAnimations) el.getAnimations().forEach(function (x) { x.cancel(); });
-      });
-      busy = false;
-    }
-
-    if (a && a.finished) a.finished.then(done, done);
-    else done();
-  }
-
-  prevBtn.addEventListener('click', function () { turn(-1); });
-  nextBtn.addEventListener('click', function () { turn(1); });
-
-  soundBtn.addEventListener('click', function () {
-    soundOn = !soundOn;
-    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-    if (!soundOn) stopFlip();
-  });
-
-  // Keyboard: left / right arrows while the book has focus
-  book.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
-  });
-
-  // Swipe on touch screens, and click on the right / left page to turn
-  var startX = null, startY = null;
-  book.addEventListener('pointerdown', function (e) { startX = e.clientX; startY = e.clientY; });
-  book.addEventListener('pointerup', function (e) {
-    if (startX === null) return;
-    var dx = e.clientX - startX, dy = e.clientY - startY;
-    startX = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      turn(dx < 0 ? 1 : -1);
-    } else if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && e.pointerType === 'mouse') {
-      var r = book.getBoundingClientRect();
-      turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
-    }
-  });
-
-  show(current);
-})();
-</script>

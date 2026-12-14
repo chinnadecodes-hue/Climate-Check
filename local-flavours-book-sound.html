@@ -1,0 +1,93 @@
+<script>
+/* =========================================================================
+   LOCAL FLAVOURS BOOK: page-turn sound + swipe (optional add-on)
+
+   Where to put it (it must NOT go inside the shortcode template, because
+   that strips scripts):
+     - Elementor > Custom Code > Add New > paste this whole file,
+       Location: "</body> - End", Conditions: Entire Site (or the page), Publish.
+     - or any "Header & Footer scripts" / WPCode plugin, in the footer.
+
+   It plays the MP3 from data-sound="..." on #hi-local-flavours every time
+   the page turns, shows the speaker (mute) button, and adds swipe on phones.
+   Written without // comments so it still works if WordPress joins lines.
+========================================================================= */
+(function () {
+  var audio = null, audioUrl = '';
+
+  function getAudio(url) {
+    if (!url) return null;
+    if (!audio || audioUrl !== url) {
+      audio = new Audio(url);
+      audio.preload = 'auto';
+      audioUrl = url;
+    }
+    return audio;
+  }
+
+  function isMuted(root) {
+    var m = root.querySelector('#hi-lf-mute');
+    return !!(m && m.checked);
+  }
+
+  function prepare(root) {
+    if (!root || root.getAttribute('data-hi-lf-ready')) return;
+    root.setAttribute('data-hi-lf-ready', '1');
+    root.classList.add('hi-lf-has-sound');
+    getAudio(root.getAttribute('data-sound'));
+
+    var book = root.querySelector('.hi-lf-book');
+    if (!book) return;
+    var startX = null, startY = null;
+    book.addEventListener('pointerdown', function (e) { startX = e.clientX; startY = e.clientY; });
+    book.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      startX = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      var current = root.querySelector('input[name="hi-lf-slide"]:checked');
+      if (!current) return;
+      var n = parseInt(current.id.replace('hi-lf-s', ''), 10) + (dx < 0 ? 1 : -1);
+      var target = root.querySelector('#hi-lf-s' + n);
+      if (target) { target.checked = true; target.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  }
+
+  function prepareAll() {
+    var all = document.querySelectorAll('#hi-local-flavours');
+    for (var i = 0; i < all.length; i++) prepare(all[i]);
+  }
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var root = t.closest('#hi-local-flavours');
+    if (!root) return;
+    prepare(root);
+
+    if (t.id === 'hi-lf-mute') {
+      if (t.checked && audio) { try { audio.pause(); } catch (err) {} }
+      return;
+    }
+    if (t.name !== 'hi-lf-slide' || isMuted(root)) return;
+
+    var a = getAudio(root.getAttribute('data-sound'));
+    if (!a) return;
+    try {
+      a.pause();
+      a.currentTime = 0;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (err) {}
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareAll);
+  else prepareAll();
+  window.addEventListener('load', prepareAll);
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      if (document.querySelector('#hi-local-flavours:not([data-hi-lf-ready])')) prepareAll();
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
