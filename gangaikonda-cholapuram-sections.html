@@ -7,7 +7,7 @@
   (Journey map, Weather forecast, Emergency/Tips and Golden Rules animations) keep working, because
   all the section ids and classes are unchanged.
 
-  BACKGROUND: one image behind all the sections. To change it, edit the url(...) in "--hi-page-bg" below.
+  BACKGROUND: one image behind all the sections. Change it in "--hi-page-bg" below, and how light it is in "--hi-page-bg-opacity".
   ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,8 @@
   #hi-gcp-page {
     /* the background picture */
     --hi-page-bg: url("https://heritejindia.com/wp-content/uploads/2026/10/local-flavors-bg-copy.png");
-    /* optional light wash over the picture, to make text easier to read (0 = none, e.g. .4 = lighter) */
-    --hi-page-veil: rgba(250, 249, 246, 0);
+    /* how strong the picture is: 1 = full colour, .35 = soft (lower = lighter) */
+    --hi-page-bg-opacity: .35;
 
     position: relative;
     isolation: isolate;
@@ -30,12 +30,24 @@
     padding: 72px 0 4px;
     box-sizing: border-box;
     background-color: #FAF9F6;
-    background-image: linear-gradient(var(--hi-page-veil), var(--hi-page-veil)), var(--hi-page-bg);
-    /* full width, repeated down the page so it covers every section at any length */
-    background-size: 100% auto, 100% auto;
-    background-position: center top, center top;
-    background-repeat: no-repeat, repeat-y;
-    overflow-x: clip;
+    overflow: clip;   /* keeps the picture inside the sections (clip, not hidden, so it can stay pinned) */
+  }
+  /* ONE copy of the picture, the size of the screen, that stays in place while the sections
+     scroll over it: no repeats, so no seams, however long the page is */
+  #hi-gcp-page > .hi-page-bg {
+    position: sticky;
+    top: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    margin: -72px 0 calc(72px - 100vh);
+    background-image: var(--hi-page-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: var(--hi-page-bg-opacity);
+    pointer-events: none;
   }
   #hi-gcp-page > section,
   #hi-gcp-page > div { position: relative; }
@@ -697,10 +709,14 @@
   #hi-gcp-page .hi-end-rule .is-l { background: linear-gradient(to left, rgba(228,109,64,0.5), transparent); }
   #hi-gcp-page .hi-end-rule .is-r { background: linear-gradient(to right, rgba(228,109,64,0.5), transparent); }
 
-  @media (max-width: 640px) { #hi-gcp-page { padding-top: 48px; } }
+  @media (max-width: 640px) {
+    #hi-gcp-page { padding-top: 48px; }
+    #hi-gcp-page > .hi-page-bg { margin: -48px 0 calc(48px - 100vh); }
+  }
 </style>
 
 <div id="hi-gcp-page">
+<div class="hi-page-bg" aria-hidden="true"></div>
 
 <!-- ===================== 1. NEARBY PLACES TO VISIT ===================== -->
 <div id="hi-nearby-places">
