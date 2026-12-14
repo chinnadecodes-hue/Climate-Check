@@ -11,8 +11,10 @@
        03  Cuisines            Culinary-Items.jpeg
      To swap an image, change its data-src URL.
 
-     The page-turn sound is generated in the browser (no audio file needed).
-     Visitors can switch it off with the speaker button.
+     SOUND: the page-turn sound is the MP3 in data-sound="..." on the
+     #hi-local-flavours div (flipping-book-sound.mp3). If it ever fails to
+     load, a built-in paper sound is played instead. Visitors can switch the
+     sound off with the speaker button.
 ========================================================================= -->
 <style>
   #hi-local-flavours {
@@ -299,7 +301,7 @@
   }
 </style>
 
-<div id="hi-local-flavours">
+<div id="hi-local-flavours" data-sound="https://heritejindia.com/wp-content/uploads/2026/12/flipping-book-sound.mp3">
   <div class="hi-lf-wrap">
 
     <!-- Controls: sound on/off, previous, next (top right) -->
@@ -412,13 +414,48 @@
   }
 
   /* ---------------------------------------------------------------------
-     Page-turn sound, synthesised with the Web Audio API:
-     a filtered paper "swish" followed by a soft "flap" as the page lands.
+     Page-turn sound: the MP3 from data-sound, restarted on every turn.
   --------------------------------------------------------------------- */
-  var audioCtx = null;
   var soundOn = true;
+  var SOUND_URL = root.getAttribute('data-sound') || '';
+  var flipAudio = null;
+  var audioFailed = !SOUND_URL;
+
+  if (SOUND_URL) {
+    flipAudio = new Audio(SOUND_URL);
+    flipAudio.preload = 'auto';
+    flipAudio.volume = 0.9;
+    flipAudio.addEventListener('error', function () { audioFailed = true; });
+  }
+
+  function stopFlip() {
+    if (flipAudio) { try { flipAudio.pause(); } catch (e) {} }
+  }
 
   function playFlip() {
+    if (!soundOn) return;
+    if (flipAudio && !audioFailed) {
+      try {
+        flipAudio.pause();
+        flipAudio.currentTime = 0;
+        var played = flipAudio.play();
+        if (played && played.catch) {
+          played.catch(function (err) {
+            // Autoplay refusal: stay quiet. Any other failure: use the backup sound.
+            if (!err || err.name !== 'NotAllowedError') { audioFailed = true; playSynthFlip(); }
+          });
+        }
+        return;
+      } catch (e) { audioFailed = true; }
+    }
+    playSynthFlip();
+  }
+
+  /* Backup sound if the MP3 cannot be loaded, synthesised with the Web Audio
+     API: a filtered paper "swish" followed by a soft "flap" as the page lands. */
+  var audioCtx = null;
+
+  function playSynthFlip() {
     if (!soundOn) return;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -554,6 +591,7 @@
   soundBtn.addEventListener('click', function () {
     soundOn = !soundOn;
     soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    if (!soundOn) stopFlip();
   });
 
   // Keyboard: left / right arrows while the book has focus
