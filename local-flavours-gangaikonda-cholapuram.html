@@ -4,12 +4,12 @@
      (It uses a small script for the page-turn sound, so use the HTML widget,
      not a Shortcode widget.)
 
-     IMAGES: upload the three spreads to your WordPress Media Library, then
-     replace the three PASTE_..._URL values below (data-src="...") with their
-     URLs. Order = order of pages in the book.
-       01  Fairs & Festivals   (01-fairs-and-festivals.webp)
-       02  Art & Craft         (02-art-and-craft.webp)
-       03  Cuisines            (03-cuisines.webp)
+     IMAGES: the three spreads come from the Media Library (data-src="..."
+     on each <li> near the bottom). Order = order of pages in the book.
+       01  Fairs & Festivals   Fairs-Festivals.jpeg
+       02  Art & Craft         Art-Craft.jpeg
+       03  Cuisines            Culinary-Items.jpeg
+     To swap an image, change its data-src URL.
 
      The page-turn sound is generated in the browser (no audio file needed).
      Visitors can switch it off with the speaker button.
@@ -333,22 +333,22 @@
     <!-- Announces the current page to screen readers -->
     <p class="hi-lf-sr hi-lf-status" aria-live="polite"></p>
 
-    <!-- PAGES: one <li> per spread, in book order. Replace data-src with your image URLs.
+    <!-- PAGES: one <li> per spread, in book order. data-src = image URL.
          The text inside each <li> is read out by screen readers (the images contain the same text). -->
     <ol class="hi-lf-pages hi-lf-sr">
-      <li data-src="PASTE_FAIRS_AND_FESTIVALS_IMAGE_URL" data-title="Fairs &amp; Festivals">
+      <li data-src="https://heritejindia.com/wp-content/uploads/2026/12/Fairs-Festivals.jpeg" data-title="Fairs &amp; Festivals">
         Fairs &amp; Festivals.
         Maha Shivaratri (February–March): Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.
         Aadi Thiruvathirai (July–August): Join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.
         Aipasi Pournami / Annabhishekam (October–November): Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice, a distinctive offering symbolising devotion and abundance.
         Margazhi Thiruvathirai / Arudra Darshan (December–January): Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.
       </li>
-      <li data-src="PASTE_ART_AND_CRAFT_IMAGE_URL" data-title="Art &amp; Craft">
+      <li data-src="https://heritejindia.com/wp-content/uploads/2026/12/Art-Craft.jpeg" data-title="Art &amp; Craft">
         Art &amp; Craft.
         Bronze casting: Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.
         Thanjavur painting: Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.
       </li>
-      <li data-src="PASTE_CUISINES_IMAGE_URL" data-title="Cuisines">
+      <li data-src="https://heritejindia.com/wp-content/uploads/2026/12/Culinary-Items.jpeg" data-title="Cuisines">
         Cuisines.
         A banana-leaf lunch near the temple: After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle, a meal available at vegetarian eateries near the temple entrance.
         Idli with kadappa in Kumbakonam: If your route includes Kumbakonam, order idli with kadappa, a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.
