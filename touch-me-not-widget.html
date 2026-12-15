@@ -1,0 +1,571 @@
+<!-- ======================================================= -->
+<!-- ELEMENTOR HTML WIDGET START (PURE CSS VERSION) -->
+<!-- Copy everything from here down to the END comment.      -->
+<!-- ======================================================= -->
+
+<!-- Google Fonts -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+</style>
+
+<!-- Pure Custom CSS - Bulletproof for Elementor -->
+<style>
+    /* 1. Isolation Wrapper - Adjusting to render exactly where pasted */
+    .pleach-tmn-isolation-wrapper {
+        position: relative !important;
+        display: inline-block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 999 !important;
+    }
+
+    .pleach-tmn-isolation-wrapper * {
+        box-sizing: border-box !important;
+        max-width: none !important;
+    }
+
+    /* 2. Inline Trigger Button (Radial Design) */
+    .pleach-tmn-trigger {
+        position: relative !important;
+        z-index: 10 !important;
+        cursor: pointer !important;
+        font-family: 'Poppins', sans-serif !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: inline-block !important;
+    }
+    .pleach-tmn-trigger-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        position: relative !important;
+        gap: 1rem !important; /* Space between circle and text */
+    }
+
+    /* The Circular Button */
+    .pleach-tmn-circle {
+        width: 4.5rem !important;
+        height: 4.5rem !important;
+        border-radius: 50% !important;
+        border: 2px solid #005656 !important;
+        background-color: #005656 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: relative !important;
+        z-index: 10 !important;
+        box-shadow: 0 5px 20px rgba(0,86,86,0.2) !important;
+    }
+
+    /* Radiating Signalling Rays */
+    .pleach-tmn-ring {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        border-radius: 50% !important;
+        border: 1px solid rgba(0,86,86,0.4) !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+    }
+    .pleach-tmn-ring-1 {
+        animation: pleachRadiate 2.5s infinite cubic-bezier(0.2, 0, 0.2, 1) !important;
+    }
+    .pleach-tmn-ring-2 {
+        animation: pleachRadiate 2.5s infinite cubic-bezier(0.2, 0, 0.2, 1) 1.25s !important;
+    }
+    @keyframes pleachRadiate {
+        0% { width: 4.5rem; height: 4.5rem; opacity: 1; }
+        100% { width: 8.5rem; height: 8.5rem; opacity: 0; }
+    }
+
+    /* The Hand Icon */
+    .pleach-tmn-trigger-icon {
+        width: 2.2rem !important;
+        height: 2.2rem !important;
+        color: #ffffff !important;
+        position: relative !important;
+        z-index: 2 !important;
+    }
+
+    /* Diagonal Strike (Across the hand) */
+    .pleach-tmn-strike-diagonal {
+        position: absolute !important;
+        top: 22% !important;
+        left: 22% !important;
+        width: 0 !important;
+        height: 2px !important;
+        background-color: #ffffff !important; /* White strike for contrast against green */
+        transform-origin: top left !important;
+        transform: rotate(45deg) !important;
+        z-index: 15 !important;
+        transition: width 0.35s cubic-bezier(0.2, 0, 0.2, 1) !important;
+    }
+    .pleach-tmn-trigger:hover .pleach-tmn-strike-diagonal {
+        width: 80% !important; /* Draws perfectly across the circle */
+    }
+
+    /* Text Container & Horizontal Strike */
+    .pleach-tmn-text-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.25rem !important;
+    }
+    .pleach-tmn-touch-text {
+        position: relative !important;
+        font-size: 0.9rem !important;
+        letter-spacing: 0.15em !important;
+        text-transform: uppercase !important;
+        font-weight: 700 !important;
+        color: #005656 !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+        display: inline-block !important;
+    }
+    .pleach-tmn-strike-horizontal {
+        position: absolute !important;
+        top: 50% !important;
+        left: -5% !important;
+        width: 0 !important;
+        height: 2px !important;
+        background-color: #ffffff !important; /* Crisp white strike */
+        z-index: 5 !important;
+        transition: width 0.3s cubic-bezier(0.2, 0, 0.2, 1) 0.15s !important; /* Slight delay after diagonal */
+    }
+    .pleach-tmn-trigger:hover .pleach-tmn-strike-horizontal {
+        width: 110% !important;
+    }
+
+    /* The Hidden "Not" Text */
+    .pleach-tmn-not-text {
+        opacity: 0 !important;
+        transition: opacity 0.4s ease 0.3s !important; /* Fades in smoothly after the strikes */
+    }
+    .pleach-tmn-trigger:hover .pleach-tmn-not-text {
+        opacity: 1 !important;
+    }
+    #pleach-tmn-wrapper .pleach-tmn-breathe {
+        display: inline-block !important;
+        font-family: 'Playfair Display', serif !important;
+        font-size: 1.5rem !important;
+        font-style: italic !important;
+        text-transform: capitalize !important;
+        color: #E46D40 !important;
+        animation: pleachNotBreathe 2.5s infinite ease-in-out !important; /* Constant, glitch-free breathing */
+    }
+
+    /* Finger Animations */
+    .pleach-tmn-finger { transform-origin: 50% 100% !important; transform-box: fill-box !important; }
+    .pleach-tmn-thumb { transform-origin: 100% 50% !important; transform-box: fill-box !important; }
+
+    .pleach-tmn-f1 { animation: pleachFingerWave 2s infinite ease-in-out !important; }
+    .pleach-tmn-f2 { animation: pleachFingerWave 2s infinite ease-in-out 0.15s !important; }
+    .pleach-tmn-f3 { animation: pleachFingerWave 2s infinite ease-in-out 0.3s !important; }
+    .pleach-tmn-f4 { animation: pleachFingerWave 2s infinite ease-in-out 0.45s !important; }
+    .pleach-tmn-thumb { animation: pleachThumbWave 2s infinite ease-in-out !important; }
+
+    /* 3. The Modal Background */
+    .pleach-tmn-modal {
+        display: none !important;
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 2147483647 !important; /* Guaranteed to overlay everything */
+        background-color: rgba(0, 0, 0, 0.4) !important; /* Soft glass background */
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 1rem !important;
+        margin: 0 !important;
+    }
+
+    /* Close on Background Click */
+    .pleach-tmn-modal-bg {
+        position: absolute !important;
+        top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+        width: 100% !important; height: 100% !important;
+        cursor: pointer !important;
+        z-index: 1 !important;
+        margin: 0 !important; padding: 0 !important;
+    }
+
+    /* 4. Open/close handled by the JavaScript toggle below */
+
+    /* 5. The Content Box */
+    .pleach-tmn-content {
+        position: relative !important;
+        z-index: 2 !important;
+        width: 92% !important; /* Optimal for mobile margins */
+        max-width: 55rem !important;
+        background-color: #003636 !important;
+        color: #FAF9F6 !important;
+        padding: 3rem 1.25rem 2rem 1.25rem !important; /* Extra top room on mobile for the X */
+        overflow: visible !important;
+        border-radius: 8px !important;
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1000px rgba(0,0,0,0.1) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        margin: 0 auto !important;
+        animation: pleachPopIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    }
+    @media (min-width: 768px) {
+        .pleach-tmn-content { padding: 3rem !important; width: 90% !important; }
+    }
+
+    /* 6. Close Button (pinned to the card's top-right corner) */
+    .pleach-tmn-close {
+        position: absolute !important;
+        top: 0.75rem !important;
+        right: 0.75rem !important;
+        left: auto !important;
+        bottom: auto !important;
+        color: rgba(255, 255, 255, 0.6) !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+        z-index: 30 !important;
+        transition: color 0.3s ease !important;
+        padding: 0.25rem !important;
+        margin: 0 !important;
+        line-height: 1 !important;
+        width: auto !important;
+        height: auto !important;
+    }
+    @media (min-width: 768px) {
+        .pleach-tmn-close { top: 1rem !important; right: 1rem !important; }
+    }
+    .pleach-tmn-close:hover,
+    .pleach-tmn-close:focus {
+        color: #E46D40 !important;
+        background: transparent !important;
+        outline: none !important;
+    }
+    .pleach-tmn-close-text {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 0.65rem !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        opacity: 0 !important;
+        transition: opacity 0.3s ease !important;
+        display: none !important;
+        margin: 0 !important;
+    }
+    @media (min-width: 768px) {
+        .pleach-tmn-close-text { display: block !important; }
+        .pleach-tmn-close:hover .pleach-tmn-close-text { opacity: 1 !important; }
+    }
+    .pleach-tmn-close-icon {
+        width: 1.75rem !important;
+        height: 1.75rem !important;
+        transition: transform 0.3s ease !important;
+    }
+    @media (min-width: 768px) {
+        .pleach-tmn-close-icon { width: 2rem !important; height: 2rem !important; }
+    }
+    .pleach-tmn-close:hover .pleach-tmn-close-icon {
+        transform: rotate(90deg) !important;
+    }
+
+    /* 7. Typography */
+    .pleach-tmn-inner {
+        position: relative !important;
+        z-index: 10 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 64rem !important;
+    }
+    .pleach-tmn-text-wrap {
+        position: relative !important;
+        width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-bottom: 1rem !important;
+        padding: 0 !important;
+    }
+    .pleach-tmn-title {
+        position: relative !important;
+        z-index: 2 !important;
+        font-family: 'Cinzel', serif !important;
+        font-size: 1.75rem !important; /* Scaled cleanly for mobile */
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: white !important;
+        font-weight: 400 !important;
+        margin-bottom: 0.75rem !important;
+        margin-top: 0 !important;
+        line-height: 1.2 !important;
+    }
+    @media (min-width: 768px) {
+        .pleach-tmn-title { font-size: 3rem !important; margin-bottom: 1rem !important; }
+    }
+    .pleach-tmn-divider {
+        position: relative !important;
+        z-index: 2 !important;
+        height: 1px !important;
+        width: 4rem !important;
+        background-color: #E46D40 !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .pleach-tmn-desc {
+        position: relative !important;
+        z-index: 2 !important;
+        font-family: 'Playfair Display', serif !important;
+        font-size: 1.1rem !important;
+        font-weight: 300 !important;
+        color: #FAF9F6 !important;
+        line-height: 1.6 !important;
+        margin: 1.5rem auto 0 auto !important;
+        padding: 0 !important;
+        text-align: center !important;
+        max-width: 95% !important;
+    }
+    @media (min-width: 768px) {
+        .pleach-tmn-desc { font-size: 1.25rem !important; max-width: 80% !important; }
+    }
+    .pleach-tmn-accent {
+        color: #E46D40 !important;
+        font-style: italic !important;
+    }
+
+    /* 8. Image & Target Marker */
+    .pleach-tmn-image-wrap {
+        width: 100% !important;
+        position: relative !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+        border: 2px solid #E46D40 !important;
+        border-radius: 4px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        background-color: #ffffff !important;
+        padding: 0.5rem !important;
+    }
+    .pleach-tmn-image-inner {
+        position: relative !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        border-radius: 2px !important;
+        z-index: 10 !important;
+        border: none !important;
+        background-color: #111 !important;
+        box-sizing: border-box !important;
+    }
+    .pleach-tmn-image {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 55vh !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        filter: brightness(1.1) contrast(1.05) !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: transform 0.8s ease-in-out !important;
+    }
+
+    /* Hover Breathing Effect */
+    .pleach-tmn-image-wrap:hover .pleach-tmn-image {
+        transform: scale(1.04) !important;
+    }
+
+    /* Vandalism highlight marker */
+    .pleach-tmn-marker {
+        position: absolute !important;
+        top: 41.9% !important;
+        left: 35.6% !important;
+        width: 4.4rem !important;
+        height: 4.4rem !important;
+        border-radius: 50% !important;
+        border: 3px solid #ffffff !important;
+        box-shadow: 0 0 15px rgba(255,255,255,0.8), inset 0 0 10px rgba(255,255,255,0.4) !important;
+        z-index: 20 !important;
+        box-sizing: border-box !important;
+    }
+    .pleach-tmn-marker-ping {
+        position: absolute !important;
+        top: -3px !important;
+        right: -3px !important;
+        bottom: -3px !important;
+        left: -3px !important;
+        border-radius: 50% !important;
+        border: 3px solid #ffffff !important;
+        animation: pleach-marker-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 9. Animations */
+    @keyframes pleachNotBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+    }
+    @keyframes pleachFingerWave {
+        0%, 100% { transform: scaleY(1) rotate(0deg); }
+        50% { transform: scaleY(0.85) rotate(-4deg); }
+    }
+    @keyframes pleachThumbWave {
+        0%, 100% { transform: scaleX(1) rotate(0deg); }
+        50% { transform: scaleX(0.85) rotate(4deg); }
+    }
+    @keyframes pleach-marker-pulse {
+        0% { transform: scale(1); opacity: 1; box-shadow: 0 0 10px rgba(255,255,255,0.8); }
+        100% { transform: scale(1.5); opacity: 0; box-shadow: 0 0 30px rgba(255,255,255,0); }
+    }
+    @keyframes pleachFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes pleachPopIn {
+        from { opacity: 0; transform: scale(0.90); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+
+<!-- ISOLATION WRAPPER (Renders in place) -->
+<div class="pleach-tmn-isolation-wrapper" id="pleach-tmn-wrapper">
+
+    <!-- BULLETPROOF TELEPORT & TOGGLE SCRIPT -->
+    <img src="x" onerror="
+        var wrap = this.parentElement;
+        var btn = wrap.querySelector('.pleach-tmn-trigger');
+        var modal = wrap.querySelector('.pleach-tmn-modal');
+
+        /* 1. Teleport Modal to Body to escape Elementor Traps */
+        if (modal && modal.parentNode !== document.body) {
+            document.body.appendChild(modal);
+        }
+
+        /* 2. JavaScript Toggle Logic */
+        if (btn && modal) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.setProperty('display', 'flex', 'important');
+                modal.style.animation = 'pleachFadeIn 0.4s ease forwards';
+            });
+
+            var bg = modal.querySelector('.pleach-tmn-modal-bg');
+            var cls = modal.querySelector('.pleach-tmn-close');
+            var closeFn = function(e) {
+                e.preventDefault();
+                modal.style.setProperty('display', 'none', 'important');
+            };
+
+            if (bg) bg.addEventListener('click', closeFn);
+            if (cls) cls.addEventListener('click', closeFn);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') modal.style.setProperty('display', 'none', 'important');
+            });
+        }
+        this.remove();
+    " style="display:none !important;" aria-hidden="true" alt="">
+
+    <!-- Inline Trigger Button (Radial Design) -->
+    <div class="pleach-tmn-trigger">
+        <div class="pleach-tmn-trigger-inner">
+
+            <!-- Circular Animated Icon -->
+            <div class="pleach-tmn-circle">
+                <!-- Radiating Rings -->
+                <div class="pleach-tmn-ring pleach-tmn-ring-1"></div>
+                <div class="pleach-tmn-ring pleach-tmn-ring-2"></div>
+
+                <!-- Custom Animated Hand SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="pleach-tmn-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 19.5 10.5 V 15.5 A 7.5 7.5 0 0 1 4.5 15.5 V 13" />
+                    <path class="pleach-tmn-thumb" d="M 7.5 10.5 V 13 A 1.5 1.5 0 0 1 4.5 13 V 10.5 A 1.5 1.5 0 0 1 7.5 10.5" />
+                    <path class="pleach-tmn-finger pleach-tmn-f1" d="M 7.5 10.5 V 4.5 A 1.5 1.5 0 0 1 10.5 4.5 V 10.5" />
+                    <path class="pleach-tmn-finger pleach-tmn-f2" d="M 10.5 10.5 V 3.5 A 1.5 1.5 0 0 1 13.5 3.5 V 10.5" />
+                    <path class="pleach-tmn-finger pleach-tmn-f3" d="M 13.5 10.5 V 5.5 A 1.5 1.5 0 0 1 16.5 5.5 V 10.5" />
+                    <path class="pleach-tmn-finger pleach-tmn-f4" d="M 16.5 10.5 V 7.5 A 1.5 1.5 0 0 1 19.5 7.5 V 10.5" />
+                </svg>
+
+                <!-- Diagonal Strike Effect -->
+                <div class="pleach-tmn-strike-diagonal"></div>
+            </div>
+
+            <!-- Text & Cancellations -->
+            <div class="pleach-tmn-text-container">
+                <div class="pleach-tmn-touch-text">
+                    TOUCH ME
+                    <!-- Horizontal Strike Effect -->
+                    <div class="pleach-tmn-strike-horizontal"></div>
+                </div>
+
+                <div class="pleach-tmn-not-text">
+                    <span class="pleach-tmn-breathe">Not</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Popup (inline styles keep it hidden & fixed until opened) -->
+    <div class="pleach-tmn-modal" style="display: none !important; position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 2147483647 !important;">
+
+        <!-- Background overlay (clicking this closes the modal) -->
+        <div class="pleach-tmn-modal-bg"></div>
+
+        <!-- Content Container (the card) -->
+        <div class="pleach-tmn-content">
+
+            <!-- Close Button: pinned to the card's top-right corner -->
+            <button class="pleach-tmn-close" type="button" aria-label="Close">
+                <span class="pleach-tmn-close-text">Close</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="pleach-tmn-close-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="pleach-tmn-inner">
+
+                <!-- Text Content -->
+                <div class="pleach-tmn-text-wrap">
+                    <h2 class="pleach-tmn-title">Touch Me Not</h2>
+                    <div class="pleach-tmn-divider"></div>
+                </div>
+
+                <!-- Image Display -->
+                <div class="pleach-tmn-image-wrap">
+                    <div class="pleach-tmn-image-inner">
+                        <img src="https://heritejindia.com/wp-content/uploads/2026/11/DSC_1227.JPG_11zon1.jpeg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/003636/ffffff?text=Nandi+Statue'"
+                             alt="Nandi Statue Sculpture"
+                             class="pleach-tmn-image">
+
+                        <!-- Vandalism Highlight Marker -->
+                        <div class="pleach-tmn-marker">
+                            <div class="pleach-tmn-marker-ping"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Text Below Image -->
+                <p class="pleach-tmn-desc">
+                    Notice <span class="pleach-tmn-accent">where the scribbles stop.</span><br>
+                    The walls within visitors’ reach are covered in names and markings—careless additions to centuries of craftsmanship.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ======================================================= -->
+<!-- ELEMENTOR HTML WIDGET END -->
+<!-- ======================================================= -->
