@@ -204,8 +204,13 @@
   #hi-nearby-places .hi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07); }
   #hi-nearby-places .hi-span-2 { grid-column: span 2 / span 2; }
   #hi-nearby-places .hi-span-3 { grid-column: span 3 / span 3; }
-  /* "Under 45 km": the wide card on its own row stays half width, on the left (same size as in "All") */
-  #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby { grid-column: 1 / span 3; }
+  /* "Under 45 km" on desktop: the Airavatesvara card alone on its row spans the full width, and its photo
+     keeps the picture's own shape (about 2.1 : 1) so the whole temple shows, not a thin strip */
+  @media (min-width: 901px) {
+    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby { grid-column: 1 / -1; }
+    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media { height: auto; aspect-ratio: 1258 / 592; }
+    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media img { object-position: center 55%; }
+  }
 
   /* card media (the !important rules keep theme/lazy-load styles from hiding the badges) */
   #hi-nearby-places .hi-media {
