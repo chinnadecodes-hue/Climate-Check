@@ -117,6 +117,20 @@
   #hi-nearby-places *,
   #hi-nearby-places *::before,
   #hi-nearby-places *::after { box-sizing: border-box; }
+  /* peach watercolour behind Nearby Places: the top of the background picture
+     (cloud at the top right of the heading, one at the left), softly faded at its top and bottom */
+  #hi-nearby-places { position: relative; }
+  #hi-nearby-places::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none;
+    height: var(--hi-near-peach-h, 1000px);
+    background-image: var(--hi-page-bg);
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    opacity: var(--hi-page-bg-opacity, .7);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 90px, #000 70%, transparent 100%);
+  }
   #hi-nearby-places .hi-container { position: relative; max-width: 1200px; margin: 0 auto; }
   /* introduction above the Local Flavours book */
   #hi-gcp-page .hi-intro-wrap { padding: 0 20px; margin: 0 0 40px; }
@@ -280,7 +294,7 @@
     #hi-f-all:checked ~ .hi-grid .hi-span-3:last-child { grid-column: span 2 / span 2; }
   }
   @media (max-width: 640px) {
-    #hi-nearby-places { padding: 64px 16px 0; }
+    #hi-nearby-places { padding: 64px 16px 0; --hi-near-peach-h: 700px; }
     #hi-nearby-places .hi-grid { grid-template-columns: 1fr; }
     #hi-nearby-places .hi-span-2,
     #hi-nearby-places .hi-span-3,
