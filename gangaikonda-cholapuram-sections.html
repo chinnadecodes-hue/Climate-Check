@@ -57,6 +57,12 @@
     opacity: var(--hi-page-bg-opacity);
     pointer-events: none;
   }
+  /* plain ivory behind the introduction and the flip book (no watercolour there), fading out below the book */
+  #hi-gcp-page > .hi-top-clean { position: relative; }
+  #hi-gcp-page > .hi-top-clean::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: calc(-1 * var(--hi-top-clean-fade, 220px)); z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, #FAF8F4 0, #FAF8F4 calc(100% - var(--hi-top-clean-fade, 220px)), rgba(250, 248, 244, 0) 100%);
+  }
   /* peach watercolour at the bottom-right corner, where the page ends: the big right-hand cloud of the
      same picture, pinned to the bottom and softly faded at its edges */
   #hi-gcp-page > .hi-page-end {
@@ -1145,6 +1151,7 @@
 <div class="hi-page-bg" aria-hidden="true"></div>
 <div class="hi-page-end" aria-hidden="true"></div>
 
+<div class="hi-top-clean">
 <!-- ===================== INTRODUCTION ===================== -->
 <div class="hi-intro-wrap">
   <p class="hi-intro">Let your visit to <strong class="is-teal">Gangaikonda Cholapuram</strong> take you a little further. Discover the region’s <strong class="is-orange">food, crafts and festivals</strong>, explore <strong class="is-teal">nearby places</strong> and find <strong class="is-orange">practical travel tips</strong> all brought together to help you <strong class="is-teal">plan with ease</strong>, <strong class="is-orange">experience local life</strong> and <strong class="is-teal">care for the heritage</strong> you encounter.</p>
@@ -1216,7 +1223,7 @@
 
   </div>
 </div>
-
+</div>
 
 <!-- ===================== 1. NEARBY PLACES TO VISIT ===================== -->
 <div id="hi-nearby-places">
