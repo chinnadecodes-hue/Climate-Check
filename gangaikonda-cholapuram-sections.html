@@ -209,7 +209,8 @@
   @media (min-width: 901px) {
     #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby { grid-column: 1 / -1; }
     #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media { height: auto; aspect-ratio: 1258 / 592; }
-    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media img { object-position: center 55%; }
+    /* which part of the photo shows: 0% = top (sky) … 100% = bottom. 88% keeps the temple and trims the sky */
+    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media img { object-position: center var(--hi-aira-focus, 88%); }
   }
 
   /* card media (the !important rules keep theme/lazy-load styles from hiding the badges) */
