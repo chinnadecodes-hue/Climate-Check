@@ -57,6 +57,21 @@
     opacity: var(--hi-page-bg-opacity);
     pointer-events: none;
   }
+  /* peach watercolour at the bottom-right corner, where the page ends: the big right-hand cloud of the
+     same picture, pinned to the bottom and softly faded at its edges */
+  #hi-gcp-page > .hi-page-end {
+    position: absolute; right: 0; bottom: 0; left: 0; z-index: -1;
+    height: var(--hi-page-end-h, 900px);
+    background-image: var(--hi-page-bg);
+    background-size: 100% auto;
+    background-position: right 66%;   /* which part of the picture: 66% = its large right-hand cloud */
+    background-repeat: no-repeat;
+    opacity: var(--hi-page-bg-opacity);
+    -webkit-mask-image: radial-gradient(85% 95% at 100% 100%, #000 40%, rgba(0,0,0,.6) 62%, transparent 85%);
+    mask-image: radial-gradient(85% 95% at 100% 100%, #000 40%, rgba(0,0,0,.6) 62%, transparent 85%);
+    pointer-events: none;
+  }
+  @media (max-width: 767px) { #hi-gcp-page > .hi-page-end { --hi-page-end-h: 560px; } }
   /* phones: the page is very long and narrow, so stretching would smear the clouds.
      Instead the top of the picture stays behind the screen while the sections scroll over it. */
   @media (max-width: 767px) {
@@ -1128,6 +1143,7 @@
 
 <div id="hi-gcp-page">
 <div class="hi-page-bg" aria-hidden="true"></div>
+<div class="hi-page-end" aria-hidden="true"></div>
 
 <!-- ===================== INTRODUCTION ===================== -->
 <div class="hi-intro-wrap">
