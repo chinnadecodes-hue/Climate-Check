@@ -1,11 +1,14 @@
 <!-- ==========================================================================
   BRIHADESHWARA TEMPLE, GANGAIKONDA CHOLAPURAM · COMBINED SECTIONS  (Elementor HTML widget / template)
-  Nearby Places · The Journey · Weather Forecast · Emergency + Tips · Golden Rules · Bela Feedback Form · Divider
+  Introduction · Local Flavours flip book · Nearby Places · The Journey · Weather Forecast · Emergency + Tips ·
+  Golden Rules · Bela Feedback Form · Closing line
 
   Paste this whole file into ONE HTML widget. It has no <script>, so it also works when the
   template is shown through a shortcode. The scripts you already have in Elementor > Custom Code
   (Journey map, Weather forecast, Emergency/Tips and Golden Rules animations) keep working, because
   all the section ids and classes are unchanged.
+  Book page-turn sound, mute button and swipe: local-flavours-book-sound.html in Custom Code (optional;
+  without it the book still turns, silently).
 
   BACKGROUND: one image behind all the sections. Change it in "--hi-page-bg" below, and how light it is in "--hi-page-bg-opacity".
   ========================================================================== -->
@@ -84,7 +87,7 @@
     background: transparent;
     color: var(--hi-text);
     font-family: 'Playfair Display', Georgia, serif;
-    padding: 0 20px;
+    padding: 96px 20px 0;
     box-sizing: border-box;
     width: 100%;
     isolation: isolate;
@@ -94,14 +97,15 @@
   #hi-nearby-places *::before,
   #hi-nearby-places *::after { box-sizing: border-box; }
   #hi-nearby-places .hi-container { position: relative; max-width: 1200px; margin: 0 auto; }
-  /* introduction above the Nearby Places heading */
-  #hi-nearby-places .hi-intro {
-    max-width: 1060px; margin: 0 auto 64px; padding: 0; text-align: center;
+  /* introduction above the Local Flavours book */
+  #hi-gcp-page .hi-intro-wrap { padding: 0 20px; margin: 0 0 40px; }
+  #hi-gcp-page .hi-intro {
+    max-width: 1060px; margin: 0 auto; padding: 0; text-align: center;
     font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 21.5px; line-height: 1.8; color: #4A4744;
   }
-  #hi-nearby-places .hi-intro strong { font-weight: 700; }
-  #hi-nearby-places .hi-intro .is-teal { color: #005656; }
-  #hi-nearby-places .hi-intro .is-orange { color: #E46D40; }
+  #hi-gcp-page .hi-intro strong { font-weight: 700; }
+  #hi-gcp-page .hi-intro .is-teal { color: #005656; }
+  #hi-gcp-page .hi-intro .is-orange { color: #E46D40; }
   #hi-nearby-places .hi-header { text-align: center; margin-bottom: 40px; }
   #hi-nearby-places .hi-eyebrow {
     font-family: 'Poppins', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
@@ -255,7 +259,7 @@
     #hi-f-all:checked ~ .hi-grid .hi-span-3:last-child { grid-column: span 2 / span 2; }
   }
   @media (max-width: 640px) {
-    #hi-nearby-places { padding: 0 16px; }
+    #hi-nearby-places { padding: 64px 16px 0; }
     #hi-nearby-places .hi-grid { grid-template-columns: 1fr; }
     #hi-nearby-places .hi-span-2,
     #hi-nearby-places .hi-span-3,
@@ -264,7 +268,6 @@
     #hi-nearby-places .hi-media,
     #hi-nearby-places .hi-span-3 .hi-media { height: 215px; }
     #hi-nearby-places .hi-pill { padding: 8px 14px; letter-spacing: 0.14em; }
-    #hi-nearby-places .hi-intro { font-size: 18px; line-height: 1.75; margin-bottom: 48px; }
   }
 
   /* ==========================================================
@@ -776,10 +779,428 @@
   #hi-gcp-page .hi-end-rule .is-r { background: linear-gradient(to right, rgba(228,109,64,.75), rgba(228,109,64,0)); }
 
   @media (max-width: 767px) { #hi-gcp-page { --hi-page-fade: 100px; } }
+  @media (max-width: 640px) {
+    #hi-gcp-page .hi-intro-wrap { padding: 0 16px; margin-bottom: 28px; }
+    #hi-gcp-page .hi-intro { font-size: 18px; line-height: 1.75; }
+  }
+</style>
+
+<style>
+  /* ==========================================================
+     LOCAL FLAVOURS BOOK (3D page flip, pure CSS)
+     ========================================================== */
+  /* -------------------------------------------------------------------------
+     PAGE IMAGES (each spread is one image; the book shows its two halves)
+  ------------------------------------------------------------------------- */
+  #hi-local-flavours .hi-lf-img-1 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Fairs-Festivals.jpeg"); }
+  #hi-local-flavours .hi-lf-img-2 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Art-Craft.jpeg"); }
+  #hi-local-flavours .hi-lf-img-3 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Culinary-Items.jpeg"); }
+
+  #hi-local-flavours {
+    --hi-lf-teal: #005656;
+    --hi-lf-ratio: 1728 / 910;
+    --hi-lf-turn: 0.9s;
+    position: relative;
+    width: 100%;
+    background: transparent;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #hi-local-flavours *,
+  #hi-local-flavours *::before,
+  #hi-local-flavours *::after {
+    box-sizing: border-box;
+  }
+
+  /* WordPress sometimes wraps pasted HTML in <p> / <br>: neutralise them */
+  #hi-local-flavours p:empty,
+  #hi-local-flavours .hi-lf-book > br,
+  #hi-local-flavours .hi-lf-nav > br,
+  #hi-local-flavours .hi-lf-bar > br {
+    display: none !important;
+  }
+
+  #hi-local-flavours .hi-lf-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* -------------------------------------------------------------------------
+     CONTROLS (top right). Hidden radios hold the current page; they sit
+     inside the arrow area so clicking an arrow never scrolls the page.
+  ------------------------------------------------------------------------- */
+  #hi-local-flavours .hi-lf-bar {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 0 4px 20px;
+  }
+
+  #hi-local-flavours .hi-lf-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #hi-local-flavours .hi-lf-state {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+  }
+
+  #hi-local-flavours .hi-lf-arrows {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s1:checked) .hi-lf-arrows-1,
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-arrows-2,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-arrows-3 {
+    display: flex;
+  }
+
+  #hi-local-flavours .hi-lf-btn {
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    color: var(--hi-lf-teal);
+    border: 1px solid rgba(0, 86, 86, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 86, 86, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color .28s ease, color .28s ease, border-color .28s ease,
+                box-shadow .28s ease, transform .28s ease;
+  }
+
+  #hi-local-flavours .hi-lf-btn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  #hi-local-flavours label.hi-lf-btn:hover {
+    background-color: var(--hi-lf-teal);
+    border-color: var(--hi-lf-teal);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 86, 86, 0.16);
+  }
+
+  #hi-local-flavours label.hi-lf-btn:active {
+    transform: scale(0.94);
+  }
+
+  #hi-local-flavours .hi-lf-btn.is-off {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* Keyboard: Tab to the arrows, then use the arrow keys */
+  #hi-local-flavours:has(.hi-lf-state:focus-visible) .hi-lf-nav {
+    outline: 2px solid var(--hi-lf-teal);
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
+
+  /* Speaker button: only shown when the optional sound script is installed */
+  #hi-local-flavours .hi-lf-sound {
+    display: none;
+    width: 38px;
+    height: 38px;
+    margin-right: 6px !important;
+  }
+
+  #hi-local-flavours.hi-lf-has-sound .hi-lf-sound {
+    display: inline-flex;
+  }
+
+  #hi-local-flavours .hi-lf-sound svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  #hi-local-flavours .hi-lf-sound .ico-off { display: none; }
+  #hi-local-flavours:has(#hi-lf-mute:checked) .hi-lf-sound .ico-on { display: none; }
+  #hi-local-flavours:has(#hi-lf-mute:checked) .hi-lf-sound .ico-off { display: block; }
+
+  /* -------------------------------------------------------------------------
+     THE BOOK
+     Leaf 1 = right half of spread 1 (front) / left half of spread 2 (back)
+     Leaf 2 = right half of spread 2 (front) / left half of spread 3 (back)
+     Turning to page N flips every leaf before N over to the left.
+  ------------------------------------------------------------------------- */
+  #hi-local-flavours .hi-lf-book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--hi-lf-ratio);
+    perspective: 2600px;
+    border-radius: 6px;
+    background-color: #F3EEE6;
+    box-shadow:
+      0 30px 60px -30px rgba(40, 30, 20, 0.45),
+      0 12px 24px -12px rgba(40, 30, 20, 0.25);
+  }
+
+  #hi-local-flavours .hi-lf-half,
+  #hi-local-flavours .hi-lf-face {
+    background-color: #F7F3EC;
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+  }
+
+  #hi-local-flavours .hi-lf-half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+  }
+
+  #hi-local-flavours .hi-lf-half.is-left {
+    left: 0;
+    background-position: 0 0;
+    border-radius: 6px 0 0 6px;
+  }
+
+  #hi-local-flavours .hi-lf-half.is-right {
+    right: 0;
+    background-position: 100% 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  #hi-local-flavours .hi-lf-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 50%;
+    transform-origin: 0% 50%;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    /* z-index switches halfway through the turn, when the page is upright */
+    transition: transform var(--hi-lf-turn) cubic-bezier(0.45, 0.05, 0.25, 1),
+                z-index 0s linear calc(var(--hi-lf-turn) / 2);
+  }
+
+  #hi-local-flavours .hi-lf-leaf-1 { z-index: 9; }
+  #hi-local-flavours .hi-lf-leaf-2 { z-index: 8; }
+
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-leaf-1,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-1 {
+    transform: rotateY(-180deg);
+    z-index: 11;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-2 {
+    transform: rotateY(-180deg);
+    z-index: 12;
+  }
+
+  #hi-local-flavours .hi-lf-face {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  #hi-local-flavours .hi-lf-face.is-front {
+    background-position: 100% 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  #hi-local-flavours .hi-lf-face.is-back {
+    transform: rotateY(180deg);
+    background-position: 0 0;
+    border-radius: 6px 0 0 6px;
+  }
+
+  /* Light and shade on the turning page */
+  #hi-local-flavours .hi-lf-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity var(--hi-lf-turn) ease;
+  }
+
+  #hi-local-flavours .hi-lf-face.is-front::after {
+    background: linear-gradient(to left, rgba(0,0,0,0.30), rgba(0,0,0,0.05) 60%, rgba(255,255,255,0.10));
+    opacity: 0;
+  }
+
+  #hi-local-flavours .hi-lf-face.is-back::after {
+    background: linear-gradient(to right, rgba(0,0,0,0.28), rgba(0,0,0,0.06) 60%, rgba(255,255,255,0.12));
+    opacity: 0.9;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-leaf-1 .is-front::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-1 .is-front::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-2 .is-front::after {
+    opacity: 0.9;
+  }
+
+  #hi-local-flavours:has(#hi-lf-s2:checked) .hi-lf-leaf-1 .is-back::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-1 .is-back::after,
+  #hi-local-flavours:has(#hi-lf-s3:checked) .hi-lf-leaf-2 .is-back::after {
+    opacity: 0;
+  }
+
+  /* Centre gutter: soft fold shadow down the middle */
+  #hi-local-flavours .hi-lf-gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 9%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 20;
+    background: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(60, 40, 20, 0.10) 38%,
+      rgba(60, 40, 20, 0.22) 49.5%,
+      rgba(255, 255, 255, 0.10) 50.5%,
+      rgba(60, 40, 20, 0.10) 62%,
+      rgba(0, 0, 0, 0) 100%);
+  }
+
+  /* Screen-reader text */
+  #hi-local-flavours .hi-lf-sr {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  @media (max-width: 768px) {
+    #hi-local-flavours {
+      padding: 0 10px;
+    }
+    #hi-local-flavours .hi-lf-bar {
+      padding-bottom: 14px;
+    }
+    #hi-local-flavours .hi-lf-btn {
+      width: 40px;
+      height: 40px;
+    }
+    #hi-local-flavours .hi-lf-sound {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hi-local-flavours .hi-lf-leaf,
+    #hi-local-flavours .hi-lf-face::after,
+    #hi-local-flavours .hi-lf-btn {
+      transition: none !important;
+    }
+  }
 </style>
 
 <div id="hi-gcp-page">
 <div class="hi-page-bg" aria-hidden="true"></div>
+
+<!-- ===================== INTRODUCTION ===================== -->
+<div class="hi-intro-wrap">
+  <p class="hi-intro">Let your visit to <strong class="is-teal">Gangaikonda Cholapuram</strong> take you a little further. Discover the region’s <strong class="is-orange">food, crafts and festivals</strong>, explore <strong class="is-teal">nearby places</strong> and find <strong class="is-orange">practical travel tips</strong> all brought together to help you <strong class="is-teal">plan with ease</strong>, <strong class="is-orange">experience local life</strong> and <strong class="is-teal">care for the heritage</strong> you encounter.</p>
+</div>
+
+<!-- ===================== LOCAL FLAVOURS: 3D PAGE-FLIP BOOK =====================
+     Page images: see "LOCAL FLAVOURS BOOK" styles. Page-turn sound, mute button and swipe:
+     local-flavours-book-sound.html in Elementor > Custom Code (optional). -->
+<div id="hi-local-flavours" data-sound="https://heritejindia.com/wp-content/uploads/2026/12/flipping-book-sound.mp3">
+  <div class="hi-lf-wrap">
+
+    <div class="hi-lf-bar">
+      <label for="hi-lf-mute" class="hi-lf-btn hi-lf-sound" title="Page-turn sound on/off">
+        <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <span class="hi-lf-sr">Mute page-turn sound</span>
+      </label>
+
+      <div class="hi-lf-nav">
+        <input type="checkbox" id="hi-lf-mute" class="hi-lf-state" aria-label="Mute page-turn sound">
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s1" class="hi-lf-state" aria-label="Page 1: Fairs and Festivals" checked>
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s2" class="hi-lf-state" aria-label="Page 2: Art and Craft">
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s3" class="hi-lf-state" aria-label="Page 3: Cuisines">
+
+        <div class="hi-lf-arrows hi-lf-arrows-1">
+          <span class="hi-lf-btn is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
+          <label for="hi-lf-s2" class="hi-lf-btn" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg><span class="hi-lf-sr">Next page</span></label>
+        </div>
+        <div class="hi-lf-arrows hi-lf-arrows-2">
+          <label for="hi-lf-s1" class="hi-lf-btn" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hi-lf-sr">Previous page</span></label>
+          <label for="hi-lf-s3" class="hi-lf-btn" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg><span class="hi-lf-sr">Next page</span></label>
+        </div>
+        <div class="hi-lf-arrows hi-lf-arrows-3">
+          <label for="hi-lf-s2" class="hi-lf-btn" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hi-lf-sr">Previous page</span></label>
+          <span class="hi-lf-btn is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hi-lf-book" role="img" aria-label="Local Flavours booklet: Fairs and Festivals, Art and Craft, and Cuisines">
+      <div class="hi-lf-half is-left hi-lf-img-1"></div>
+      <div class="hi-lf-half is-right hi-lf-img-3"></div>
+      <div class="hi-lf-leaf hi-lf-leaf-1">
+        <div class="hi-lf-face is-front hi-lf-img-1"></div>
+        <div class="hi-lf-face is-back hi-lf-img-2"></div>
+      </div>
+      <div class="hi-lf-leaf hi-lf-leaf-2">
+        <div class="hi-lf-face is-front hi-lf-img-2"></div>
+        <div class="hi-lf-face is-back hi-lf-img-3"></div>
+      </div>
+      <div class="hi-lf-gutter"></div>
+    </div>
+
+    <div class="hi-lf-sr">
+      <h3>Fairs &amp; Festivals</h3>
+      <p>Maha Shivaratri (February–March): Stay for a night of devotion during Masi, when devotees fast, offer prayers and take part in special rituals dedicated to Shiva.</p>
+      <p>Aadi Thiruvathirai (July–August): Join celebrations marking Rajendra Chola I’s birth anniversary, where Shiva worship brings you closer to the temple’s Chola history.</p>
+      <p>Aipasi Pournami / Annabhishekam (October–November): Visit on Aipasi’s full moon to witness the Shiva lingam covered in cooked rice, a distinctive offering symbolising devotion and abundance.</p>
+      <p>Margazhi Thiruvathirai / Arudra Darshan (December–January): Experience the temple’s Margazhi celebrations, when special prayers and rituals honour Nataraja, Shiva as the cosmic dancer.</p>
+      <h3>Art &amp; Craft</h3>
+      <p>Bronze casting: Visit traditional bronze-casting workshops to watch artisans shape wax models, work at the furnace and finish sculptures by hand. Look closely at the faces, gestures and tiny ornaments to appreciate the skill behind each figure.</p>
+      <p>Thanjavur painting: Bring home a Thanjavur painting, with its vivid colours, finely painted deity and gleaming gold foil. Buy directly from local artists for your own home or as a special gift.</p>
+      <h3>Cuisines</h3>
+      <p>A banana-leaf lunch near the temple: After your visit, stop for rice served with sambar, rasam, vegetable sides and pickle, a meal available at vegetarian eateries near the temple entrance.</p>
+      <p>Idli with kadappa in Kumbakonam: If your route includes Kumbakonam, order idli with kadappa, a mild gravy of moong dal, potato and coconut that is a particular favourite in the town.</p>
+      <p>Kumbakonam degree coffee: Finish your Kumbakonam stop with a tumbler of degree coffee, made with strong filter-coffee decoction and milk.</p>
+      <p>Rice-based meals reflect the surrounding paddy-growing landscape, prasadam accompanies temple worship, and kadappa and degree coffee belong to Kumbakonam’s food traditions.</p>
+    </div>
+
+  </div>
+</div>
+
 
 <!-- ===================== 1. NEARBY PLACES TO VISIT ===================== -->
 <div id="hi-nearby-places">
@@ -789,9 +1210,6 @@
     <input type="radio" name="hi-nearby-filter" id="hi-f-all" class="hi-radio" checked>
     <input type="radio" name="hi-nearby-filter" id="hi-f-unesco" class="hi-radio">
     <input type="radio" name="hi-nearby-filter" id="hi-f-nearby" class="hi-radio">
-
-    <p class="hi-intro">Let your visit to <strong class="is-teal">Gangaikonda Cholapuram</strong> take you a little further. Discover the region’s <strong class="is-orange">food, crafts and festivals</strong>, explore <strong class="is-teal">nearby places</strong> and find <strong class="is-orange">practical travel tips</strong> all brought together to help you <strong class="is-teal">plan with ease</strong>, <strong class="is-orange">experience local life</strong> and <strong class="is-teal">care for the heritage</strong> you encounter.</p>
-
     <div class="hi-header">
       <span class="hi-eyebrow">Explore the Chola Heartland</span>
       <h2 class="hi-title">Nearby Places to Visit</h2>
