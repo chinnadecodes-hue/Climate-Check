@@ -27,14 +27,19 @@
     isolation: isolate;
     width: 100%;
     margin: 0;
-    padding: 120px 0 4px;
+    padding: 0 0 4px;
     box-sizing: border-box;
     background-color: #FAF8F4;   /* ivory shown while the picture loads */
     overflow: clip;
-    /* the top edge fades in, so the block blends into the section above instead of starting with a hard line */
-    --hi-page-fade: 110px;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--hi-page-fade));
-    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--hi-page-fade));
+    /* how far down the background fades in from the section above */
+    --hi-page-fade: 140px;
+    /* colour of the section above, for the fade (ivory) */
+    --hi-page-fade-from: #FAF9F6;
+  }
+  /* soft fade over the top of the background (behind the text, so no text is faded) */
+  #hi-gcp-page::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--hi-page-fade); z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, var(--hi-page-fade-from) 0%, rgba(250, 249, 246, .85) 30%, rgba(250, 249, 246, 0) 100%);
   }
   /* the picture, as wide as the page, at its own proportions (never stretched), starting at the top */
   #hi-gcp-page > .hi-page-bg {
@@ -58,7 +63,7 @@
       top: 0;
       width: 100%;
       height: 100vh;
-      margin: -84px 0 calc(84px - 100vh);
+      margin: 0 0 -100vh;
       background-size: 100% auto;
     }
   }
@@ -92,7 +97,7 @@
   /* introduction above the Nearby Places heading */
   #hi-nearby-places .hi-intro {
     max-width: 900px; margin: 0 auto 64px; padding: 0; text-align: center;
-    font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.8; color: #4A4744;
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 21.5px; line-height: 1.8; color: #4A4744;
   }
   #hi-nearby-places .hi-intro strong { font-weight: 700; }
   #hi-nearby-places .hi-intro .is-teal { color: #005656; }
@@ -259,7 +264,7 @@
     #hi-nearby-places .hi-media,
     #hi-nearby-places .hi-span-3 .hi-media { height: 215px; }
     #hi-nearby-places .hi-pill { padding: 8px 14px; letter-spacing: 0.14em; }
-    #hi-nearby-places .hi-intro { font-size: 16.5px; line-height: 1.75; margin-bottom: 48px; }
+    #hi-nearby-places .hi-intro { font-size: 18px; line-height: 1.75; margin-bottom: 48px; }
   }
 
   /* ==========================================================
@@ -537,6 +542,27 @@
   #help-v2 .hv-chip { position: absolute; left: 50%; bottom: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #fff; color: var(--hv-teal); font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
   #help-v2 .hv-chip svg { width: 12px; height: 12px; }
   #help-v2 .hv-call-a:hover .hv-chip, #help-v2 .hv-call-a:focus-visible .hv-chip { opacity: 1; transform: translate(-50%, 0); }
+  /* peach colour theme for the emergency panel */
+  #help-v2 .hv-band {
+    color: #2B1A12;
+    background: radial-gradient(90% 140% at 0% 0%, #FFF3EB 0%, #FFE2D1 48%, #FDCDB1 100%);
+    border: 1px solid #F7C6A9;
+    box-shadow: 0 30px 50px -34px rgba(184, 85, 61, .5);
+  }
+  #help-v2 .hv-band::before { opacity: 1; background: repeating-radial-gradient(circle at 105% 120%, rgba(184, 85, 61, .07) 0 1px, transparent 1px 38px); }
+  #help-v2 .hv-band::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
+  #help-v2 .hv-bhead { border-bottom-color: rgba(184, 85, 61, .22); }
+  #help-v2 .hv-btitle { color: #2B1A12; }
+  #help-v2 .hv-live { background: #E04A2A; }
+  #help-v2 .hv-bnote { color: #8A4A32; }
+  #help-v2 .hv-call + .hv-call::before { background: rgba(184, 85, 61, .2); }
+  #help-v2 .hv-call-a:hover, #help-v2 .hv-call-a:focus-visible { background: rgba(255, 255, 255, .5); }
+  #help-v2 .hv-call-a:focus-visible { outline-color: #005656; }
+  #help-v2 .hv-ico { background: #fff; box-shadow: 0 0 0 5px rgba(228, 109, 64, .14), 0 6px 14px -8px rgba(184, 85, 61, .5); }
+  #help-v2 .hv-call-a:hover .hv-ico { box-shadow: 0 0 0 9px rgba(228, 109, 64, .18), 0 8px 18px -8px rgba(184, 85, 61, .55); }
+  #help-v2 .hv-num { color: #005656; }
+  #help-v2 .hv-lbl { color: #4A3328; }
+  #help-v2 .hv-chip { background: #005656; color: #fff; }
   @media (hover: none) { #help-v2 .hv-chip { display: none; } #help-v2 .hv-call-a { padding-bottom: 14px; } #help-v2 .hv-call-a:hover { transform: none; } }
   #help-v2 .hv-thead { text-align: center; margin: 72px 0 32px; }
   #help-v2 .hv-ttitle { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; text-transform: uppercase; color: var(--hv-ink); }
@@ -749,7 +775,7 @@
   #hi-gcp-page .hi-end-rule .is-l { background: linear-gradient(to left, rgba(228,109,64,.75), rgba(228,109,64,0)); }
   #hi-gcp-page .hi-end-rule .is-r { background: linear-gradient(to right, rgba(228,109,64,.75), rgba(228,109,64,0)); }
 
-  @media (max-width: 767px) { #hi-gcp-page { padding-top: 84px; --hi-page-fade: 76px; } }
+  @media (max-width: 767px) { #hi-gcp-page { --hi-page-fade: 100px; } }
 </style>
 
 <div id="hi-gcp-page">
