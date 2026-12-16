@@ -138,9 +138,7 @@
     max-width: 1060px; margin: 0 auto; padding: 0; text-align: center;
     font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 21.5px; line-height: 1.8; color: #4A4744;
   }
-  #hi-gcp-page .hi-intro strong { font-weight: 700; }
-  #hi-gcp-page .hi-intro .is-teal { color: #005656; }
-  #hi-gcp-page .hi-intro .is-orange { color: #E46D40; }
+  #hi-gcp-page .hi-intro strong { font-weight: 700; color: #111111; }
   #hi-nearby-places .hi-header { text-align: center; margin-bottom: 40px; }
   #hi-nearby-places .hi-eyebrow {
     font-family: 'Poppins', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
@@ -208,9 +206,9 @@
      keeps the picture's own shape (about 2.1 : 1) so the whole temple shows, not a thin strip */
   @media (min-width: 901px) {
     #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby { grid-column: 1 / -1; }
-    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media { height: auto; aspect-ratio: 1258 / 592; }
-    /* which part of the photo shows: 0% = top (sky) … 100% = bottom. 88% keeps the temple and trims the sky */
-    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media img { object-position: center var(--hi-aira-focus, 88%); }
+    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media { height: auto; aspect-ratio: 5 / 2; }
+    /* which part of the photo shows: 0% = top (sky) … 100% = bottom. 100% sits on the temple and drops the extra sky */
+    #hi-f-nearby:checked ~ .hi-grid .hi-span-3.hi-tag-nearby .hi-media img { object-position: center var(--hi-aira-focus, 100%); }
   }
 
   /* card media (the !important rules keep theme/lazy-load styles from hiding the badges) */
@@ -1174,7 +1172,7 @@
 <div class="hi-top-clean">
 <!-- ===================== INTRODUCTION ===================== -->
 <div class="hi-intro-wrap">
-  <p class="hi-intro">Let your visit to <strong class="is-teal">Gangaikonda Cholapuram</strong> take you a little further. Discover the region’s <strong class="is-orange">food, crafts and festivals</strong>, explore <strong class="is-teal">nearby places</strong> and find <strong class="is-orange">practical travel tips</strong> all brought together to help you <strong class="is-teal">plan with ease</strong>, <strong class="is-orange">experience local life</strong> and <strong class="is-teal">care for the heritage</strong> you encounter.</p>
+  <p class="hi-intro">Let your visit to <strong>Gangaikonda Cholapuram</strong> take you a little further. Discover the region’s <strong>food, crafts and festivals</strong>, explore <strong>nearby places</strong> and find <strong>practical travel tips</strong> all brought together to help you <strong>plan with ease</strong>, <strong>experience local life</strong> and <strong>care for the heritage</strong> you encounter.</p>
 </div>
 
 <!-- ===================== LOCAL FLAVOURS: 3D PAGE-FLIP BOOK =====================
