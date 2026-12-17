@@ -2405,7 +2405,17 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
     var flowTop = docTop(flow), H = flow.offsetHeight;
     path.flowTop = flowTop;
     var small = vw < 700, padX = small ? .045 : .12;
-    var pts = [{ x: vw / 2, y: M.hero.top + M.hero.h - flowTop - (heroPin ? vh * .1 : 0) }];
+    var startY = M.hero.top + M.hero.h - flowTop - (heroPin ? vh * .1 : 0);
+    /* Start the thread just under "Thinking forward." (where that line rests at the end of the hero). */
+    var ppView = $('#pleach-sticky-view');
+    if (q2 && ppView && q2.offsetHeight) {
+      var vr = ppView.getBoundingClientRect(), qr = q2.getBoundingClientRect();
+      var pinned = /^(sticky|fixed|absolute)$/.test(getComputedStyle(ppView).position);
+      var viewDocTop = pinned ? docTop(heroTrack) + heroTrack.offsetHeight - ppView.offsetHeight : vr.top + scrollY;
+      var underQuote = viewDocTop + (qr.bottom - vr.top) + Math.min(vh * .05, 40) - flowTop;
+      if (underQuote > 0 && underQuote < startY + vh) startY = underQuote;
+    }
+    var pts = [{ x: vw / 2, y: startY }];
     nodes.forEach(function (n, i) {
       var side = n.getAttribute('data-side'), t = docTop(n) - flowTop + n.offsetHeight / 2;
       var x = side === 'r' ? vw * (1 - padX) : side === 'l' ? vw * padX : vw / 2;
