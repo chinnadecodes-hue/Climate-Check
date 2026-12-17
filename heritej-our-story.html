@@ -1832,6 +1832,22 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 .explore-end{position:relative;z-index:3;padding-block:0 clamp(3rem,6vw,5.5rem)}
 /* Hero painting kept behind the hero while it is on screen, so a brief gap while scrolling shows the painting, not the light page colour. */
 .hero-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(20,14,6,.4),rgba(20,14,6,.4)),url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg') center/cover no-repeat;opacity:1}
+/* Team: CEO card and team slider side by side, so the whole team section fits in one screen on larger displays. */
+@media (min-width:1000px){
+  .credits .wrap{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,2.6fr);column-gap:clamp(1.5rem,3vw,3rem);row-gap:clamp(1.5rem,3vh,2.5rem);align-items:center}
+  .credits .wrap>.eyebrow,.credits .wrap>.h2{grid-column:1/-1}
+  .credits .wrap>.eyebrow{margin-bottom:-1rem}
+  .credits .tm-featured{grid-template-columns:1fr;gap:1rem;margin:0;padding:clamp(.9rem,1.5vw,1.25rem);text-align:center;align-self:center}
+  .credits .tm-featured .tm-ph{width:min(100%,15rem,32vh);margin-inline:auto}
+  .credits .tm-featured-content{padding:0}
+  .credits .tm-featured-name{font-size:clamp(1.15rem,1.6vw,1.5rem)}
+  .credits .tm-featured-sthapathi{margin:.35rem 0}
+  .credits .tm-featured-role{margin-top:.25rem}
+  .credits .li-featured{margin:.8rem auto 0}
+  .credits .team-wrap{--vis:4;--card:calc((100% - 3 * var(--gap))/4);margin-top:0;min-width:0}
+  .credits .tm-track{padding:1.5rem 0 2rem}
+  .credits .tm-n{font-size:clamp(.9rem,1.1vw,1.05rem);margin-top:1rem}
+}
 /* Tighter spacing between sections. */
 .ch{padding-block:clamp(3rem,6vw,5.5rem)}
 .mq-sec{padding-block:clamp(1.25rem,3.5vw,3rem)}
