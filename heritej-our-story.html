@@ -1489,12 +1489,14 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
   <!-- ===================== 6 · WHERE HERITEJ INDIA BEGINS ===================== -->
   <section class="ch" data-node data-side="r" data-tone="#D6E3E0" aria-labelledby="h-begins">
     <div class="wrap begins">
-      <h2 class="h2" id="h-begins" data-words>How <img class="begins-logo" src="https://heritejindia.com/wp-content/uploads/2026/12/HeriTej-India-Official.png" alt="" aria-hidden="true" decoding="async"><span class="begins-logo-text">Heritej India</span> began</h2>
-      <div class="copy" data-rv="up">
+      <div class="begins-reveal" data-rv="up">
+      <h2 class="h2" id="h-begins"><span class="bh-line">How</span><span class="begins-logo-crop" aria-hidden="true"><img class="begins-logo" src="https://heritejindia.com/wp-content/uploads/2026/12/HeriTej-India-Official.png" alt="" decoding="async"></span><span class="begins-logo-text">Heritej India</span><span class="bh-line">began</span></h2>
+      <div class="copy">
         <p>This curiosity gradually grew into a much larger journey.<br><br><span class="story-new-line">Through our work in Indian historical heritage, we began researching and documenting sites across the country, exploring their political histories, architectural achievements, artistic traditions and cultural contexts.</span></p>
         <p>What began as an effort to make heritage knowledge more accessible has grown into a researched collection of <strong>300 historical sites</strong>. The Deeper we went, the more we discovered how much lay beyond the familiar stories.</p>
         <p>There were remarkable accounts of rulers and communities, architects and artisans, engineering achievements, religious traditions and artistic exchanges. Each place revealed something distinctive about the people and the times that shaped it. We wanted to bring this knowledge together in a way that was historically grounded, visually engaging and accessible to anyone with an interest in exploring.</p>
         <p>Not just historians or heritage enthusiasts, but students, travellers, designers, architects, professionals, families and the simply curious. Because you don&#x27;t need to understand architectural terminology to appreciate a temple, or be an archaeologist to marvel at an ancient city.</p>
+      </div>
       </div>
       <p class="sign story-began" data-scrub>Sometimes, an unexpected detail is all it takes to make you look a little closer.</p>
     </div>
@@ -1817,10 +1819,12 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 
 <style id="requested-edits">
 /* Official Heritej India logo in the "How Heritej India began" heading (replaces the petal and the word). */
-#h-begins{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.32em;row-gap:.15em}
-@media (min-width:900px){#h-begins{flex-wrap:nowrap;width:calc(100vw - 2 * var(--pad));max-width:80rem;margin-left:50%;translate:-50% 0}}
-#h-begins .begins-logo{display:block;flex:0 0 auto;width:auto;height:1.6em;max-width:80vw;object-fit:contain;margin:0 -.36em 0 -.26em;position:relative;top:.31em;filter:none}
-/* The logo file has empty space under and beside the artwork: the margins and offset above cancel it, so "INDIA" sits on the text baseline with even gaps. */
+/* "How" / HeriTej INDIA logo (petal cropped off) / "began", one per line and centred. The logo file is about 3.05:1,
+   with the petal in its left ~30% and empty space on the right and at the bottom: the crop box shows only the wordmark. */
+#h-begins{display:flex;flex-direction:column;align-items:center;row-gap:.1em;text-align:center}
+#h-begins .bh-line{display:block}
+#h-begins .begins-logo-crop{display:block;width:3.78em;height:1.52em;overflow:hidden;margin-top:-.1em}
+#h-begins .begins-logo{display:block;width:5.8em;max-width:none;height:auto;margin:0 0 0 -1.72em;filter:none}
 #h-begins .begins-logo-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* "We live in extraordinary times": larger, calmer body text with a comfortable line length. */
 #extraordinary .copy p{font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.7;max-width:44rem;text-wrap:pretty}
@@ -1829,6 +1833,8 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 .finale-anchor{margin-bottom:0}
 /* Explore button, now at the very end of the page. */
 .explore-end{position:relative;z-index:3;padding-block:0 clamp(3rem,6vw,5.5rem)}
+/* Smaller gap between "Thinking forward." and "We live in extraordinary times." (desktop: the hero ends with empty space below the quote). */
+@media (min-width:901px){#extraordinary{margin-top:-26vh}}
 /* Tighter spacing between sections. */
 .ch{padding-block:clamp(3rem,6vw,5.5rem)}
 .mq-sec{padding-block:clamp(1.25rem,3.5vw,3rem)}
