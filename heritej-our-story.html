@@ -2230,33 +2230,6 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
       ro.observe(root);
     }
 
-    /* Keep the hero pinned with CSS sticky. A wrapper with overflow:hidden (common in WordPress themes and
-       Elementor containers) silently breaks sticky, and the scroll-event fallback below then lags during fast
-       scrolling, showing the background until scrolling stops. overflow:clip clips exactly the same way but
-       does not break sticky, so such wrappers are switched to it. Wrappers that really scroll are left alone. */
-    function releaseStickyAncestors() {
-      var html = window.document.documentElement, body = window.document.body, el = view.parentElement, guard = 0;
-      while (el && guard++ < 60) {
-        if (el !== html && el.nodeType === 1) {
-          var cs = getComputedStyle(el), ox = cs.overflowX, oy = cs.overflowY;
-          var hasHidden = ox === 'hidden' || oy === 'hidden';
-          var onlyHiddenOrAuto = /^(hidden|auto|visible|clip)$/.test(ox) && /^(hidden|auto|visible|clip)$/.test(oy);
-          var skipBody = el === body && (function () { var h = getComputedStyle(html); return h.overflowX === 'visible' && h.overflowY === 'visible'; })();
-          var realScrollY = oy === 'auto' && el.scrollHeight > el.clientHeight + 1;
-          var realScrollX = ox === 'auto' && el.scrollWidth > el.clientWidth + 1;
-          if (hasHidden && onlyHiddenOrAuto && !skipBody && !realScrollY && !realScrollX) {
-            el.style.setProperty('overflow-x', ox === 'hidden' ? 'clip' : 'visible', 'important');
-            el.style.setProperty('overflow-y', oy === 'hidden' ? 'clip' : 'visible', 'important');
-          }
-        }
-        el = el.parentElement || (el.getRootNode && el.getRootNode().host) || null;
-      }
-    }
-    if (window.CSS && CSS.supports && CSS.supports('overflow', 'clip')) {
-      releaseStickyAncestors();
-      window.addEventListener('load', function () { releaseStickyAncestors(); updatePinState(); });
-    }
-
     measure();
     measureStoryTarget();
     updatePinState();
