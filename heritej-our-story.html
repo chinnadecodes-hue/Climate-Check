@@ -1824,7 +1824,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 /* The logo file has empty space under and beside the artwork: the margins and offset above cancel it, so "INDIA" sits on the text baseline with even gaps. */
 #h-begins .begins-logo-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* "We live in extraordinary times": larger, calmer body text with a comfortable line length. */
-#extraordinary .copy p{font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.75;max-width:40rem;text-wrap:pretty}
+#extraordinary .copy p{font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.7;max-width:44rem;text-wrap:pretty}
 /* The welcome heading and text were removed: keep only a compact end point for the journey path. */
 .finale{min-height:0;padding:3rem var(--pad) 2rem}
 .finale-anchor{margin-bottom:0}
@@ -2203,7 +2203,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
         return amount * amount * (3 - 2 * amount);
       }
       var looking = smoothQuote((sp - .78) / .10);
-      var thinking = smoothQuote((sp - .89) / .10);
+      var thinking = looking; /* both lines appear together */
       quoteRef.style.opacity = '1';
       ['q1', 'q2'].forEach(function (id, index) {
         var el = document.getElementById(id);
@@ -2531,7 +2531,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
     });
     // After the title and credit part, reveal the two thoughts in sequence.
     var looking = smooth((progress - .78) / .10);
-    var thinking = smooth((progress - .89) / .10);
+    var thinking = looking; /* both lines appear together */
     heroQuote.style.opacity = '1';
     q1.style.opacity = looking.toFixed(3);
     q2.style.opacity = thinking.toFixed(3);
