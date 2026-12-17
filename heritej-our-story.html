@@ -1,0 +1,2780 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<!-- Paste this complete block into ONE Elementor HTML widget. -->
+<div id="heritej-story-widget" style="display:block;width:100%;min-width:0">
+<template>
+<style>:host{display:block;width:100%;min-width:0}#hj-story-root{position:relative;display:block;width:100%;min-width:0}</style>
+<div id="hj-story-root">
+<style>
+/* =====================================================================
+   TOKENS
+   ===================================================================== */
+#hj-story-root{
+  --canvas:#DFE4DE; --sand:#CED5CC; --sand-d:#D8E0D7; --ink:#0D0D0B; --stone:#2A2925;
+  --accent:#E46D40; --terracotta:#B8553D; --teal:#005656; --sage:#5F705F; --gold:#BFA15F;
+  --bg:#DFE4DE;
+  --display:'Cinzel',serif; --body:'Playfair Display',Georgia,serif;
+  --e:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(1.25rem,6vw,6rem);
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+#hj-story-root{-webkit-text-size-adjust:100%;overflow-x:clip}
+#hj-story-root{margin:0;background:var(--canvas);color:var(--stone);font-family:var(--body);font-size:clamp(1.05rem,.98rem + .35vw,1.3rem);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p,figure,ul{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:var(--canvas)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--canvas);padding:.7rem 1rem;font-family:var(--display);font-size:.8rem;letter-spacing:.15em;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* =====================================================================
+   AMBIENT LAYER  (fixed: atmosphere colour, dust, grain)
+   ===================================================================== */
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bg);overflow:hidden}
+.amb-art{position:absolute;inset:-5% 0;background:url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg') center/cover;opacity:.07;filter:grayscale(.6) sepia(.3)}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.5;background:url('data:image/png;base64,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') repeat;background-size:120px 120px;mix-blend-mode:multiply}
+
+/* progress */
+.bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;pointer-events:none}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));transform-origin:0 50%;transform:scaleX(0)}
+
+/* =====================================================================
+   NAV
+   ===================================================================== */
+.nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:rgba(223,228,222,.88);border-bottom:1px solid rgba(13,13,11,.08);transition:transform .6s var(--e)}
+.nav.hide{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:.9rem;font-family:var(--display);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:1rem;color:var(--teal);text-decoration:none}
+.brand b{display:grid;place-items:center;width:2.2rem;height:2.2rem;border:2px solid var(--accent);border-radius:50%;font-size:.75rem;color:var(--terracotta)}
+.nav ul{display:flex;gap:2.6rem;list-style:none;padding:0}
+.nav ul a{font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;position:relative;padding:.5rem 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--e)}
+.nav ul a:hover::after,.nav ul a[aria-current]::after{transform:scaleX(1)}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* =====================================================================
+   SHARED TYPE + LAYOUT
+   ===================================================================== */
+.flow{position:relative;z-index:2}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.ch{position:relative;padding-block:clamp(5rem,11vw,10rem)}
+.eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem;font-family:var(--display);font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:2.6rem;height:2px;background:var(--accent)}
+.h2{font-family:var(--display);font-weight:700;color:var(--teal);line-height:1.1;font-size:clamp(2.3rem,5.6vw,5rem);margin-bottom:2rem}
+.h2 em,.big em{font-family:var(--body);font-style:italic;font-weight:400;color:var(--terracotta)}
+.copy p+p{margin-top:1.3em}
+.copy{color:var(--stone)}
+.lead{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.5}
+.callout{margin-top:2rem;padding:1.4rem 1.6rem;border-left:3px solid var(--accent);background:rgba(206,213,204,.6);border-radius:0 14px 14px 0;font-style:italic;font-size:1.15em;color:var(--ink)}
+.split{display:flex;align-items:center;gap:clamp(2.5rem,7vw,7rem)}
+.split>*{flex:1 1 0;min-width:0}
+.split.rev{flex-direction:row-reverse}
+@media (max-width:900px){.split,.split.rev{flex-direction:column;align-items:stretch}}
+.dropword{white-space:nowrap}
+/* wide banner artwork: text on top, the full-width horizontal image below it (stacks naturally on small screens) */
+@media (min-width:901px){.split.wide-art{flex-wrap:wrap;align-items:flex-start;row-gap:clamp(2.5rem,5vw,4rem)}.split.wide-art>.copy{max-width:46rem}.split.wide-art>.art-wide{flex:0 0 100%;max-width:none}}
+
+/* frames: arch / pill / circle, with whole-painting lightbox */
+.tilt{perspective:1100px}
+.frame{position:relative;overflow:hidden;background:var(--sand-d);box-shadow:0 50px 90px -30px rgba(13,13,11,.35),0 0 0 1px rgba(13,13,11,.08);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--e),box-shadow .6s var(--e);will-change:transform}
+.frame:hover{box-shadow:0 60px 110px -30px rgba(184,85,61,.4),0 0 0 1px rgba(184,85,61,.3)}
+
+.arch{border-radius:320px 320px 18px 18px}
+.pill{border-radius:999px}
+/* A symmetrical gallery arch gives the panoramic artwork a calm, sculpted frame. */
+#extraordinary .frame.organic{border-radius:50% 50% 24px 24px / 24% 24% 24px 24px;isolation:isolate}
+#extraordinary .organic .frame-in{display:block}
+#extraordinary .organic img{height:100%;width:100%;object-fit:cover;object-position:50% 50%;transform:none}
+#extraordinary .organic{aspect-ratio:4/5}
+#extraordinary .organic .frame-btn,#extraordinary .organic .frame-in{height:100%}
+@media (min-width:901px){#extraordinary .technology-split{gap:clamp(2rem,4vw,4rem)}#extraordinary .technology-split>.copy{flex:1.1 1 0}#extraordinary .technology-split>.art-wide{flex:1 1 0}}
+@media (max-width:900px){#extraordinary .technology-split>.art-wide{max-width:32rem}}
+@media (max-width:700px){#extraordinary .frame.organic{border-radius:50% 50% 16px 16px / 22% 22% 16px 16px}}
+.circle{border-radius:50%}
+.ar-45{aspect-ratio:4/5}.ar-34{aspect-ratio:3/4}.ar-43{aspect-ratio:4/3}.ar-11{aspect-ratio:1/1}
+.frame-btn{all:unset;display:block;width:100%;height:100%;cursor:zoom-in;position:relative}
+.frame-btn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.frame-in{width:100%;height:100%}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform}
+.frame-btn::after{content:"View";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:4.2rem;height:4.2rem;margin:-2.1rem 0 0 -2.1rem;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--canvas);font-family:var(--display);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:scale(.3);transition:opacity .35s,transform .45s var(--e);pointer-events:none}
+@media (hover:hover) and (pointer:fine){.frame:hover .frame-btn::after{opacity:1;transform:scale(1)}}
+
+/* =====================================================================
+   REVEAL SYSTEM (only when JS is live; honours reduced motion)
+   ===================================================================== */
+#hj-story-root.hj-motion [data-rv]{opacity:0;transition:opacity 1s var(--e),transform 1.3s var(--e);transition-delay:var(--d,0s)}
+#hj-story-root.hj-motion [data-rv="up"]{transform:translate3d(0,64px,0)}
+#hj-story-root.hj-motion [data-rv="left"]{transform:translate3d(-90px,0,0) rotate(-3deg)}
+#hj-story-root.hj-motion [data-rv="right"]{transform:translate3d(90px,0,0) rotate(3deg)}
+#hj-story-root.hj-motion [data-rv="rule"]{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s var(--e);transition-delay:var(--d,0s)}
+#hj-story-root.hj-motion [data-rv="curtain"] .frame-btn{clip-path:inset(100% 0 0 0);transition:clip-path 1.7s var(--e);transition-delay:calc(var(--d,0s) + .1s)}
+#hj-story-root.hj-motion [data-rv="curtain"] .frame-in{transform:scale(1.28);transition:transform 2.2s var(--e)}
+#hj-story-root.hj-motion [data-rv="curtain"].in .frame-in{transform:none}
+#hj-story-root.hj-motion [data-rv].in{opacity:1;transform:none}
+#hj-story-root.hj-motion [data-rv="curtain"].in .frame-btn{clip-path:inset(0)}
+#hj-story-root.hj-motion [data-rv="fade"]{transform:none}
+/* masked words */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.w>span{display:inline-block}
+#hj-story-root.hj-motion [data-words] .w>span{transform:translate3d(0,115%,0) rotate(4deg);transform-origin:0 100%;transition:transform 1.3s var(--e);transition-delay:calc(var(--i,0) * 60ms + var(--d,0s))}
+#hj-story-root.hj-motion [data-words].in .w>span{transform:none}
+#hj-story-root.hj-motion [data-words]{opacity:1}
+/* scrubbed reading highlight */
+#hj-story-root.hj-motion [data-scrub] .sw{opacity:.18;transition:opacity .45s}
+#hj-story-root.hj-motion [data-scrub] .sw.on{opacity:1}
+/* rule line */
+.rule{display:block;width:4.5rem;height:2px;background:var(--accent);margin:2rem 0}
+
+/* =====================================================================
+   HERO: one pinned, scroll-controlled storytelling scene
+   (default = readable static version; .hj-hero = pinned sequence driven by scroll)
+   ===================================================================== */
+.hero-view{position:relative;display:flex;flex-direction:column;align-items:center;gap:2.6rem;padding:calc(var(--nav-h) + 3rem) var(--pad) 3rem;text-align:center}
+.hero-view::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 56% at 50% 46%,rgba(250,249,246,.5),rgba(250,249,246,0) 72%)}
+.hero-view>*{position:relative}
+.h-h1{margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:1;white-space:nowrap;font-size:clamp(3rem,13vw,6.4rem);letter-spacing:.05em;transform-origin:50% 50%;will-change:transform,opacity}
+.h-h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .12em}
+.h-h1 .w i{display:inline-block;font-style:normal}
+.h-h1 .w1{color:var(--accent)}.h-h1 .w2{color:var(--teal)}
+.h-h1 .sp{display:inline-block;width:.32em}
+.h-h1{order:-2}
+.h-founder{order:-1;display:flex;flex-direction:column;align-items:center;gap:.35rem;transform-origin:50% 50%;will-change:transform,opacity}
+.h-by{display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
+.by{font-family:var(--body);font-style:italic;color:var(--terracotta);font-size:clamp(1.25rem,3.4vw,1.9rem);line-height:1.2;display:inline-flex;align-items:center;gap:.4rem}
+.by img{height:1em;width:auto}
+.author-name{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.6vw,1.55rem);color:var(--ink);letter-spacing:.02em}
+.author-role{font-family:var(--display);font-weight:600;font-size:clamp(.62rem,1.4vw,.74rem);letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
+.h-stage{display:grid;gap:3.4rem;width:min(100%,600px)}
+.mon-card{--draw:1;margin:0;display:flex;flex-direction:column;align-items:center}
+.mon-svg{display:block;width:min(100%,560px);height:auto;overflow:visible}
+.mon-svg path{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mon-svg .o{fill:rgba(228,232,226,.96)}
+.mon-svg .h{stroke-width:.9;opacity:.75}
+.mon-svg .a{stroke:var(--terracotta)}
+.mon-card figcaption{margin-top:.7rem;min-height:var(--cap,3.4rem);display:flex;align-items:flex-start;justify-content:center;max-width:34rem;font-style:italic;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.4;color:var(--stone)}
+.hero-quote{padding:clamp(3rem,10vw,6rem) var(--pad);text-align:center}
+.hero-quote span{display:block;font-size:clamp(2.6rem,10vw,5rem);line-height:1.1;color:var(--terracotta)}
+.hero-quote .q1{font-family:var(--display);font-weight:700}
+.hero-quote .q2{font-family:var(--body);font-style:italic;margin-top:.3rem;color:var(--teal)}
+.h-skip,.h-cue{display:none}
+
+/* ---- pinned sequence ---- */
+.hj-hero .hero-track{height:calc((var(--hero-total,520) + 100) * 1svh)}
+.hj-hero .hero-view{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:0;padding:calc(var(--nav-h) + clamp(.5rem,1.8svh,1.1rem)) var(--pad) clamp(.5rem,1.6svh,1rem);text-align:center}
+.hj-hero .h-h1,.hj-hero .h-founder{order:0}
+.hj-hero .h-h1{font-size:clamp(2rem,4.8vw,4rem)}
+.hj-hero .h-h1 .w i{transform:translate3d(0,115%,0) rotate(5deg);transform-origin:0 100%;transition:transform 1.3s var(--e);transition-delay:calc(var(--i) * 70ms + .2s)}
+.hj-hero.hj-ready .h-h1 .w i{transform:none}
+.hj-hero .h-founder{opacity:0}
+.hj-hero .h-stage{position:relative;display:block;width:100%;height:100%;min-height:0;container-type:size;--cap:3.6rem}
+.hj-hero .mon-card{position:absolute;inset:0;justify-content:center;opacity:0;visibility:hidden;will-change:opacity,transform}
+.hj-hero .mon-svg{width:min(100%,640px);width:min(100cqw,calc((100cqh - var(--cap) - .7rem) * 640 / 420),680px)}
+.hj-hero .mon-card figcaption{height:var(--cap);min-height:0;align-items:center;padding-inline:.5rem;opacity:var(--co,0)}
+.hj-hero .mon-svg path{stroke-dasharray:1 2}
+.hj-hero .mon-svg .o{stroke-dashoffset:calc(1 - clamp(0, var(--draw) * 1.7, 1));fill-opacity:clamp(0, (var(--draw) - .45) * 2.2, 1)}
+.hj-hero .mon-svg .l,.hj-hero .mon-svg .h{stroke-dashoffset:calc(1 - clamp(0, (var(--draw) - .2) * 1.45, 1))}
+.hj-hero .mon-svg .a{stroke-dashoffset:calc(1 - clamp(0, (var(--draw) - .42) * 1.9, 1))}
+.hj-hero .hero-quote{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;padding:0 var(--pad);perspective:1000px}
+.hj-hero .hero-quote span{font-size:clamp(3rem,8.4vw,8.4rem);will-change:transform,opacity}
+.hj-hero .h-cue{display:flex;position:absolute;left:50%;bottom:clamp(1.2rem,4svh,2.4rem);z-index:6;transform:translateX(-50%);flex-direction:column;align-items:center;gap:.7rem;font-family:var(--display);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);pointer-events:none}
+.h-cue i{display:block;width:1px;height:2.6rem;background:linear-gradient(var(--stone),transparent)}
+.hj-hero .h-skip{display:inline-block;justify-self:end;margin-top:.3rem;padding:.35rem .1rem;font-family:var(--display);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);text-decoration:none;border-bottom:1px solid rgba(13,13,11,.28);opacity:.8;transition:opacity .3s,border-color .3s}
+.hj-hero .h-skip:hover,.hj-hero .h-skip:focus-visible{opacity:1;border-color:var(--accent)}
+@media (max-height:620px){.hj-hero .h-founder .author-role{display:none}}
+
+/* ---- quiet artwork behind "We live in extraordinary times" ---- */
+.has-art>.wrap{position:relative;z-index:1}
+.ch-art{position:absolute;left:0;right:0;top:-9vh;bottom:-7vh;z-index:0;pointer-events:none;overflow:hidden}
+.ch-art-img{position:absolute;inset:0;background:url('https://heritejindia.com/wp-content/uploads/2026/11/our-story-technology-banner.jpeg') 58% 38%/cover no-repeat;opacity:.16;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 13%,#000 87%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 13%,#000 87%,transparent 100%)}
+/* gentle sage/ivory pool behind the text column only: the sides stay clear so the artwork shows */
+.ch-art-veil{position:absolute;inset:0;background:radial-gradient(ellipse 44% 50% at 24% 52%,rgba(223,228,222,.66),rgba(223,228,222,.28) 52%,rgba(223,228,222,0) 78%)}
+@media (max-width:700px){
+  .ch-art{top:-5vh;bottom:auto;height:min(150vw,100%)}
+  .ch-art-img{background-position:60% 34%}
+  .ch-art-veil{background:linear-gradient(to bottom,rgba(223,228,222,.18) 0,rgba(223,228,222,.52) 30%,rgba(223,228,222,.5) 62%,rgba(223,228,222,.12) 100%)}
+}
+
+/* =====================================================================
+   MARQUEES
+   ===================================================================== */
+.mq-sec{position:relative;padding-block:clamp(2rem,6vw,5rem);overflow:hidden}
+.mq{display:flex;white-space:nowrap;will-change:transform}
+.mq span{flex:none;font-family:var(--display);font-weight:700;font-size:clamp(4.4rem,13vw,11rem);line-height:1.05;color:transparent;-webkit-text-stroke:1.5px rgba(184,85,61,.38);padding-right:.6em}
+.mq.alt span{-webkit-text-stroke-color:rgba(0,86,86,.3)}
+.mq-sec .mq+.mq{margin-top:-.15em}
+
+/* =====================================================================
+   COUNT
+   ===================================================================== */
+.count{font-family:var(--display);font-weight:700;color:var(--terracotta);font-style:normal}
+
+/* =====================================================================
+   BEGINS (centered)
+   ===================================================================== */
+.begins{max-width:60rem;margin-inline:auto;text-align:center}
+.begins .h2{margin-bottom:2.5rem}
+.begins .copy{text-align:left}
+.sign{margin-top:3rem;font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.8rem);color:var(--teal);text-align:center}
+
+/* =====================================================================
+   HORIZONTAL JOURNEY
+   ===================================================================== */
+.hs{position:relative}
+.hs-view{position:relative;padding-block:clamp(4rem,9vw,7rem)}
+.hs-bg{display:none}
+.hs-track{display:flex;flex-direction:column;gap:clamp(4rem,10vw,7rem)}
+.hs-panel{padding-inline:var(--pad);max-width:1280px;margin:0 auto;width:100%}
+.hs-head .h2{font-size:clamp(2.8rem,8vw,7rem);line-height:1}
+.hs-grid{display:flex;align-items:center;gap:clamp(2rem,6vw,5rem)}
+.hs-grid.rev{flex-direction:row-reverse}
+.hs-grid>*{flex:1 1 0;min-width:0}
+.hs-text{position:relative}
+.hs-grid>.compact-copy{flex:0 1 var(--closing-width,26rem);max-width:100%}
+.hs-num{position:absolute;top:-3.4rem;left:-.6rem;font-family:var(--display);font-weight:700;font-size:clamp(5rem,12vw,9rem);line-height:1;color:rgba(228,109,64,.16);z-index:0}
+.hs-text h3,.hs-text p{position:relative;z-index:1}
+.hs-text h3{font-family:var(--display);font-weight:700;color:var(--teal);font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.1;margin-bottom:1.2rem}
+.hs-text h3 em{font-family:var(--body);font-weight:400;color:var(--terracotta)}
+.hs-end{font-size:clamp(1.5rem,3vw,2.4rem);font-family:var(--display);line-height:1.35;color:var(--teal);max-width:26ch}
+@media (max-width:900px){.hs-grid,.hs-grid.rev{flex-direction:column;align-items:stretch}.hs-num{position:static;display:block;margin-bottom:-1rem}}
+
+/* pinned version */
+.hj-pin-on .hs-view{position:sticky;top:0;height:100svh;padding:0;overflow:hidden;display:flex;align-items:center}
+.hj-pin-on .hs-bg{display:block;position:absolute;left:50%;top:50%;z-index:0;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:clamp(7rem,15vw,15rem);color:transparent;-webkit-text-stroke:1.5px rgba(13,13,11,.09);will-change:transform}
+.hj-pin-on .hs-track{flex:none;position:relative;z-index:1;flex-direction:row;align-items:center;gap:0;padding:0 14vw;height:100%;will-change:transform}
+.hj-pin-on .hs-panel{flex:0 0 min(78vw,1200px);height:82svh;display:flex;align-items:center;padding:0 4vw;max-width:none;margin:0}
+.hj-pin-on .hs-panel.sm{flex-basis:min(48vw,720px)}
+.hj-pin-on .hs-panel>*{width:100%;will-change:transform,opacity}
+.hs-prog{display:none}
+.hj-pin-on .hs-prog{display:flex;position:absolute;left:var(--pad);right:var(--pad);bottom:2.4rem;z-index:3;align-items:center;gap:1.2rem;font-family:var(--display);font-size:.72rem;letter-spacing:.25em;color:var(--stone)}
+.hs-prog i{position:relative;flex:1;height:2px;background:rgba(13,13,11,.14)}
+.hs-prog i b{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+
+/* =====================================================================
+   JOURNEY PATH + PETALS
+   ===================================================================== */
+.path{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0}
+.flow>*:not(.path){position:relative;z-index:1}
+.path svg{position:absolute;left:0;top:0;overflow:visible}
+.path .base{fill:none;stroke:rgba(184,85,61,.35);stroke-width:2;stroke-dasharray:3 12;stroke-linecap:round}
+.path .draw{fill:none;stroke:url(#pg);stroke-width:3;stroke-linecap:round}
+.petal{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;background:var(--c,var(--accent));-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;opacity:0;transform:scale(.1) rotate(-40deg);transition:opacity .5s,transform .9s cubic-bezier(.34,1.56,.64,1)}
+.petal.bloom{opacity:.92;transform:scale(1) rotate(var(--r,0deg))}
+.petal.trail{opacity:0}
+.petal.trail.bloom{opacity:1}
+.petal.big{width:104px;height:104px;margin:-52px 0 0 -52px}
+@media (max-width:700px){.petal.big{width:72px;height:72px;margin:-36px 0 0 -36px}}
+.traveller{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;background:var(--accent);transition:background .7s;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;opacity:0;will-change:transform;filter:drop-shadow(0 6px 10px rgba(184,85,61,.45))}
+@media (max-width:700px){.petal{width:30px;height:30px;margin:-15px 0 0 -15px}.traveller{width:26px;height:26px;margin:-13px 0 0 -13px}.path .draw{stroke-width:2.5}}
+
+/* =====================================================================
+   FINALE / CREDITS / FOOTER
+   ===================================================================== */
+.finale{position:relative;min-height:105svh;display:grid;place-items:center;text-align:center;padding:9rem var(--pad) 8rem}
+.finale-in{position:relative;max-width:64rem}
+.finale-anchor{height:1px;margin-bottom:5.5rem}
+.finale h2{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,11vw,9.5rem);line-height:.92;margin-bottom:2rem;color:var(--teal)}
+.finale h2 em{font-style:normal;color:var(--accent)}
+.finale p{font-size:clamp(1.15rem,2vw,1.6rem);color:var(--stone);max-width:44rem;margin:0 auto 3.5rem}
+.cta{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:1.5rem 3.2rem;border:1.5px solid var(--accent);border-radius:999px;background:rgba(223,228,222,.45);color:var(--teal);text-decoration:none;font-family:var(--display);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.8rem,1.2vw,1rem);transition:background .5s,color .5s,transform .3s var(--e)}
+.cta small{margin-top:.5rem;font-family:var(--body);font-style:italic;font-weight:400;letter-spacing:.08em;text-transform:none;font-size:.95em;color:var(--stone);transition:color .5s}
+.cta:hover,.cta:focus-visible{background:var(--accent);color:var(--ink)}
+.cta:hover small,.cta:focus-visible small{color:var(--ink)}
+
+.credits{position:relative;z-index:3;padding-block:clamp(4rem,9vw,8rem) clamp(5rem,10vw,9rem)}
+.credit-line{font-style:italic;margin-bottom:3.5rem}
+.ph{font-style:normal;font-family:var(--display);font-size:.8rem;letter-spacing:.15em;border-bottom:1px dashed var(--accent);padding-bottom:1px}
+/* ---- centred portrait collection ---- */
+.team-wrap{--vis:3;--gap:clamp(.5rem,2vw,2rem);--card:calc((100% - 2 * var(--gap))/3);position:relative;margin-top:2rem}
+.tm-track{position:relative;display:flex;gap:var(--gap);list-style:none;margin:0;padding:2.5rem 0 3rem;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain;perspective:1400px}
+.tm-track::-webkit-scrollbar{display:none}
+.tm-track.drag{cursor:grabbing;user-select:none}
+.tm{flex:0 0 var(--card);min-width:0}
+.tm-in{position:relative;padding:12px 12px 1.5rem;background:#eee9df;border:1px solid rgba(95,112,95,.25);box-shadow:0 18px 30px -22px rgba(13,13,11,.5);transform:translateY(var(--lift,18px)) rotate(var(--turn,0deg)) scale(var(--scale,.88));transform-origin:50% 75%;opacity:var(--alpha,.6);will-change:transform,opacity}
+.tm-in::after{content:attr(data-portrait);position:absolute;left:24px;top:24px;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:50%;background:#eee9df;color:var(--teal);font-family:var(--display);font-size:.7rem;letter-spacing:.08em;border:1px solid rgba(0,86,86,.2)}
+.tm-ph{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand-d);border-radius:2px}
+.tm-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:saturate(var(--saturation,.7));pointer-events:none}
+.tm-slot{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;background:var(--sand)}
+.tm-label{display:none}
+.tm-n{margin:1.35rem .4rem 0;text-align:center;font-family:var(--display);font-weight:600;font-size:clamp(.95rem,1.5vw,1.2rem);color:var(--teal);line-height:1.4;min-height:2.8em}
+.tm-n::after{content:'';display:block;width:2rem;height:1px;background:var(--terracotta);margin:.8rem auto 0}
+.tm-r{margin:.6rem .3rem 0;font-size:.9rem;font-style:italic;line-height:1.4;text-align:center}
+.tm-r[data-pending]{display:none}
+.tm-ctrl{display:flex;justify-content:center;align-items:center;gap:1rem;max-width:34rem;margin:0 auto}
+.tm-ctrl button{display:grid;place-items:center;cursor:pointer;border:1px solid rgba(0,86,86,.35);background:transparent;color:var(--teal);min-width:3rem;height:3rem;border-radius:50%;font-size:1.2rem;transition:background .2s,color .2s}
+.tm-ctrl button:hover{background:var(--teal);color:var(--canvas)}
+.tm-ctrl button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.tm-count{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;white-space:nowrap}
+.tm-bar{position:relative;flex:1;height:2px;background:rgba(0,86,86,.15)}
+.tm-bar b{position:absolute;inset:0;background:var(--terracotta);transform-origin:0 50%}
+.tm-ctrl .tm-play{border:0;border-radius:0;font-family:var(--display);font-size:.65rem;letter-spacing:.1em;min-width:3rem}
+@media(max-width:700px){.team-wrap{--gap:.5rem}.tm-track{padding-top:1.5rem;padding-bottom:2rem}.tm-ctrl{gap:.65rem}.tm-n{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.tm-in{transform:none!important;opacity:1!important}}
+
+.foot{position:relative;z-index:3;background:linear-gradient(to bottom,rgba(13,13,11,0) 0,rgba(13,13,11,.55) 14vh,var(--ink) 34vh);color:var(--canvas);padding:calc(34vh + 1rem) var(--pad) 2.5rem}
+.foot-grid{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4rem;justify-content:space-between}
+.foot h2{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1;color:var(--sand);margin-bottom:2.2rem}
+.sub{display:flex;align-items:flex-end;gap:1rem;border-bottom:1px solid rgba(223,228,222,.35);padding-bottom:.9rem;max-width:30rem;transition:border-color .4s}
+.sub:focus-within,.sub:hover{border-color:var(--accent)}
+.sub input{flex:1;background:none;border:0;outline:0;color:var(--canvas);font:inherit;font-size:1.2rem}
+.sub input::placeholder{color:#a9b2a8}
+.sub button{all:unset;cursor:pointer;color:var(--accent);display:grid;place-items:center;width:2.6rem;height:2.6rem}
+.sub button:focus-visible{outline:2px solid var(--accent)}
+.foot h3{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.6rem}
+.foot ul{list-style:none;padding:0;font-style:italic;font-size:1.15rem;line-height:2.2;color:#c4ccc2}
+.foot ul a{text-decoration:none;transition:color .3s}
+.foot ul a:hover{color:var(--canvas)}
+.foot-base{max-width:1280px;margin:5rem auto 0;padding-top:2rem;border-top:1px solid rgba(223,228,222,.15);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-family:var(--display);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#a9b2a8}
+
+/* =====================================================================
+   LIGHTBOX
+   ===================================================================== */
+.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:var(--canvas)}
+.lb::backdrop{background:rgba(10,12,12,.94)}
+.lb-in{height:100%;display:grid;grid-template-rows:auto 1fr;padding:1rem}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:.78rem;letter-spacing:.25em}
+.lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding:1rem 4.5rem}
+.lb-stage img{max-width:100%;max-height:calc(100dvh - 7rem);width:auto;height:auto;object-fit:contain}
+.lb button{all:unset;cursor:pointer;color:var(--canvas);font-family:var(--display);letter-spacing:.2em;font-size:.8rem;padding:.8rem 1rem;border:1px solid rgba(223,228,222,.4)}
+.lb button:hover{background:rgba(223,228,222,.12)}
+.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lb .nav-b{position:absolute;top:50%;transform:translateY(-50%);font-size:1.3rem;padding:.9rem 1.1rem}
+.lb .pv{left:.5rem}.lb .nx{right:.5rem}
+@media (max-width:640px){.lb-stage{padding:1rem .5rem 4.5rem}.lb .nav-b{top:auto;bottom:.5rem;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  #hj-story-root{scroll-behavior:auto}
+  .hero-cue i{animation:none}
+}
+/* Tighten only the two text-only panels and their following gaps. */
+.hj-pin-on .hs-panel.compact-panel{flex-basis:calc(var(--closing-width,26rem) + 8vw)}
+#hj-story-root:not(.hj-pin-on) .compact-panel + .hs-panel{margin-top:clamp(-3.5rem,-5vw,-2rem)}
+/* Preserve the statue's face and full portrait without parallax cropping. */
+.frame.heritage-portrait{aspect-ratio:2112/2508;border-radius:0;clip-path:url(#heritage-cusped-arch);background:var(--sand-d);padding:9% 2% 2%}
+.heritage-portrait .frame-btn{height:100%}
+.heritage-portrait .frame-in{display:block}
+.frame.heritage-portrait img{width:100%;height:100%;object-fit:contain;object-position:center;transform:none}
+
+/* Quiet opening: title first, then a stacked author credit controlled by scroll. */
+.hero-view .h-stage{display:none}
+.hero-view .h-by{flex-direction:column;gap:1rem}
+.hero-view .h-founder{gap:.25rem}
+.hj-hero .hero-view{display:flex;flex-direction:column;justify-content:center;gap:2rem;padding:var(--nav-h) var(--pad)}
+.hj-hero .h-h1{font-size:clamp(2.7rem,8vw,6.4rem);transform:none}
+.hj-hero .h-h1 .w i{transform:none;transition:none}
+.hj-hero .h-founder{opacity:1;transform:none}
+.hj-hero .h-founder .by,.hj-hero .author-name,.hj-hero .author-role{opacity:0;visibility:hidden;will-change:opacity,transform}
+.hj-hero .h-founder .author-role{display:block}
+.hj-hero .h-cue,.hj-hero .h-skip{display:none}
+#hj-story-root:not(.hj-hero) .h-founder .by,#hj-story-root:not(.hj-hero) .author-name,#hj-story-root:not(.hj-hero) .author-role{opacity:1!important;visibility:visible!important;transform:none!important}
+.tm-empty{background:linear-gradient(145deg,#e1e5dc,#cbd4c8);border:1px dashed rgba(0,86,86,.25)}
+@media(max-width:700px){.tm-in{padding:5px 5px .8rem}.tm-n{font-size:clamp(.62rem,2.4vw,1rem);margin:.75rem .1rem 0;overflow-wrap:anywhere}.tm-in::after{left:10px;top:10px;width:1.4rem;height:1.4rem;font-size:.55rem}.tm-n::after{width:1.2rem;margin-top:.5rem}}
+
+/* Reference header: supplied logo, central language control, three-line menu. */
+#hj-story-root{--nav-h:88px}
+.nav{height:var(--nav-h);padding:0 clamp(1.25rem,5vw,4rem);background:transparent;border:0;color:#fff;display:block}
+.header-inner{position:relative;max-width:1350px;height:100%;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{justify-self:start}.brand img{width:180px;height:48px;object-fit:contain}
+.language-control{justify-self:center;position:relative;font:600 14px Arial,sans-serif;color:#fff}
+.language-control summary{padding:1rem;cursor:pointer;list-style:none;display:flex;gap:.6rem;align-items:center}
+.language-control summary::-webkit-details-marker,.header-menu summary::-webkit-details-marker{display:none}
+.language-options{position:absolute;left:50%;transform:translateX(-50%);top:100%;width:190px;padding:.6rem;background:#f4f1e9;color:var(--teal);box-shadow:0 12px 30px #0003}
+.language-options button{display:block;width:100%;background:none;border:0;text-align:left;padding:.7rem;font:inherit}
+.language-options button:hover{background:#dfe4de}
+#language-status{font-size:12px;line-height:1.5;margin:.4rem}
+#language-status:empty{display:none}
+.header-menu{justify-self:end}
+.header-menu summary{display:flex;flex-direction:column;justify-content:center;gap:4px;width:60px;height:48px;cursor:pointer;list-style:none;padding:8px 0}
+.header-menu summary span{display:block;width:60px;height:2px;background:#fff}
+.nav .header-menu ul{position:absolute;right:0;top:calc(100% - 1px);display:flex;flex-direction:column;gap:0;min-width:240px;background:#0c4261;padding:1rem 1.5rem;box-shadow:0 15px 30px #0003}
+.nav .header-menu:not([open]) ul{display:none}
+.nav .header-menu ul a{display:block;padding:1rem 0;color:#fff}
+.nav:has(details[open]){transform:none}
+@media(max-width:600px){#hj-story-root{--nav-h:74px}.brand img{width:125px;height:40px}.header-menu summary,.header-menu summary span{width:38px}.language-control summary{padding:.7rem}.nav .header-menu ul{min-width:210px}}
+.header-menu summary span:nth-child(2){width:65%;background:#F4CF38;align-self:flex-end}
+/* Larger brand and a compact, clean language menu. */
+.brand img{width:235px;height:64px}
+.language-control summary{font:600 14px Arial,sans-serif;letter-spacing:.06em;gap:.5rem;border-radius:6px}
+.language-control summary:hover{background:rgba(255,255,255,.12)}
+.language-control summary>span{font-size:15px;transition:transform .2s}
+.language-control[open] summary>span{transform:rotate(180deg)}
+.language-options{top:calc(100% + 8px);width:200px;padding:6px;background:#fcfbf7;border:1px solid rgba(0,86,86,.12);border-radius:12px;box-shadow:0 12px 35px rgba(13,35,30,.16);overflow:hidden}
+.language-options button{padding:12px 14px;border-radius:7px;font-family:Arial,sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#25463e;transition:background .18s,color .18s}
+.language-options button+button{margin-top:2px}
+.language-options button:hover,.language-options button:focus-visible{background:#e9eee7;color:#005656}
+.language-options button[data-language="en"]{background:#eef1e9;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.language-options button[data-language="en"]::after{content:'✓';color:#005656;font-size:14px}
+#language-status{margin:8px 10px;padding-top:10px;border-top:1px solid #dce3d8;font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#526052}
+@media(max-width:600px){.brand img{width:160px;height:48px}.language-options{width:176px}.language-control summary{padding:.6rem}}
+@media(max-width:360px){.brand img{width:140px;height:44px}}
+/* Larger logo; align the dropdown with the EN letters rather than EN plus arrow. */
+.brand img{width:280px;height:120px}
+.language-control summary{position:relative;display:block;padding:1rem;text-align:center}
+.language-control summary>span{position:absolute;left:calc(100% - 10px);top:50%;transform:translateY(-50%);line-height:1}
+.language-control[open] summary>span{transform:translateY(-50%) rotate(180deg)}
+.language-options{left:50%;right:auto;transform:translateX(-50%)}
+@media(max-width:600px){.brand img{width:180px;height:56px}.language-control summary{padding:.7rem}}
+@media(max-width:360px){.brand img{width:155px;height:50px}}
+/* Normal document-flow header and requested dropdown arrow alignment. */
+.nav{position:relative;inset:auto}
+.nav.hide{transform:none}
+.language-control summary>span{top:38%}
+.language-control[open] summary>span{transform:translateY(20%) rotate(180deg)}
+/* Mobile-only composition: left-aligned brand and a spacious two-line title. */
+@media(max-width:600px){
+  #hj-story-root{--nav-h:76px}
+  .nav{padding-inline:16px}
+  .header-inner{width:100%;grid-template-columns:1fr auto 1fr;column-gap:8px}
+  .brand{justify-self:start;min-width:0}
+  .brand img{width:clamp(125px,36vw,170px);height:54px;object-fit:contain;object-position:left center;max-width:none}
+  .language-control{justify-self:center}
+  .language-control summary{font-size:13px;padding:.65rem .4rem}
+  .language-control summary>span{left:calc(100% - 2px)}
+  .header-menu{justify-self:end}
+  .header-menu summary{width:36px;height:44px}
+  .header-menu summary span{width:36px}
+  .header-menu summary span:nth-child(2){width:65%}
+  .hero-view .h-h1,.hj-hero .h-h1{display:flex;flex-direction:column;align-items:center;gap:.03em;white-space:normal;font-size:clamp(3.8rem,18vw,6.75rem);line-height:1;letter-spacing:.025em;max-width:100%}
+  .hero-view .h-h1 .w{display:block;padding:.04em 0 .08em}
+  .hero-view .h-h1 .sp{display:none}
+  .hj-hero .hero-view{gap:1.6rem;padding-inline:20px}
+}
+@media(max-width:360px){.brand img{width:120px;height:48px}.nav{padding-inline:12px}}
+</style>
+<style id="standalone-founder-card">
+/* Featured profile: portrait and biography inside one understated card. */
+.tm-featured{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;width:100%;margin:clamp(2rem,5vw,4rem) 0 clamp(2.5rem,5vw,4rem);padding:clamp(1rem,2.5vw,2rem);border:1px solid rgba(95,112,95,.24);border-radius:12px;background:rgba(248,247,241,.28);box-shadow:0 12px 32px -24px rgba(13,13,11,.18)}
+.tm-featured .tm-ph{width:100%;aspect-ratio:4/5;border:1px solid rgba(95,112,95,.16);border-radius:7px}
+.tm-featured-content{min-width:0;padding:clamp(.25rem,1vw,.75rem) 0}
+.tm-featured-name{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.5vw,2.2rem);line-height:1.35;color:var(--teal)}
+.tm-featured-role{margin:.6rem 0 0;color:var(--terracotta);font-size:1rem;font-style:italic;line-height:1.5}
+.tm-featured-description{margin:1.25rem 0 0;max-width:42rem;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.8;color:var(--stone)}
+@media(max-width:600px){.tm-featured{grid-template-columns:1fr;gap:1.4rem}.tm-featured .tm-ph{width:min(100%,280px)}.tm-featured-content{padding:0}}
+</style>
+<style id="requested-story-content-edits">
+.story-world-copy{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.7;}
+.story-explore-copy{font-size:clamp(1.35rem,2.1vw,1.85rem)!important;font-weight:700!important;}
+#h-past .story-past-prefix{display:block;font-size:.52em;line-height:1.35;font-weight:700;margin-bottom:.15em;}
+.tm-featured-sthapathi{margin:.6rem 0;}
+</style>
+<style id="story-question-width-adjustment">
+section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem,4vw,4rem);}
+@media(min-width:901px){
+ section[aria-labelledby="h-q"] > .wrap.split.rev > div:first-child{flex:1.6 1 0;}
+ section[aria-labelledby="h-q"] > .wrap.split.rev > .tilt{flex:1 1 0;}
+}
+</style>
+<style id="heritej-orange-tej">
+.heritej-brand-word{white-space:nowrap;}
+.heritej-brand-tej,.heritej-brand-tej *{color:#e46d40!important;}
+</style>
+<style id="story-began-logo-style">
+.story-began-brand{display:inline-flex;align-items:center;justify-content:center;gap:.35em;max-width:100%;vertical-align:middle;}
+.story-began-name{white-space:nowrap;}
+.story-began-logo{display:block;width:1.35em;height:1.35em;object-fit:contain;flex:0 0 auto;filter:url(#story-logo-orange);}
+</style>
+<style id="linkedin-icons">
+.li-link{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid currentColor;text-decoration:none;transition:background .25s,color .25s,transform .25s,border-color .25s}
+.li-link svg{width:1.05rem;height:1.05rem;display:block}
+.li-link:hover,.li-link:focus-visible{transform:translateY(-3px)}
+.li-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* author (dark hero background) */
+#pleach-portal-root .li-author{color:#f2b749;margin-top:14px;align-self:flex-start;border-color:rgba(242,183,73,.6)}
+#pleach-portal-root .li-author:hover,#pleach-portal-root .li-author:focus-visible{background:#f2b749;color:#0a0608}
+@media(max-width:900px){#hj-story-root .page > #pleach-portal-root .li-author{align-self:flex-end!important;margin-top:12px}}
+/* CEO card + team cards */
+.li-featured,.li-team{color:var(--teal);border-color:rgba(0,86,86,.4)}
+.li-featured{margin-top:1rem}
+.li-team{display:flex;margin:.9rem auto 0}
+.li-featured:hover,.li-featured:focus-visible,.li-team:hover,.li-team:focus-visible{background:var(--teal);color:var(--canvas);border-color:var(--teal)}
+@media(max-width:700px){.li-team{width:2rem;height:2rem}.li-team svg{width:.9rem;height:.9rem}}
+</style>
+<style id="past-art-layout">
+.past-art-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,6rem);align-items:center;}
+.past-art-layout>*{min-width:0;}
+.past-art-layout .past-full-art .frame{border-radius:50% 50% 20px 20px / 18% 18% 20px 20px;aspect-ratio:auto;}
+.past-art-layout .past-full-art .frame-btn,.past-art-layout .past-full-art .frame-in{display:block;height:auto;}
+.past-art-layout .past-full-art img{display:block;width:100%;height:auto;object-fit:contain;transform:none;}
+@media(max-width:900px){.past-art-layout{grid-template-columns:minmax(0,1fr);}.past-art-layout>.copy{text-align:left!important;border-right:0!important;padding-right:0!important;}.past-art-layout>.tilt:last-child{margin-right:auto;}}
+</style>
+
+<!-- A scalloped heritage arch, with headroom for the complete portrait. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><clipPath id="heritage-cusped-arch" clipPathUnits="objectBoundingBox"><path d="M .025,1 L .025,.29 Q .025,.22 .10,.21 Q .045,.12 .17,.12 Q .16,.035 .30,.07 Q .36,.005 .43,.035 Q .47,.025 .50,0 Q .53,.025 .57,.035 Q .64,.005 .70,.07 Q .84,.035 .83,.12 Q .955,.12 .90,.21 Q .975,.22 .975,.29 L .975,1 Z"/></clipPath></defs></svg>
+
+<a class="skip" href="#story">Skip to the story</a>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<div class="amb" aria-hidden="true">
+  <div class="amb-art"></div>
+  <canvas id="dust"></canvas>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+
+
+<main id="story" class="flow">
+
+  <!-- journey path + petals are injected here by the script -->
+  <div class="path" id="path" aria-hidden="true"></div>
+
+  <!-- ============================ 1 · HERO ============================ -->
+  <div class="page" id="top" data-tone="#DFE4DE" aria-label="Our Story">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Portal hero integration */
+    .page > #pleach-portal-root {
+      position: relative;
+      z-index: 3;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    @media (max-width: 900px) {
+      .page > #pleach-portal-root {
+        z-index: 1;
+      }
+    }
+
+
+
+#pleach-portal-root { font-size:16px; line-height:normal; color:#18332f; text-transform:none; letter-spacing:normal; }
+    @media (max-width: 900px) {
+      /* Hero Section Mobile Fix */
+      #hj-story-root .page > #pleach-portal-root {
+        position: relative !important;
+        height: auto !important;
+        min-height: auto !important;
+        background-color: transparent !important;
+        background-image: url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg') !important;
+        background-size: cover !important;
+        background-position: center !important;
+        overflow: clip;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-scroll-track {
+        height: auto !important;
+        padding: 60px 20px 60px 20px !important;
+        background-color: transparent !important;
+        background-image: none !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-sticky-view {
+        position: relative !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 60px !important;
+        padding: 60px 20px !important;
+        overflow: visible !important;
+      }
+
+      #hj-story-root .page > #pleach-portal-root .pp-layer {
+        display: none !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-story-overlay {
+        display: none !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-nav,
+      #hj-story-root .page > #pleach-portal-root .pp-hero,
+      #hj-story-root .page > #pleach-portal-root .pp-quote-finale,
+      #hj-story-root .page > #pleach-portal-root .pp-quote-finale *,
+      #hj-story-root .page > #pleach-portal-root .pp-founders-cluster,
+      #hj-story-root .page > #pleach-portal-root .pp-founders,
+      #hj-story-root .page > #pleach-portal-root .pp-founders * {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        pointer-events: auto !important;
+      }
+      
+      /* Hide the constrained background images since the root now handles it */
+      #hj-story-root .page > #pleach-portal-root .pp-founders-bg-world,
+      #hj-story-root .page > #pleach-portal-root .pp-founders-bg-world *,
+      #hj-story-root .page > #pleach-portal-root .pp-founders-bg-scrim {
+        display: none !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-founders-card {
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        min-height: auto !important;
+        background-color: transparent !important;
+        overflow: hidden !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-founders-layout {
+        z-index: 2 !important;
+        padding: 0 !important; /* Root handles horizontal padding now */
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-quote-inner {
+        color: #fffdf8 !important;
+      }
+
+      /* Stack Author portrait and "Our Story" nicely Side by Side */
+      #hj-story-root .page > #pleach-portal-root .pp-founders-cluster {
+        display: flex !important;
+        flex-direction: row-reverse !important;
+        justify-content: space-between !important;
+        align-items: flex-end !important;
+        text-align: right !important;
+        gap: 15px !important;
+        flex-wrap: nowrap !important;
+        padding: 40px 20px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-founder-portrait-wrap {
+        position: relative !important;
+        display: block !important;
+        margin: 0 !important;
+        width: 45vw !important;
+        max-width: 250px !important;
+        height: auto !important;
+        flex-shrink: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-founder-portrait-wrap img {
+        height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        object-fit: contain !important;
+        object-position: bottom left !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-founders-copy {
+        flex: 1 !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-story-settled,
+      #hj-story-root .page > #pleach-portal-root .pp-author-strip {
+        opacity: 1 !important;
+        transform: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-story-settled {
+        margin-bottom: 30px !important;
+      }
+      
+      /* Increase text sizes for author */
+      #hj-story-root .page > #pleach-portal-root .pp-author-by {
+        font-size: 28px !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-author-name {
+        font-size: 22px !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-author-role {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-story-line {
+        font-size: clamp(38px, 10vw, 54px) !important;
+        line-height: 1 !important;
+      }
+      
+      #hj-story-root .page > #pleach-portal-root .pp-scroll-cue {
+        display: none !important;
+      }
+
+    }
+</style>
+<div class="pleach-portal-root" id="pleach-portal-root">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Imprima&family=Viaoda+Libre&display=swap');
+
+    #pleach-portal-root {
+      --pp-world-bg: url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg');
+      --pp-nav-pad-y: 18px;
+      --pp-nav-pad-x: 20px;
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #0a0608;
+      font-family: 'Imprima', sans-serif;
+      overflow: clip;
+      isolation: isolate;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      #pleach-portal-root {
+        --pp-nav-pad-y: 22px;
+        --pp-nav-pad-x: 48px;
+      }
+    }
+
+    #pleach-portal-root * { box-sizing: border-box; }
+
+    #pleach-portal-root .pp-font-serif { font-family: 'Viaoda Libre', serif; }
+
+    #pleach-portal-root .pp-scroll-track {
+      position: relative;
+      width: 100%;
+      height: 560vh;
+      background: #0a0608;
+    }
+
+    #pleach-portal-root .pp-sticky-view {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    #pleach-portal-root .pp-sticky-view.is-fixed {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9990;
+    }
+
+    #pleach-portal-root .pp-sticky-view.is-ended {
+      position: absolute;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+
+    #pleach-portal-root .pp-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      will-change: transform, opacity;
+    }
+
+    #pleach-portal-root .pp-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #pleach-portal-root .pp-world {
+      transform-origin: center center;
+      background-image: var(--pp-world-bg);
+    }
+
+
+
+    #pleach-portal-root .pp-curtain-left {
+      transform-origin: left center;
+      background-image: url('https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975070/curtain_left_cdht6q.png');
+    }
+
+    #pleach-portal-root .pp-curtain-right {
+      transform-origin: right center;
+      background-image: url('https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975071/curtain_right_a9bn3i.png');
+    }
+
+    #pleach-portal-root .pp-curtain-left.pp-transition,
+    #pleach-portal-root .pp-curtain-right.pp-transition {
+      transition: transform 1.2s ease-out;
+    }
+
+    #pleach-portal-root .pp-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--pp-nav-pad-y) var(--pp-nav-pad-x);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 1s ease, transform 1s ease;
+      pointer-events: none;
+    }
+
+    #pleach-portal-root .pp-nav.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #pleach-portal-root .pp-hero {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    #pleach-portal-root .pp-hero.is-visible {
+      opacity: 1;
+    }
+
+    #pleach-portal-root .pp-hero-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px 0;
+      text-align: center;
+    }
+
+    #pleach-portal-root .pp-hero-logo {
+      width: clamp(88px, 18vw, 168px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.55)) brightness(0) invert(1);
+      opacity: 0.96;
+    }
+
+    #pleach-portal-root .pp-scroll-cue {
+      display: none;
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      #pleach-portal-root .pp-scroll-cue { display: flex; }
+    }
+
+    #pleach-portal-root .pp-scroll-cue span {
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    #pleach-portal-root .pp-scroll-cue-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: ppBobUp 1.8s ease-in-out infinite;
+    }
+
+    @keyframes ppBobUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── Our Story overlay (center → morph to left) ── */
+    #pleach-portal-root .pp-story-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 72px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    #pleach-portal-root .pp-story-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 0.84;
+      margin: 0 0 clamp(16px, 2.2vh, 28px);
+      will-change: transform, opacity;
+      transform-origin: left center;
+    }
+
+    #pleach-portal-root .pp-story-overlay .pp-story-block {
+      align-items: center;
+      text-align: center;
+      margin: 0;
+      transform-origin: center center;
+    }
+
+    #pleach-portal-root .pp-story-settled {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #pleach-portal-root .pp-story-settled.is-visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #pleach-portal-root .pp-story-line {
+      display: block;
+      font-family: 'Viaoda Libre', serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-shadow: 0 8px 48px rgba(0, 0, 0, 0.8);
+      will-change: opacity, transform, filter;
+    }
+
+    #pleach-portal-root .pp-story-overlay .pp-story-line-1 {
+      font-size: clamp(52px, 11vw, 118px);
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.06em;
+    }
+
+    #pleach-portal-root .pp-story-overlay .pp-story-line-2 {
+      font-size: clamp(64px, 14vw, 148px);
+      color: #f2b749;
+      letter-spacing: 0.04em;
+      line-height: 0.88;
+      margin-top: -0.04em;
+      text-shadow:
+        0 8px 48px rgba(0, 0, 0, 0.85),
+        0 0 80px rgba(242, 183, 73, 0.22);
+    }
+
+    #pleach-portal-root .pp-story-settled .pp-story-line-1 {
+      font-size: clamp(48px, 8.5vw, 104px);
+      color: #fffdf8;
+      letter-spacing: -0.02em;
+      filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.55));
+    }
+
+    #pleach-portal-root .pp-story-settled .pp-story-line-2 {
+      font-size: clamp(58px, 10vw, 118px);
+      color: #f2b749;
+      letter-spacing: -0.03em;
+      margin-top: -0.02em;
+      filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.55));
+    }
+
+    #pleach-portal-root .pp-story-settled {
+      margin-bottom: 0;
+    }
+
+    /* ── Act 6: Honest quote (after Our Story finale) ── */
+    #pleach-portal-root .pp-quote-finale {
+      position: absolute;
+      inset: 0;
+      z-index: 49;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px 80px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    @media (min-width: 768px) {
+      #pleach-portal-root .pp-quote-finale { padding: 48px 56px 80px; }
+    }
+
+    #pleach-portal-root .pp-quote-finale::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    #pleach-portal-root .pp-quote-inner {
+      position: relative;
+      z-index: 1;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      max-width: 46rem;
+      width: 100%;
+      text-align: center;
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(1.5rem, 3.35vw, 2.55rem);
+      line-height: 1.62;
+      color: rgba(255, 253, 248, 0.93) !important;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+    }
+    #pleach-portal-root .pp-quote-inner::before,
+    #pleach-portal-root .pp-quote-inner::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+
+    #pleach-portal-root .pp-quote-mark {
+      position: relative;
+      display: inline;
+      white-space: nowrap;
+    }
+
+    #pleach-portal-root .pp-quote-mark::after {
+      content: "";
+      position: absolute;
+      left: -3%;
+      right: -3%;
+      bottom: 0.02em;
+      height: 0.38em;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C40 4 90 12 177 6' fill='none' stroke='%23f2b749' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+      opacity: 0.95;
+    }
+
+    #pleach-portal-root .pp-story-divider {
+      position: relative;
+      width: 100%;
+      max-width: 220px;
+      height: 32px;
+      margin: clamp(22px, 3.2vh, 36px) 0 clamp(20px, 2.8vh, 30px);
+      opacity: 0;
+      transform: scaleX(0.6);
+      transform-origin: right center;
+      will-change: opacity, transform;
+    }
+
+    #pleach-portal-root .pp-story-divider::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(270deg, rgba(242, 183, 73, 0.95) 0%, rgba(242, 183, 73, 0.35) 72%, transparent 100%);
+    }
+
+    #pleach-portal-root .pp-story-divider::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f2b749;
+      transform: translateY(-50%);
+      box-shadow: 0 0 14px rgba(242, 183, 73, 0.65);
+    }
+
+    #pleach-portal-root .pp-story-divider-flourish {
+      position: absolute;
+      right: 18px;
+      left: 0;
+      top: 50%;
+      height: 14px;
+      transform: translateY(-50%);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14'%3E%3Cpath d='M2 7 C28 2 58 12 90 7 C122 2 152 12 178 7' fill='none' stroke='%23f2b749' stroke-width='1.1' stroke-linecap='round' opacity='0.55'/%3E%3Ccircle cx='90' cy='7' r='2.2' fill='%23f2b749'/%3E%3C/svg%3E") right center / auto 100% no-repeat;
+      pointer-events: none;
+    }
+    #pleach-portal-root .pp-founders {
+      position: absolute;
+      inset: 0;
+      z-index: 48;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    #pleach-portal-root .pp-founders-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      overflow: hidden;
+      background: #0a0608;
+    }
+
+    #pleach-portal-root .pp-founders-bg-world {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--pp-world-bg) center center / cover no-repeat;
+      transform: translateZ(0);
+    }
+
+    #pleach-portal-root .pp-founders-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 48%, transparent 25%, rgba(10, 6, 8, 0.45) 100%);
+    }
+
+    #pleach-portal-root .pp-founders-layout {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: clamp(56px, 8vh, 80px) 16px 0;
+      will-change: transform;
+    }
+
+    #pleach-portal-root .pp-founders-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.2vh, 14px);
+      width: 100%;
+      max-width: min(1320px, 100%);
+    }
+
+    @media (min-width: 900px) {
+      #pleach-portal-root .pp-founders-cluster {
+        flex-direction: row-reverse;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 0;
+      }
+
+      #pleach-portal-root .pp-founders-copy {
+        align-self: flex-end;
+        margin-bottom: clamp(28px, 5vh, 52px);
+        margin-left: clamp(-28px, -3.5vw, -10px);
+        margin-right: 0;
+        padding-top: 0;
+        padding-bottom: clamp(8px, 1.2vh, 16px);
+      }
+
+      #pleach-portal-root .pp-founder-portrait-wrap {
+        margin-right: clamp(-32px, -4vw, -12px);
+        margin-left: 0;
+      }
+    }
+
+    #pleach-portal-root .pp-founders-copy {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      width: 100%;
+      max-width: 32rem;
+      flex-shrink: 0;
+      padding-top: clamp(8px, 1.2vh, 16px);
+      padding-left: clamp(10px, 1.8vw, 24px);
+      padding-bottom: clamp(20px, 3.5vh, 36px);
+    }
+
+    #pleach-portal-root .pp-author-strip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      opacity: 0;
+      transform: translateY(18px);
+      will-change: opacity, transform;
+    }
+
+    #pleach-portal-root .pp-author-by {
+      color: #f2b749;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(24px, 3.2vw, 36px);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      opacity: 0.95;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #pleach-portal-root .pp-by-icon {
+      height: 1em;
+      width: auto;
+      display: inline-block;
+      vertical-align: middle;
+      filter: brightness(0) saturate(100%) invert(80%) sepia(40%) saturate(800%) hue-rotate(340deg);
+    }
+
+    #pleach-portal-root .pp-author-name {
+      color: #fffdf8;
+      font-family: 'Viaoda Libre', serif;
+      font-weight: 400;
+      font-size: clamp(18px, 2.4vw, 26px);
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    #pleach-portal-root .pp-author-role {
+      color: #f2b749;
+      font-size: clamp(9px, 1.2vw, 11px);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      margin-top: 8px;
+      font-weight: 600;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    #pleach-portal-root .pp-founder-portrait-wrap {
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: clamp(320px, 96vw, 640px);
+      height: auto;
+      min-height: 0;
+      align-self: flex-end;
+      margin-bottom: clamp(-28px, -4.5vh, -10px);
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(12px);
+      will-change: opacity, transform, filter;
+    }
+
+    #pleach-portal-root .pp-founder-portrait-wrap::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 0;
+      height: 50%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 85%, rgba(242, 183, 73, 0.12), transparent 70%);
+      mix-blend-mode: screen;
+    }
+
+    @media (min-width: 900px) {
+      #pleach-portal-root .pp-founder-portrait-wrap {
+        width: clamp(520px, 54vw, 900px);
+        margin-left: clamp(-32px, -4vw, -12px);
+        margin-bottom: clamp(-36px, -5.5vh, -14px);
+      }
+    }
+
+    #pleach-portal-root .pp-founder-portrait-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      max-height: min(78vh, 820px);
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      vertical-align: bottom;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+    }
+
+    #pleach-portal-root .pp-scroll-track::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: min(50vh, 500px);
+      z-index: 56;
+      pointer-events: none;
+      background:
+        radial-gradient(100% 150% at 15% 100%, #143f3a 0%, rgba(20, 63, 58, 0.9) 30%, transparent 70%),
+        radial-gradient(120% 100% at 85% 100%, #143f3a 0%, rgba(20, 63, 58, 0.85) 25%, transparent 70%),
+        radial-gradient(150% 90% at 50% 100%, #143f3a 0%, rgba(20, 63, 58, 0.7) 45%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, rgba(20, 63, 58, 0.3) 40%, #143f3a 95%);
+    }
+
+    @media (min-width: 900px) {
+      #pleach-portal-root .pp-founder-portrait-wrap img {
+        max-height: min(96vh, 1080px);
+      }
+    }
+  </style>
+
+  <div class="pp-scroll-track" id="pleach-scroll-track">
+    <div class="pp-sticky-view" id="pleach-sticky-view">
+
+      <div class="pp-layer pp-world" id="pleach-world">
+        <img class="pp-bg-img" id="pp-world-img" src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg" alt="" aria-hidden="true" decoding="async">
+        <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10, 6, 8, 0.35) 0%, rgba(10, 6, 8, 0.82) 100%); pointer-events: none; z-index: 1;"></div>
+      </div>
+
+      <div class="pp-story-overlay" id="pleach-story-overlay" aria-hidden="true">
+        <div class="pp-story-block" id="pp-our-story-float">
+          <span class="pp-story-line pp-story-line-1" id="pp-story-l1">Our</span>
+          <span class="pp-story-line pp-story-line-2" id="pp-story-l2">Story</span>
+        </div>
+      </div>
+
+      <div class="pp-scroll-cue" id="pleach-scroll-cue" aria-hidden="true" style="z-index: 46;">
+        <span>Scroll</span>
+        <div class="pp-scroll-cue-btn">
+          <svg width="16" height="16" fill="none" stroke="#fff" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="pp-founders" id="pleach-founders-note">
+        <div class="pp-founders-card">
+          <div class="pp-founders-bg-world" id="pp-founders-bg-world" aria-hidden="true">
+            <img class="pp-bg-img" id="pp-founders-world-img" src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg" alt="" aria-hidden="true" decoding="async">
+            <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10, 6, 8, 0.35) 0%, rgba(10, 6, 8, 0.82) 100%); pointer-events: none; z-index: 1;"></div>
+          </div>
+          <div class="pp-founders-bg-scrim" aria-hidden="true"></div>
+
+          <div class="pp-founders-layout" id="pp-founders-layout">
+            <div class="pp-founders-cluster">
+              <div class="pp-founders-copy" id="pp-founders-copy">
+                <div class="pp-story-block pp-story-settled" id="pp-our-story-settled" aria-hidden="true">
+                  <span class="pp-story-line pp-story-line-1">Our</span>
+                  <span class="pp-story-line pp-story-line-2">Story</span>
+                </div>
+                <div class="pp-author-strip" id="pp-author-strip">
+                  <span class="pp-author-name">Dr. Tejaswini Yarlagadda</span>
+                  <span class="pp-author-role">Founder &amp; Chief Curator</span>
+                  <a class="li-link li-author" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Tejaswini Yarlagadda on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+                </div>
+              </div>
+
+              <div class="pp-founder-portrait-wrap" id="pp-founder-portrait-wrap">
+                <img
+                  src="https://heritejindia.com/wp-content/uploads/2026/07/Pleach-Chair-Person.png"
+                  alt="Dr. Tejaswini Yarlagadda"
+                  id="pp-founder-portrait"
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-quote-finale hero-quote" id="pleach-honest-quote">
+          <span class="q1" id="q1">Looking back.</span>
+          <span class="q2" id="q2">Thinking forward.</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  
+
+  </div>
+
+  <!-- ===================== 2 · EXTRAORDINARY TIMES ===================== -->
+  <section class="ch has-art" id="extraordinary" data-node data-side="r" data-tone="#DFE4DE" aria-labelledby="h-extra">
+    <!-- quiet artwork atmosphere: its own layer, ~8% opacity, faded top and bottom, kept lighter behind the text -->
+    <div class="ch-art" data-rv="fade" aria-hidden="true"><i class="ch-art-img"></i><i class="ch-art-veil"></i></div>
+    <div class="wrap split technology-split">
+      <div class="copy">
+        <h2 class="h2" id="h-extra" data-words>We live in <em>extraordinary</em> times.</h2>
+        <div data-rv="up" style="--d:.25s">
+          <p>Technology is changing the way we work, communicate, create and think. Artificial intelligence is opening possibilities we could barely have imagined a few years ago. The pace of change is remarkable and the world seems to be reinventing itself almost every day.<br><br><span class="story-new-line">But innovation is hardly new to human civilization.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <section class="mq-sec" aria-hidden="true" data-tone="#D3DCD5">
+    <div class="mq alt" data-mq="1"><span>Looking back · Thinking forward</span><span>Looking back · Thinking forward</span><span>Looking back · Thinking forward</span><span>Looking back · Thinking forward</span></div>
+    <div class="mq" data-mq="-1"><span>Where we come from</span><span>Where we come from</span><span>Where we come from</span><span>Where we come from</span></div>
+  </section>
+
+  <!-- ===================== 3 · THE QUESTION ===================== -->
+  <section class="ch" data-node data-side="l" data-tone="#E6E2D0" aria-labelledby="h-q">
+    <div class="wrap split rev">
+      <div>
+        <p class="eyebrow story-world-copy" data-rv="up">Across the world, every age has witnessed its own breakthroughs in technology, engineering, art and design. From early settlements to great cities and architectural marvels, human beings have constantly imagined, experimented and found new ways of shaping the world around them.</p>
+        <p class="lead" style="margin-bottom:1.4rem" data-rv="up" style="--d:.1s">India&#x27;s historical landscape is an extraordinary part of this larger journey.</p>
+        <h2 class="h2" id="h-q" data-scrub style="font-size:clamp(2.2rem,5vw,4.4rem)">How well do we really know the world we come from?</h2>
+      </div>
+      <div class="tilt" data-rv="curtain" style="max-width:32rem;margin-inline:auto;width:100%">
+        <div class="frame circle ar-11">
+          <button class="frame-btn" type="button"><span class="frame-in"><img data-par="-0.05" src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-7.jpg" alt="Culture and Art" decoding="async" loading="lazy"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4 · A PAST THAT STILL HAS SOMETHING TO SAY ===================== -->
+  <section class="ch" data-node data-side="r" data-tone="#DAE3DD" aria-labelledby="h-past">
+    <div class="wrap">
+      <div style="max-width:56rem;margin:0 auto clamp(3rem,7vw,6rem);text-align:center">
+        <h2 class="h2" id="h-past" style="font-size:clamp(2.6rem,7vw,6.2rem)" data-words><span class="story-past-prefix">A past that still has</span> <em>something to say</em></h2>
+        <p class="lead" data-rv="up" style="--d:.3s">We have all grown up surrounded by stories of India&#x27;s historical heritage. We visit temples, forts, palaces and ancient cities, admire their beauty and marvel at their scale.<br><br><span class="story-new-line">But how often do we look beyond what meets the eye?</span></p>
+      </div>
+      <div class="past-art-layout">
+        <div class="tilt past-full-art" data-rv="curtain"><div class="frame"><button class="frame-btn" type="button"><span class="frame-in"><img src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-9.jpg" alt="Temple Architecture" decoding="async" loading="lazy"></span></button></div></div>
+
+        <div class="copy" data-rv="up" style="text-align:right;border-right:1px solid rgba(13,13,11,.14);padding-right:clamp(1rem,3vw,2rem)">
+            <p>Sometimes, a single inscription or sculptural detail can reveal connections that reshape our understanding of a historical period. What fascinates me is not simply what people built, but how they thought, created and responded to the opportunities and challenges of their times.</p>
+            <p class="lead" data-scrub style="font-family:var(--display);font-weight:700;color:var(--teal)">These structures emerged within changing political, religious, economic and cultural environments. Their forms and functions evolved as communities interacted and ideas travelled across regions. They are not simply reminders of what India once was. They are evidence of how India kept becoming.</p>
+          </div>
+        <div class="copy" data-rv="up" style="border-left:1px solid rgba(13,13,11,.14);padding-left:clamp(1rem,3vw,2rem)">
+            <p>Behind an intricately carved temple lie generations of architectural knowledge, structural ingenuity and craftsmanship. An ancient city reveals sophisticated approaches to urban planning, trade and water management.</p>
+            <p>A stepwell brings together engineering, environmental understanding and artistic imagination. A fort reflects political ambition, military strategy and the changing fortunes of the people who occupied it.</p>
+          </div>
+        <div class="tilt" data-rv="curtain" style="width:min(100%,30rem);margin-left:auto"><div class="frame heritage-portrait" style="--d:.2s"><button class="frame-btn" type="button"><span class="frame-in"><img src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-5.jpg" alt="Varanasi Ghats" decoding="async" loading="lazy"></span></button></div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5 · WHY IT MATTERS TODAY ===================== -->
+  <section class="ch" data-node data-side="l" data-tone="#E8E0CB" aria-labelledby="h-today">
+    <div class="wrap split rev" style="align-items:flex-start">
+      <div class="copy">
+        <h2 class="h2" id="h-today" data-words>Why does this <em>matter</em> today?</h2>
+        <div data-rv="up">
+          <p>I belong to a generation that has witnessed enormous change within a single lifetime.</p>
+          <p>Our ideas of what is modern, fashionable, sophisticated and aspirational have shifted repeatedly.</p>
+        </div>
+        <p class="lead" data-scrub style="margin-top:1.8rem;font-family:var(--display);font-weight:700;color:var(--teal)">Interestingly, many things once considered old-fashioned are finding new relevance. Traditional materials, regional crafts and indigenous design sensibilities are being reimagined in contemporary fashion, architecture and everyday living.<br><br><span class="story-new-line">I find this fascinating.</span></p>
+        <div data-rv="up">
+          <p class="callout" style="margin-bottom:1.8rem">It makes me wonder why we sometimes see the past and the present as opposing worlds.</p>
+          <p>Does moving forward really mean leaving behind an understanding of where we come from?<br><br><span class="story-new-line">I don&#x27;t believe it does.</span></p>
+          <p>Understanding our heritage means recognising the experiences, achievements and complexities that have shaped us, while remaining open to the possibilities of the future.</p>
+        </div>
+        <p class="lead" data-scrub style="margin-top:1.8rem;font-style:italic">The past may not offer ready answers to today&#x27;s challenges, but it can certainly give us a wider perspective. And perhaps help us ask better questions.</p>
+      </div>
+      <div class="tilt" data-rv="curtain" style="max-width:30rem;margin-inline:auto;width:100%;position:sticky;top:calc(var(--nav-h) + 2rem)">
+        <div class="frame arch ar-34"><button class="frame-btn" type="button"><span class="frame-in"><img data-par="0.06" src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-6.jpg" alt="Stupa and Details" decoding="async" loading="lazy"></span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6 · WHERE HERITEJ INDIA BEGINS ===================== -->
+  <section class="ch" data-node data-side="r" data-tone="#D6E3E0" aria-labelledby="h-begins">
+    <div class="wrap begins">
+      <h2 class="h2" id="h-begins" data-words>How <img class="begins-logo" src="https://heritejindia.com/wp-content/uploads/2025/12/cropped-logo-icon.png" alt="" aria-hidden="true" decoding="async"> <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span> India began</h2>
+      <div class="copy" data-rv="up">
+        <p>This curiosity gradually grew into a much larger journey.<br><br><span class="story-new-line">Through our work in Indian historical heritage, we began researching and documenting sites across the country, exploring their political histories, architectural achievements, artistic traditions and cultural contexts.</span></p>
+        <p>What began as an effort to make heritage knowledge more accessible has grown into a researched collection of <strong>300 historical sites</strong>. The deeper we went, the more we discovered how much lay beyond the familiar stories.</p>
+        <p>There were remarkable accounts of rulers and communities, architects and artisans, engineering achievements, religious traditions and artistic exchanges. Each place revealed something distinctive about the people and the times that shaped it. We wanted to bring this knowledge together in a way that was historically grounded, visually engaging and accessible to anyone with an interest in exploring.</p>
+        <p>Not just historians or heritage enthusiasts, but students, travellers, designers, architects, professionals, families and the simply curious. Because you don&#x27;t need to understand architectural terminology to appreciate a temple, or be an archaeologist to marvel at an ancient city.</p>
+      </div>
+      <p class="sign story-began" data-scrub>Sometimes, an unexpected detail is all it takes to make you look a little closer.</p>
+    </div>
+  </section>
+
+
+<section class="ch" data-node data-side="r" data-tone="#D6E3E0" aria-labelledby="h-building"><div class="wrap" style="max-width:62rem"><h2 class="h2" id="h-building" data-words>What we&#x27;re building</h2><div class="copy" data-rv="up"><p><span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span> India is a research-led digital platform dedicated to curating and sharing India&#x27;s tangible historical heritage.</p>
+<p>When we first began organising our research, I wanted to go beyond presenting monuments as collections of historical facts or architectural descriptions. I felt that every historical place had different dimensions to its story and understanding them together would offer a much richer experience.</p>
+<p>That thought became the basis of how we approached our content: the Mind, Body and Soul of a historical place.</p></div></div></section>
+  <!-- ===================== 7 · HORIZONTAL JOURNEY ===================== -->
+  <section class="hs" id="discover" data-node data-side="c" data-tone="#CED5CC" aria-label="What you'll discover here">
+    <div class="hs-view" id="hsView">
+      <div class="hs-bg" id="hsBg" aria-hidden="true">Heritej India · Discoveries</div>
+      <div class="hs-track" id="hsTrack">
+
+        <div class="hs-panel hs-head">
+          <div style="max-width:52rem">
+            <p class="eyebrow" data-rv="up">The collection</p>
+            <h2 class="h2" data-words>What you'll <em>discover</em> here</h2>
+            <p class="lead" data-rv="up" style="--d:.3s">Across historical sites, we bring together the many layers that make each place worth understanding. Beyond familiar names lie extraordinary stories.</p>
+          </div>
+        </div>
+
+        <div class="hs-panel compact-panel">
+          <div class="hs-grid">
+            
+            <div class="hs-text compact-copy"><span class="hs-num" aria-hidden="true">01</span><h3>The Mind — <em>Its History</em></h3><p>The people, ideas, beliefs, ambitions and circumstances that shaped the place. Its political, social, religious and cultural history and the changing world in which it evolved.</p></div>
+          </div>
+        </div>
+
+        <div class="hs-panel">
+          <div class="hs-grid">
+            <div class="tilt" data-rv="curtain" style="max-width:26rem"><div class="frame circle ar-11"><button class="frame-btn" type="button"><span class="frame-in"><img data-par="-0.05" src="https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-8.jpg" alt="Excavation and Discovery" decoding="async" loading="lazy"></span></button></div></div>
+            <div class="hs-text"><span class="hs-num" aria-hidden="true">02</span><h3>The Body — <em>Its Art and Architecture</em></h3><p>The physical expression of that history through architecture, design, engineering, materials, sculptures, paintings and craftsmanship. The ingenuity and artistic imagination that gave the place its form and character.</p></div>
+          </div>
+        </div>
+
+        <div class="hs-panel compact-panel">
+          <div class="hs-grid">
+            
+            <div class="hs-text compact-copy"><span class="hs-num" aria-hidden="true">03</span><h3>The Soul — <em>Its Living Legacy</em></h3><p>What remains of the place today, how it is preserved and understood and its connections with the surrounding cultural landscape. The local traditions, crafts, communities and experiences that help us appreciate its continuing significance.</p></div>
+          </div>
+        </div>
+
+        
+
+      </div>
+      <div class="hs-prog" aria-hidden="true"><span id="hsCount">01 / 04</span><i><b id="hsBar"></b></i></div>
+    </div>
+  </section>
+
+
+<section class="ch" data-node data-side="r" data-tone="#D6E3E0" aria-labelledby="h-approach"><div class="wrap" style="max-width:62rem"><h2 class="h2" id="h-approach" data-words>Our approach</h2><div class="copy" data-rv="up">
+<p>Is to draw on credible historical and archaeological research and bring it to life through engaging narratives, photographs, visual storytelling and practical visitor information.</p>
+<p>Every site has its own character and we want that individuality to come through. An ancient Harappan city, a Buddhist monument, a medieval temple and a Mughal fort each deserve to be understood in their own contexts.</p>
+<p>Our role is to research, curate, contextualise and present historical knowledge responsibly, making it engaging without compromising its credibility.</p>
+<p>Where evidence is uncertain or legends differ from historical accounts, we believe those distinctions should remain clear.</p>
+<p>Above all, we want visitors to explore at their own pace, whether they are drawn by a fascinating story, a beautiful sculpture, an architectural innovation or the desire to understand a place before visiting it.</p></div></div></section>
+  <!-- ===================== 8 · LOOKING AHEAD ===================== -->
+  <section class="ch" data-node data-side="l" data-tone="#E3E3D6" aria-labelledby="h-ahead">
+    <div class="wrap" style="max-width:62rem;text-align:center">
+      <h2 class="h2" id="h-ahead" style="font-size:clamp(2.4rem,6vw,5.4rem)" data-words>Looking ahead, with a <em>deeper sense</em> of where we stand</h2>
+      <div class="copy" style="font-size:clamp(1.15rem,1.9vw,1.5rem)" data-rv="up"><p>India&#x27;s cultural heritage extends far beyond its monuments. It lives in our languages, crafts, music, dance, festivals, food and everyday traditions.</p>
+<p>Historical structures offer us one remarkable way to understand the larger cultural worlds to which they belong.</p>
+<p>Through <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span> India, we hope to make these connections more visible and the knowledge behind them easier to discover.</p>
+<p>We want the platform to become a trusted and engaging digital resource for anyone interested in exploring India&#x27;s historical places, whether out of curiosity, for learning, or in preparation for a journey.</p>
+<p>For me, that is the real purpose of this initiative.</p>
+<p>Not simply to encourage admiration for what has survived, but to invite a deeper understanding of the people, ideas and circumstances that brought these places into being.</p></div>
+      <p data-scrub style="margin-top:3.5rem;font-family:var(--body);font-style:italic;font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.25;color:var(--terracotta)">We don&#x27;t have to live in the past to learn from it. And we don&#x27;t have to leave our roots behind to move forward.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 9 · JOURNEY END (the path and the petal arrive here) ===================== -->
+  <section class="finale" data-tone="#E9DFCA" aria-label="Journey end">
+    <div class="finale-in">
+      <div class="finale-anchor" data-node data-side="c" aria-hidden="true"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== CREDITS ===================== -->
+<section class="credits" data-tone="#E8E2D2" aria-labelledby="h-credits">
+  <div class="wrap">
+    <p class="eyebrow">Our people</p>
+    <h2 class="h2" id="h-credits" style="margin-bottom:0" data-words>Minds at work.</h2>
+    <!--
+      TEAM SLIDER. Names were taken from the image file names, so please check spelling / full names,
+      and replace each "Role — to be supplied" line (.tm-r) with the real role.
+      To add a person, copy any <li class="tm"> item and change the photo, name and role;
+      the counter and slider adapt automatically.
+    -->
+    <article class="tm-featured" aria-labelledby="featured-person-name">
+      <figure class="tm-ph tm-empty" role="img" aria-label="Profile image placeholder"></figure>
+      <div class="tm-featured-content">
+      <h3 class="tm-featured-name" id="featured-person-name">Dr. E. Sivanagi Reddy</h3>
+      <p class="tm-featured-sthapathi">Sthapathi</p>
+      <p class="tm-featured-role"><em>Chief Executive Officer</em></p>
+      <a class="li-link li-featured" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Dr. E. Sivanagi Reddy on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+
+      </div>
+    </article>
+
+    <div class="team-wrap" id="team" role="region" aria-roledescription="carousel" aria-label="Our people">
+      <ul class="tm-track" id="tmTrack" tabindex="0" aria-label="Team members. Use the left and right arrow keys, drag, or the buttons.">
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="1 of 15">
+          <div class="tm-in" data-portrait="01"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Alex Morgan</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Alex Morgan on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="2 of 15">
+          <div class="tm-in" data-portrait="02"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Taylor Reed</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Taylor Reed on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="3 of 15">
+          <div class="tm-in" data-portrait="03"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Jordan Lee</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Jordan Lee on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="4 of 15">
+          <div class="tm-in" data-portrait="04"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Casey Parker</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Casey Parker on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="5 of 15">
+          <div class="tm-in" data-portrait="05"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Riley Brooks</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Riley Brooks on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="6 of 15">
+          <div class="tm-in" data-portrait="06"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Jamie Ellis</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Jamie Ellis on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="7 of 15">
+          <div class="tm-in" data-portrait="07"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Avery Quinn</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Avery Quinn on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="8 of 15">
+          <div class="tm-in" data-portrait="08"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Morgan Blake</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Morgan Blake on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="9 of 15">
+          <div class="tm-in" data-portrait="09"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Cameron Hayes</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Cameron Hayes on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="10 of 15">
+          <div class="tm-in" data-portrait="10"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Drew Carter</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Drew Carter on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="11 of 15">
+          <div class="tm-in" data-portrait="11"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Robin Lane</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Robin Lane on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="12 of 15">
+          <div class="tm-in" data-portrait="12"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Skyler James</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Skyler James on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="13 of 15">
+          <div class="tm-in" data-portrait="13"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Quinn Harper</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Quinn Harper on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="14 of 15">
+          <div class="tm-in" data-portrait="14"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Reese Bennett</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Reese Bennett on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+        <li class="tm" role="group" aria-roledescription="slide" aria-label="15 of 15">
+          <div class="tm-in" data-portrait="15"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
+            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
+            <h3 class="tm-n">Charlie Wells</h3>
+            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
+            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Charlie Wells on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </li>
+      </ul>
+      <div class="tm-ctrl">
+        <button type="button" id="tmPrev" aria-label="Previous person">←</button>
+        <button type="button" id="tmNext" aria-label="Next person">→</button>
+        <span class="tm-count" id="tmCount" aria-live="off">01–03 / 15</span>
+        <i class="tm-bar" aria-hidden="true"><b id="tmBar"></b></i>
+        <button type="button" class="tm-play" id="tmPlay" aria-label="Start automatic sliding">Play</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORE (moved to the end of the page) ===================== -->
+<section class="explore-end" data-tone="#E8E2D2" aria-label="Explore">
+  <div class="wrap" style="text-align:center">
+    <!-- PLACEHOLDER: point href at the heritage explorer / site listing -->
+    <a class="cta" id="cta" href="https://heritejindia.com/full-list-sites/">Explore</a><p class="story-explore-caption">One story at a time</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<!-- Footer: social profile URLs connected; confirm page paths before publishing. -->
+
+
+
+
+<!-- lightbox: whole, uncropped paintings -->
+<dialog class="lb" id="lb" aria-label="Painting viewer">
+  <div class="lb-in">
+    <div class="lb-bar"><span id="lbN" aria-live="polite"></span><button type="button" id="lbX" aria-label="Close viewer">CLOSE ✕</button></div>
+    <div class="lb-stage">
+      <button type="button" class="nav-b pv" id="lbP" aria-label="Previous painting">←</button>
+      <img id="lbI" src="" alt="">
+      <button type="button" class="nav-b nx" id="lbNx" aria-label="Next painting">→</button>
+    </div>
+  </div>
+</dialog>
+
+
+
+
+<style id="hero-seamless-original-flow">
+/* Share the landing background with the existing header. */
+#nav.nav { position:absolute; inset:0 0 auto; background:transparent; }
+/* The original page atmosphere remains visible beneath the closing thoughts. */
+#pleach-portal-root, #pleach-portal-root .pp-scroll-track { background:transparent; }
+#pleach-portal-root .pp-scroll-track::after { display:none; }
+#pleach-portal-root .hero-quote { flex-direction:column; background:transparent; padding:0 var(--pad); text-align:center; perspective:1000px; }
+#pleach-portal-root .hero-quote::before { display:none; }
+#pleach-portal-root .hero-quote span { display:block; font-size:clamp(3rem,8.4vw,8.4rem); line-height:1.1; color:var(--terracotta); will-change:transform,opacity; }
+#pleach-portal-root .hero-quote .q1 { font-family:var(--display); font-weight:700; }
+#pleach-portal-root .hero-quote .q2 { font-family:var(--body); font-style:italic; margin-top:.3rem; color:var(--teal); }
+@media(max-width:900px) {
+  #hj-story-root .page > #pleach-portal-root { background-image:none!important; }
+  #hj-story-root .page > #pleach-portal-root .pp-scroll-track { padding:0!important; }
+  #hj-story-root .page > #pleach-portal-root .pp-sticky-view { gap:0!important; padding:0!important; }
+  #hj-story-root .page > #pleach-portal-root .pp-founders { padding:calc(var(--nav-h) + 40px) 20px 60px!important; background:url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg') center/cover; }
+  #hj-story-root .page > #pleach-portal-root .hero-quote { padding:clamp(3rem,10vw,6rem) var(--pad)!important; }
+  #pleach-portal-root .hero-quote span { font-size:clamp(2.6rem,10vw,5rem); }
+}
+</style>
+
+<style id="hero-cinzel-typography">
+#pleach-portal-root .pp-story-line,
+#pleach-portal-root .pp-author-name,
+#pleach-portal-root .pp-author-role { font-family:"Cinzel",serif; }
+#pleach-portal-root .pp-author-strip { margin-top:24px; }
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="story-logo-orange" color-interpolation-filters="sRGB"><feFlood flood-color="#e46d40" result="orange"/><feComposite in="orange" in2="SourceAlpha" operator="in"/></filter></defs></svg>
+
+<style id="story-brand-reveal">
+@media(prefers-reduced-motion:no-preference){
+ .story-began-brand.brand-reveal-ready .story-began-logo,
+ .story-began-brand.brand-reveal-ready .story-began-name{opacity:0;transform:translateY(18px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1);}
+ .story-began-brand.brand-reveal-ready .story-began-name{transition-delay:.14s;}
+ .story-began-brand.brand-reveal-ready.is-brand-visible .story-began-logo,
+ .story-began-brand.brand-reveal-ready.is-brand-visible .story-began-name{opacity:1;transform:translateY(0);}
+ .story-began-brand.brand-reveal-ready .story-began-name .sw{opacity:1!important;}
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="requested-edits">
+/* Logo beside "Heritej India" in the "How Heritej India began" heading. */
+.begins-logo{display:inline-block;width:auto;height:.9em;vertical-align:-.08em;margin-right:.1em;filter:url(#story-logo-orange)}
+/* The welcome heading and text were removed: keep only a compact end point for the journey path. */
+.finale{min-height:0;padding:3rem var(--pad) 2rem}
+.finale-anchor{margin-bottom:0}
+/* Explore button, now at the very end of the page. */
+.explore-end{position:relative;z-index:3;padding-block:0 clamp(5rem,10vw,9rem)}
+</style>
+<style id="story-no-header">
+#hj-story-root{--nav-h:0px;}
+.story-explore-caption{margin-top:1rem;font-family:var(--body);font-style:italic;color:var(--stone);font-size:clamp(1rem,1.5vw,1.25rem);}
+</style>
+</div>
+</template>
+</div>
+<script>
+(function(){
+  var host = window.document.getElementById('heritej-story-widget');
+  if (!host || host.shadowRoot) return;
+  var template = host.querySelector('template');
+  var shadow = host.attachShadow({mode:'open'});
+  shadow.appendChild(template.content.cloneNode(true));
+  template.remove();
+  var storyRoot = shadow.getElementById('hj-story-root');
+  var nativeDocument = window.document;
+  var document = new Proxy(nativeDocument, {
+    get:function(target,key){
+      if(key==='documentElement') return storyRoot;
+      if(key==='getElementById') return function(id){return shadow.getElementById(id);};
+      if(key==='querySelector') return shadow.querySelector.bind(shadow);
+      if(key==='querySelectorAll') return shadow.querySelectorAll.bind(shadow);
+      var value=Reflect.get(target,key,target);
+      return typeof value==='function' ? value.bind(target) : value;
+    }
+  });
+  shadow.addEventListener('click',function(event){
+    var link=event.target.closest && event.target.closest('a[href^="#"]');
+    if(!link || event.defaultPrevented) return;
+    var id=link.getAttribute('href').slice(1);
+    var destination=id ? shadow.getElementById(id) : storyRoot;
+    if(destination){event.preventDefault();destination.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  });
+(function(){
+
+  /* Content stays visible unless JS is running. If the main script never starts, reveal everything. */
+  document.documentElement.classList.add('hj-motion');
+  setTimeout(function () {
+    if (!window.__hjReady) document.documentElement.classList.remove('hj-motion', 'hj-pin-on', 'hj-hero');
+  }, 2500);
+
+}).call(window);
+(function(){
+
+(function () {
+    var root = document.getElementById('pleach-portal-root');
+    var track = document.getElementById('pleach-scroll-track');
+    var view = document.getElementById('pleach-sticky-view');
+    var worldRef = document.getElementById('pleach-world');
+    var storyOverlay = document.getElementById('pleach-story-overlay');
+    var storyFloat = document.getElementById('pp-our-story-float');
+    var storyL1 = document.getElementById('pp-story-l1');
+    var storyL2 = document.getElementById('pp-story-l2');
+    var storySettled = document.getElementById('pp-our-story-settled');
+    var ctaRef = document.getElementById('pleach-founders-note');
+    var navRef = document.getElementById('pleach-nav');
+    var founderPortraitWrap = document.getElementById('pp-founder-portrait-wrap');
+    var foundersCopy = document.getElementById('pp-founders-copy');
+    var authorStrip = document.getElementById('pp-author-strip');
+    var storyDivider = document.getElementById('pp-story-divider');
+    var foundersLayout = document.getElementById('pp-founders-layout');
+    var quoteRef = document.getElementById('pleach-honest-quote');
+    var scrollCue = document.getElementById('pleach-scroll-cue');
+
+    if (!root || !track || !view || !worldRef || !storyOverlay || !storyFloat || !ctaRef) return;
+
+    var PP_WORLD_BG = 'https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg';
+    var PP_FOUNDERS_BG = 'https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg';
+    var foundersBgWorld = document.getElementById('pp-founders-bg-world');
+
+    function applyPortalBackground(layerEl, imgEl, url) {
+      if (!layerEl) return;
+      layerEl.style.setProperty('background-image', "url('" + url + "')", 'important');
+      layerEl.style.setProperty('background-size', 'cover', 'important');
+      layerEl.style.setProperty('background-position', 'center', 'important');
+      layerEl.style.setProperty('background-repeat', 'no-repeat', 'important');
+      if (imgEl) imgEl.src = url;
+    }
+
+    applyPortalBackground(worldRef, document.getElementById('pp-world-img'), PP_WORLD_BG);
+    applyPortalBackground(foundersBgWorld, document.getElementById('pp-founders-world-img'), PP_FOUNDERS_BG);
+
+    var FINALE_LOCK = 0.68;
+    var storyTarget = { x: 0, y: 0, scale: 1, ready: false };
+
+    /* Scroll phases */
+    var P = {
+      storyIn: -0.20,
+      storyHold: 0.20,
+      morphStart: 0.23,
+      morphEnd: 0.40,
+      authorStart: 0.40,
+      authorEnd: 0.53,
+      portraitStart: 0.53,
+      portraitEnd: 0.65,
+      founderBgIn: 0.25,
+      founderBgEnd: 0.38,
+      quoteStart: 0.73,
+      quoteIn: 0.80,
+      quoteOut: 1.06
+    };
+
+    function sceneOpacity(sp, inStart, inEnd, outStart, outEnd) {
+      var fadeIn = clamp((sp - inStart) / (inEnd - inStart), 0, 1);
+      var fadeOut = outEnd > outStart ? clamp((sp - outStart) / (outEnd - outStart), 0, 1) : 0;
+      return fadeIn * (1 - fadeOut);
+    }
+
+    function applyScene(el, opacity, translateY, scale) {
+      if (!el) return;
+      el.style.opacity = String(opacity);
+      el.style.pointerEvents = opacity > 0.08 ? 'auto' : 'none';
+      var ty = translateY || 0;
+      var sc = scale !== undefined ? scale : 1;
+      el.style.transform = 'translateY(' + ty + 'px) scale(' + sc + ')';
+    }
+
+    function easeInOut(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    var MAG = { world: 6, portal: 7, curtainL: 14, curtainR: 14 };
+
+    var isCurtainsOpen = false;
+    var isUIVisible = false;
+    var disableTransitions = false;
+    var scrollTarget = 0;
+    var mouseTarget = { x: 0, y: 0 };
+    var mouseCurrent = { x: 0, y: 0 };
+    var animationFrameId = 0;
+    var trackTop = 0;
+    var trackHeight = 0;
+    var viewportH = 0;
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function measureStoryTarget() {
+      if (!storySettled || !foundersCopy || !ctaRef) return;
+
+      var prevCtaOp = ctaRef.style.opacity;
+      var prevSettledVis = storySettled.style.visibility;
+      var prevSettledOp = storySettled.style.opacity;
+
+      ctaRef.style.opacity = '1';
+      storySettled.style.visibility = 'visible';
+      storySettled.style.opacity = '1';
+      storySettled.classList.add('is-visible');
+
+      var settledRect = storySettled.getBoundingClientRect();
+      var floatRect = storyFloat ? storyFloat.getBoundingClientRect() : settledRect;
+      var cx = window.innerWidth * 0.5;
+      var cy = window.innerHeight * 0.5;
+      var floatCx = floatRect.width ? floatRect.left + floatRect.width * 0.5 : cx;
+      var floatCy = floatRect.height ? floatRect.top + floatRect.height * 0.5 : cy;
+
+      storyTarget.x = settledRect.left + settledRect.width * 0.5 - floatCx;
+      storyTarget.y = settledRect.top + settledRect.height * 0.5 - floatCy;
+      storyTarget.scale = settledRect.width / Math.max(floatRect.width, 1);
+      storyTarget.ready = settledRect.width > 0;
+
+      ctaRef.style.opacity = prevCtaOp;
+      storySettled.style.visibility = prevSettledVis;
+      storySettled.style.opacity = prevSettledOp;
+      storySettled.classList.remove('is-visible');
+    }
+
+    function measure() {
+      var rect = track.getBoundingClientRect();
+      trackTop = rect.top + window.scrollY;
+      trackHeight = track.offsetHeight;
+      viewportH = window.innerHeight;
+    }
+
+    function updatePinState() {
+      measure();
+
+      var scrollable = Math.max(trackHeight - viewportH, 1);
+      var scrolled = clamp(window.scrollY - trackTop, 0, scrollable);
+      scrollTarget = scrolled / scrollable;
+
+      var trackRect = track.getBoundingClientRect();
+      var inTrack = trackRect.top <= 1 && trackRect.bottom >= viewportH - 1;
+      var viewTop = view.getBoundingClientRect().top;
+      var stickyBroken = inTrack && Math.abs(viewTop) > 3;
+
+      view.classList.remove('is-fixed', 'is-ended');
+      view.style.left = '';
+      view.style.width = '';
+
+      if (stickyBroken) {
+        view.classList.add('is-fixed');
+        view.style.left = trackRect.left + 'px';
+        view.style.width = trackRect.width + 'px';
+      } else if (trackRect.bottom <= viewportH + 1) {
+        view.classList.add('is-ended');
+      }
+    }
+
+    setTimeout(function () {
+      if (navRef) navRef.classList.add('is-visible');
+      measureStoryTarget();
+    }, 100);
+
+    setTimeout(function () {
+      measureStoryTarget();
+    }, 600);
+
+    setTimeout(function () {
+      measureStoryTarget();
+    }, 1500);
+
+    function handleMouseMove(e) {
+      var rect = view.getBoundingClientRect();
+      mouseTarget.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouseTarget.y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    }
+
+    function handleScroll() {
+      updatePinState();
+    }
+
+    function tick() {
+      mouseCurrent.x = lerp(mouseCurrent.x, mouseTarget.x, 0.07);
+      mouseCurrent.y = lerp(mouseCurrent.y, mouseTarget.y, 0.07);
+
+      var sp = scrollTarget;
+      var animSp = sp > FINALE_LOCK ? FINALE_LOCK : sp;
+      var rx = mouseCurrent.x;
+      var ry = mouseCurrent.y;
+      var quoteFadeOut = clamp((sp - 0.70) / 0.08, 0, 1);
+      worldRef.style.opacity = String(1 - quoteFadeOut);
+
+      var worldSp = Math.min(animSp, 0.78);
+      var worldScale = lerp(1, 1.18, worldSp);
+      var parallaxOn = sp < P.quoteStart;
+      var worldMx = parallaxOn ? rx * MAG.world : 0;
+      var worldMy = parallaxOn ? ry * MAG.world : 0;
+      worldRef.style.transform = 'scale(' + worldScale + ') translate3d(' + worldMx + 'px, ' + worldMy + 'px, 0)';
+
+      if (scrollCue) scrollCue.style.opacity = String(sp < P.morphStart ? 1 - clamp(sp / P.morphStart, 0, 1) : 0);
+
+      /* ── Act 2: Our Story — big centered entrance ── */
+      var storyOverlayOp = sp < P.morphStart
+        ? (sp >= P.storyIn ? 1 : 0)
+        : clamp(1 - (sp - P.morphStart) / (P.morphEnd - P.morphStart), 0, 1);
+
+      if (storyOverlay) storyOverlay.style.opacity = String(storyOverlayOp);
+
+      var line1Enter = easeOutCubic(clamp((sp - P.storyIn) / 0.10, 0, 1));
+      var line2Enter = easeOutCubic(clamp((sp - (P.storyIn + 0.05)) / 0.10, 0, 1));
+
+      if (storyL1) {
+        storyL1.style.opacity = String(line1Enter);
+        storyL1.style.transform = 'translateY(' + ((1 - line1Enter) * 56) + 'px) scale(' + (0.88 + line1Enter * 0.12) + ')';
+        storyL1.style.filter = 'blur(' + ((1 - line1Enter) * 10) + 'px)';
+      }
+      if (storyL2) {
+        storyL2.style.opacity = String(line2Enter);
+        storyL2.style.transform = 'translateY(' + ((1 - line2Enter) * 64) + 'px) scale(' + (0.86 + line2Enter * 0.14) + ')';
+        storyL2.style.filter = 'blur(' + ((1 - line2Enter) * 12) + 'px)';
+      }
+
+      /* ── Act 3: Morph story to left column ── */
+      var morphT = clamp((sp - P.morphStart) / (P.morphEnd - P.morphStart), 0, 1);
+      var morphEased = easeInOut(morphT);
+      var morphDone = morphT >= 1 || sp >= FINALE_LOCK;
+
+      if (storyFloat) {
+        if (morphDone) {
+          storyFloat.style.transform = 'none';
+          storyFloat.style.opacity = '0';
+        } else if (morphT > 0 && storyOverlayOp > 0) {
+          var tx = storyTarget.ready ? lerp(0, storyTarget.x, morphEased) : lerp(0, -Math.min(window.innerWidth * 0.26, 380), morphEased);
+          var ty = storyTarget.ready ? lerp(0, storyTarget.y, morphEased) : lerp(0, Math.min(window.innerHeight * 0.05, 48), morphEased);
+          var sc = storyTarget.ready ? lerp(1, storyTarget.scale, morphEased) : lerp(1, 0.55, morphEased);
+          storyFloat.style.opacity = '1';
+          storyFloat.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + sc + ')';
+          storyFloat.style.alignItems = morphEased > 0.5 ? 'flex-start' : 'center';
+          storyFloat.style.textAlign = morphEased > 0.5 ? 'left' : 'center';
+        } else {
+          storyFloat.style.opacity = '1';
+          storyFloat.style.transform = 'none';
+          storyFloat.style.alignItems = 'center';
+          storyFloat.style.textAlign = 'center';
+        }
+      }
+
+      if (storySettled) {
+        if (morphDone) {
+          storySettled.classList.add('is-visible');
+          storySettled.setAttribute('aria-hidden', 'false');
+        } else {
+          storySettled.classList.remove('is-visible');
+          storySettled.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      /* ── Act 4: Founder bg + author strip ── */
+      var founderBgOp = sp >= FINALE_LOCK ? 1 : sceneOpacity(animSp, P.founderBgIn, P.founderBgEnd, 1, 1);
+      var founderVisible = founderBgOp * (1 - quoteFadeOut);
+
+      if (ctaRef) {
+        ctaRef.style.opacity = String(founderVisible);
+        ctaRef.style.pointerEvents = founderVisible > 0.08 ? 'auto' : 'none';
+        ctaRef.style.transform = 'none';
+      }
+
+      if (foundersLayout) foundersLayout.style.transform = 'none';
+
+      var copyExit = clamp((sp - 0.70) / 0.08, 0, 1);
+      var copyOp = (1 - copyExit) * (1 - quoteFadeOut);
+      if (foundersCopy) {
+        foundersCopy.style.opacity = String(copyOp);
+        foundersCopy.style.transform = 'translateY(' + (-copyExit * 24) + 'px)';
+        foundersCopy.style.pointerEvents = copyOp > 0.08 ? 'auto' : 'none';
+      }
+
+      var authorT = clamp((sp - P.authorStart) / (P.authorEnd - P.authorStart), 0, 1);
+      var authorReveal = (sp >= FINALE_LOCK ? 1 : easeOutCubic(authorT)) * (1 - quoteFadeOut);
+
+      if (authorStrip) {
+        authorStrip.style.opacity = String(authorReveal);
+        authorStrip.style.transform = sp >= FINALE_LOCK && quoteFadeOut < 0.1 ? 'translateY(0)' : 'translateY(' + ((1 - authorReveal) * 22) + 'px)';
+      }
+
+      if (storyDivider) {
+        var dividerReveal = (sp >= FINALE_LOCK ? 1 : easeOutCubic(clamp((sp - (P.authorStart - 0.02)) / (P.authorEnd - P.authorStart), 0, 1))) * (1 - quoteFadeOut);
+        storyDivider.style.opacity = String(dividerReveal);
+        storyDivider.style.transform = sp >= FINALE_LOCK && quoteFadeOut < 0.1 ? 'scaleX(1)' : 'scaleX(' + (0.55 + dividerReveal * 0.45) + ')';
+      }
+
+      if (storySettled && morphDone) {
+        storySettled.style.opacity = String(1 - quoteFadeOut);
+      }
+
+      /* ── Act 5: Portrait (after author) ── */
+      var portraitT = clamp((sp - P.portraitStart) / (P.portraitEnd - P.portraitStart), 0, 1);
+      var portraitReveal = (sp >= FINALE_LOCK ? 1 : easeOutCubic(portraitT)) * (1 - quoteFadeOut);
+      var portraitBlur = sp >= FINALE_LOCK ? 0 : (1 - portraitReveal) * 14;
+
+      if (founderPortraitWrap) {
+        founderPortraitWrap.style.opacity = String(portraitReveal);
+        founderPortraitWrap.style.transform = sp >= FINALE_LOCK && quoteFadeOut < 0.1 ? 'translateY(0)' : 'translateY(' + ((1 - portraitReveal) * 32) + 'px)';
+        founderPortraitWrap.style.filter =
+          'blur(' + portraitBlur + 'px) drop-shadow(0 ' + (16 * portraitReveal) + 'px ' + (48 * portraitReveal) + 'px rgba(0,0,0,' + (0.42 * portraitReveal) + '))';
+      }
+
+      /* Original target closing thoughts, revealed in their original order. */
+      function smoothQuote(value) {
+        var amount = clamp(value, 0, 1);
+        return amount * amount * (3 - 2 * amount);
+      }
+      var looking = smoothQuote((sp - .78) / .10);
+      var thinking = smoothQuote((sp - .89) / .10);
+      quoteRef.style.opacity = '1';
+      ['q1', 'q2'].forEach(function (id, index) {
+        var el = document.getElementById(id);
+        var amount = index ? thinking : looking;
+        el.style.opacity = amount.toFixed(3);
+        el.style.transform = 'translate3d(0,' + ((1 - amount) * 22).toFixed(2) + 'px,0)';
+      });
+
+      animationFrameId = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      measure();
+      measureStoryTarget();
+      updatePinState();
+    });
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () {
+        measure();
+        measureStoryTarget();
+        updatePinState();
+      });
+      ro.observe(track);
+      ro.observe(root);
+    }
+
+    measure();
+    measureStoryTarget();
+    updatePinState();
+    tick();
+
+    window.addEventListener('beforeunload', function () {
+      cancelAnimationFrame(animationFrameId);
+    });
+  })();
+  
+}).call(window);
+(function(){
+
+(function () {
+  'use strict';
+  window.__hjReady = true;
+
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var smooth = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  var easeOut = function (t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); };
+  var easeIO = function (t) { t = clamp(t, 0, 1); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  function docTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function hex(h) { h = h.replace('#', ''); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+
+  var root = document.documentElement;
+  var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  var wideMQ = matchMedia('(min-width: 900px)');
+  var fineMQ = matchMedia('(pointer: fine)');
+  var motion = !reduceMQ.matches;
+  var pin = false;
+  var vw = innerWidth, vh = innerHeight, sy = scrollY, lastY = sy, vel = 0, raf = 0, last = performance.now();
+
+  /* ---------------- splitting text: masked words + scrub words ---------------- */
+  function splitWords(el, cls) {
+    var label = el.textContent.trim().replace(/\s+/g, ' ');
+    var i = 0;
+    function walk(node, out) {
+      node.childNodes.forEach(function (n) {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { out.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = cls; w.setAttribute('aria-hidden', 'true');
+            if (cls === 'w') { var s = document.createElement('span'); s.textContent = t; s.style.setProperty('--i', i++); w.appendChild(s); }
+            else { w.textContent = t; }
+            out.appendChild(w);
+          });
+        } else if (n.nodeType === 1) {
+          var c = n.cloneNode(false); walk(n, c); out.appendChild(c);
+        }
+      });
+    }
+    var frag = document.createDocumentFragment(); walk(el, frag);
+    el.textContent = ''; el.appendChild(frag); el.setAttribute('aria-label', label);
+  }
+  $$('[data-words]').forEach(function (e) { splitWords(e, 'w'); });
+  var scrubEls = $$('[data-scrub]').map(function (e) { splitWords(e, 'sw'); return { el: e, words: $$('.sw', e), lit: -1, top: 0, h: 0 }; });
+
+  /* ---------------- reveals ---------------- */
+  var rv = $$('[data-rv],[data-words]');
+  if ('IntersectionObserver' in window && motion) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
+    rv.forEach(function (e) { io.observe(e); });
+  } else { rv.forEach(function (e) { e.classList.add('in'); }); }
+
+  /* count-up */
+  $$('[data-count]').forEach(function (el) {
+    var end = +el.getAttribute('data-count');
+    if (!motion || !('IntersectionObserver' in window)) return;
+    el.textContent = '0';
+    var co = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; co.disconnect();
+      var t0 = performance.now();
+      (function tick(t) { var k = Math.min(1, (t - t0) / 1800); el.textContent = Math.round(end * easeOut(k)); if (k < 1) requestAnimationFrame(tick); })(t0);
+    }, { threshold: .7 });
+    co.observe(el);
+  });
+
+  var PETAL = 'data:image/png;base64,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';
+  var PETAL_COLORS = ['#B99A32', '#B8553D', '#CE8274', '#819477', '#568B88']; // mustard, terracotta, muted coral, sage, dusty teal
+
+  /* ---------------- element refs ---------------- */
+  var heroTrack = $('#pleach-scroll-track'), heroView = $('#heroView'), hTitle = $('#hTitle'), hFounder = $('#hFounder'), hCue = $('#hCue'), hSkip = $('#hSkip');
+  var cards = $$('.mon-card'), heroQuote = $('#heroQuote'), q1 = $('#q1'), q2 = $('#q2');
+  var amb = $('.amb'), bar = $('#bar'), nav = $('#nav');
+  var flow = $('#story'), pathBox = $('#path');
+  var chapters = $$('[data-tone]');
+  var pars = $$('[data-par]').map(function (img) { return { img: img, box: img.closest('.frame') || img.parentElement, speed: parseFloat(img.getAttribute('data-par')), c: 0, h: 0 }; });
+  var mqs = $$('[data-mq]').map(function (el) { return { el: el, dir: +el.getAttribute('data-mq'), x: 0, w: 1 }; });
+  var hs = $('#discover'), hsView = $('#hsView'), hsTrack = $('#hsTrack'), hsBg = $('#hsBg'), hsBar = $('#hsBar'), hsCount = $('#hsCount');
+  var hsPanels = $$('.hs-panel', hsTrack);
+  var finale = $('.finale');
+  /* hero timeline, in "screens of scrolling" (1 = one viewport height). Tune freely. */
+  /* Strictly scroll-scrubbed: the hero is a pure function of scroll position, so nothing moves while the page is idle.
+     Units are "screens of scrolling" (1 = one viewport height). Each monument owns one segment of P units:
+       [st, st+E]      image draws in, and its caption fades up as part of the same progression
+       [st+E, st+P]    complete monument + text stay in place (this is just where you may rest; nothing runs by itself)
+       [st+P, st+P+E]  scrolling on cross-dissolves it into the next monument, which enters over the same stretch
+     tau is only a tiny input smoother that evens out mouse-wheel notches; it settles in ~0.25 s and never starts anything. */
+  var TL = { total: 260, fi0: 18, fi1: 50, m0: 78, m1: 142, f0: 142, E: 28, P: 54, capAt: 12, capDur: 16,
+             c0: 412, c1: 440, q0: 436, tau: .08 };
+  var heroTs = null;
+  var HT = { x: 0, y: 0, s: 1, fx: 0, fy: 0, fs: 1.12, ok: false };
+  var heroPin = false;
+  var M = { tops: [], hs: { top: 0, h: 0, dist: 0 }, hero: { top: 0, h: 0 }, fin: { top: 0, h: 0 }, doc: 1 };
+
+  /* ---------------- measuring ---------------- */
+  function clearHero() {
+    [hTitle, hFounder, hCue, hSkip, heroQuote, q1, q2].concat(cards).forEach(function (e) { if (e) e.style.cssText = ''; });
+    HT.ok = false;
+  }
+  function clearHs() {
+    hsTrack.style.cssText = ''; hsBg.style.cssText = ''; hsView.style.cssText = ''; hs.style.height = '';
+    hsPanels.forEach(function (p) { p.firstElementChild.style.cssText = ''; });
+  }
+  function setMode() {
+    motion = !reduceMQ.matches;
+    var want = wideMQ.matches && motion;
+    root.classList.toggle('hj-motion', motion);
+    if (false !== heroPin) { heroPin = false; root.classList.toggle('hj-hero', heroPin); root.style.setProperty('--hero-total', TL.total); clearHero(); }
+    if (want !== pin) { pin = want; root.classList.toggle('hj-pin-on', pin); clearHs(); }
+    if (!motion) { rv.forEach(function (e) { e.classList.add('in'); }); scrubEls.forEach(function (s) { s.words.forEach(function (w) { w.classList.add('on'); }); }); }
+  }
+  /* hero: where the title and founder start (large, centred) relative to where they finally rest (top / bottom) */
+  function measureHero() {
+    if (!heroPin) return;
+    hTitle.style.transform = 'none'; hFounder.style.transform = 'none';
+    var vr = heroView.getBoundingClientRect(), tr = hTitle.getBoundingClientRect(), fr = hFounder.getBoundingClientRect();
+    if (!tr.width || !fr.width) return;
+    var cx = vr.left + vr.width / 2, iy = vr.top + vr.height * .4;
+    HT.s = clamp(vr.width * .84 / tr.width, 1.15, 1.9);
+    HT.x = cx - (tr.left + tr.width / 2); HT.y = iy - (tr.top + tr.height / 2);
+    var fiy = iy + tr.height * HT.s / 2 + vr.height * .06 + fr.height * HT.fs / 2;
+    HT.fx = cx - (fr.left + fr.width / 2); HT.fy = fiy - (fr.top + fr.height / 2);
+    HT.ok = true;
+  }
+  function measure() {
+    var closing = $('.hs-end');
+    if (closing) flow.style.setProperty('--closing-width', closing.getBoundingClientRect().width + 'px');
+    vw = innerWidth; vh = innerHeight;
+    M.doc = window.document.documentElement.scrollHeight;
+    measureHero();
+    M.hero.top = docTop(heroTrack); M.hero.h = heroTrack.offsetHeight;
+    M.tops = chapters.map(function (c) { var t = docTop(c); return { t: t, b: t + c.offsetHeight, tone: hex(c.getAttribute('data-tone')) }; });
+    pars.forEach(function (p) { p.c = docTop(p.box) + p.box.offsetHeight / 2; p.h = p.box.offsetHeight; });
+    scrubEls.forEach(function (s) { s.top = docTop(s.el); s.h = s.el.offsetHeight; });
+    mqs.forEach(function (m) { m.w = m.el.scrollWidth / 4 || 1; });
+    // horizontal journey sizing
+    if (pin) {
+      var dist = Math.max(hsTrack.scrollWidth - vw, 1);
+      hs.style.height = (dist + vh) + 'px';
+      M.hs.top = docTop(hs); M.hs.h = dist + vh; M.hs.dist = dist;
+      M.hs.panels = hsPanels.map(function (p) { return { l: p.offsetLeft + p.offsetWidth / 2, el: p.firstElementChild }; });
+    } else { hs.style.height = ''; }
+    M.fin.top = docTop(finale); M.fin.h = finale.offsetHeight;
+    buildPath();
+  }
+
+  /* ---------------- the journey path ---------------- */
+  var path = { built: false, base: null, draw: null, L: 0, ys: [], ls: [], petals: [], trav: null, flowTop: 0, nodeY: [] };
+  function buildPath() {
+    var nodes = $$('[data-node]');
+    if (!nodes.length) return;
+    var flowTop = docTop(flow), H = flow.offsetHeight;
+    path.flowTop = flowTop;
+    var small = vw < 700, padX = small ? .045 : .12;
+    var pts = [{ x: vw / 2, y: M.hero.top + M.hero.h - flowTop - (heroPin ? vh * .1 : 0) }];
+    nodes.forEach(function (n, i) {
+      var side = n.getAttribute('data-side'), t = docTop(n) - flowTop + n.offsetHeight / 2;
+      var x = side === 'r' ? vw * (1 - padX) : side === 'l' ? vw * padX : vw / 2;
+      pts.push({ x: x, y: t });
+    });
+    var d = 'M' + pts[0].x + ',' + pts[0].y + ' ';
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], my = a.y + (b.y - a.y) / 2;
+      d += 'C' + a.x + ',' + my + ' ' + b.x + ',' + my + ' ' + b.x + ',' + b.y + ' ';
+    }
+    pathBox.style.height = H + 'px';
+    pathBox.innerHTML = '<svg width="' + vw + '" height="' + H + '"><defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '"><stop offset="0" stop-color="#005656"/><stop offset=".55" stop-color="#005656"/><stop offset="1" stop-color="#E46D40"/></linearGradient></defs><path class="base" d="' + d + '"/><path class="draw" d="' + d + '" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></svg>';
+    path.base = $('.base', pathBox); path.draw = $('.draw', pathBox);
+    path.L = path.base.getTotalLength();
+    // lookup table y -> length (path y is monotonic)
+    path.ys = []; path.ls = [];
+    var N = 500;
+    for (var k = 0; k <= N; k++) { var l = path.L * k / N, p = path.base.getPointAtLength(l); path.ys.push(p.y); path.ls.push(l); }
+    // Colored markers sit on the curve, revealing with the existing scroll progress.
+    var items = [], m = 'url("' + PETAL + '")';
+    function addPetal(x, y, cls, color, size, rot) {
+      var el = document.createElement('span'); el.className = cls;
+      el.setAttribute('aria-hidden', 'true');
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.setProperty('--c', color); el.style.setProperty('--m', m); el.style.setProperty('--r', rot + 'deg');
+      if (size) { el.style.width = el.style.height = size + 'px'; el.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px'; }
+      pathBox.appendChild(el); items.push({ el: el, y: y });
+    }
+    var ci = 0, size = small ? 24 : 44;
+    // Four spaced markers plus the existing arrival petal: five decorative petals total.
+    for (var marker = 1; marker <= 4; marker++) {
+      var Ls = path.L * marker / 5;
+      var q0 = path.base.getPointAtLength(Ls), q1 = path.base.getPointAtLength(Math.min(Ls + 4, path.L));
+      var radius = size / 2;
+      if (q0.x < radius || q0.x > vw - radius) continue;
+      var rotation = 0; // Keep the original petal upright at every point on the curve.
+      addPetal(q0.x, q0.y, 'petal trail', PETAL_COLORS[(ci++) % PETAL_COLORS.length], size, rotation);
+    }
+    // arrival: a larger petal blooms above "Welcome to Heritej India"
+    var endPt = pts[pts.length - 1];
+    addPetal(endPt.x, endPt.y, 'petal big', PETAL_COLORS[4], 0, 0);
+    items.sort(function (a, b) { return a.y - b.y; });
+    path.petals = items; path.lastN = 0;
+    // Petals stay at their fixed markers; there is no travelling petal.
+    path.built = true;
+  }
+  function lenAtY(y) {
+    var ys = path.ys, lo = 0, hi = ys.length - 1;
+    if (y <= ys[0]) return 0; if (y >= ys[hi]) return path.L;
+    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (ys[mid] < y) lo = mid; else hi = mid; }
+    var t = (y - ys[lo]) / Math.max(ys[hi] - ys[lo], .0001);
+    return lerp(path.ls[lo], path.ls[hi], t);
+  }
+  function updatePath() {
+    if (!path.built) return;
+    var headY = sy + vh * .62 - path.flowTop;
+    var L = lenAtY(headY), frac = path.L ? L / path.L : 0;
+    path.draw.style.strokeDashoffset = motion ? (1000 - frac * 1000).toFixed(1) : 0;
+    // Reference-video effect: fixed on the curve, soft pop, hold, then fade away.
+    // A broad viewport window prevents fast blinking during ordinary scrolling.
+    var active = -1, best = Infinity;
+    path.petals.forEach(function (p, i) {
+      var screenY = p.y + path.flowTop - sy;
+      var distance = Math.abs(screenY - vh * .52);
+      if (screenY > vh * .14 && screenY < vh * .82 && distance < best) {
+        active = i; best = distance;
+      }
+    });
+    path.petals.forEach(function (p, i) {
+      var screenY = (p.y + path.flowTop - sy) / vh;
+      var enter = clamp((.82 - screenY) / .16, 0, 1);
+      var leave = clamp((screenY - .14) / .18, 0, 1);
+      var target = i === active ? smooth(Math.min(enter, leave)) : 0;
+      // Ease abrupt wheel/trackpad jumps; hold naturally when scrolling stops.
+      var now = performance.now();
+      var elapsed = p.lastTime === undefined ? 16 : Math.min(64, now - p.lastTime);
+      p.lastTime = now;
+      p.amount = !motion ? target : (p.amount || 0) + (target - (p.amount || 0)) * (1 - Math.exp(-elapsed / 95));
+      if (i !== active || p.amount < .002) p.amount = 0;
+      p.el.style.transition = 'none';
+      p.el.style.opacity = p.amount.toFixed(4);
+      p.el.style.transform = 'scale(' + (!motion ? 1 : .72 + .28 * p.amount).toFixed(4) + ') rotate(' + p.el.style.getPropertyValue('--r') + ')';
+    });
+  }
+
+  /* ---------------- atmosphere (colour shifts chapter to chapter) ---------------- */
+  function updateTone() {
+    var c = sy + vh * .5, T = M.tops, n = T.length; if (!n) return;
+    var idx = 0; for (var i = 0; i < n; i++) if (c >= T[i].t) idx = i;
+    var rgb = T[idx].tone, w = vh * .6;
+    if (idx < n - 1) { var b = T[idx].b, t = smooth((c - (b - w / 2)) / w); if (c > b - w / 2) rgb = [lerp(T[idx].tone[0], T[idx + 1].tone[0], t), lerp(T[idx].tone[1], T[idx + 1].tone[1], t), lerp(T[idx].tone[2], T[idx + 1].tone[2], t)]; }
+    amb.style.setProperty('--bg', 'rgb(' + Math.round(rgb[0]) + ',' + Math.round(rgb[1]) + ',' + Math.round(rgb[2]) + ')');
+  }
+
+  /* ---------------- hero: one pinned, scroll-controlled scene ---------------- */
+  function updateHero(dt) {
+    if (!heroPin) return;
+    var scrollable = Math.max(M.hero.h - heroView.offsetHeight, 1);
+    var progress = clamp((sy - M.hero.top) / scrollable, 0, 1);
+    var close = smooth((progress - .60) / .17);
+    var travel = Math.min(vh * .24, 200);
+    hTitle.style.transform = 'translate3d(0,' + (-travel * close).toFixed(2) + 'px,0)';
+    hFounder.style.transform = 'translate3d(0,' + (travel * close).toFixed(2) + 'px,0)';
+    hTitle.style.opacity = (1 - close).toFixed(3);
+    hFounder.style.opacity = (1 - close).toFixed(3);
+    var credits = [$('.author-name', hFounder), $('.author-role', hFounder)];
+    var starts = [.06, .23];
+    credits.forEach(function (el, i) {
+      var amount = smooth((progress - starts[i]) / .14);
+      el.style.opacity = amount.toFixed(3);
+      el.style.visibility = amount > 0 ? 'visible' : 'hidden';
+      el.style.transform = 'translateY(' + ((1 - amount) * 16).toFixed(2) + 'px)';
+    });
+    // After the title and credit part, reveal the two thoughts in sequence.
+    var looking = smooth((progress - .78) / .10);
+    var thinking = smooth((progress - .89) / .10);
+    heroQuote.style.opacity = '1';
+    q1.style.opacity = looking.toFixed(3);
+    q2.style.opacity = thinking.toFixed(3);
+    q1.style.transform = 'translate3d(0,' + ((1 - looking) * 22).toFixed(2) + 'px,0)';
+    q2.style.transform = 'translate3d(0,' + ((1 - thinking) * 22).toFixed(2) + 'px,0)';
+  }
+
+  /* ---------------- parallax inside frames ---------------- */
+  function updatePar() {
+    if (!motion) return;
+    var mid = sy + vh / 2;
+    for (var i = 0; i < pars.length; i++) {
+      var p = pars[i];
+      if (Math.abs(p.c - mid) > vh + p.h) continue;
+      var off = clamp((p.c - mid) * p.speed, -p.h * .06, p.h * .06);
+      p.img.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0) scale(1.14)';
+    }
+  }
+
+  /* ---------------- scrubbed reading highlight ---------------- */
+  function updateScrub() {
+    if (!motion) return;
+    for (var i = 0; i < scrubEls.length; i++) {
+      var s = scrubEls[i], top = s.top - sy;
+      if (top > vh) { setLit(s, 0); continue; }
+      if (top + s.h < -50) { setLit(s, s.words.length); continue; }
+      var p = clamp((vh * .86 - top) / (vh * .5 + s.h * .6), 0, 1);
+      setLit(s, Math.round(p * s.words.length));
+    }
+  }
+  function setLit(s, n) {
+    if (n === s.lit) return;
+    for (var i = 0; i < s.words.length; i++) s.words[i].classList.toggle('on', i < n);
+    s.lit = n;
+  }
+
+  /* ---------------- marquees: drift + scroll velocity ---------------- */
+  function updateMq(dt) {
+    if (!motion) return;
+    var skew = clamp(vel * .12, -9, 9);
+    for (var i = 0; i < mqs.length; i++) {
+      var m = mqs[i], r = m.el.parentElement.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) continue;
+      m.x += m.dir * (30 + Math.abs(vel) * 6) * dt;
+      var off = ((m.x % m.w) + m.w) % m.w;
+      m.el.style.transform = 'translate3d(' + (-off).toFixed(1) + 'px,0,0) skewX(' + (skew * m.dir * -1).toFixed(2) + 'deg)';
+    }
+  }
+
+  /* ---------------- horizontal journey ---------------- */
+  function updateHs() {
+    if (!pin || !M.hs.dist) return;
+    var p = clamp((sy - M.hs.top) / (M.hs.h - vh), 0, 1), tx = -p * M.hs.dist;
+    hsTrack.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0)';
+    hsBg.style.transform = 'translate3d(calc(-50% - ' + (p * 420).toFixed(1) + 'px),-50%,0)';
+    hsBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var cur = 0, best = 1e9;
+    M.hs.panels.forEach(function (pn, i) {
+      var cx = pn.l + tx, d = Math.abs(cx - vw / 2), k = 1 - clamp(d / vw, 0, 1) * .55;
+      pn.el.style.opacity = clamp(1 - (d / vw) * .9, .2, 1).toFixed(3);
+      pn.el.style.transform = 'scale(' + (.82 + k * .18).toFixed(3) + ')';
+      if (d < best) { best = d; cur = i; }
+    });
+    hsCount.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + M.hs.panels.length).slice(-2);
+  }
+
+  /* ---------------- nav ---------------- */
+  var navLinks = $$('[data-nav]');
+  var navTargets = { top: $('#top'), discover: $('#discover'), contact: $('#contact') };
+  function updateNav() {
+    var h = M.doc - vh;
+    bar.style.transform = 'scaleX(' + (h > 0 ? clamp(sy / h, 0, 1) : 0).toFixed(4) + ')';
+    var down = sy > lastNavY && sy > 140;
+    if (nav && !nav.matches(':focus-within,:hover')) nav.classList.toggle('hide', down);
+    lastNavY = sy;
+    var mid = sy + vh * .45, cur = 'top';
+    if (navTargets.discover && mid >= docTop(navTargets.discover) - 50) cur = 'discover';
+    if ((navTargets.contact && mid >= docTop(navTargets.contact) - vh * .3) || sy + vh >= M.doc - 4) cur = 'contact';
+    navLinks.forEach(function (a) { if (a.getAttribute('data-nav') === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  var lastNavY = 0;
+
+  /* ---------------- dust ---------------- */
+  var dc = $('#dust'), dctx = dc.getContext('2d'), DCOL = ['#E46D40', '#005656', '#BFA15F'], dust = [];
+  function initDust() {
+    var n = vw < 700 ? 22 : 48; dust = [];
+    for (var i = 0; i < n; i++) dust.push({ x: Math.random(), y: Math.random(), d: .2 + Math.random() * .8, r: 1.2 + Math.random() * 2.6, c: i % 3, ph: Math.random() * 6.28 });
+    var dpr = Math.min(devicePixelRatio || 1, 1.5);
+    dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr); dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function drawDust(t) {
+    if (!motion) { dctx.clearRect(0, 0, vw, vh); return; }
+    dctx.clearRect(0, 0, vw, vh); dctx.lineCap = 'round';
+    for (var i = 0; i < dust.length; i++) {
+      var p = dust[i];
+      var y = (((p.y * vh - sy * p.d * .45) % vh) + vh) % vh;
+      var x = p.x * vw;
+      dctx.globalAlpha = .16 + p.d * .26; dctx.strokeStyle = dctx.fillStyle = DCOL[p.c];
+      var len = clamp(Math.abs(vel) * p.d * 1.1, 0, 70);
+      if (len > 3) { dctx.lineWidth = p.r * p.d + .6; dctx.beginPath(); dctx.moveTo(x, y); dctx.lineTo(x, y + (vel > 0 ? len : -len)); dctx.stroke(); }
+      else { dctx.beginPath(); dctx.arc(x, y, p.r * p.d + .5, 0, 6.283); dctx.fill(); }
+    }
+    dctx.globalAlpha = 1;
+  }
+
+  /* skip the introduction: jump to the section after the hero */
+  if (hSkip) hSkip.addEventListener('click', function (e) {
+    var t = $('#extraordinary'); if (!t) return;
+    e.preventDefault();
+    window.scrollTo({ top: docTop(t) - 2, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+    t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  });
+
+  /* ---------------- tilt + "View" cursor on frames, magnetic CTA ---------------- */
+  if (fineMQ.matches) {
+    $$('.frame').forEach(function (f) {
+      var rafT = 0, ev;
+      function upd() {
+        rafT = 0; var r = f.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        f.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); f.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
+        f.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); f.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      }
+      f.addEventListener('pointermove', function (e) { ev = e; if (!rafT) rafT = requestAnimationFrame(upd); });
+      f.addEventListener('pointerleave', function () { f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); });
+    });
+    var cta = $('#cta');
+    cta.addEventListener('pointermove', function (e) { var r = cta.getBoundingClientRect(); cta.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .15).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)'; });
+    cta.addEventListener('pointerleave', function () { cta.style.transform = ''; });
+  }
+
+  /* ---------------- lightbox (whole painting, keyboard friendly) ---------------- */
+  var lb = $('#lb'), lbI = $('#lbI'), lbN = $('#lbN'), shots = $$('.frame-btn'), cur = 0;
+  function show(i) { cur = (i + shots.length) % shots.length; var im = shots[cur].querySelector('img'); lbI.src = im.currentSrc || im.src; lbI.alt = im.alt; lbN.textContent = (cur + 1) + ' / ' + shots.length; }
+  function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
+  shots.forEach(function (b, i) {
+    var im = b.querySelector('img'); b.setAttribute('aria-label', 'View the whole painting: ' + (im.alt || 'artwork ' + (i + 1)));
+    b.addEventListener('click', function () { show(i); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); $('#lbX').focus(); });
+  });
+  $('#lbX').addEventListener('click', closeLb);
+  $('#lbP').addEventListener('click', function () { show(cur - 1); });
+  $('#lbNx').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) closeLb(); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+  /* ---------------- team showcase: 4 members at a time, one steps out and the next steps in ---------------- */
+  (function () {
+    var tr = $('#tmTrack'); if (!tr) return;
+    var cards = $$('.tm', tr), cnt = $('#tmCount'), bar = $('#tmBar'), play = $('#tmPlay'), wrap = $('#team');
+    var n = cards.length, idx = 0, auto = false, hover = false, seen = false, seenAt = 0, drag = false, ticking = false, anim = 0, progr = false, snapT = 0;
+    var pad = function (v) { return ('0' + v).slice(-2); };
+    function vis() { return Math.max(1, Math.round(parseFloat(getComputedStyle(wrap).getPropertyValue('--vis')) || 4)); }
+    function step() { return n > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function maxIdx() { return Math.max(0, n - vis()); }
+    /* cards inside the 4-wide window are fully visible; the one leaving fades out to the left, the one arriving fades in from the right */
+    function update() {
+      ticking = false;
+      var st = step(), pos = tr.scrollLeft / st, v = vis();
+      cards.forEach(function (c, i) {
+        var delta = i - (pos + 1), distance = Math.min(Math.abs(delta), 2);
+        c.style.setProperty('--scale', (1 - distance * .075).toFixed(3));
+        c.style.setProperty('--lift', (distance * 16).toFixed(2) + 'px');
+        c.style.setProperty('--turn', (clamp(delta, -1, 1) * 3).toFixed(2) + 'deg');
+        c.style.setProperty('--alpha', (1 - distance * .18).toFixed(3));
+        c.style.setProperty('--saturation', (1 - distance * .20).toFixed(3));
+        c.setAttribute('aria-current', Math.round(pos) + 1 === i ? 'true' : 'false');
+      });
+      idx = clamp(Math.round(pos), 0, maxIdx());
+      cnt.textContent = pad(idx + 1) + '–' + pad(Math.min(idx + v, n)) + ' / ' + pad(n);
+      var max = tr.scrollWidth - tr.clientWidth; bar.style.transform = 'scaleX(' + (max > 0 ? clamp((idx + 1) / n, 0, 1) : 1).toFixed(4) + ')';
+    }
+    function stop() { cancelAnimationFrame(anim); progr = false; }
+    function animateTo(target, dur) {
+      stop();
+      if (reduceMQ.matches || !dur) { tr.scrollLeft = target; return; }
+      var from = tr.scrollLeft, t0 = performance.now(); progr = true;
+      (function f(t) {
+        var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        tr.scrollLeft = from + (target - from) * e;
+        if (k < 1) anim = requestAnimationFrame(f); else progr = false;
+      })(t0);
+    }
+    function go(i, dur) {
+      var m = maxIdx(); if (i > m) i = 0; else if (i < 0) i = m;        // wraps around
+      animateTo(i * step(), dur === undefined ? 760 : dur);
+    }
+    tr.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      if (!progr && !drag) { clearTimeout(snapT); snapT = setTimeout(function () { go(Math.round(tr.scrollLeft / step()), 520); }, 150); }  // settle on a whole step after manual scroll
+    }, { passive: true });
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function (ev) { tr.addEventListener(ev, stop, { passive: true }); });
+    $('#tmPrev').addEventListener('click', function () { setPlay(false); go(idx - 1); });
+    $('#tmNext').addEventListener('click', function () { setPlay(false); go(idx + 1); });
+    tr.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); } else if (e.key === 'End') { e.preventDefault(); go(maxIdx()); }
+    });
+    /* mouse drag */
+    var sx = 0, sl = 0, moved = 0, down = false;
+    tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = tr.scrollLeft; });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 5) { drag = true; tr.classList.add('drag'); tr.scrollLeft = sl - dx; } });
+    window.addEventListener('pointerup', function () { if (!down) return; down = false; if (drag) { drag = false; tr.classList.remove('drag'); go(Math.round(tr.scrollLeft / step()), 620); } });
+    /* gentle autoplay: relaxed pace, one member at a time, pausable, never while hovered / focused / off screen */
+    function setPlay(on) { auto = on; play.textContent = on ? 'Pause' : 'Play'; play.setAttribute('aria-label', on ? 'Pause automatic sliding' : 'Start automatic sliding'); }
+    play.addEventListener('click', function () { setPlay(!auto); });
+    wrap.addEventListener('pointerenter', function () { hover = true; }); wrap.addEventListener('pointerleave', function () { hover = false; });
+    wrap.addEventListener('focusin', function () { hover = true; setPlay(false); }); wrap.addEventListener('focusout', function () { hover = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) seenAt = performance.now(); }, { threshold: .35 }).observe(wrap); else { seen = true; seenAt = performance.now(); }
+    if (!motion) { play.style.display = 'none'; auto = false; }
+    else setInterval(function () { if (auto && !hover && seen && !drag && !progr && performance.now() - seenAt > 4200 && document.visibilityState === 'visible') go(idx + 1); }, 4600);
+    addEventListener('resize', function () { tr.scrollLeft = idx * step(); update(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    [].slice.call(tr.querySelectorAll('img')).forEach(function (im) { if (!im.complete) im.addEventListener('load', update, { once: true }); });
+    tr.scrollLeft = 0; update();
+    addEventListener('load', update);
+  })();
+
+  /* ---------------- the one loop ---------------- */
+  function frame(t) {
+    var dt = Math.min((t - last) / 1000, .05); last = t;
+    sy = scrollY; vel += ((sy - lastY) - vel) * .18; lastY = sy;
+    if (Math.abs(vel) < .05) vel = 0;
+    updateNav(); updateTone(); updateHero(dt); updatePar(); updateScrub(); updatePath(); updateHs(); updateMq(dt); drawDust(t);
+    raf = motion ? requestAnimationFrame(frame) : 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  /* ---------------- init ---------------- */
+  setMode(); measure(); initDust();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('hj-ready'); }); });
+  kick();
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', function () { var wasPin = pin; setMode(); measure(); initDust(); kick(); });
+  addEventListener('load', function () { measure(); kick(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); kick(); });
+  if ('ResizeObserver' in window) { var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(function () { measure(); kick(); }, 120); }).observe(flow); }
+  $$('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { clearTimeout(window.__hjm); window.__hjm = setTimeout(function () { measure(); kick(); }, 120); }, { once: true }); });
+  function onMQ() { setMode(); measure(); kick(); }
+  [reduceMQ, wideMQ].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', onMQ); else m.addListener(onMQ); });
+})();
+
+}).call(window);
+(function(){
+
+(function(){
+  var header=document.getElementById('nav'); if(!header) return; var panels=header.querySelectorAll('details');
+  panels.forEach(function(panel){panel.addEventListener('toggle',function(){if(panel.open)panels.forEach(function(other){if(other!==panel)other.open=false;});});});
+  document.addEventListener('click',function(e){if(!header.contains(e.target))panels.forEach(function(p){p.open=false;});});
+  header.addEventListener('keydown',function(e){if(e.key==='Escape')panels.forEach(function(p){if(p.open){p.open=false;p.querySelector('summary').focus();}});});
+  header.querySelectorAll('[data-nav]').forEach(function(a){a.addEventListener('click',function(){panels.forEach(function(p){p.open=false;});});});
+  header.querySelectorAll('[data-language]').forEach(function(button){button.addEventListener('click',function(){
+    var language=button.getAttribute('data-language');
+    if(language==='en'){document.querySelector('.language-control').open=false;return;}
+    if(!/^https?:$/.test(location.protocol)){document.getElementById('language-status').textContent='Translation is available when this page is published online.';return;}
+    var destination='https://translate.google.com/translate?sl=en&tl='+encodeURIComponent(language)+'&u='+encodeURIComponent(location.href);
+    window.open(destination,'_blank','noopener,noreferrer');
+  });});
+})();
+
+}).call(window);
+(function(){
+
+(function(){
+ var row=document.querySelector('.story-began-brand');
+ if(!row||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){row.classList.add('is-brand-visible');observer.unobserve(row);}});},{threshold:.25});
+ row.classList.add('brand-reveal-ready');observer.observe(row);
+})();
+
+}).call(window);
+})();
+</script>
