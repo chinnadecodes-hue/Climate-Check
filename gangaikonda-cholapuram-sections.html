@@ -822,6 +822,25 @@
     #hi-gcp-page .hi-intro-wrap { padding: 0 16px; margin-bottom: 28px; }
     #hi-gcp-page .hi-intro { font-size: 18px; line-height: 1.75; }
   }
+
+  /* ===== BOX SHADOWS: every box lifts off the background so it doesn't blend in. Tune the two values here. ===== */
+  #hi-gcp-page {
+    --hi-box-shadow: 0 1px 3px rgba(60, 40, 20, .08), 0 10px 26px -8px rgba(60, 40, 20, .2);
+    --hi-box-shadow-hover: 0 2px 6px rgba(60, 40, 20, .1), 0 20px 40px -14px rgba(184, 85, 61, .38);
+  }
+  #hi-nearby-places .hi-card,
+  #hi-nearby-places .hi-trail,
+  #climate-check .cc-card,
+  #climate-check .cc-stat,
+  #climate-check .cc-advice,
+  #help-v2 .hv-band,
+  #help-v2 .hv-tip,
+  #golden-rules-v2 .gv-card { box-shadow: var(--hi-box-shadow); }
+  #hi-nearby-places .hi-card:hover,
+  #help-v2 .hv-tip:hover,
+  #golden-rules-v2 .gv-card:hover { box-shadow: var(--hi-box-shadow-hover); }
+  /* TRAVEL: border around the animated route map card */
+  #journey-timeline .jr-map { border: 1.5px solid #E3CDBB; border-radius: 14px; box-shadow: var(--hi-box-shadow); }
 </style>
 
 <style>
