@@ -2473,7 +2473,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
   }
   function updatePath() {
     if (!path.built) return;
-    var headY = sy + vh * .62 - path.flowTop;
+    var headY = sy + vh * .88 - path.flowTop; /* the thread draws ahead of the reader */
     var L = lenAtY(headY), frac = path.L ? L / path.L : 0;
     path.draw.style.strokeDashoffset = motion ? (1000 - frac * 1000).toFixed(1) : 0;
     // Reference-video effect: fixed on the curve, soft pop, hold, then fade away.
@@ -2560,7 +2560,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
       var s = scrubEls[i], top = s.top - sy;
       if (top > vh) { setLit(s, 0); continue; }
       if (top + s.h < -50) { setLit(s, s.words.length); continue; }
-      var p = clamp((vh * .86 - top) / (vh * .5 + s.h * .6), 0, 1);
+      var p = clamp((vh * .95 - top) / (vh * .3 + s.h * .3), 0, 1); /* lights up quickly: finished while the text is still in the lower part of the screen */
       setLit(s, Math.round(p * s.words.length));
     }
   }
