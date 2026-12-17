@@ -1832,20 +1832,6 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 .explore-end{position:relative;z-index:3;padding-block:0 clamp(3rem,6vw,5.5rem)}
 /* Hero painting kept behind the hero while it is on screen, so a brief gap while scrolling shows the painting, not the light page colour. */
 .hero-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(20,14,6,.4),rgba(20,14,6,.4)),url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg') center/cover no-repeat;opacity:1}
-/* Team in one screen (larger displays): title and the CEO card share the top row, the team slider runs full width below with 5 people at a time. */
-@media (min-width:1000px){
-  .credits .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:clamp(2rem,4vw,4rem);align-items:center}
-  .credits .wrap>.eyebrow{grid-column:1;grid-row:1;align-self:end;margin-bottom:.5rem}
-  .credits .wrap>.h2{grid-column:1;grid-row:2;align-self:start;font-size:clamp(2.3rem,4.4vw,4.4rem)}
-  .credits .tm-featured{grid-column:2;grid-row:1/3;grid-template-columns:clamp(120px,10vw,170px) minmax(0,1fr);gap:clamp(1.25rem,2.5vw,2.25rem);margin:0;padding:clamp(.9rem,1.4vw,1.25rem)}
-  .credits .tm-featured-name{font-size:clamp(1.25rem,1.9vw,1.9rem)}
-  .credits .tm-featured-sthapathi{margin:.3rem 0}
-  .credits .tm-featured-role{margin-top:.2rem}
-  .credits .li-featured{margin-top:.75rem}
-  .credits .team-wrap{grid-column:1/-1;--vis:5;--card:calc((100% - 4 * var(--gap))/5);margin-top:clamp(.5rem,2vh,1.5rem)}
-  .credits .tm-track{padding:1rem 0 1.5rem}
-  .credits .tm-n{font-size:clamp(.9rem,1.05vw,1.05rem);margin-top:1rem;min-height:0}
-}
 /* Tighter spacing between sections. */
 .ch{padding-block:clamp(3rem,6vw,5.5rem)}
 .mq-sec{padding-block:clamp(1.25rem,3.5vw,3rem)}
@@ -2704,13 +2690,13 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
       ticking = false;
       var st = step(), pos = tr.scrollLeft / st, v = vis();
       cards.forEach(function (c, i) {
-        var delta = i - (pos + Math.floor(v / 2)), distance = Math.min(Math.abs(delta), 2);
+        var delta = i - (pos + 1), distance = Math.min(Math.abs(delta), 2);
         c.style.setProperty('--scale', (1 - distance * .075).toFixed(3));
         c.style.setProperty('--lift', (distance * 16).toFixed(2) + 'px');
         c.style.setProperty('--turn', (clamp(delta, -1, 1) * 3).toFixed(2) + 'deg');
         c.style.setProperty('--alpha', (1 - distance * .18).toFixed(3));
         c.style.setProperty('--saturation', (1 - distance * .20).toFixed(3));
-        c.setAttribute('aria-current', Math.round(pos) + Math.floor(v / 2) === i ? 'true' : 'false');
+        c.setAttribute('aria-current', Math.round(pos) + 1 === i ? 'true' : 'false');
       });
       idx = clamp(Math.round(pos), 0, maxIdx());
       cnt.textContent = pad(idx + 1) + '–' + pad(Math.min(idx + v, n)) + ' / ' + pad(n);
