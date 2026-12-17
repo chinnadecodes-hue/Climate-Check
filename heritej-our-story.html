@@ -125,7 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hj-story-root.hj-motion [data-words].in .w>span{transform:none}
 #hj-story-root.hj-motion [data-words]{opacity:1}
 /* scrubbed reading highlight */
-#hj-story-root.hj-motion [data-scrub] .sw{opacity:.18;transition:opacity .45s}
+#hj-story-root.hj-motion [data-scrub] .sw{opacity:1}
 #hj-story-root.hj-motion [data-scrub] .sw.on{opacity:1}
 /* rule line */
 .rule{display:block;width:4.5rem;height:2px;background:var(--accent);margin:2rem 0}
@@ -1832,14 +1832,14 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 .finale{min-height:0;padding:3rem var(--pad) 2rem}
 .finale-anchor{margin-bottom:0}
 /* Explore button, now at the very end of the page. */
-.explore-end{position:relative;z-index:3;padding-block:0 clamp(3rem,6vw,5.5rem)}
+.explore-end{position:relative;z-index:3;padding-block:0 clamp(2.5rem,5vw,4rem)}
 /* Smaller gap between "Thinking forward." and "We live in extraordinary times." (desktop: the hero ends with empty space below the quote). */
 @media (min-width:901px){#extraordinary{margin-top:-26vh}}
 /* Tighter spacing between sections. */
-.ch{padding-block:clamp(3rem,6vw,5.5rem)}
-.mq-sec{padding-block:clamp(1.25rem,3.5vw,3rem)}
-.hs-view{padding-block:clamp(2.5rem,5.5vw,4.5rem)}
-.credits{padding-block:clamp(2.5rem,5.5vw,5rem) clamp(3rem,6vw,5.5rem)}
+.ch{padding-block:clamp(2rem,4vw,3.5rem)}
+.mq-sec{padding-block:clamp(.75rem,2.5vw,2rem)}
+.hs-view{padding-block:clamp(2rem,4vw,3.5rem)}
+.credits{padding-block:clamp(2rem,4vw,3.5rem) clamp(2.5rem,5vw,4rem)}
 .finale{padding:1.5rem var(--pad) 1rem}
 </style>
 <style id="story-no-header">
@@ -2308,7 +2308,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
   if ('IntersectionObserver' in window && motion) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px 45% 0px', threshold: 0 }); /* start revealing well before an element reaches the screen, so it has landed when you get there */
     rv.forEach(function (e) { io.observe(e); });
   } else { rv.forEach(function (e) { e.classList.add('in'); }); }
 
@@ -2560,24 +2560,7 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
   }
 
   /* ---------------- scrubbed reading highlight ---------------- */
-  function updateScrub() {
-    if (!motion) return;
-    /* As soon as a passage comes into view, all its words light up quickly in sequence (about 0.8s at most) and stay lit,
-       so the text is always fully readable once you reach it, wherever you stop scrolling. */
-    for (var i = 0; i < scrubEls.length; i++) {
-      var s = scrubEls[i];
-      if (s.done) continue;
-      var r = s.el.getBoundingClientRect();
-      if (r.top < vh * .9 && r.bottom > 0) {
-        var step = Math.min(.04, .8 / Math.max(s.words.length, 1));
-        for (var k = 0; k < s.words.length; k++) s.words[k].style.transitionDelay = (k * step).toFixed(3) + 's';
-        setLit(s, s.words.length);
-        s.done = true;
-      } else if (r.bottom <= 0) {
-        setLit(s, s.words.length); s.done = true;
-      }
-    }
-  }
+  function updateScrub() { /* word-by-word highlight removed: highlighted passages are always fully visible */ }
   function setLit(s, n) {
     if (n === s.lit) return;
     for (var i = 0; i < s.words.length; i++) s.words[i].classList.toggle('on', i < n);
