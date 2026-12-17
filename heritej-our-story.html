@@ -512,7 +512,6 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
   <div class="amb-art"></div>
   <canvas id="dust"></canvas>
 </div>
-<div class="hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 
@@ -1830,8 +1829,6 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 .finale-anchor{margin-bottom:0}
 /* Explore button, now at the very end of the page. */
 .explore-end{position:relative;z-index:3;padding-block:0 clamp(3rem,6vw,5.5rem)}
-/* Hero painting kept behind the hero while it is on screen, so a brief gap while scrolling shows the painting, not the light page colour. */
-.hero-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(20,14,6,.4),rgba(20,14,6,.4)),url('https://heritejindia.com/wp-content/uploads/2026/06/why-pleach-10.jpg') center/cover no-repeat;opacity:1}
 /* Tighter spacing between sections. */
 .ch{padding-block:clamp(3rem,6vw,5.5rem)}
 .mq-sec{padding-block:clamp(1.25rem,3.5vw,3rem)}
@@ -2030,14 +2027,16 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
       var scrolled = clamp(window.scrollY - trackTop, 0, scrollable);
       scrollTarget = scrolled / scrollable;
 
+      /* Clear the previous state first, then measure: measuring while "is-fixed" was still applied made the
+         hero switch between pinned and unpinned on every scroll event when the theme breaks CSS sticky. */
+      view.classList.remove('is-fixed', 'is-ended');
+      view.style.left = '';
+      view.style.width = '';
+
       var trackRect = track.getBoundingClientRect();
       var inTrack = trackRect.top <= 1 && trackRect.bottom >= viewportH - 1;
       var viewTop = view.getBoundingClientRect().top;
       var stickyBroken = inTrack && Math.abs(viewTop) > 3;
-
-      view.classList.remove('is-fixed', 'is-ended');
-      view.style.left = '';
-      view.style.width = '';
 
       if (stickyBroken) {
         view.classList.add('is-fixed');
@@ -2071,7 +2070,10 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
       updatePinState();
     }
 
+    var lastPinY = -1;
     function tick() {
+      /* Re-check the pin on every frame as well as on scroll events, so the hero catches up as soon as possible. */
+      if (window.scrollY !== lastPinY) { lastPinY = window.scrollY; updatePinState(); }
       mouseCurrent.x = lerp(mouseCurrent.x, mouseTarget.x, 0.07);
       mouseCurrent.y = lerp(mouseCurrent.y, mouseTarget.y, 0.07);
 
@@ -2810,21 +2812,6 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
     if (d.body) d.body.style.setProperty('overscroll-behavior-y', 'none');
     else d.addEventListener('DOMContentLoaded', function () { d.body.style.setProperty('overscroll-behavior-y', 'none'); });
   } catch (e) {}
-})();
-/* Hero backdrop: visible only during the painting part of the hero ("Our Story" and the founder),
-   and gone before the painting fades out for "Looking back.", so that part looks exactly as before. */
-(function () {
-  var backdrop = document.getElementById('heroBackdrop'), track = document.getElementById('pleach-scroll-track');
-  if (!backdrop || !track) return;
-  var last = -1;
-  function update() {
-    var vh = window.innerHeight || 1, r = track.getBoundingClientRect();
-    var progress = Math.max(0, Math.min(1, -r.top / Math.max(r.height - vh, 1)));
-    var o = r.bottom <= vh * 1.05 ? 0 : Math.max(0, Math.min(1, (0.68 - progress) / 0.04));
-    if (o !== last) { backdrop.style.opacity = o.toFixed(3); backdrop.style.visibility = o > 0 ? 'visible' : 'hidden'; last = o; }
-    requestAnimationFrame(update);
-  }
-  update();
 })();
 })();
 </script>
