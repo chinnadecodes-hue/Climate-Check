@@ -50,8 +50,8 @@
 
 /* leaves (one sheet = front page on the right, back page on the left once turned) */
 #flipbook .fb-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d;
-  transform: perspective(2600px) rotateY(0deg); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); cursor: pointer; }
-#flipbook .fb-leaf.is-flipped { transform: perspective(2600px) rotateY(-180deg); }
+  transform: perspective(var(--fb-persp, 9000px)) rotateY(0deg); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); cursor: pointer; }
+#flipbook .fb-leaf.is-flipped { transform: perspective(var(--fb-persp, 9000px)) rotateY(-180deg); }
 #flipbook .fb-leaf.is-dragging { transition: none; cursor: grabbing; }
 #flipbook .fb-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--fb-paper); container-type: size; }
 #flipbook .fb-back { transform: rotateY(180deg); }
@@ -360,6 +360,16 @@
     else if (e.key === 'End') { e.preventDefault(); go(n); }
   });
 
+  /* keep the 3D depth subtle: perspective = 60x page width, so a turning
+     page stays flat (under ~2% swell) and within the book's outline */
+  var persp = 9000;
+  function setPersp() {
+    var w = book.offsetWidth / 2;
+    if (w) { persp = Math.round(w * 60); book.style.setProperty('--fb-persp', persp + 'px'); }
+  }
+  setPersp();
+  window.addEventListener('resize', setPersp);
+
   /* click or drag a page to turn it */
   var drag = null;
   book.addEventListener('pointerdown', function (e) {
@@ -373,6 +383,7 @@
   });
   book.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(e); return; }  /* button released outside the book */
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved) {
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
@@ -386,7 +397,7 @@
     var prog = Math.max(0, Math.min(1, (drag.fwd ? -dx : dx) / span));
     drag.p = prog;
     var angle = drag.fwd ? -180 * prog : -180 + 180 * prog;
-    drag.leaf.style.transform = 'perspective(2600px) rotateY(' + angle + 'deg)';
+    drag.leaf.style.transform = 'perspective(' + persp + 'px) rotateY(' + angle + 'deg)';
   });
   function endDrag(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
@@ -403,6 +414,7 @@
   }
   book.addEventListener('pointerup', endDrag);
   book.addEventListener('pointercancel', endDrag);
+  book.addEventListener('lostpointercapture', endDrag);
 
   layout();
 })();
