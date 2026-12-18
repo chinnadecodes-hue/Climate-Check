@@ -15,18 +15,18 @@
   1. Upload every file from the "flipbook-images" folder to
      WordPress > Media > Add New (keep the file names as they are).
   2. Open any one uploaded image and copy its "File URL", e.g.
-       https://yoursite.com/wp-content/uploads/2026/12/rajendra-p02-03.webp
+       https://yoursite.com/wp-content/uploads/2026/12/rajendra-02.webp
   3. Put everything BEFORE the file name into data-img-base below, e.g.
        data-img-base="https://yoursite.com/wp-content/uploads/2026/12/"
      (If WordPress renamed a file, e.g. added "-1", fix that name below too.)
 
   Pages
-  - Pages live inside <div class="fb-src"> near the bottom, in reading order.
+  - Pages live inside <div class="fb-src"> near the bottom, in the order of
+    the supplied image numbers (1 = front cover, 2 ... 7, 7a, 8 ... 18,
+    19 = back cover); each is marked with an "image N" comment.
   - data-side="solo"  = a single-page image (front / back cover)
     data-side="l" / "r" = left / right half of a two-page spread image
-    data-no = the page number shown under the book.
-  - Pages 32-33 were not in the supplied images; to add them, put two lines
-    for "rajendra-p32-33.webp" between pages 31 and 34.
+    data-no = the page number shown under the book (as printed on the image).
   ========================================================================== -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
@@ -135,44 +135,64 @@
 
     <!-- ===================== PAGES (in reading order) ===================== -->
     <div class="fb-src" hidden>
-      <div class="fb-page" data-side="solo" data-src="rajendra-cover-front.webp" data-alt="I Am Rajendra, front cover"></div>
-      <div class="fb-page" data-side="l" data-no="2" data-src="rajendra-p02-03.webp" data-alt="Page 2"></div>
-      <div class="fb-page" data-side="r" data-no="3" data-src="rajendra-p02-03.webp" data-alt="Page 3"></div>
-      <div class="fb-page" data-side="l" data-no="4" data-src="rajendra-p04-05.webp" data-alt="Page 4"></div>
-      <div class="fb-page" data-side="r" data-no="5" data-src="rajendra-p04-05.webp" data-alt="Page 5"></div>
-      <div class="fb-page" data-side="l" data-no="6" data-src="rajendra-p06-07.webp" data-alt="Page 6"></div>
-      <div class="fb-page" data-side="r" data-no="7" data-src="rajendra-p06-07.webp" data-alt="Page 7"></div>
-      <div class="fb-page" data-side="l" data-no="8" data-src="rajendra-p08-09.webp" data-alt="Page 8"></div>
-      <div class="fb-page" data-side="r" data-no="9" data-src="rajendra-p08-09.webp" data-alt="Page 9"></div>
-      <div class="fb-page" data-side="l" data-no="10" data-src="rajendra-p10-11.webp" data-alt="Page 10"></div>
-      <div class="fb-page" data-side="r" data-no="11" data-src="rajendra-p10-11.webp" data-alt="Page 11"></div>
-      <div class="fb-page" data-side="l" data-no="12" data-src="rajendra-p12-13.webp" data-alt="Page 12"></div>
-      <div class="fb-page" data-side="r" data-no="13" data-src="rajendra-p12-13.webp" data-alt="Page 13"></div>
-      <div class="fb-page" data-side="l" data-no="14" data-src="rajendra-p14-15.webp" data-alt="Page 14"></div>
-      <div class="fb-page" data-side="r" data-no="15" data-src="rajendra-p14-15.webp" data-alt="Page 15"></div>
-      <div class="fb-page" data-side="l" data-no="16" data-src="rajendra-p16-17.webp" data-alt="Page 16"></div>
-      <div class="fb-page" data-side="r" data-no="17" data-src="rajendra-p16-17.webp" data-alt="Page 17"></div>
-      <div class="fb-page" data-side="l" data-no="18" data-src="rajendra-p18-19.webp" data-alt="Page 18"></div>
-      <div class="fb-page" data-side="r" data-no="19" data-src="rajendra-p18-19.webp" data-alt="Page 19"></div>
-      <div class="fb-page" data-side="l" data-no="20" data-src="rajendra-p20-21.webp" data-alt="Page 20"></div>
-      <div class="fb-page" data-side="r" data-no="21" data-src="rajendra-p20-21.webp" data-alt="Page 21"></div>
-      <div class="fb-page" data-side="l" data-no="22" data-src="rajendra-p22-23.webp" data-alt="Page 22"></div>
-      <div class="fb-page" data-side="r" data-no="23" data-src="rajendra-p22-23.webp" data-alt="Page 23"></div>
-      <div class="fb-page" data-side="l" data-no="24" data-src="rajendra-p24-25.webp" data-alt="Page 24"></div>
-      <div class="fb-page" data-side="r" data-no="25" data-src="rajendra-p24-25.webp" data-alt="Page 25"></div>
-      <div class="fb-page" data-side="l" data-no="26" data-src="rajendra-p26-27.webp" data-alt="Page 26"></div>
-      <div class="fb-page" data-side="r" data-no="27" data-src="rajendra-p26-27.webp" data-alt="Page 27"></div>
-      <div class="fb-page" data-side="l" data-no="28" data-src="rajendra-p28-29.webp" data-alt="Page 28"></div>
-      <div class="fb-page" data-side="r" data-no="29" data-src="rajendra-p28-29.webp" data-alt="Page 29"></div>
-      <div class="fb-page" data-side="l" data-no="30" data-src="rajendra-p30-31.webp" data-alt="Page 30"></div>
-      <div class="fb-page" data-side="r" data-no="31" data-src="rajendra-p30-31.webp" data-alt="Page 31"></div>
-      <div class="fb-page" data-side="l" data-no="34" data-src="rajendra-p34-35.webp" data-alt="Page 34"></div>
-      <div class="fb-page" data-side="r" data-no="35" data-src="rajendra-p34-35.webp" data-alt="Page 35"></div>
-      <div class="fb-page" data-side="l" data-no="36" data-src="rajendra-p36-37.webp" data-alt="Page 36"></div>
-      <div class="fb-page" data-side="r" data-no="37" data-src="rajendra-p36-37.webp" data-alt="Page 37"></div>
-      <div class="fb-page" data-side="l" data-no="38" data-src="rajendra-p38-39.webp" data-alt="Page 38"></div>
-      <div class="fb-page" data-side="r" data-no="39" data-src="rajendra-p38-39.webp" data-alt="Page 39"></div>
-      <div class="fb-page" data-side="solo" data-src="rajendra-cover-back.webp" data-alt="I Am Rajendra, back cover"></div>
+      <!-- image 1 -->
+      <div class="fb-page" data-side="solo" data-src="rajendra-01.webp" data-alt="I Am Rajendra, front cover"></div>
+      <!-- image 2 -->
+      <div class="fb-page" data-side="l" data-no="2" data-src="rajendra-02.webp" data-alt="Page 2"></div>
+      <div class="fb-page" data-side="r" data-no="3" data-src="rajendra-02.webp" data-alt="Page 3"></div>
+      <!-- image 3 -->
+      <div class="fb-page" data-side="l" data-no="4" data-src="rajendra-03.webp" data-alt="Page 4"></div>
+      <div class="fb-page" data-side="r" data-no="5" data-src="rajendra-03.webp" data-alt="Page 5"></div>
+      <!-- image 4 -->
+      <div class="fb-page" data-side="l" data-no="6" data-src="rajendra-04.webp" data-alt="Page 6"></div>
+      <div class="fb-page" data-side="r" data-no="7" data-src="rajendra-04.webp" data-alt="Page 7"></div>
+      <!-- image 5 -->
+      <div class="fb-page" data-side="l" data-no="8" data-src="rajendra-05.webp" data-alt="Page 8"></div>
+      <div class="fb-page" data-side="r" data-no="9" data-src="rajendra-05.webp" data-alt="Page 9"></div>
+      <!-- image 6 -->
+      <div class="fb-page" data-side="l" data-no="10" data-src="rajendra-06.webp" data-alt="Page 10"></div>
+      <div class="fb-page" data-side="r" data-no="11" data-src="rajendra-06.webp" data-alt="Page 11"></div>
+      <!-- image 7 -->
+      <div class="fb-page" data-side="l" data-no="14" data-src="rajendra-07.webp" data-alt="Page 14"></div>
+      <div class="fb-page" data-side="r" data-no="15" data-src="rajendra-07.webp" data-alt="Page 15"></div>
+      <!-- image 7a -->
+      <div class="fb-page" data-side="l" data-no="12" data-src="rajendra-07a.webp" data-alt="Page 12"></div>
+      <div class="fb-page" data-side="r" data-no="13" data-src="rajendra-07a.webp" data-alt="Page 13"></div>
+      <!-- image 8 -->
+      <div class="fb-page" data-side="l" data-no="28" data-src="rajendra-08.webp" data-alt="Page 28"></div>
+      <div class="fb-page" data-side="r" data-no="29" data-src="rajendra-08.webp" data-alt="Page 29"></div>
+      <!-- image 9 -->
+      <div class="fb-page" data-side="l" data-no="16" data-src="rajendra-09.webp" data-alt="Page 16"></div>
+      <div class="fb-page" data-side="r" data-no="17" data-src="rajendra-09.webp" data-alt="Page 17"></div>
+      <!-- image 10 -->
+      <div class="fb-page" data-side="l" data-no="18" data-src="rajendra-10.webp" data-alt="Page 18"></div>
+      <div class="fb-page" data-side="r" data-no="19" data-src="rajendra-10.webp" data-alt="Page 19"></div>
+      <!-- image 11 -->
+      <div class="fb-page" data-side="l" data-no="22" data-src="rajendra-11.webp" data-alt="Page 22"></div>
+      <div class="fb-page" data-side="r" data-no="23" data-src="rajendra-11.webp" data-alt="Page 23"></div>
+      <!-- image 12 -->
+      <div class="fb-page" data-side="l" data-no="20" data-src="rajendra-12.webp" data-alt="Page 20"></div>
+      <div class="fb-page" data-side="r" data-no="21" data-src="rajendra-12.webp" data-alt="Page 21"></div>
+      <!-- image 13 -->
+      <div class="fb-page" data-side="l" data-no="24" data-src="rajendra-13.webp" data-alt="Page 24"></div>
+      <div class="fb-page" data-side="r" data-no="25" data-src="rajendra-13.webp" data-alt="Page 25"></div>
+      <!-- image 14 -->
+      <div class="fb-page" data-side="l" data-no="26" data-src="rajendra-14.webp" data-alt="Page 26"></div>
+      <div class="fb-page" data-side="r" data-no="27" data-src="rajendra-14.webp" data-alt="Page 27"></div>
+      <!-- image 15 -->
+      <div class="fb-page" data-side="l" data-no="30" data-src="rajendra-15.webp" data-alt="Page 30"></div>
+      <div class="fb-page" data-side="r" data-no="31" data-src="rajendra-15.webp" data-alt="Page 31"></div>
+      <!-- image 16 -->
+      <div class="fb-page" data-side="l" data-no="34" data-src="rajendra-16.webp" data-alt="Page 34"></div>
+      <div class="fb-page" data-side="r" data-no="35" data-src="rajendra-16.webp" data-alt="Page 35"></div>
+      <!-- image 17 -->
+      <div class="fb-page" data-side="l" data-no="36" data-src="rajendra-17.webp" data-alt="Page 36"></div>
+      <div class="fb-page" data-side="r" data-no="37" data-src="rajendra-17.webp" data-alt="Page 37"></div>
+      <!-- image 18 -->
+      <div class="fb-page" data-side="l" data-no="38" data-src="rajendra-18.webp" data-alt="Page 38"></div>
+      <div class="fb-page" data-side="r" data-no="39" data-src="rajendra-18.webp" data-alt="Page 39"></div>
+      <!-- image 19 -->
+      <div class="fb-page" data-side="solo" data-src="rajendra-19.webp" data-alt="I Am Rajendra, back cover"></div>
     </div>
     <!-- =================== END PAGES =================== -->
   </div>
