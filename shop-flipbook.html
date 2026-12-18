@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-  SHOP FLIPBOOK  (Elementor HTML widget)
+  SHOP FLIPBOOK - "I Am Rajendra"  (Elementor HTML widget)
   Paste this whole file into ONE HTML widget.
 
   How it behaves
@@ -11,15 +11,22 @@
     buttons, or the keyboard arrow keys.
   - After the last page the back cover closes and the book re-centres.
 
-  Editing pages
-  - All pages live inside <div class="fb-src"> near the bottom, in reading
-    order: first = front cover, last = back cover. Add, remove or reorder
-    <div class="fb-page"> blocks freely; the script pairs them into sheets.
-    (If the count is odd, a blank page is added before the back cover.)
-  - Product photos: replace PRODUCT_IMAGE_URL with your image link. If an
-    image is missing, a soft patterned placeholder is shown instead.
-  - Full-page image (e.g. a scanned catalogue page):
-      <div class="fb-page fb-full"><img src="PAGE_IMAGE_URL" alt="..."></div>
+  IMAGES - do this once
+  1. Upload every file from the "flipbook-images" folder to
+     WordPress > Media > Add New (keep the file names as they are).
+  2. Open any one uploaded image and copy its "File URL", e.g.
+       https://yoursite.com/wp-content/uploads/2026/12/rajendra-p02-03.webp
+  3. Put everything BEFORE the file name into data-img-base below, e.g.
+       data-img-base="https://yoursite.com/wp-content/uploads/2026/12/"
+     (If WordPress renamed a file, e.g. added "-1", fix that name below too.)
+
+  Pages
+  - Pages live inside <div class="fb-src"> near the bottom, in reading order.
+  - data-side="solo"  = a single-page image (front / back cover)
+    data-side="l" / "r" = left / right half of a two-page spread image
+    data-no = the page number shown under the book.
+  - Pages 32-33 were not in the supplied images; to add them, put two lines
+    for "rajendra-p32-33.webp" between pages 31 and 34.
   ========================================================================== -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
@@ -27,7 +34,7 @@
 #flipbook { --fb-ivory:#FAF9F6; --fb-paper:#FFFBF5; --fb-ink:#181818; --fb-body:#66635F; --fb-teal:#005656; --fb-teal-d:#003F3F; --fb-orange:#E46D40; --fb-gold:#E9C9B8; --fb-speed:.9s;
   background: var(--fb-ivory); padding: 40px 20px 56px; width: 100%; box-sizing: border-box; overflow: hidden; }
 #flipbook *, #flipbook *::before, #flipbook *::after { box-sizing: border-box; }
-#flipbook .fb-inner { max-width: 1100px; margin: 0 auto; }
+#flipbook .fb-inner { max-width: 1240px; margin: 0 auto; }
 
 /* heading */
 #flipbook .fb-head { text-align: center; margin: 0 0 36px; }
@@ -36,7 +43,7 @@
 
 /* stage + book */
 #flipbook .fb-stage { position: relative; display: flex; justify-content: center; padding: 10px 0 18px; }
-#flipbook .fb-book { position: relative; width: 100%; max-width: 940px; aspect-ratio: 2 / 1.38; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+#flipbook .fb-book { position: relative; width: min(100%, max(320px, min(1200px, calc((100vh - 290px) * 1.6367)))); aspect-ratio: 1604 / 980; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   transform: translateX(0); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); }
 #flipbook .fb-book.is-front { transform: translateX(-25%); }   /* closed, cover on the right half -> shift to centre */
 #flipbook .fb-book.is-back  { transform: translateX(25%); }    /* closed, back cover on the left half -> shift to centre */
@@ -60,52 +67,22 @@
 #flipbook .fb-back { transform: rotateY(180deg); }
 /* spine shading */
 #flipbook .fb-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-#flipbook .fb-front::after { background: linear-gradient(90deg, rgba(60,40,20,.20) 0%, rgba(60,40,20,.06) 4%, rgba(60,40,20,0) 10%, rgba(255,255,255,0) 94%, rgba(60,40,20,.05) 100%); }
-#flipbook .fb-back::after  { background: linear-gradient(270deg, rgba(60,40,20,.20) 0%, rgba(60,40,20,.06) 4%, rgba(60,40,20,0) 10%, rgba(255,255,255,0) 94%, rgba(60,40,20,.05) 100%); }
+#flipbook .fb-front::after { background: linear-gradient(90deg, rgba(40,25,10,.16) 0%, rgba(40,25,10,.05) 3%, rgba(60,40,20,0) 10%, rgba(255,255,255,0) 94%, rgba(60,40,20,.05) 100%); }
+#flipbook .fb-back::after  { background: linear-gradient(270deg, rgba(40,25,10,.16) 0%, rgba(40,25,10,.05) 3%, rgba(60,40,20,0) 10%, rgba(255,255,255,0) 94%, rgba(60,40,20,.05) 100%); }
 
-/* ---------- page content ---------- */
-#flipbook .fb-page { position: relative; width: 100%; height: 100%; padding: 9cqw 9cqw 11cqw; display: flex; flex-direction: column; color: var(--fb-ink); font-family: 'Playfair Display', serif; }
-#flipbook .fb-pno { position: absolute; bottom: 4.5cqw; left: 0; right: 0; text-align: center; font-family: 'Poppins', sans-serif; font-size: 2.6cqw; letter-spacing: .2em; color: #9A948C; }
-#flipbook .fb-kick { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 2.8cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--fb-orange); margin: 0 0 2cqw; }
-#flipbook .fb-h { font-family: 'Cinzel', serif; font-weight: 400; font-size: 7cqw; line-height: 1.15; letter-spacing: .03em; text-transform: uppercase; margin: 0 0 3cqw; }
-#flipbook .fb-p { font-size: 3.6cqw; line-height: 1.75; color: var(--fb-body); margin: 0 0 3cqw; }
-#flipbook .fb-line { width: 14cqw; height: 1px; background: var(--fb-orange); margin: 1cqw 0 4cqw; border: 0; }
-
-/* product */
-#flipbook .fb-photo { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 0 5cqw; border-radius: 1.4cqw; overflow: hidden;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%), repeating-linear-gradient(45deg, #F2E6DA 0 3cqw, #EEDFD0 3cqw 6cqw); }
-#flipbook .fb-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-#flipbook .fb-photo .fb-tag { position: absolute; top: 3cqw; left: 3cqw; z-index: 1; padding: 1.2cqw 2.6cqw; border-radius: 99px; background: var(--fb-teal); color: #fff; font-family: 'Poppins', sans-serif; font-size: 2.5cqw; letter-spacing: .12em; text-transform: uppercase; }
-#flipbook .fb-name { font-family: 'Cinzel', serif; font-size: 5.4cqw; line-height: 1.2; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 1.4cqw; }
-#flipbook .fb-desc { font-size: 3.3cqw; line-height: 1.6; color: var(--fb-body); margin: 0 0 3.4cqw; }
-#flipbook .fb-buy { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
-#flipbook .fb-price { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 4.6cqw; color: var(--fb-teal); }
-#flipbook .fb-btn { display: inline-block; padding: 1.8cqw 4.4cqw; border-radius: 99px; background: var(--fb-orange); color: #fff !important; text-decoration: none !important; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 2.9cqw; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease; }
-#flipbook .fb-btn:hover { background: #C95A30; }
-
-/* intro / contents list */
-#flipbook .fb-list { list-style: none; margin: 2cqw 0 0; padding: 0; }
-#flipbook .fb-list li { display: flex; justify-content: space-between; gap: 3cqw; padding: 2.4cqw 0; border-bottom: 1px dashed #DDD3C6; font-size: 3.6cqw; color: var(--fb-ink); }
-#flipbook .fb-list li span:last-child { font-family: 'Poppins', sans-serif; font-size: 3cqw; color: var(--fb-orange); }
-#flipbook .fb-quote { margin-top: auto; font-style: italic; font-size: 3.8cqw; line-height: 1.6; color: var(--fb-teal); border-left: 2px solid var(--fb-orange); padding-left: 4cqw; }
-
-/* covers */
-#flipbook .fb-cover { background: radial-gradient(120% 90% at 50% 20%, #0B6B69 0%, var(--fb-teal) 45%, var(--fb-teal-d) 100%); color: #FFF7EE; align-items: center; justify-content: center; text-align: center; padding: 10cqw; }
-#flipbook .fb-cover::before { content: ""; position: absolute; inset: 5cqw; border: 1px solid rgba(233,201,184,.7); outline: 1px solid rgba(233,201,184,.35); outline-offset: 1.6cqw; pointer-events: none; }
-#flipbook .fb-cover .fb-mark { width: 18cqw; height: 18cqw; margin: 0 auto 5cqw; color: var(--fb-gold); }
-#flipbook .fb-cover .fb-mark svg { width: 100%; height: 100%; display: block; }
-#flipbook .fb-cover .fb-kick { color: var(--fb-gold); }
-#flipbook .fb-cover .fb-h { font-size: 9.5cqw; margin: 0 0 4cqw; color: #FFF7EE; }
-#flipbook .fb-cover .fb-p { color: rgba(255,247,238,.8); font-size: 3.6cqw; font-style: italic; margin: 0; }
-#flipbook .fb-cover .fb-open { margin-top: 8cqw; font-family: 'Poppins', sans-serif; font-size: 2.6cqw; letter-spacing: .25em; text-transform: uppercase; color: var(--fb-gold); animation: fb-pulse 2.2s ease-in-out infinite; }
-#flipbook .fb-backcover .fb-h { font-size: 6.4cqw; }
-#flipbook .fb-backcover .fb-btn { margin-top: 6cqw; }
-@keyframes fb-pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-
-/* full-page image + blank */
-#flipbook .fb-full { padding: 0; }
-#flipbook .fb-full img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#flipbook .fb-blank { background: var(--fb-paper); }
+/* ---------- image pages ---------- */
+#flipbook .fb-page { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F6E9D8; }
+#flipbook .fb-page img { position: absolute; top: 0; height: 100%; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; opacity: 0; transition: opacity .3s ease; }
+#flipbook .fb-page img.is-loaded { opacity: 1; }
+/* half of a two-page spread: the image is twice the page width */
+#flipbook .fb-page[data-side="l"] img { left: 0; width: 200%; object-fit: cover; }
+#flipbook .fb-page[data-side="r"] img { left: -100%; width: 200%; object-fit: cover; }
+/* single cover image: shown whole, with a soft blurred copy filling the edges */
+#flipbook .fb-page[data-side="solo"] { background: #1B2440; }
+#flipbook .fb-page[data-side="solo"] .fb-fill { left: 0; width: 100%; object-fit: cover; transform: scale(1.15); filter: blur(14px) brightness(.85); }
+#flipbook .fb-page[data-side="solo"] .fb-fill.is-loaded { opacity: 1; }
+#flipbook .fb-page[data-side="solo"] .fb-art { left: 0; width: 100%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(0,0,0,.35)); }
+#flipbook .fb-blank { background: #F6E9D8; }
 
 /* controls */
 #flipbook .fb-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; }
@@ -127,19 +104,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #flipbook { --fb-speed: .01s; }
-  #flipbook .fb-cover .fb-open { animation: none; }
 }
 </style>
 
-<section id="flipbook" aria-labelledby="fb-title">
+<section id="flipbook" aria-labelledby="fb-title" data-img-base="flipbook-images/">
   <div class="fb-inner">
     <header class="fb-head">
-      <h2 class="fb-title" id="fb-title">Our Catalogue</h2>
+      <h2 class="fb-title" id="fb-title">Look Inside</h2>
       <span class="fb-rule" aria-hidden="true"></span>
     </header>
 
     <div class="fb-stage">
-      <div class="fb-book is-front" tabindex="0" role="region" aria-roledescription="flipbook" aria-label="Shop catalogue flipbook. Use left and right arrow keys to turn pages.">
+      <div class="fb-book is-front" tabindex="0" role="region" aria-roledescription="flipbook" aria-label="I Am Rajendra, flipbook preview. Use left and right arrow keys to turn pages.">
         <div class="fb-base fb-base-l"></div>
         <div class="fb-base fb-base-r"></div>
         <!-- sheets are built here by the script -->
@@ -159,105 +135,44 @@
 
     <!-- ===================== PAGES (in reading order) ===================== -->
     <div class="fb-src" hidden>
-
-      <!-- 1 · FRONT COVER -->
-      <div class="fb-page fb-cover">
-        <div class="fb-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 6l4 8h-8zM26 14h12l3 9H23zM20 23h24l3 10H17zM14 33h36v4H14zM17 37h30v18H17zM28 55V44a4 4 0 018 0v11M10 55h44"/></svg>
-        </div>
-        <p class="fb-kick">Heritage Collection</p>
-        <h3 class="fb-h">Shop<br>Catalogue</h3>
-        <p class="fb-p">Crafted keepsakes inspired by India's living monuments</p>
-        <p class="fb-open">Click to open</p>
-      </div>
-
-      <!-- 2 · INSIDE COVER / CONTENTS -->
-      <div class="fb-page">
-        <p class="fb-kick">Inside</p>
-        <h3 class="fb-h">Welcome</h3>
-        <hr class="fb-line">
-        <p class="fb-p">Every piece in this catalogue is made in small batches with local artisans. Turn the pages to explore the collection.</p>
-        <ul class="fb-list">
-          <li><span>Stone &amp; Clay</span><span>03</span></li>
-          <li><span>Textiles</span><span>05</span></li>
-          <li><span>Prints &amp; Paper</span><span>07</span></li>
-        </ul>
-        <p class="fb-quote">"Carry a little of the temple home with you."</p>
-        <span class="fb-pno">02</span>
-      </div>
-
-      <!-- 3 · PRODUCT -->
-      <div class="fb-page">
-        <div class="fb-photo"><span class="fb-tag">Bestseller</span><img src="PRODUCT_IMAGE_URL" alt="Soapstone temple miniature" onerror="this.remove()"></div>
-        <h4 class="fb-name">Soapstone Miniature</h4>
-        <p class="fb-desc">Hand-carved replica of a temple shikhara, finished by artisans in Karnataka.</p>
-        <div class="fb-buy"><span class="fb-price">&#8377;1,450</span><a class="fb-btn" href="#">Shop now</a></div>
-        <span class="fb-pno">03</span>
-      </div>
-
-      <!-- 4 · PRODUCT -->
-      <div class="fb-page">
-        <div class="fb-photo"><img src="PRODUCT_IMAGE_URL" alt="Terracotta lamp" onerror="this.remove()"></div>
-        <h4 class="fb-name">Terracotta Lamp</h4>
-        <p class="fb-desc">Wheel-thrown clay diya with carved lattice, inspired by temple jaali work.</p>
-        <div class="fb-buy"><span class="fb-price">&#8377;650</span><a class="fb-btn" href="#">Shop now</a></div>
-        <span class="fb-pno">04</span>
-      </div>
-
-      <!-- 5 · PRODUCT -->
-      <div class="fb-page">
-        <div class="fb-photo"><span class="fb-tag">New</span><img src="PRODUCT_IMAGE_URL" alt="Handloom stole" onerror="this.remove()"></div>
-        <h4 class="fb-name">Handloom Stole</h4>
-        <p class="fb-desc">Soft cotton stole woven with motifs taken from Hoysala stone friezes.</p>
-        <div class="fb-buy"><span class="fb-price">&#8377;1,200</span><a class="fb-btn" href="#">Shop now</a></div>
-        <span class="fb-pno">05</span>
-      </div>
-
-      <!-- 6 · PRODUCT -->
-      <div class="fb-page">
-        <div class="fb-photo"><img src="PRODUCT_IMAGE_URL" alt="Block-printed tote" onerror="this.remove()"></div>
-        <h4 class="fb-name">Block-Print Tote</h4>
-        <p class="fb-desc">Sturdy canvas tote, hand block-printed with natural dyes.</p>
-        <div class="fb-buy"><span class="fb-price">&#8377;850</span><a class="fb-btn" href="#">Shop now</a></div>
-        <span class="fb-pno">06</span>
-      </div>
-
-      <!-- 7 · PRODUCT -->
-      <div class="fb-page">
-        <div class="fb-photo"><img src="PRODUCT_IMAGE_URL" alt="Heritage art print" onerror="this.remove()"></div>
-        <h4 class="fb-name">Heritage Art Print</h4>
-        <p class="fb-desc">Archival giclée print of a hand-drawn temple elevation, A3 size.</p>
-        <div class="fb-buy"><span class="fb-price">&#8377;990</span><a class="fb-btn" href="#">Shop now</a></div>
-        <span class="fb-pno">07</span>
-      </div>
-
-      <!-- 8 · PRODUCT -->
-      <div class="fb-page">
-        <div class="fb-photo"><span class="fb-tag">Gift</span><img src="PRODUCT_IMAGE_URL" alt="Postcard set" onerror="this.remove()"></div>
-        <h4 class="fb-name">Postcard Set</h4>
-        <p class="fb-desc">Twelve illustrated postcards of India's monuments in a kraft box.</p>
-        <div class="fb-buy"><span class="fb-price">&#8377;450</span><a class="fb-btn" href="#">Shop now</a></div>
-        <span class="fb-pno">08</span>
-      </div>
-
-      <!-- 9 · CLOSING PAGE -->
-      <div class="fb-page">
-        <p class="fb-kick">Thank you</p>
-        <h3 class="fb-h">Every purchase gives back</h3>
-        <hr class="fb-line">
-        <p class="fb-p">A share of every order supports the conservation of heritage sites and the artisans who keep these crafts alive.</p>
-        <p class="fb-quote">Free shipping on orders above &#8377;1,500.</p>
-        <span class="fb-pno">09</span>
-      </div>
-
-      <!-- 10 · BACK COVER -->
-      <div class="fb-page fb-cover fb-backcover">
-        <p class="fb-kick">Heritage Collection</p>
-        <h3 class="fb-h">Visit the full shop</h3>
-        <p class="fb-p">More pieces are added every season.</p>
-        <a class="fb-btn" href="#">Browse all products</a>
-      </div>
-
+      <div class="fb-page" data-side="solo" data-src="rajendra-cover-front.webp" data-alt="I Am Rajendra, front cover"></div>
+      <div class="fb-page" data-side="l" data-no="2" data-src="rajendra-p02-03.webp" data-alt="Page 2"></div>
+      <div class="fb-page" data-side="r" data-no="3" data-src="rajendra-p02-03.webp" data-alt="Page 3"></div>
+      <div class="fb-page" data-side="l" data-no="4" data-src="rajendra-p04-05.webp" data-alt="Page 4"></div>
+      <div class="fb-page" data-side="r" data-no="5" data-src="rajendra-p04-05.webp" data-alt="Page 5"></div>
+      <div class="fb-page" data-side="l" data-no="6" data-src="rajendra-p06-07.webp" data-alt="Page 6"></div>
+      <div class="fb-page" data-side="r" data-no="7" data-src="rajendra-p06-07.webp" data-alt="Page 7"></div>
+      <div class="fb-page" data-side="l" data-no="8" data-src="rajendra-p08-09.webp" data-alt="Page 8"></div>
+      <div class="fb-page" data-side="r" data-no="9" data-src="rajendra-p08-09.webp" data-alt="Page 9"></div>
+      <div class="fb-page" data-side="l" data-no="10" data-src="rajendra-p10-11.webp" data-alt="Page 10"></div>
+      <div class="fb-page" data-side="r" data-no="11" data-src="rajendra-p10-11.webp" data-alt="Page 11"></div>
+      <div class="fb-page" data-side="l" data-no="12" data-src="rajendra-p12-13.webp" data-alt="Page 12"></div>
+      <div class="fb-page" data-side="r" data-no="13" data-src="rajendra-p12-13.webp" data-alt="Page 13"></div>
+      <div class="fb-page" data-side="l" data-no="14" data-src="rajendra-p14-15.webp" data-alt="Page 14"></div>
+      <div class="fb-page" data-side="r" data-no="15" data-src="rajendra-p14-15.webp" data-alt="Page 15"></div>
+      <div class="fb-page" data-side="l" data-no="16" data-src="rajendra-p16-17.webp" data-alt="Page 16"></div>
+      <div class="fb-page" data-side="r" data-no="17" data-src="rajendra-p16-17.webp" data-alt="Page 17"></div>
+      <div class="fb-page" data-side="l" data-no="18" data-src="rajendra-p18-19.webp" data-alt="Page 18"></div>
+      <div class="fb-page" data-side="r" data-no="19" data-src="rajendra-p18-19.webp" data-alt="Page 19"></div>
+      <div class="fb-page" data-side="l" data-no="20" data-src="rajendra-p20-21.webp" data-alt="Page 20"></div>
+      <div class="fb-page" data-side="r" data-no="21" data-src="rajendra-p20-21.webp" data-alt="Page 21"></div>
+      <div class="fb-page" data-side="l" data-no="22" data-src="rajendra-p22-23.webp" data-alt="Page 22"></div>
+      <div class="fb-page" data-side="r" data-no="23" data-src="rajendra-p22-23.webp" data-alt="Page 23"></div>
+      <div class="fb-page" data-side="l" data-no="24" data-src="rajendra-p24-25.webp" data-alt="Page 24"></div>
+      <div class="fb-page" data-side="r" data-no="25" data-src="rajendra-p24-25.webp" data-alt="Page 25"></div>
+      <div class="fb-page" data-side="l" data-no="26" data-src="rajendra-p26-27.webp" data-alt="Page 26"></div>
+      <div class="fb-page" data-side="r" data-no="27" data-src="rajendra-p26-27.webp" data-alt="Page 27"></div>
+      <div class="fb-page" data-side="l" data-no="28" data-src="rajendra-p28-29.webp" data-alt="Page 28"></div>
+      <div class="fb-page" data-side="r" data-no="29" data-src="rajendra-p28-29.webp" data-alt="Page 29"></div>
+      <div class="fb-page" data-side="l" data-no="30" data-src="rajendra-p30-31.webp" data-alt="Page 30"></div>
+      <div class="fb-page" data-side="r" data-no="31" data-src="rajendra-p30-31.webp" data-alt="Page 31"></div>
+      <div class="fb-page" data-side="l" data-no="34" data-src="rajendra-p34-35.webp" data-alt="Page 34"></div>
+      <div class="fb-page" data-side="r" data-no="35" data-src="rajendra-p34-35.webp" data-alt="Page 35"></div>
+      <div class="fb-page" data-side="l" data-no="36" data-src="rajendra-p36-37.webp" data-alt="Page 36"></div>
+      <div class="fb-page" data-side="r" data-no="37" data-src="rajendra-p36-37.webp" data-alt="Page 37"></div>
+      <div class="fb-page" data-side="l" data-no="38" data-src="rajendra-p38-39.webp" data-alt="Page 38"></div>
+      <div class="fb-page" data-side="r" data-no="39" data-src="rajendra-p38-39.webp" data-alt="Page 39"></div>
+      <div class="fb-page" data-side="solo" data-src="rajendra-cover-back.webp" data-alt="I Am Rajendra, back cover"></div>
     </div>
     <!-- =================== END PAGES =================== -->
   </div>
@@ -277,7 +192,31 @@
   var SPEED = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 20 : 900;
 
   /* build sheets: page 1 = front of sheet 1, page 2 = back of sheet 1, ... */
+  var base = root.getAttribute('data-img-base') || '';
+  if (base && base.slice(-1) !== '/') base += '/';
   var pages = Array.prototype.slice.call(src.children);
+
+  /* each page gets its image(s); the src is only set when the page is near (see loadNear) */
+  function addImg(page, cls, alt) {
+    var img = document.createElement('img');
+    img.className = cls;
+    img.alt = alt || '';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.addEventListener('load', function () { img.classList.add('is-loaded'); });
+    page.appendChild(img);
+  }
+  pages.forEach(function (pg) {
+    if (!pg.getAttribute('data-src')) return;
+    if (pg.getAttribute('data-side') === 'solo') addImg(pg, 'fb-fill', '');
+    addImg(pg, 'fb-art', pg.getAttribute('data-alt'));
+  });
+  function loadPage(pg) {
+    if (!pg || pg._loaded || !pg.getAttribute('data-src')) return;
+    pg._loaded = true;
+    var url = base + pg.getAttribute('data-src');
+    pg.querySelectorAll('img').forEach(function (img) { img.src = url; });
+  }
   if (pages.length % 2) {
     var blank = document.createElement('div');
     blank.className = 'fb-page fb-blank';
@@ -328,7 +267,19 @@
     nextBtn.disabled = cur === n;
     if (cur === 0) status.textContent = 'Cover';
     else if (cur === n) status.textContent = 'Back cover';
-    else status.textContent = 'Pages ' + pad(cur * 2) + ' – ' + pad(cur * 2 + 1) + ' / ' + pad(total);
+    else {
+      var lp = leaves[cur - 1].querySelector('.fb-back .fb-page'), rp = leaves[cur].querySelector('.fb-front .fb-page');
+      var ln = lp && lp.getAttribute('data-no'), rn = rp && rp.getAttribute('data-no');
+      status.textContent = ln && rn ? 'Pages ' + pad(+ln) + ' – ' + pad(+rn) : (ln || rn ? 'Page ' + pad(+(ln || rn)) : '');
+    }
+    loadNear();
+  }
+
+  /* load the pages around the open spread (2 sheets back, 3 ahead) */
+  function loadNear() {
+    for (var i = Math.max(0, cur - 2); i <= Math.min(n - 1, cur + 2); i++) {
+      leaves[i].querySelectorAll('.fb-page').forEach(loadPage);
+    }
   }
 
   function markTurning(i, z, delay) {
