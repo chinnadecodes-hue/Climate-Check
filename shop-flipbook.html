@@ -43,15 +43,18 @@
 #flipbook .fb-book:focus-visible { outline: 2px solid var(--fb-teal); outline-offset: 10px; border-radius: 4px; }
 
 /* page-stack thickness under each half */
-#flipbook .fb-base { position: absolute; top: 0; width: 50%; height: 100%; background: var(--fb-paper); z-index: 0; transition: opacity .3s ease; }
+#flipbook .fb-base { position: absolute; top: 0; width: 50%; height: 100%; background: var(--fb-paper); z-index: 0; opacity: 1; visibility: visible;
+  /* appear only after the cover has finished landing, so no empty page shows while it turns */
+  transition: opacity .2s ease var(--fb-speed), visibility 0s linear var(--fb-speed); }
 #flipbook .fb-base-l { left: 0; box-shadow: -3px 3px 0 -1px #EFE6D9, -6px 6px 0 -2px #E3D8C8, -9px 9px 0 -3px #D6CAB8, 0 30px 50px -24px rgba(40,30,20,.45); }
 #flipbook .fb-base-r { right: 0; box-shadow: 3px 3px 0 -1px #EFE6D9, 6px 6px 0 -2px #E3D8C8, 9px 9px 0 -3px #D6CAB8, 0 30px 50px -24px rgba(40,30,20,.45); }
-#flipbook .fb-book.is-front .fb-base-l, #flipbook .fb-book.is-back .fb-base-r { opacity: 0; }
+/* ...and disappear instantly when the book closes */
+#flipbook .fb-book.is-front .fb-base-l, #flipbook .fb-book.is-back .fb-base-r { opacity: 0; visibility: hidden; transition: none; }
 
 /* leaves (one sheet = front page on the right, back page on the left once turned) */
 #flipbook .fb-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d;
-  transform: perspective(var(--fb-persp, 9000px)) rotateY(0deg); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); cursor: pointer; }
-#flipbook .fb-leaf.is-flipped { transform: perspective(var(--fb-persp, 9000px)) rotateY(-180deg); }
+  transform: perspective(2600px) rotateY(0deg); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); cursor: pointer; }
+#flipbook .fb-leaf.is-flipped { transform: perspective(2600px) rotateY(-180deg); }
 #flipbook .fb-leaf.is-dragging { transition: none; cursor: grabbing; }
 #flipbook .fb-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--fb-paper); container-type: size; }
 #flipbook .fb-back { transform: rotateY(180deg); }
@@ -360,16 +363,6 @@
     else if (e.key === 'End') { e.preventDefault(); go(n); }
   });
 
-  /* keep the 3D depth subtle: perspective = 60x page width, so a turning
-     page stays flat (under ~2% swell) and within the book's outline */
-  var persp = 9000;
-  function setPersp() {
-    var w = book.offsetWidth / 2;
-    if (w) { persp = Math.round(w * 60); book.style.setProperty('--fb-persp', persp + 'px'); }
-  }
-  setPersp();
-  window.addEventListener('resize', setPersp);
-
   /* click or drag a page to turn it */
   var drag = null;
   book.addEventListener('pointerdown', function (e) {
@@ -397,7 +390,7 @@
     var prog = Math.max(0, Math.min(1, (drag.fwd ? -dx : dx) / span));
     drag.p = prog;
     var angle = drag.fwd ? -180 * prog : -180 + 180 * prog;
-    drag.leaf.style.transform = 'perspective(' + persp + 'px) rotateY(' + angle + 'deg)';
+    drag.leaf.style.transform = 'perspective(2600px) rotateY(' + angle + 'deg)';
   });
   function endDrag(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
