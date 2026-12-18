@@ -1,0 +1,409 @@
+<!-- ==========================================================================
+  SHOP FLIPBOOK  (Elementor HTML widget)
+  Paste this whole file into ONE HTML widget.
+
+  How it behaves
+  - Starts as a closed book, centred, showing the front cover.
+  - Click / tap the cover (or drag it left) and it opens; the book slides so
+    the open spread sits evenly in the centre (left page + right page).
+  - Turn pages whenever you like: click the right page (next) or the left
+    page (previous), drag a page with the mouse / finger, use the arrow
+    buttons, or the keyboard arrow keys.
+  - After the last page the back cover closes and the book re-centres.
+
+  Editing pages
+  - All pages live inside <div class="fb-src"> near the bottom, in reading
+    order: first = front cover, last = back cover. Add, remove or reorder
+    <div class="fb-page"> blocks freely; the script pairs them into sheets.
+    (If the count is odd, a blank page is added before the back cover.)
+  - Product photos: replace PRODUCT_IMAGE_URL with your image link. If an
+    image is missing, a soft patterned placeholder is shown instead.
+  - Full-page image (e.g. a scanned catalogue page):
+      <div class="fb-page fb-full"><img src="PAGE_IMAGE_URL" alt="..."></div>
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+#flipbook { --fb-ivory:#FAF9F6; --fb-paper:#FFFBF5; --fb-ink:#181818; --fb-body:#66635F; --fb-teal:#005656; --fb-teal-d:#003F3F; --fb-orange:#E46D40; --fb-gold:#E9C9B8; --fb-speed:.9s;
+  background: var(--fb-ivory); padding: 40px 20px 56px; width: 100%; box-sizing: border-box; overflow: hidden; }
+#flipbook *, #flipbook *::before, #flipbook *::after { box-sizing: border-box; }
+#flipbook .fb-inner { max-width: 1100px; margin: 0 auto; }
+
+/* heading */
+#flipbook .fb-head { text-align: center; margin: 0 0 36px; }
+#flipbook .fb-title { margin: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: 46px; line-height: 1.1; letter-spacing: 1px; text-transform: uppercase; color: var(--fb-ink); }
+#flipbook .fb-rule { display: block; width: 98px; height: 1px; margin: 22px auto 0; background: #8A9A98; }
+
+/* stage + book */
+#flipbook .fb-stage { position: relative; display: flex; justify-content: center; padding: 10px 0 18px; }
+#flipbook .fb-book { position: relative; width: 100%; max-width: 940px; aspect-ratio: 2 / 1.38; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transform: translateX(0); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); }
+#flipbook .fb-book.is-front { transform: translateX(-25%); }   /* closed, cover on the right half -> shift to centre */
+#flipbook .fb-book.is-back  { transform: translateX(25%); }    /* closed, back cover on the left half -> shift to centre */
+#flipbook .fb-book:focus-visible { outline: 2px solid var(--fb-teal); outline-offset: 10px; border-radius: 4px; }
+
+/* page-stack thickness under each half */
+#flipbook .fb-base { position: absolute; top: 0; width: 50%; height: 100%; background: var(--fb-paper); z-index: 0; transition: opacity .3s ease; }
+#flipbook .fb-base-l { left: 0; box-shadow: -3px 3px 0 -1px #EFE6D9, -6px 6px 0 -2px #E3D8C8, -9px 9px 0 -3px #D6CAB8, 0 30px 50px -24px rgba(40,30,20,.45); }
+#flipbook .fb-base-r { right: 0; box-shadow: 3px 3px 0 -1px #EFE6D9, 6px 6px 0 -2px #E3D8C8, 9px 9px 0 -3px #D6CAB8, 0 30px 50px -24px rgba(40,30,20,.45); }
+#flipbook .fb-book.is-front .fb-base-l, #flipbook .fb-book.is-back .fb-base-r { opacity: 0; }
+
+/* leaves (one sheet = front page on the right, back page on the left once turned) */
+#flipbook .fb-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d;
+  transform: perspective(2600px) rotateY(0deg); transition: transform var(--fb-speed) cubic-bezier(.645,.045,.355,1); cursor: pointer; }
+#flipbook .fb-leaf.is-flipped { transform: perspective(2600px) rotateY(-180deg); }
+#flipbook .fb-leaf.is-dragging { transition: none; cursor: grabbing; }
+#flipbook .fb-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--fb-paper); container-type: size; }
+#flipbook .fb-back { transform: rotateY(180deg); }
+/* spine shading */
+#flipbook .fb-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+#flipbook .fb-front::after { background: linear-gradient(90deg, rgba(60,40,20,.20) 0%, rgba(60,40,20,.06) 4%, rgba(60,40,20,0) 10%, rgba(255,255,255,0) 94%, rgba(60,40,20,.05) 100%); }
+#flipbook .fb-back::after  { background: linear-gradient(270deg, rgba(60,40,20,.20) 0%, rgba(60,40,20,.06) 4%, rgba(60,40,20,0) 10%, rgba(255,255,255,0) 94%, rgba(60,40,20,.05) 100%); }
+
+/* ---------- page content ---------- */
+#flipbook .fb-page { position: relative; width: 100%; height: 100%; padding: 9cqw 9cqw 11cqw; display: flex; flex-direction: column; color: var(--fb-ink); font-family: 'Playfair Display', serif; }
+#flipbook .fb-pno { position: absolute; bottom: 4.5cqw; left: 0; right: 0; text-align: center; font-family: 'Poppins', sans-serif; font-size: 2.6cqw; letter-spacing: .2em; color: #9A948C; }
+#flipbook .fb-kick { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 2.8cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--fb-orange); margin: 0 0 2cqw; }
+#flipbook .fb-h { font-family: 'Cinzel', serif; font-weight: 400; font-size: 7cqw; line-height: 1.15; letter-spacing: .03em; text-transform: uppercase; margin: 0 0 3cqw; }
+#flipbook .fb-p { font-size: 3.6cqw; line-height: 1.75; color: var(--fb-body); margin: 0 0 3cqw; }
+#flipbook .fb-line { width: 14cqw; height: 1px; background: var(--fb-orange); margin: 1cqw 0 4cqw; border: 0; }
+
+/* product */
+#flipbook .fb-photo { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 0 5cqw; border-radius: 1.4cqw; overflow: hidden;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%), repeating-linear-gradient(45deg, #F2E6DA 0 3cqw, #EEDFD0 3cqw 6cqw); }
+#flipbook .fb-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+#flipbook .fb-photo .fb-tag { position: absolute; top: 3cqw; left: 3cqw; z-index: 1; padding: 1.2cqw 2.6cqw; border-radius: 99px; background: var(--fb-teal); color: #fff; font-family: 'Poppins', sans-serif; font-size: 2.5cqw; letter-spacing: .12em; text-transform: uppercase; }
+#flipbook .fb-name { font-family: 'Cinzel', serif; font-size: 5.4cqw; line-height: 1.2; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 1.4cqw; }
+#flipbook .fb-desc { font-size: 3.3cqw; line-height: 1.6; color: var(--fb-body); margin: 0 0 3.4cqw; }
+#flipbook .fb-buy { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+#flipbook .fb-price { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 4.6cqw; color: var(--fb-teal); }
+#flipbook .fb-btn { display: inline-block; padding: 1.8cqw 4.4cqw; border-radius: 99px; background: var(--fb-orange); color: #fff !important; text-decoration: none !important; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 2.9cqw; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease; }
+#flipbook .fb-btn:hover { background: #C95A30; }
+
+/* intro / contents list */
+#flipbook .fb-list { list-style: none; margin: 2cqw 0 0; padding: 0; }
+#flipbook .fb-list li { display: flex; justify-content: space-between; gap: 3cqw; padding: 2.4cqw 0; border-bottom: 1px dashed #DDD3C6; font-size: 3.6cqw; color: var(--fb-ink); }
+#flipbook .fb-list li span:last-child { font-family: 'Poppins', sans-serif; font-size: 3cqw; color: var(--fb-orange); }
+#flipbook .fb-quote { margin-top: auto; font-style: italic; font-size: 3.8cqw; line-height: 1.6; color: var(--fb-teal); border-left: 2px solid var(--fb-orange); padding-left: 4cqw; }
+
+/* covers */
+#flipbook .fb-cover { background: radial-gradient(120% 90% at 50% 20%, #0B6B69 0%, var(--fb-teal) 45%, var(--fb-teal-d) 100%); color: #FFF7EE; align-items: center; justify-content: center; text-align: center; padding: 10cqw; }
+#flipbook .fb-cover::before { content: ""; position: absolute; inset: 5cqw; border: 1px solid rgba(233,201,184,.7); outline: 1px solid rgba(233,201,184,.35); outline-offset: 1.6cqw; pointer-events: none; }
+#flipbook .fb-cover .fb-mark { width: 18cqw; height: 18cqw; margin: 0 auto 5cqw; color: var(--fb-gold); }
+#flipbook .fb-cover .fb-mark svg { width: 100%; height: 100%; display: block; }
+#flipbook .fb-cover .fb-kick { color: var(--fb-gold); }
+#flipbook .fb-cover .fb-h { font-size: 9.5cqw; margin: 0 0 4cqw; color: #FFF7EE; }
+#flipbook .fb-cover .fb-p { color: rgba(255,247,238,.8); font-size: 3.6cqw; font-style: italic; margin: 0; }
+#flipbook .fb-cover .fb-open { margin-top: 8cqw; font-family: 'Poppins', sans-serif; font-size: 2.6cqw; letter-spacing: .25em; text-transform: uppercase; color: var(--fb-gold); animation: fb-pulse 2.2s ease-in-out infinite; }
+#flipbook .fb-backcover .fb-h { font-size: 6.4cqw; }
+#flipbook .fb-backcover .fb-btn { margin-top: 6cqw; }
+@keyframes fb-pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* full-page image + blank */
+#flipbook .fb-full { padding: 0; }
+#flipbook .fb-full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#flipbook .fb-blank { background: var(--fb-paper); }
+
+/* controls */
+#flipbook .fb-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; }
+#flipbook .fb-nav { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #D9D2C8; background: #fff; color: var(--fb-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  box-shadow: 0 6px 16px -10px rgba(60,40,20,.4); transition: border-color .2s ease, color .2s ease, opacity .2s ease; }
+#flipbook .fb-nav:hover:not(:disabled) { border-color: var(--fb-orange); color: var(--fb-orange); }
+#flipbook .fb-nav:disabled { opacity: .35; cursor: default; }
+#flipbook .fb-nav:focus-visible { outline: 2px solid var(--fb-teal); outline-offset: 2px; }
+#flipbook .fb-nav svg { width: 20px; height: 20px; }
+#flipbook .fb-status { min-width: 150px; text-align: center; font-family: 'Poppins', sans-serif; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--fb-body); }
+#flipbook .fb-hint { margin: 14px 0 0; text-align: center; font-family: 'Poppins', sans-serif; font-style: italic; font-size: 12px; color: #5E7A78; }
+
+@media (max-width: 767px) {
+  #flipbook { padding: 28px 10px 40px; }
+  #flipbook .fb-title { font-size: 32px; }
+  #flipbook .fb-head { margin-bottom: 24px; }
+  #flipbook .fb-controls { gap: 14px; }
+  #flipbook .fb-status { min-width: 120px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flipbook { --fb-speed: .01s; }
+  #flipbook .fb-cover .fb-open { animation: none; }
+}
+</style>
+
+<section id="flipbook" aria-labelledby="fb-title">
+  <div class="fb-inner">
+    <header class="fb-head">
+      <h2 class="fb-title" id="fb-title">Our Catalogue</h2>
+      <span class="fb-rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="fb-stage">
+      <div class="fb-book is-front" tabindex="0" role="region" aria-roledescription="flipbook" aria-label="Shop catalogue flipbook. Use left and right arrow keys to turn pages.">
+        <div class="fb-base fb-base-l"></div>
+        <div class="fb-base fb-base-r"></div>
+        <!-- sheets are built here by the script -->
+      </div>
+    </div>
+
+    <div class="fb-controls">
+      <button type="button" class="fb-nav fb-prev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="fb-status" aria-live="polite">Cover</span>
+      <button type="button" class="fb-nav fb-next" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p class="fb-hint">Click the cover to open &middot; click, drag or swipe the pages to turn them</p>
+
+    <!-- ===================== PAGES (in reading order) ===================== -->
+    <div class="fb-src" hidden>
+
+      <!-- 1 · FRONT COVER -->
+      <div class="fb-page fb-cover">
+        <div class="fb-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 6l4 8h-8zM26 14h12l3 9H23zM20 23h24l3 10H17zM14 33h36v4H14zM17 37h30v18H17zM28 55V44a4 4 0 018 0v11M10 55h44"/></svg>
+        </div>
+        <p class="fb-kick">Heritage Collection</p>
+        <h3 class="fb-h">Shop<br>Catalogue</h3>
+        <p class="fb-p">Crafted keepsakes inspired by India's living monuments</p>
+        <p class="fb-open">Click to open</p>
+      </div>
+
+      <!-- 2 · INSIDE COVER / CONTENTS -->
+      <div class="fb-page">
+        <p class="fb-kick">Inside</p>
+        <h3 class="fb-h">Welcome</h3>
+        <hr class="fb-line">
+        <p class="fb-p">Every piece in this catalogue is made in small batches with local artisans. Turn the pages to explore the collection.</p>
+        <ul class="fb-list">
+          <li><span>Stone &amp; Clay</span><span>03</span></li>
+          <li><span>Textiles</span><span>05</span></li>
+          <li><span>Prints &amp; Paper</span><span>07</span></li>
+        </ul>
+        <p class="fb-quote">"Carry a little of the temple home with you."</p>
+        <span class="fb-pno">02</span>
+      </div>
+
+      <!-- 3 · PRODUCT -->
+      <div class="fb-page">
+        <div class="fb-photo"><span class="fb-tag">Bestseller</span><img src="PRODUCT_IMAGE_URL" alt="Soapstone temple miniature" onerror="this.remove()"></div>
+        <h4 class="fb-name">Soapstone Miniature</h4>
+        <p class="fb-desc">Hand-carved replica of a temple shikhara, finished by artisans in Karnataka.</p>
+        <div class="fb-buy"><span class="fb-price">&#8377;1,450</span><a class="fb-btn" href="#">Shop now</a></div>
+        <span class="fb-pno">03</span>
+      </div>
+
+      <!-- 4 · PRODUCT -->
+      <div class="fb-page">
+        <div class="fb-photo"><img src="PRODUCT_IMAGE_URL" alt="Terracotta lamp" onerror="this.remove()"></div>
+        <h4 class="fb-name">Terracotta Lamp</h4>
+        <p class="fb-desc">Wheel-thrown clay diya with carved lattice, inspired by temple jaali work.</p>
+        <div class="fb-buy"><span class="fb-price">&#8377;650</span><a class="fb-btn" href="#">Shop now</a></div>
+        <span class="fb-pno">04</span>
+      </div>
+
+      <!-- 5 · PRODUCT -->
+      <div class="fb-page">
+        <div class="fb-photo"><span class="fb-tag">New</span><img src="PRODUCT_IMAGE_URL" alt="Handloom stole" onerror="this.remove()"></div>
+        <h4 class="fb-name">Handloom Stole</h4>
+        <p class="fb-desc">Soft cotton stole woven with motifs taken from Hoysala stone friezes.</p>
+        <div class="fb-buy"><span class="fb-price">&#8377;1,200</span><a class="fb-btn" href="#">Shop now</a></div>
+        <span class="fb-pno">05</span>
+      </div>
+
+      <!-- 6 · PRODUCT -->
+      <div class="fb-page">
+        <div class="fb-photo"><img src="PRODUCT_IMAGE_URL" alt="Block-printed tote" onerror="this.remove()"></div>
+        <h4 class="fb-name">Block-Print Tote</h4>
+        <p class="fb-desc">Sturdy canvas tote, hand block-printed with natural dyes.</p>
+        <div class="fb-buy"><span class="fb-price">&#8377;850</span><a class="fb-btn" href="#">Shop now</a></div>
+        <span class="fb-pno">06</span>
+      </div>
+
+      <!-- 7 · PRODUCT -->
+      <div class="fb-page">
+        <div class="fb-photo"><img src="PRODUCT_IMAGE_URL" alt="Heritage art print" onerror="this.remove()"></div>
+        <h4 class="fb-name">Heritage Art Print</h4>
+        <p class="fb-desc">Archival giclée print of a hand-drawn temple elevation, A3 size.</p>
+        <div class="fb-buy"><span class="fb-price">&#8377;990</span><a class="fb-btn" href="#">Shop now</a></div>
+        <span class="fb-pno">07</span>
+      </div>
+
+      <!-- 8 · PRODUCT -->
+      <div class="fb-page">
+        <div class="fb-photo"><span class="fb-tag">Gift</span><img src="PRODUCT_IMAGE_URL" alt="Postcard set" onerror="this.remove()"></div>
+        <h4 class="fb-name">Postcard Set</h4>
+        <p class="fb-desc">Twelve illustrated postcards of India's monuments in a kraft box.</p>
+        <div class="fb-buy"><span class="fb-price">&#8377;450</span><a class="fb-btn" href="#">Shop now</a></div>
+        <span class="fb-pno">08</span>
+      </div>
+
+      <!-- 9 · CLOSING PAGE -->
+      <div class="fb-page">
+        <p class="fb-kick">Thank you</p>
+        <h3 class="fb-h">Every purchase gives back</h3>
+        <hr class="fb-line">
+        <p class="fb-p">A share of every order supports the conservation of heritage sites and the artisans who keep these crafts alive.</p>
+        <p class="fb-quote">Free shipping on orders above &#8377;1,500.</p>
+        <span class="fb-pno">09</span>
+      </div>
+
+      <!-- 10 · BACK COVER -->
+      <div class="fb-page fb-cover fb-backcover">
+        <p class="fb-kick">Heritage Collection</p>
+        <h3 class="fb-h">Visit the full shop</h3>
+        <p class="fb-p">More pieces are added every season.</p>
+        <a class="fb-btn" href="#">Browse all products</a>
+      </div>
+
+    </div>
+    <!-- =================== END PAGES =================== -->
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('flipbook');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  var book = root.querySelector('.fb-book');
+  var src = root.querySelector('.fb-src');
+  var prevBtn = root.querySelector('.fb-prev');
+  var nextBtn = root.querySelector('.fb-next');
+  var status = root.querySelector('.fb-status');
+  var SPEED = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 20 : 900;
+
+  /* build sheets: page 1 = front of sheet 1, page 2 = back of sheet 1, ... */
+  var pages = Array.prototype.slice.call(src.children);
+  if (pages.length % 2) {
+    var blank = document.createElement('div');
+    blank.className = 'fb-page fb-blank';
+    pages.splice(pages.length - 1, 0, blank);
+  }
+  var total = pages.length;
+  var leaves = [];
+  for (var p = 0; p < total; p += 2) {
+    var leaf = document.createElement('div');
+    leaf.className = 'fb-leaf';
+    var front = document.createElement('div');
+    front.className = 'fb-face fb-front';
+    front.appendChild(pages[p]);
+    var back = document.createElement('div');
+    back.className = 'fb-face fb-back';
+    back.appendChild(pages[p + 1]);
+    leaf.appendChild(front);
+    leaf.appendChild(back);
+    book.appendChild(leaf);
+    leaves.push(leaf);
+  }
+  src.parentNode.removeChild(src);
+
+  var n = leaves.length;
+  var cur = 0;            /* number of sheets turned to the left */
+  var turning = [];       /* per-sheet timers while a sheet is in motion */
+
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+
+  function layout() {
+    leaves.forEach(function (l, i) {
+      var flipped = i < cur;
+      l.classList.toggle('is-flipped', flipped);
+      if (!turning[i]) l.style.zIndex = flipped ? i + 1 : n - i + 1;
+      /* only the two visible pages are reachable by keyboard / screen readers */
+      var visible = (i === cur) || (i === cur - 1);
+      l.querySelector('.fb-front').setAttribute('aria-hidden', !(i === cur));
+      l.querySelector('.fb-back').setAttribute('aria-hidden', !(i === cur - 1));
+      l.querySelectorAll('a, button').forEach(function (el) {
+        var face = el.closest('.fb-face');
+        var show = face.classList.contains('fb-front') ? i === cur : i === cur - 1;
+        el.tabIndex = show && visible ? 0 : -1;
+      });
+    });
+    book.classList.toggle('is-front', cur === 0);
+    book.classList.toggle('is-back', cur === n);
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === n;
+    if (cur === 0) status.textContent = 'Cover';
+    else if (cur === n) status.textContent = 'Back cover';
+    else status.textContent = 'Pages ' + pad(cur * 2) + ' – ' + pad(cur * 2 + 1) + ' / ' + pad(total);
+  }
+
+  function markTurning(i, z, delay) {
+    clearTimeout(turning[i]);
+    leaves[i].style.zIndex = z;
+    turning[i] = setTimeout(function () { turning[i] = 0; layout(); }, SPEED + (delay || 0) + 60);
+  }
+
+  function go(to) {
+    to = Math.max(0, Math.min(n, to));
+    if (to === cur) { layout(); return; }
+    var fwd = to > cur;
+    var from = cur;
+    var count = Math.abs(to - from);
+    for (var k = 0; k < count; k++) {
+      var i = fwd ? from + k : from - 1 - k;
+      var delay = k * 70;
+      leaves[i].style.transitionDelay = delay ? delay + 'ms' : '';
+      markTurning(i, 200 + (fwd ? i : n - i), delay);
+      (function (leaf, d) { setTimeout(function () { leaf.style.transitionDelay = ''; }, SPEED + d); })(leaves[i], delay);
+    }
+    cur = to;
+    layout();
+  }
+
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+  book.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(n); }
+  });
+
+  /* click or drag a page to turn it */
+  var drag = null;
+  book.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || e.target.closest('a, button, input, select, textarea')) return;
+    var leaf = e.target.closest('.fb-leaf');
+    if (!leaf) return;
+    var i = leaves.indexOf(leaf);
+    var fwd = i === cur, bwd = i === cur - 1;
+    if (!fwd && !bwd) return;
+    drag = { leaf: leaf, i: i, fwd: fwd, x: e.clientX, y: e.clientY, moved: false, p: 0, id: e.pointerId };
+  });
+  book.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.moved = true;
+      try { book.setPointerCapture(e.pointerId); } catch (err) {}
+      clearTimeout(turning[drag.i]); turning[drag.i] = 0;
+      drag.leaf.style.zIndex = 300;
+      drag.leaf.classList.add('is-dragging');
+    }
+    var span = book.offsetWidth * 0.75;
+    var prog = Math.max(0, Math.min(1, (drag.fwd ? -dx : dx) / span));
+    drag.p = prog;
+    var angle = drag.fwd ? -180 * prog : -180 + 180 * prog;
+    drag.leaf.style.transform = 'perspective(2600px) rotateY(' + angle + 'deg)';
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag; drag = null;
+    if (!d.moved) { if (e && e.type === 'pointerup') go(d.fwd ? cur + 1 : cur - 1); return; }
+    d.leaf.classList.remove('is-dragging');
+    d.leaf.style.transform = '';
+    if (d.p > 0.25) {
+      go(d.fwd ? cur + 1 : cur - 1);
+    } else {
+      markTurning(d.i, 300);
+      layout();
+    }
+  }
+  book.addEventListener('pointerup', endDrag);
+  book.addEventListener('pointercancel', endDrag);
+
+  layout();
+})();
+</script>
