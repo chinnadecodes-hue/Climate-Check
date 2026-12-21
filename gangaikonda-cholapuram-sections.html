@@ -1,7 +1,7 @@
 <!-- ==========================================================================
   BRIHADESHWARA TEMPLE, GANGAIKONDA CHOLAPURAM · COMBINED SECTIONS  (Elementor HTML widget / template)
-  Introduction · Local Flavours flip book · Travel · Climate (weather) · Emergency + Tips ·
-  Golden Rules · Nearby Places · Bela Feedback Form · Closing line
+  Introduction · Local Flavours flip book · Travel · Pop-ups in one line (Climate · Emergency · Tips · Golden Rules) ·
+  Nearby Places · Bela Feedback Form · Closing line
 
   Paste this whole file into ONE HTML widget. It has no <script>, so it also works when the
   template is shown through a shortcode. The scripts you already have in Elementor > Custom Code
@@ -550,17 +550,79 @@
   @media (prefers-reduced-motion: reduce) { #climate-check * { transition: none !important; animation: none !important; } }
 
   /* ==========================================================
-     3. EMERGENCY + TIPS & SUGGESTIONS: two pop-ups side by side (Emergency left, Tips right).
-        Opening one makes it full width; the other moves below it.
+     POP-UPS ROW: Climate · Emergency · Tips · Golden Rules as four closed cards in one line.
+     The card you open moves below the row at full width; the X or a tap outside closes it.
      ========================================================== */
-  #hi-gcp-page .hi-pops { max-width: 1200px; margin: 0 auto; padding: 72px 20px 0; box-sizing: border-box;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; align-items: center; }
-  #hi-gcp-page .hi-pops > .hi-pop { min-width: 0; }
-  #hi-gcp-page .hi-pops:has(details[open]) { grid-template-columns: 1fr; }
-  #hi-gcp-page .hi-pops .em-fold, #hi-gcp-page .hi-pops .tp-kit { margin-top: 12px; margin-bottom: 12px; }
-  @media (max-width: 900px) {
-    #hi-gcp-page .hi-pops { grid-template-columns: 1fr; padding-top: 56px; gap: 8px; }
+  #hi-gcp-page .hi-pops { --pop-h: 320px; max-width: 1200px; margin: 0 auto; padding: 72px 20px 0; box-sizing: border-box;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px 22px; }
+  #hi-gcp-page .hi-pops > .hi-pop { flex: 0 0 calc((100% - 66px) / 4); min-width: 0; position: relative; }
+  #hi-gcp-page .hi-pops > .hi-pop:has(details[open]) { flex-basis: 100%; z-index: 50; }
+  @media (min-width: 1100px) { #hi-gcp-page .hi-pops > .hi-pop:has(details[open]) { order: 1; } }
+  @media (max-width: 1099px) { #hi-gcp-page .hi-pops > .hi-pop { flex-basis: calc((100% - 22px) / 2); } }
+  @media (max-width: 560px)  { #hi-gcp-page .hi-pops { padding-top: 56px; } #hi-gcp-page .hi-pops > .hi-pop { flex-basis: 100%; } }
+
+  /* the two pasted widgets, made the same compact size as the others while closed */
+  #hi-gcp-page .hi-pops .em-fold { width: 100%; margin: 14px 0 20px; }
+  #hi-gcp-page .hi-pops .em-sheet { min-height: var(--pop-h); padding: 26px 16px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #hi-gcp-page .hi-pops .em-fold .em-t { font-size: 25px; gap: 10px; }
+  #hi-gcp-page .hi-pops .em-mini { flex-wrap: wrap; gap: 6px; }
+  #hi-gcp-page .hi-pops .em-mini b { font-size: 12px; padding: 5px 7px; }
+  #hi-gcp-page .hi-pops .tp-kit { width: 100%; min-height: var(--pop-h); margin: 14px 0 20px; padding: 24px 18px 22px; flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
+  #hi-gcp-page .hi-pops .tp-case { width: 92px; }
+  #hi-gcp-page .hi-pops .tp-kit .tp-title { font-size: 24px; margin: 6px 0 4px; }
+
+  /* Climate and Golden Rules closed cards (same look as the Tips card) */
+  #hi-gcp-page .hi-pz { position: relative; margin: 0; padding: 0; border: 0; box-sizing: border-box; }
+  #hi-gcp-page .hi-pz *, #hi-gcp-page .hi-pz *::before, #hi-gcp-page .hi-pz *::after { box-sizing: border-box; }
+  #hi-gcp-page .hi-pz > summary { display: block; list-style: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+  #hi-gcp-page .hi-pz > summary::-webkit-details-marker { display: none; }
+  #hi-gcp-page .hi-pz > summary::marker { content: ""; }
+  #hi-gcp-page .hi-kit { box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: var(--pop-h); margin: 14px 0 20px; padding: 24px 18px 22px; text-align: center; border-radius: 20px;
+    background: linear-gradient(135deg, #FFFDFB 0%, #FDEADF 100%); border: 1px solid rgba(228, 109, 64, .35); box-shadow: 0 22px 44px -24px rgba(120, 50, 20, .55); transition: transform .3s ease; }
+  #hi-gcp-page .hi-kit:hover { transform: translateY(-3px); }
+  #hi-gcp-page .hi-kit::before { content: ""; position: absolute; top: 0; left: 22px; width: 64px; height: 3px; border-radius: 0 0 3px 3px; background: #E46D40; }
+  #hi-gcp-page .hi-kit::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(228, 109, 64, .12), transparent 70%); }
+  #hi-gcp-page .hi-kit-art { flex: none; width: 92px; height: auto; overflow: visible; }
+  #hi-gcp-page .hi-kit-t { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  #hi-gcp-page .hi-kit-kick { font: 600 11px/1 'Poppins', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #E46D40; }
+  #hi-gcp-page .hi-kit-title { margin: 8px 0 4px; font: 500 24px/1.1 'Cinzel', serif; color: #2B1B14; }
+  #hi-gcp-page .hi-kit-sub { font: italic 400 14.5px/1.4 'Playfair Display', serif; color: #7A4A35; }
+  #hi-gcp-page .hi-kit-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 16px; border-radius: 999px; background: #005656; color: #fff;
+    font: 600 11.5px/1 'Poppins', sans-serif; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 8px 18px -8px rgba(0, 86, 86, .8); }
+  #hi-gcp-page .hi-kit-btn b { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #E46D40; font: 700 11px/1 'Poppins', sans-serif; letter-spacing: 0; }
+  #hi-gcp-page .hi-rays { transform-box: fill-box; transform-origin: 50% 50%; animation: hiSpin 10s linear infinite; }
+  #hi-gcp-page .hi-cloud { animation: hiBob 3.2s ease-in-out infinite; }
+  #hi-gcp-page .hi-drop { animation: hiRain 1.6s ease-in infinite; }
+  #hi-gcp-page .hi-drop.d2 { animation-delay: .5s; } #hi-gcp-page .hi-drop.d3 { animation-delay: 1s; }
+  #hi-gcp-page .hi-badge { transform-box: fill-box; transform-origin: 50% 50%; animation: hiPulse 2.4s ease-in-out infinite; }
+  #hi-gcp-page .hi-spark { transform-box: fill-box; transform-origin: 50% 50%; animation: hiTwinkle 1.8s ease-in-out infinite; }
+  @keyframes hiSpin { to { transform: rotate(360deg); } }
+  @keyframes hiBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes hiRain { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(8px); } }
+  @keyframes hiPulse { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.08) rotate(-8deg); } }
+  @keyframes hiTwinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.5); opacity: .5; } }
+  @keyframes hiPzIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  /* open state */
+  #hi-gcp-page .hi-pz-x { display: none; }
+  #hi-gcp-page .hi-pz[open] > summary { cursor: default; }
+  #hi-gcp-page .hi-pz[open] > summary::before { content: ""; position: fixed; inset: -100vh -100vw; z-index: 55; background: transparent; cursor: default; }
+  #hi-gcp-page .hi-pz[open] .hi-kit { display: none; }
+  #hi-gcp-page .hi-pz[open] { margin: 14px 0 10px; border-radius: 24px; background: radial-gradient(circle at 100% 0, rgba(228, 109, 64, .1), transparent 40%), #FBF7F3;
+    border: 1px solid rgba(228, 109, 64, .25); box-shadow: 0 26px 50px -30px rgba(120, 50, 20, .5); animation: hiPzIn .45s ease both; }
+  #hi-gcp-page .hi-pz[open] .hi-pz-x { position: absolute; z-index: 61; top: 18px; right: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; color: #005656; box-shadow: 0 6px 16px rgba(0, 0, 0, .16); cursor: pointer; transition: transform .4s ease, background .25s, color .25s; }
+  #hi-gcp-page .hi-pz[open] .hi-pz-x:hover { transform: rotate(90deg); background: #005656; color: #fff; }
+  #hi-gcp-page .hi-pz-x svg { width: 16px; height: 16px; }
+  #hi-gcp-page .hi-pz-body { position: relative; z-index: 60; }
+  #hi-gcp-page .hi-pz #climate-check { padding: 40px 28px 36px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 { padding: 52px 28px 44px; }
+  @media (max-width: 700px) {
+    #hi-gcp-page .hi-pz #climate-check { padding: 64px 14px 24px; }
+    #hi-gcp-page .hi-pz #golden-rules-v2 { padding: 64px 14px 30px; }
   }
+  @media (prefers-reduced-motion: reduce) { #hi-gcp-page .hi-kit * { animation: none !important; } }
 
   /* ==========================================================
      4. GOLDEN RULES OF HERITAGE ETIQUETTE
@@ -1342,7 +1404,31 @@
 }'></div>
 </section>
 
-<!-- ===================== 2. WEATHER FORECAST ===================== -->
+<!-- ===================== 2. TAP-TO-OPEN POP-UPS IN ONE LINE: Climate · Emergency · Tips & Suggestions · Golden Rules =====================
+     Each closed card opens to full width when tapped; the X or a tap outside closes it. -->
+<section class="hi-pops" aria-label="Climate, emergency contacts, travel tips and golden rules">
+<div class="hi-pop hi-pop--climate">
+<details class="hi-pz">
+  <summary aria-label="Climate: live weather and forecast">
+    <span class="hi-kit">
+      <svg class="hi-kit-art hi-art-cl" viewBox="0 0 120 100" aria-hidden="true">
+  <g class="hi-sun"><circle cx="46" cy="40" r="17" fill="#F6B94A" stroke="#E46D40" stroke-width="2"/>
+  <g class="hi-rays" stroke="#F6B94A" stroke-width="3.2" stroke-linecap="round"><path d="M46 10v7M46 63v7M16 40h7M69 40h7M25 19l5 5M62 56l5 5M67 19l-5 5M30 56l-5 5"/></g></g>
+  <path class="hi-cloud" d="M40 80h50a15 15 0 0 0 0-30 20 20 0 0 0-38-4 13 13 0 0 0-12 34z" fill="#FFF6EF" stroke="#005656" stroke-width="3" stroke-linejoin="round"/>
+  <path class="hi-drop d1" d="M54 86l-3 7" stroke="#005656" stroke-width="3" stroke-linecap="round"/>
+  <path class="hi-drop d2" d="M70 86l-3 7" stroke="#E46D40" stroke-width="3" stroke-linecap="round"/>
+  <path class="hi-drop d3" d="M86 86l-3 7" stroke="#005656" stroke-width="3" stroke-linecap="round"/>
+</svg>
+      <span class="hi-kit-t">
+        <span class="hi-kit-kick">Live weather</span>
+        <span class="hi-kit-title">Climate</span>
+        <span class="hi-kit-sub">Today, tomorrow &amp; the days ahead</span>
+        <span class="hi-kit-btn"><b>☀</b>Check weather</span>
+      </span>
+    </span>
+    <span class="hi-pz-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12"/></svg></span>
+  </summary>
+  <div class="hi-pz-body">
 <section class="cc-section" id="climate-check" data-state="loading" aria-labelledby="cc-title"
   data-lat="11.2086" data-lon="79.4486"
   data-name="Brihadeshwara Temple" data-place="Gangaikonda Cholapuram">
@@ -1398,9 +1484,9 @@
     </p>
   </div>
 </section>
-
-<!-- ===================== 3. EMERGENCY (left) + TIPS & SUGGESTIONS (right): tap-to-open pop-ups ===================== -->
-<section class="hi-pops" aria-label="Emergency contacts and travel tips">
+  </div>
+</details>
+</div>
 <div class="hi-pop hi-pop--emg">
 <!-- EMERGENCY (CSS only): one folded paper card; tap it and the five helplines spread out as cards. Tap a card to call. Tap outside or the X to fold it back. Paste this whole block into ONE Elementor HTML widget. -->
 <style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@600&display=swap');</style>
@@ -1741,9 +1827,28 @@
   </details>
 </div>
 </div>
-</section>
-
-<!-- ===================== 4. GOLDEN RULES OF HERITAGE ETIQUETTE ===================== -->
+<div class="hi-pop hi-pop--rules">
+<details class="hi-pz">
+  <summary aria-label="Golden Rules of Heritage Etiquette">
+    <span class="hi-kit">
+      <svg class="hi-kit-art hi-art-gr" viewBox="0 0 120 100" aria-hidden="true">
+  <path d="M30 18h56a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8H30z" fill="#FFF6EF" stroke="#005656" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 18a8 8 0 0 0-8 8v54a8 8 0 0 0 8 8" fill="#E46D40" stroke="#005656" stroke-width="3"/>
+  <path d="M42 36h36M42 48h36M42 60h24" stroke="#005656" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+  <g class="hi-badge"><circle cx="88" cy="74" r="15" fill="#F6B94A" stroke="#E46D40" stroke-width="2.4"/>
+  <path d="M88 65l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#FFF6EF" stroke="#B8553D" stroke-width="1.2" stroke-linejoin="round"/></g>
+  <g class="hi-spark" fill="#E46D40"><path d="M104 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g>
+</svg>
+      <span class="hi-kit-t">
+        <span class="hi-kit-kick">Preservation guide</span>
+        <span class="hi-kit-title">Golden Rules</span>
+        <span class="hi-kit-sub">Six ways to care for heritage</span>
+        <span class="hi-kit-btn"><b>6</b>Read the rules</span>
+      </span>
+    </span>
+    <span class="hi-pz-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12"/></svg></span>
+  </summary>
+  <div class="hi-pz-body">
 <section class="gv-section" id="golden-rules-v2" aria-labelledby="gv-title">
   <div class="gv-inner">
     <header class="gv-head">
@@ -1815,8 +1920,12 @@
     </ul>
   </div>
 </section>
+  </div>
+</details>
+</div>
+</section>
 
-<!-- ===================== 5. NEARBY PLACES TO VISIT ===================== -->
+<!-- ===================== 3. NEARBY PLACES TO VISIT ===================== -->
 <div id="hi-nearby-places">
   <div class="hi-container">
 
@@ -1962,7 +2071,7 @@
   </div>
 </div>
 
-<!-- ===================== 6. BELA FEEDBACK FORM ===================== -->
+<!-- ===================== 4. BELA FEEDBACK FORM ===================== -->
 <section class="bela-form" aria-labelledby="bela-form-title">
   <div class="bela-form__wrap">
     <div class="bela-form__stage">
@@ -1992,7 +2101,7 @@
   </div>
 </section>
 
-<!-- ===================== 7. CLOSING LINE + DIVIDER ===================== -->
+<!-- ===================== 5. CLOSING LINE + DIVIDER ===================== -->
 <p class="hi-closing">Let us Cherish &amp; Preserve our Heritage!</p>
 <div class="hi-end-rule" aria-hidden="true"><span class="is-l"></span><span class="is-r"></span></div>
 
