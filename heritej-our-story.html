@@ -1584,153 +1584,158 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
     <p class="eyebrow">Our people</p>
     <h2 class="h2" id="h-credits" style="margin-bottom:0" data-words>Minds at work.</h2>
     <!--
-      TEAM SLIDER. Names were taken from the image file names, so please check spelling / full names,
-      and replace each "Role — to be supplied" line (.tm-r) with the real role.
-      To add a person, copy any <li class="tm"> item and change the photo, name and role;
-      the counter and slider adapt automatically.
+      PEOPLE. CEO on top, then everyone else in a grid: round photo on the left, details on the right.
+      Photo: replace the empty <figure class="person-ph tm-empty" ...></figure> with
+             <figure class="person-ph"><img src="PHOTO-URL" alt="Name"></figure>
+      Role / description: replace the placeholder text and remove data-pending to show the line.
     -->
-    <article class="tm-featured" aria-labelledby="featured-person-name">
-      <figure class="tm-ph tm-empty" role="img" aria-label="Profile image placeholder"></figure>
-      <div class="tm-featured-content">
-      <h3 class="tm-featured-name" id="featured-person-name">Dr. E. Sivanagi Reddy</h3>
-      <p class="tm-featured-sthapathi">Sthapathi</p>
-      <p class="tm-featured-role"><em>Chief Executive Officer</em></p>
-      <a class="li-link li-featured" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Dr. E. Sivanagi Reddy on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-
+    <article class="ceo-card" aria-labelledby="featured-person-name" data-rv="up">
+      <figure class="person-ph ceo-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+      <div class="person-info">
+        <h3 class="person-name ceo-name" id="featured-person-name">Dr. E. Sivanagi Reddy</h3>
+        <p class="person-role">Chief Executive Officer</p>
+        <p class="person-sub">Sthapathi</p>
+        <a class="li-link li-featured" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Dr. E. Sivanagi Reddy on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
       </div>
     </article>
 
-    <div class="team-wrap" id="team" role="region" aria-roledescription="carousel" aria-label="Our people">
-      <ul class="tm-track" id="tmTrack" tabindex="0" aria-label="Team members. Use the left and right arrow keys, drag, or the buttons.">
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="1 of 15">
-          <div class="tm-in" data-portrait="01"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Alex Morgan</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Alex Morgan on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="2 of 15">
-          <div class="tm-in" data-portrait="02"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Taylor Reed</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Taylor Reed on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="3 of 15">
-          <div class="tm-in" data-portrait="03"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Jordan Lee</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Jordan Lee on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="4 of 15">
-          <div class="tm-in" data-portrait="04"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Casey Parker</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Casey Parker on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="5 of 15">
-          <div class="tm-in" data-portrait="05"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Riley Brooks</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Riley Brooks on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="6 of 15">
-          <div class="tm-in" data-portrait="06"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Jamie Ellis</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Jamie Ellis on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="7 of 15">
-          <div class="tm-in" data-portrait="07"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Avery Quinn</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Avery Quinn on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="8 of 15">
-          <div class="tm-in" data-portrait="08"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Morgan Blake</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Morgan Blake on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="9 of 15">
-          <div class="tm-in" data-portrait="09"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Cameron Hayes</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Cameron Hayes on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="10 of 15">
-          <div class="tm-in" data-portrait="10"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Drew Carter</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Drew Carter on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="11 of 15">
-          <div class="tm-in" data-portrait="11"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Robin Lane</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Robin Lane on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="12 of 15">
-          <div class="tm-in" data-portrait="12"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Skyler James</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Skyler James on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="13 of 15">
-          <div class="tm-in" data-portrait="13"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Quinn Harper</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Quinn Harper on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="14 of 15">
-          <div class="tm-in" data-portrait="14"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Reese Bennett</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Reese Bennett on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-        <li class="tm" role="group" aria-roledescription="slide" aria-label="15 of 15">
-          <div class="tm-in" data-portrait="15"><p class="tm-label">The people behind <span class="heritej-brand-word">Heri<span class="heritej-brand-tej">tej</span></span></p>
-            <figure class="tm-ph tm-empty" role="img" aria-label="Empty portrait placeholder"></figure>
-            <h3 class="tm-n">Charlie Wells</h3>
-            <p class="tm-r" data-pending aria-hidden="true">Role — to be supplied</p>
-            <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Charlie Wells on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-          </div>
-        </li>
-      </ul>
-      <div class="tm-ctrl">
-        <button type="button" id="tmPrev" aria-label="Previous person">←</button>
-        <button type="button" id="tmNext" aria-label="Next person">→</button>
-        <span class="tm-count" id="tmCount" aria-live="off">01–03 / 15</span>
-        <i class="tm-bar" aria-hidden="true"><b id="tmBar"></b></i>
-        <button type="button" class="tm-play" id="tmPlay" aria-label="Start automatic sliding">Play</button>
-      </div>
-    </div>
+    <ul class="people-grid" aria-label="Our team" data-rv="up" style="--d:.1s">
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Alex Morgan</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Alex Morgan on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Taylor Reed</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Taylor Reed on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Jordan Lee</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Jordan Lee on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Casey Parker</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Casey Parker on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Riley Brooks</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Riley Brooks on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Jamie Ellis</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Jamie Ellis on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Avery Quinn</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Avery Quinn on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Morgan Blake</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Morgan Blake on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Cameron Hayes</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Cameron Hayes on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Drew Carter</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Drew Carter on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Robin Lane</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Robin Lane on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Skyler James</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Skyler James on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Quinn Harper</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Quinn Harper on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Reese Bennett</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Reese Bennett on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+      <li class="person">
+        <figure class="person-ph tm-empty" role="img" aria-label="Portrait placeholder"></figure>
+        <div class="person-info">
+          <h3 class="person-name">Charlie Wells</h3>
+          <p class="person-role" data-pending>Role — to be supplied</p>
+          <p class="person-sub" data-pending>Short description — to be supplied</p>
+          <a class="li-link li-team" href="https://www.linkedin.com/in/REPLACE-PROFILE-URL/" target="_blank" rel="noopener noreferrer" aria-label="Charlie Wells on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -1835,6 +1840,26 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 .explore-end{position:relative;z-index:3;padding-block:0 clamp(2.5rem,5vw,4rem)}
 /* Smaller gap between "Thinking forward." and "We live in extraordinary times." (desktop: the hero ends with empty space below the quote). */
 @media (min-width:901px){#extraordinary{margin-top:-26vh}}
+/* People section: CEO on top, team in a grid; round photos with details beside them. */
+.ceo-card{display:flex;align-items:center;gap:clamp(1.25rem,3vw,2.5rem);margin:clamp(2rem,4vw,3rem) 0 clamp(2.5rem,5vw,3.5rem);padding-bottom:clamp(2rem,4vw,3rem);border-bottom:1px solid rgba(95,112,95,.25)}
+.person-ph{flex:0 0 auto;width:96px;height:96px;margin:0;border-radius:50%;overflow:hidden;background:var(--sand-d)}
+.person-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.person-ph.tm-empty{border:1px dashed rgba(0,86,86,.3)}
+.ceo-ph{width:clamp(120px,14vw,170px);height:clamp(120px,14vw,170px)}
+.person-info{min-width:0}
+.person-name{margin:0 0 .55rem;font-family:var(--display);font-weight:700;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.3;color:var(--teal)}
+.ceo-name{font-size:clamp(1.35rem,2.2vw,1.9rem);margin-bottom:.7rem}
+.person-role{margin:0;font-weight:700;font-size:.95rem;line-height:1.4;color:var(--ink)}
+.person-sub{margin:.1rem 0 0;font-size:.92rem;line-height:1.5;color:var(--stone)}
+.ceo-card .person-role{font-size:1.05rem}.ceo-card .person-sub{font-size:1rem}
+.person-role[data-pending],.person-sub[data-pending]{display:none}
+.person-info .li-link{display:inline-flex;width:2rem;height:2rem;margin:.7rem 0 0!important}
+.person-info{text-align:left}
+.person-info .li-link svg{width:.95rem;height:.95rem}
+.people-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,3vw,2.5rem) clamp(1.5rem,3vw,3rem)}
+.person{display:flex;align-items:center;gap:1.25rem;min-width:0}
+@media(max-width:1000px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem}.person{flex-direction:column;text-align:center;gap:.75rem}.person .person-info{text-align:center}.person .person-info .li-link{margin:.5rem auto 0!important}.person-ph{width:84px;height:84px}.ceo-card{gap:1.1rem}.ceo-ph{width:110px;height:110px}}
 /* Tighter spacing between sections. */
 .ch{padding-block:clamp(2rem,4vw,3.5rem)}
 .mq-sec{padding-block:clamp(.75rem,2.5vw,2rem)}
