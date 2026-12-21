@@ -616,13 +616,64 @@
   #hi-gcp-page .hi-pz[open] .hi-pz-x:hover { transform: rotate(90deg); background: #005656; color: #fff; }
   #hi-gcp-page .hi-pz-x svg { width: 16px; height: 16px; }
   #hi-gcp-page .hi-pz-body { position: relative; z-index: 60; }
-  #hi-gcp-page .hi-pz #climate-check { padding: 40px 28px 36px; }
   #hi-gcp-page .hi-pz #golden-rules-v2 { padding: 52px 28px 44px; }
   @media (max-width: 700px) {
-    #hi-gcp-page .hi-pz #climate-check { padding: 64px 14px 24px; }
     #hi-gcp-page .hi-pz #golden-rules-v2 { padding: 64px 14px 30px; }
   }
   @media (prefers-reduced-motion: reduce) { #hi-gcp-page .hi-kit * { animation: none !important; } }
+
+  /* Climate pop-up: compact, low-height version */
+  #hi-gcp-page .hi-pz #climate-check { padding: 24px 24px 22px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-head { gap: 12px; margin: 0 0 8px; padding-right: 48px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-badge, #hi-gcp-page .hi-pz #climate-check .cc-badge-img { width: 38px; height: 38px; border-radius: 10px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-badge svg { width: 22px; height: 22px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-title { font-size: 20px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-sub { margin-top: 1px; font-size: 13.5px; line-height: 1.35; }
+  #hi-gcp-page .hi-pz #climate-check .cc-place { margin: 0 0 10px; gap: 8px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-pin { width: 15px; height: 15px; margin-top: 2px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-name { font-size: 14.5px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-loc { font-size: 11px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-cards { gap: 10px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-card { padding: 12px 16px; gap: 6px; border-radius: 14px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-top { flex-direction: row; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  #hi-gcp-page .hi-pz #climate-check .cc-day { font-size: 10.5px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-date { font-size: 12.5px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-mid { min-height: 0; gap: 10px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-ico { width: 32px; height: 32px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-today .cc-ico { width: 44px; height: 44px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-temp { font-size: 21px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-today .cc-temp { font-size: 34px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-bot { flex-direction: row; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  #hi-gcp-page .hi-pz #climate-check .cc-cond { font-size: 13.5px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-range { font-size: 11.5px; min-height: 0; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stats { gap: 10px; margin-top: 10px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stat { padding: 8px 12px; gap: 10px; border-radius: 12px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stat-ico { width: 30px; height: 30px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stat-ico svg { width: 16px; height: 16px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stat-k { font-size: 9.5px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stat-v { font-size: 16px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-stat-s { font-size: 12px; }
+  #hi-gcp-page .hi-pz #climate-check .cc-advice { margin-top: 10px; padding: 8px 12px; font-size: 13.5px; line-height: 1.45; }
+  @media (max-width: 700px) {
+    #hi-gcp-page .hi-pz #climate-check { padding: 20px 14px 18px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-sub { font-size: 12.5px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-cards { gap: 8px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-card { padding: 10px 12px; gap: 4px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-card:not(.cc-today) .cc-top { flex-direction: column; gap: 0; }
+    #hi-gcp-page .hi-pz #climate-check .cc-card:not(.cc-today) .cc-date { font-size: 11.5px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-card:not(.cc-today) .cc-mid { gap: 6px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-card:not(.cc-today) .cc-ico { width: 26px; height: 26px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-card:not(.cc-today) .cc-temp { font-size: 18px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-cond { font-size: 12.5px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stat { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 9px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stat-ico { width: 24px; height: 24px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stat-ico svg { width: 13px; height: 13px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stat-k { font-size: 8.5px; letter-spacing: .08em; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stat-v { font-size: 14px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-stat-s { font-size: 10.5px; }
+    #hi-gcp-page .hi-pz #climate-check .cc-advice { margin-top: 8px; font-size: 12.5px; }
+  }
 
   /* Heritage Etiquette pop-up: compact rules (icon, title, subtitle only); 6 in one line on desktop, 3 + 3 on tablets, 2 per row on phones */
   #hi-gcp-page .hi-pz #golden-rules-v2 .gv-head { margin: 0 0 30px; }
