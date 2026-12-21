@@ -550,115 +550,16 @@
   @media (prefers-reduced-motion: reduce) { #climate-check * { transition: none !important; animation: none !important; } }
 
   /* ==========================================================
-     3. EMERGENCY + TIPS & SUGGESTIONS
+     3. EMERGENCY + TIPS & SUGGESTIONS: two pop-ups side by side (Emergency left, Tips right).
+        Opening one makes it full width; the other moves below it.
      ========================================================== */
-  #help-v2 { --hv-ivory:#FAF9F6; --hv-ink:#181818; --hv-body:#66635F; --hv-teal:#005656; --hv-deep:#0A3F3F; --hv-orange:#E46D40; --hv-peach:#FFB892; --hv-line:#E7E0D2;
-    background: transparent; padding: 88px 20px 0; width: 100%; box-sizing: border-box; overflow-x: clip; }
-  #help-v2 *, #help-v2 *::before, #help-v2 *::after { box-sizing: border-box; }
-  #help-v2 .hv-inner { max-width: 1200px; margin: 0 auto; }
-  #help-v2 .hv-band { position: relative; overflow: hidden; border-radius: 22px; padding: 34px 32px 30px; color: #fff; isolation: isolate;
-    background: radial-gradient(90% 140% at 0% 0%, #0E5757 0%, var(--hv-teal) 45%, var(--hv-deep) 100%); box-shadow: 0 30px 50px -32px rgba(0, 60, 60, .7); }
-  #help-v2 .hv-band::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; pointer-events: none;
-    background: repeating-radial-gradient(circle at 105% 120%, rgba(255, 255, 255, .07) 0 1px, transparent 1px 38px); }
-  #help-v2 .hv-band::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; z-index: -1; pointer-events: none; transform: skewX(-18deg);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .13), rgba(255, 255, 255, 0)); }
-  #help-v2.hv-ready .hv-band.hv-seen::after { animation: hv-sweep 2.4s cubic-bezier(.22, 1, .36, 1) .5s 1 both; }
-  @keyframes hv-sweep { from { left: -40%; } to { left: 120%; } }
-  #help-v2 .hv-bhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, .18); }
-  #help-v2 .hv-btitle { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 500; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; text-transform: uppercase; color: #fff; display: flex; align-items: center; gap: 14px; }
-  #help-v2 .hv-live { width: 10px; height: 10px; border-radius: 50%; background: #FF6B4A; box-shadow: 0 0 0 0 rgba(255, 107, 74, .7); animation: hv-live 2.2s ease-out infinite; flex: none; }
-  @keyframes hv-live { 0% { box-shadow: 0 0 0 0 rgba(255, 107, 74, .65); } 100% { box-shadow: 0 0 0 14px rgba(255, 107, 74, 0); } }
-  #help-v2 .hv-bnote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14.5px; color: rgba(255, 255, 255, .78); }
-  #help-v2 .hv-calls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  #help-v2 .hv-call { margin: 0; position: relative; }
-  #help-v2 .hv-call + .hv-call::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 1px; background: rgba(255, 255, 255, .16); }
-  #help-v2 .hv-call-a { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 14px 10px 30px; height: 100%; color: inherit; text-decoration: none; border-radius: 14px; transition: background-color .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
-  #help-v2 .hv-call-a:hover, #help-v2 .hv-call-a:focus-visible { background: rgba(255, 255, 255, .08); transform: translateY(-4px); }
-  #help-v2 .hv-call-a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  #help-v2 .hv-ico { width: 60px; height: 60px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .12); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), box-shadow .5s ease; }
-  #help-v2 .hv-call-a:hover .hv-ico { transform: scale(1.1) rotate(-6deg); box-shadow: 0 0 0 9px rgba(255, 255, 255, .16); }
-  #help-v2 .hv-ico img { width: 34px; height: 34px; max-width: none; margin: 0; object-fit: contain; display: block; }
-  #help-v2 .hv-num { display: inline-flex; overflow: hidden; padding: 2px 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 34px; line-height: 1; color: var(--hv-peach); letter-spacing: 1px; }
-  #help-v2 .hv-num span { display: inline-block; }
-  #help-v2 .hv-lbl { font-family: 'Playfair Display', serif; font-size: 14px; line-height: 1.35; color: rgba(255, 255, 255, .9); min-height: 2.7em; display: flex; align-items: flex-start; justify-content: center; }
-  #help-v2 .hv-chip { position: absolute; left: 50%; bottom: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #fff; color: var(--hv-teal); font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
-  #help-v2 .hv-chip svg { width: 12px; height: 12px; }
-  #help-v2 .hv-call-a:hover .hv-chip, #help-v2 .hv-call-a:focus-visible .hv-chip { opacity: 1; transform: translate(-50%, 0); }
-  /* peach colour theme for the emergency panel */
-  #help-v2 .hv-band {
-    color: #2B1A12;
-    background: radial-gradient(90% 140% at 0% 0%, #FFF3EB 0%, #FFE2D1 48%, #FDCDB1 100%);
-    border: 1px solid #F7C6A9;
-    box-shadow: 0 30px 50px -34px rgba(184, 85, 61, .5);
-  }
-  #help-v2 .hv-band::before { opacity: 1; background: repeating-radial-gradient(circle at 105% 120%, rgba(184, 85, 61, .07) 0 1px, transparent 1px 38px); }
-  #help-v2 .hv-band::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
-  #help-v2 .hv-bhead { border-bottom-color: rgba(184, 85, 61, .22); }
-  #help-v2 .hv-btitle { color: #2B1A12; }
-  #help-v2 .hv-live { background: #E04A2A; }
-  #help-v2 .hv-bnote { color: #8A4A32; }
-  #help-v2 .hv-call + .hv-call::before { background: rgba(184, 85, 61, .2); }
-  #help-v2 .hv-call-a:hover, #help-v2 .hv-call-a:focus-visible { background: rgba(255, 255, 255, .5); }
-  #help-v2 .hv-call-a:focus-visible { outline-color: #005656; }
-  #help-v2 .hv-ico { background: #fff; box-shadow: 0 0 0 5px rgba(228, 109, 64, .14), 0 6px 14px -8px rgba(184, 85, 61, .5); }
-  #help-v2 .hv-call-a:hover .hv-ico { box-shadow: 0 0 0 9px rgba(228, 109, 64, .18), 0 8px 18px -8px rgba(184, 85, 61, .55); }
-  #help-v2 .hv-num { color: #005656; }
-  #help-v2 .hv-lbl { color: #4A3328; }
-  #help-v2 .hv-chip { background: #005656; color: #fff; }
-  @media (hover: none) { #help-v2 .hv-chip { display: none; } #help-v2 .hv-call-a { padding-bottom: 14px; } #help-v2 .hv-call-a:hover { transform: none; } }
-  #help-v2 .hv-thead { text-align: center; margin: 72px 0 32px; }
-  #help-v2 .hv-ttitle { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; text-transform: uppercase; color: var(--hv-ink); }
-  #help-v2 .hv-trule { display: block; width: 98px; height: 1px; margin: 20px auto 0; background: var(--hv-orange); }
-  #help-v2 .hv-tips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  #help-v2 .hv-tip { position: relative; margin: 0; padding: 26px 24px 28px; background: #FFFDF9; border: 1px solid var(--hv-line); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 26px -22px rgba(60, 40, 20, .4);
-    transition: transform .55s cubic-bezier(.22, 1, .36, 1), box-shadow .55s ease, border-color .4s ease; }
-  #help-v2 .hv-tip::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--hv-orange), #F2A47F); transform: scaleX(.18); transform-origin: 0 50%; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
-  #help-v2 .hv-tip:hover { transform: translateY(-6px); border-color: #F0C9B4; box-shadow: 0 24px 40px -24px rgba(184, 85, 61, .45); }
-  #help-v2 .hv-tip:hover::before { transform: scaleX(1); }
-  #help-v2 .hv-tn { position: absolute; top: 14px; right: 18px; font-family: 'Cinzel', serif; font-size: 44px; line-height: 1; color: rgba(228, 109, 64, .12); transition: color .5s ease; }
-  #help-v2 .hv-tip:hover .hv-tn { color: rgba(228, 109, 64, .28); }
-  #help-v2 .hv-star { width: 40px; height: 40px; border-radius: 50%; background: #FFF3EB; display: flex; align-items: center; justify-content: center; margin: 0 0 16px; }
-  #help-v2 .hv-star svg { width: 20px; height: 20px; fill: var(--hv-orange); transition: transform .9s cubic-bezier(.34, 1.56, .64, 1); }
-  #help-v2 .hv-tip:hover .hv-star svg { transform: rotate(180deg) scale(1.2); }
-  #help-v2 .hv-th { margin: 0 0 8px; padding: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 19px; line-height: 1.25; color: #005656; }
-  #help-v2 .hv-tp { margin: 0; font-family: 'Playfair Display', serif; font-size: 15.5px; line-height: 1.7; color: var(--hv-body); }
-  /* entrance animation (switched on by the Custom Code script; without it everything is simply visible) */
-  #help-v2.hv-ready .hv-band { opacity: 0; translate: 0 34px; transition: opacity .9s ease, translate 1s cubic-bezier(.22, 1, .36, 1); }
-  #help-v2.hv-ready .hv-band.hv-seen { opacity: 1; translate: 0 0; }
-  #help-v2.hv-ready .hv-call { opacity: 0; translate: 0 22px; transition: opacity .7s ease calc(var(--d) + .25s), translate .8s cubic-bezier(.22, 1, .36, 1) calc(var(--d) + .25s); }
-  #help-v2.hv-ready .hv-band.hv-seen .hv-call { opacity: 1; translate: 0 0; }
-  #help-v2 .hv-num span { transition: transform .9s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--d) + var(--k) * 70ms + .45s); }
-  #help-v2.hv-ready .hv-band:not(.hv-seen) .hv-num span { transform: translateY(110%); }
-  #help-v2.hv-ready .hv-ttitle { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
-  #help-v2.hv-ready .hv-trule { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1) .3s; }
-  #help-v2.hv-ready .hv-thead.hv-seen .hv-ttitle { opacity: 1; transform: none; }
-  #help-v2.hv-ready .hv-thead.hv-seen .hv-trule { transform: none; }
-  #help-v2.hv-ready .hv-tip { opacity: 0; translate: 0 40px; scale: .97; transition: opacity .8s ease var(--d), translate .9s cubic-bezier(.22, 1, .36, 1) var(--d), scale .9s cubic-bezier(.22, 1, .36, 1) var(--d), transform .55s cubic-bezier(.22, 1, .36, 1), box-shadow .55s ease, border-color .4s ease; }
-  #help-v2.hv-ready .hv-tip.hv-seen { opacity: 1; translate: 0 0; scale: 1; }
-  @media (max-width: 1023px) {
-    #help-v2 .hv-calls { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 8px; }
-    #help-v2 .hv-call { grid-column: span 2; }
-    #help-v2 .hv-call:nth-child(4) { grid-column: 2 / span 2; }
-    #help-v2 .hv-call:nth-child(5) { grid-column: 4 / span 2; }
-    #help-v2 .hv-call:nth-child(4)::before { display: none; }
-    #help-v2 .hv-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 599px) {
-    #help-v2 { padding: 64px 16px 0; }
-    #help-v2 .hv-band { padding: 26px 16px 22px; border-radius: 18px; }
-    #help-v2 .hv-calls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #help-v2 .hv-call, #help-v2 .hv-call:nth-child(4), #help-v2 .hv-call:nth-child(5) { grid-column: auto; }
-    #help-v2 .hv-call:nth-child(5) { grid-column: 1 / -1; }
-    #help-v2 .hv-call::before { display: none !important; }
-    #help-v2 .hv-num { font-size: 30px; }
-    #help-v2 .hv-tips { grid-template-columns: 1fr; gap: 14px; }
-    #help-v2 .hv-thead { margin: 52px 0 26px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #help-v2 *, #help-v2 *::before, #help-v2 *::after { animation: none !important; transition: none !important; }
-    #help-v2.hv-ready .hv-band, #help-v2.hv-ready .hv-call, #help-v2.hv-ready .hv-ttitle, #help-v2.hv-ready .hv-tip { opacity: 1; translate: 0 0; scale: 1; transform: none; }
-    #help-v2.hv-ready .hv-trule { transform: none; }
-    #help-v2.hv-ready .hv-band:not(.hv-seen) .hv-num span { transform: none; }
+  #hi-gcp-page .hi-pops { max-width: 1200px; margin: 0 auto; padding: 72px 20px 0; box-sizing: border-box;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; align-items: center; }
+  #hi-gcp-page .hi-pops > .hi-pop { min-width: 0; }
+  #hi-gcp-page .hi-pops:has(details[open]) { grid-template-columns: 1fr; }
+  #hi-gcp-page .hi-pops .em-fold, #hi-gcp-page .hi-pops .tp-kit { margin-top: 12px; margin-bottom: 12px; }
+  @media (max-width: 900px) {
+    #hi-gcp-page .hi-pops { grid-template-columns: 1fr; padding-top: 56px; gap: 8px; }
   }
 
   /* ==========================================================
@@ -833,11 +734,8 @@
   #climate-check .cc-card,
   #climate-check .cc-stat,
   #climate-check .cc-advice,
-  #help-v2 .hv-band,
-  #help-v2 .hv-tip,
   #golden-rules-v2 .gv-card { box-shadow: var(--hi-box-shadow); }
   #hi-nearby-places .hi-card:hover,
-  #help-v2 .hv-tip:hover,
   #golden-rules-v2 .gv-card:hover { box-shadow: var(--hi-box-shadow-hover); }
   /* TRAVEL: border around the animated route map card */
   #journey-timeline .jr-map { border: 1.5px solid #E3CDBB; border-radius: 14px; box-shadow: var(--hi-box-shadow); }
@@ -1501,100 +1399,348 @@
   </div>
 </section>
 
-<!-- ===================== 3. EMERGENCY + TIPS & SUGGESTIONS ===================== -->
-<section class="hv-section" id="help-v2" aria-label="Emergency contacts and travel tips">
-  <div class="hv-inner">
-    <div class="hv-band" data-hv="band">
-      <div class="hv-bhead">
-        <h2 class="hv-btitle"><span class="hv-live" aria-hidden="true"></span>Emergency</h2>
-        <span class="hv-bnote">Tap a number to call</span>
-      </div>
-      <ul class="hv-calls">
-        <li class="hv-call" style="--d:0ms">
-          <a class="hv-call-a" href="tel:112" aria-label="Call National Emergency Helpline: 112">
-            <span class="hv-ico"><img src="https://heritejindia.com/wp-content/uploads/2026/04/service.png" alt="" width="40" height="40" decoding="async" loading="lazy" onerror="if(!this.__f){this.__f=1;this.src='https://www.pleachindia.com/wp-content/uploads/2026/04/service.png';}else{this.style.visibility='hidden';}"></span>
-            <span class="hv-num" data-num="112" aria-hidden="true">112</span>
-            <span class="hv-lbl">National Emergency Helpline</span>
-            <span class="hv-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Tap to call</span>
-          </a>
-        </li>
-        <li class="hv-call" style="--d:100ms">
-          <a class="hv-call-a" href="tel:100" aria-label="Call Police: 100">
-            <span class="hv-ico"><img src="https://heritejindia.com/wp-content/uploads/2026/04/policeman.png" alt="" width="40" height="40" decoding="async" loading="lazy" onerror="if(!this.__f){this.__f=1;this.src='https://www.pleachindia.com/wp-content/uploads/2026/04/policeman.png';}else{this.style.visibility='hidden';}"></span>
-            <span class="hv-num" data-num="100" aria-hidden="true">100</span>
-            <span class="hv-lbl">Police</span>
-            <span class="hv-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Tap to call</span>
-          </a>
-        </li>
-        <li class="hv-call" style="--d:200ms">
-          <a class="hv-call-a" href="tel:108" aria-label="Call Ambulance: 108">
-            <span class="hv-ico"><img src="https://heritejindia.com/wp-content/uploads/2026/04/ambulance.png" alt="" width="40" height="40" decoding="async" loading="lazy" onerror="if(!this.__f){this.__f=1;this.src='https://www.pleachindia.com/wp-content/uploads/2026/04/ambulance.png';}else{this.style.visibility='hidden';}"></span>
-            <span class="hv-num" data-num="108" aria-hidden="true">108</span>
-            <span class="hv-lbl">Ambulance</span>
-            <span class="hv-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Tap to call</span>
-          </a>
-        </li>
-        <li class="hv-call" style="--d:300ms">
-          <a class="hv-call-a" href="tel:1363" aria-label="Call Tourist Helpline: 1363">
-            <span class="hv-ico"><img src="https://heritejindia.com/wp-content/uploads/2026/04/customer-care.png" alt="" width="40" height="40" decoding="async" loading="lazy" onerror="if(!this.__f){this.__f=1;this.src='https://www.pleachindia.com/wp-content/uploads/2026/04/customer-care.png';}else{this.style.visibility='hidden';}"></span>
-            <span class="hv-num" data-num="1363" aria-hidden="true">1363</span>
-            <span class="hv-lbl">Tourist Helpline</span>
-            <span class="hv-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Tap to call</span>
-          </a>
-        </li>
-        <li class="hv-call" style="--d:400ms">
-          <a class="hv-call-a" href="tel:1091" aria-label="Call Women’s Helpline: 1091">
-            <span class="hv-ico"><img src="https://heritejindia.com/wp-content/uploads/2026/04/woman.png" alt="" width="40" height="40" decoding="async" loading="lazy" onerror="if(!this.__f){this.__f=1;this.src='https://www.pleachindia.com/wp-content/uploads/2026/04/woman.png';}else{this.style.visibility='hidden';}"></span>
-            <span class="hv-num" data-num="1091" aria-hidden="true">1091</span>
-            <span class="hv-lbl">Women’s Helpline</span>
-            <span class="hv-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Tap to call</span>
-          </a>
-        </li>
-      </ul>
+<!-- ===================== 3. EMERGENCY (left) + TIPS & SUGGESTIONS (right): tap-to-open pop-ups ===================== -->
+<section class="hi-pops" aria-label="Emergency contacts and travel tips">
+<div class="hi-pop hi-pop--emg">
+<!-- EMERGENCY (CSS only): one folded paper card; tap it and the five helplines spread out as cards. Tap a card to call. Tap outside or the X to fold it back. Paste this whole block into ONE Elementor HTML widget. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@600&display=swap');</style>
+<style>
+#emg-widget{--teal:#005656;--or:#E46D40;--red:#D9442B;--ink:#2B1B14;--paper:#FFF1E8;--paper2:#FCD3BC;
+  position:relative;width:100%;max-width:1200px;margin:0 auto;font-family:'Playfair Display',serif;color:var(--ink);text-align:left;box-sizing:border-box}
+#emg-widget *,#emg-widget *::before,#emg-widget *::after{box-sizing:border-box}
+#emg-widget:has(.em-zone[open]){z-index:2147483000;position:relative}
+#emg-widget .em-zone{position:relative;margin:0;padding:0;border:0}
+#emg-widget .em-zone > summary{list-style:none;cursor:pointer;outline:none;display:block;-webkit-tap-highlight-color:transparent}
+#emg-widget .em-zone > summary::-webkit-details-marker{display:none}
+#emg-widget .em-zone > summary::marker{content:""}
+
+/* ---------- CLOSED: one folded paper card ---------- */
+#emg-widget .em-fold{display:block;position:relative;width:min(360px,100%);margin:28px auto 34px;animation:emFloat 4.5s ease-in-out infinite}
+#emg-widget .em-fold::before,#emg-widget .em-fold::after{content:"";position:absolute;inset:0;border-radius:16px;border:1px solid rgba(228,109,64,.35);background:linear-gradient(135deg,#FFE9DC,#F9C9AE)}
+#emg-widget .em-fold::before{transform:rotate(-5deg) translate(-6px,8px);box-shadow:0 14px 30px -18px rgba(120,50,20,.5)}
+#emg-widget .em-fold::after{transform:rotate(3.5deg) translate(6px,5px)}
+#emg-widget .em-sheet{display:block;position:relative;z-index:1;padding:26px 26px 22px;border-radius:16px;border:1px solid rgba(228,109,64,.45);overflow:hidden;
+  background:
+   linear-gradient(90deg,transparent calc(33.3% - 1px),rgba(160,70,30,.16) calc(33.3% - 1px),rgba(255,255,255,.6) 33.3%,transparent calc(33.3% + 6px)),
+   linear-gradient(90deg,transparent calc(66.6% - 1px),rgba(160,70,30,.16) calc(66.6% - 1px),rgba(255,255,255,.6) 66.6%,transparent calc(66.6% + 6px)),
+   linear-gradient(90deg,rgba(0,0,0,.03) 0 33.3%,rgba(255,255,255,.18) 33.3% 66.6%,rgba(0,0,0,.035) 66.6%),
+   linear-gradient(135deg,var(--paper) 0%,var(--paper2) 100%);
+  box-shadow:0 22px 44px -22px rgba(120,50,20,.55);text-align:center}
+#emg-widget .em-sheet::after{content:"";position:absolute;top:0;right:0;width:34px;height:34px;background:linear-gradient(225deg,#FAF9F6 0 50%,#F3B696 50% 100%);border-bottom-left-radius:8px;box-shadow:-3px 3px 6px rgba(120,50,20,.18)}
+#emg-widget .em-t{display:inline-flex;align-items:center;gap:12px;font:500 clamp(28px,4vw,36px)/1 'Cinzel',serif;letter-spacing:.04em;color:var(--ink)}
+#emg-widget .em-dot{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(217,68,43,.18);flex:none}
+#emg-widget .em-dot::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--red)}
+#emg-widget .em-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:emPulse 1.8s ease-out infinite}
+#emg-widget .em-sub{display:block;margin-top:10px;font:italic 400 15px/1.4 'Playfair Display',serif;color:#8A4A2E}
+#emg-widget .em-mini{display:flex;justify-content:center;gap:8px;margin:16px 0 14px}
+#emg-widget .em-mini b{font:600 13px/1 'Cinzel',serif;color:var(--teal);padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid rgba(0,86,86,.15)}
+#emg-widget .em-open{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--teal);color:#fff;font:600 12px/1 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 18px -8px rgba(0,86,86,.8)}
+#emg-widget .em-open i{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);animation:emNudge 1.4s ease-in-out infinite}
+#emg-widget .em-head{display:none}
+
+/* ---------- OPEN: the header bar + the cards spread out ---------- */
+#emg-widget .em-zone[open] > summary{cursor:default}
+#emg-widget .em-zone[open] > summary::before{content:"";position:fixed;inset:-100vh -100vw;z-index:55;background:transparent;cursor:default}
+#emg-widget .em-zone[open] .em-fold{display:none}
+#emg-widget .em-zone[open] .em-head{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:30px 34px 22px;margin:0 22px;border-bottom:1px solid rgba(150,80,50,.22);animation:emHead .5s ease both}
+#emg-widget .em-head .em-r{display:flex;align-items:center;gap:16px}
+#emg-widget .em-hint{font:italic 400 15px/1.2 'Playfair Display',serif;color:#8A4A2E}
+#emg-widget .em-x{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--teal);box-shadow:0 6px 16px rgba(0,0,0,.18);cursor:pointer;transition:transform .4s ease,background .25s,color .25s}
+#emg-widget .em-x:hover{transform:rotate(90deg);background:var(--teal);color:#fff}
+#emg-widget .em-x svg{width:16px;height:16px}
+#emg-widget .em-board{display:none}
+#emg-widget .em-zone[open]{border-radius:22px;border:1px solid rgba(228,109,64,.4);background:
+   repeating-radial-gradient(circle at 115% -30%,transparent 0 46px,rgba(170,90,50,.06) 46px 47px),
+   linear-gradient(120deg,#FFEDE3 0%,#FCD6C0 55%,#F9C7AC 100%);box-shadow:0 26px 50px -26px rgba(120,50,20,.55);animation:emBoard .5s ease both}
+#emg-widget .em-zone[open] .em-board{position:relative;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:26px 26px 32px;perspective:1200px}
+#emg-widget .em-card{position:relative;z-index:calc(10 - var(--i));display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 12px 18px;border-radius:16px;text-decoration:none!important;color:var(--ink)!important;text-align:center;
+  background:linear-gradient(160deg,#FFFAF6 0%,#FFEDE2 100%);border:1px solid rgba(228,109,64,.35);box-shadow:0 16px 30px -20px rgba(120,50,20,.6);transition:transform .3s ease,box-shadow .3s ease;
+  transform-origin:50% 0;animation:emSpread .9s cubic-bezier(.2,.9,.25,1.12) calc(.1s + var(--i) * .07s) both}
+#emg-widget .em-card::before{content:"";position:absolute;top:0;left:50%;width:46px;height:7px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:var(--or)}
+#emg-widget .em-card:hover{transform:translateY(-6px)!important;box-shadow:0 22px 36px -18px rgba(120,50,20,.6)}
+#emg-widget .em-ic{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 0 6px rgba(243,170,135,.45)}
+#emg-widget .em-ic svg{width:36px;height:36px}
+#emg-widget .em-num{margin-top:6px;font:600 clamp(30px,3vw,38px)/1 'Cinzel',serif;color:var(--teal);letter-spacing:.02em}
+#emg-widget .em-lbl{font:400 15px/1.3 'Playfair Display',serif;color:#4A3329;min-height:2.6em;display:flex;align-items:center}
+#emg-widget .em-call{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--or);color:#fff;font:600 11px/1 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#emg-widget .em-call svg{width:12px;height:12px;fill:currentColor}
+#emg-widget .em-card:nth-child(odd) .em-num{color:var(--teal)}
+#emg-widget .em-card:nth-child(even) .em-num{color:var(--or)}
+
+@keyframes emFloat{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -6px;rotate:1deg}}
+@keyframes emPulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes emNudge{0%,100%{translate:0 0}50%{translate:0 3px}}
+@keyframes emHead{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes emBoard{from{opacity:.4;transform:scaleY(.6)}to{opacity:1;transform:none}}
+/* every card starts stacked in the middle slot, folded, then slides out to its place */
+@keyframes emSpread{0%{opacity:0;transform:translateX(calc((2 - var(--i)) * (100% + 16px))) rotateX(-80deg) rotate(calc((var(--i) - 2) * 5deg)) scale(.85)}
+ 45%{opacity:1;transform:translateX(calc((2 - var(--i)) * (100% + 16px) * .55)) rotateX(0deg) rotate(calc((var(--i) - 2) * 3deg)) scale(.95)}
+ 100%{opacity:1;transform:none}}
+@keyframes emDeal{0%{opacity:0;transform:translateY(-30px) rotateX(-80deg) rotate(calc((var(--i) - 2) * 4deg))}100%{opacity:1;transform:none}}
+
+@media (max-width:1024px){#emg-widget .em-zone[open] .em-board{grid-template-columns:repeat(3,1fr)}#emg-widget .em-card{animation-name:emDeal}}
+@media (max-width:640px){
+  #emg-widget .em-zone[open] .em-head{padding:22px 16px 16px;margin:0 12px}
+  #emg-widget .em-hint{display:none}
+  #emg-widget .em-zone[open] .em-board{grid-template-columns:1fr 1fr;gap:12px;padding:18px 14px 22px}
+  #emg-widget .em-card:last-child{grid-column:1 / -1}
+  #emg-widget .em-ic{width:54px;height:54px}#emg-widget .em-ic svg{width:30px;height:30px}
+  #emg-widget .em-lbl{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){#emg-widget *,#emg-widget *::before,#emg-widget *::after{animation:none!important}}
+</style>
+<div id="emg-widget">
+  <details class="em-zone">
+    <summary aria-label="Emergency helplines">
+      <span class="em-fold">
+        <span class="em-sheet">
+          <span class="em-t"><span class="em-dot"></span>EMERGENCY</span>
+          <span class="em-sub">Five helplines, folded for you</span>
+          <span class="em-mini"><b>112</b><b>100</b><b>108</b><b>1363</b><b>1091</b></span>
+          <span class="em-open">Tap to unfold <i></i></span>
+        </span>
+      </span>
+      <span class="em-head">
+        <span class="em-t"><span class="em-dot"></span>EMERGENCY</span>
+        <span class="em-r"><span class="em-hint">Tap a number to call</span><span class="em-x" aria-label="Fold back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12"/></svg></span></span>
+      </span>
+    </summary>
+    <div class="em-board">
+      <a class="em-card" href="tel:112" style="--i:0" aria-label="Call National Emergency Helpline: 112">
+        <span class="em-ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="14" r="6"/><path d="M14 13c0-5 12-5 12 0"/><path d="M9 36c0-7 5-11 11-11 3 0 5 1 7 2"/><path d="M31 25l6 11H25z"/><path d="M31 29v3"/><circle cx="31" cy="34" r=".4"/></svg></span>
+        <span class="em-num">112</span>
+        <span class="em-lbl">National Emergency Helpline</span>
+        <span class="em-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</span>
+      </a>
+      <a class="em-card" href="tel:100" style="--i:1" aria-label="Call Police: 100">
+        <span class="em-ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11c4-4 12-4 16 0l-1 4H13z"/><path d="M13 15h14"/><circle cx="20" cy="11" r="1"/><path d="M14 16c0 5 3 8 6 8s6-3 6-8"/><path d="M8 37c0-7 5-11 12-11s12 4 12 11z"/><path d="M17 26l3 4 3-4"/><path d="M12 32h4M24 32h4"/></svg></span>
+        <span class="em-num">100</span>
+        <span class="em-lbl">Police</span>
+        <span class="em-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</span>
+      </a>
+      <a class="em-card" href="tel:108" style="--i:2" aria-label="Call Ambulance: 108">
+        <span class="em-ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h20v17H4z"/><path d="M24 18h7l5 6v6H24"/><path d="M26 20h4l3 4h-7z"/><circle cx="11" cy="31" r="3"/><circle cx="29" cy="31" r="3"/><path d="M14 17v8M10 21h8"/><path d="M29 9v3M26 10l1.5 2M32 10l-1.5 2"/></svg></span>
+        <span class="em-num">108</span>
+        <span class="em-lbl">Ambulance</span>
+        <span class="em-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</span>
+      </a>
+      <a class="em-card" href="tel:1363" style="--i:3" aria-label="Call Tourist Helpline: 1363">
+        <span class="em-ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22v-3a10 10 0 0 1 20 0v3"/><rect x="7" y="21" width="5" height="9" rx="2"/><rect x="28" y="21" width="5" height="9" rx="2"/><path d="M30 30c0 4-3 6-8 6"/><circle cx="20" cy="36" r="2"/></svg></span>
+        <span class="em-num">1363</span>
+        <span class="em-lbl">Tourist Helpline</span>
+        <span class="em-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</span>
+      </a>
+      <a class="em-card" href="tel:1091" style="--i:4" aria-label="Call Women’s Helpline: 1091">
+        <span class="em-ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 20c-1-9 3-13 7-13s8 4 7 13c0 3 1 5 2 6"/><path d="M11 26c1-1 2-3 2-6"/><path d="M15 15c3 0 6-2 7-5 1 3 3 5 4 5"/><path d="M16 19c1 3 2 5 4 5s3-2 4-5"/><path d="M8 37c0-6 5-10 12-10s12 4 12 10"/></svg></span>
+        <span class="em-num">1091</span>
+        <span class="em-lbl">Women’s Helpline</span>
+        <span class="em-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</span>
+      </a>
     </div>
-    <div class="hv-thead" data-hv="thead">
-      <h2 class="hv-ttitle">Tips &amp; Suggestions</h2>
-      <span class="hv-trule" aria-hidden="true"></span>
+  </details>
+</div>
+</div>
+<div class="hi-pop hi-pop--tips">
+<!-- TIPS & SUGGESTIONS (CSS only): a travel-kit card; tap it and the six tips open as illustrated cards. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@600;700&display=swap');</style>
+<style>
+#tips-widget{--teal:#005656;--or:#E46D40;--ink:#2B1B14;position:relative;width:100%;max-width:1200px;margin:0 auto;color:var(--ink);text-align:left;box-sizing:border-box;font-family:'Playfair Display',serif}
+#tips-widget *,#tips-widget *::before,#tips-widget *::after{box-sizing:border-box}
+#tips-widget:has(.tp-zone[open]){z-index:2147483000;position:relative}
+#tips-widget .tp-zone{position:relative;margin:0;padding:0;border:0}
+#tips-widget .tp-zone > summary{list-style:none;display:block;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#tips-widget .tp-zone > summary::-webkit-details-marker{display:none}
+#tips-widget .tp-zone > summary::marker{content:""}
+
+/* ---------- CLOSED: travel-kit card ---------- */
+#tips-widget .tp-kit{display:flex;align-items:center;gap:22px;width:min(470px,100%);margin:24px auto 30px;padding:20px 26px 20px 18px;border-radius:20px;background:linear-gradient(135deg,#FFFDFB 0%,#FDEADF 100%);border:1px solid rgba(228,109,64,.35);box-shadow:0 22px 44px -24px rgba(120,50,20,.55);position:relative;overflow:hidden;transition:transform .3s ease}
+#tips-widget .tp-kit:hover{transform:translateY(-3px)}
+#tips-widget .tp-kit::before{content:"";position:absolute;top:0;left:22px;width:64px;height:3px;border-radius:0 0 3px 3px;background:var(--or)}
+#tips-widget .tp-kit::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(228,109,64,.12),transparent 70%)}
+#tips-widget .tp-case{flex:none;width:118px;height:auto;transform-origin:50% 20%;animation:tpSwing 3.2s ease-in-out infinite}
+#tips-widget .tp-tag{transform-origin:104px 42px;animation:tpTag 1.6s ease-in-out infinite}
+#tips-widget .tp-kit-t{display:block;position:relative;z-index:1}
+#tips-widget .tp-kick{display:block;font:600 11px/1 'Poppins',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
+#tips-widget .tp-title{display:block;margin:8px 0 6px;font:500 clamp(24px,3.2vw,30px)/1.1 'Cinzel',serif;color:var(--ink)}
+#tips-widget .tp-sub{display:block;font:italic 400 14.5px/1.4 'Playfair Display',serif;color:#7A4A35}
+#tips-widget .tp-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--teal);color:#fff;font:600 11.5px/1 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 18px -8px rgba(0,86,86,.8)}
+#tips-widget .tp-btn b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--or);font:700 11px/1 'Poppins',sans-serif;letter-spacing:0}
+#tips-widget .tp-head{display:none}
+
+/* ---------- OPEN ---------- */
+#tips-widget .tp-zone[open] > summary{cursor:default}
+#tips-widget .tp-zone[open] > summary::before{content:"";position:fixed;inset:-100vh -100vw;z-index:55;background:transparent;cursor:default}
+#tips-widget .tp-zone[open] .tp-kit{display:none}
+#tips-widget .tp-zone[open]{padding:6px 0 10px;border-radius:24px;background:radial-gradient(circle at 100% 0,rgba(228,109,64,.1),transparent 40%),#FBF7F3;border:1px solid rgba(228,109,64,.25);box-shadow:0 26px 50px -30px rgba(120,50,20,.5);animation:tpIn .45s ease both}
+#tips-widget .tp-zone[open] .tp-head{position:relative;z-index:60;display:block;text-align:center;padding:34px 60px 8px}
+#tips-widget .tp-head .tp-title{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:.03em}
+#tips-widget .tp-head .tp-rule{display:block;width:96px;height:2px;margin:18px auto 0;background:var(--or);transform-origin:50%;animation:tpRule .7s ease .2s both}
+#tips-widget .tp-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--teal);box-shadow:0 6px 16px rgba(0,0,0,.16);cursor:pointer;transition:transform .4s ease,background .25s,color .25s}
+#tips-widget .tp-x:hover{transform:rotate(90deg);background:var(--teal);color:#fff}
+#tips-widget .tp-x svg{width:16px;height:16px}
+#tips-widget .tp-grid{display:none}
+#tips-widget .tp-zone[open] .tp-grid{position:relative;z-index:60;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:26px 30px 30px;perspective:1200px}
+#tips-widget .tp-card{position:relative;display:flex;flex-direction:column;padding:22px 24px 24px;border-radius:16px;background:#FFFCF9;border:1px solid rgba(228,109,64,.28);box-shadow:0 14px 28px -20px rgba(120,50,20,.55);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;
+  animation:tpCard .75s cubic-bezier(.2,.9,.25,1.1) calc(.15s + var(--i) * .09s) both}
+#tips-widget .tp-card::before{content:"";position:absolute;top:0;left:18px;width:62px;height:3px;border-radius:0 0 3px 3px;background:var(--or)}
+#tips-widget .tp-card:hover{transform:translateY(-5px);box-shadow:0 22px 34px -18px rgba(120,50,20,.55)}
+#tips-widget .tp-no{position:absolute;top:12px;right:18px;font:400 42px/1 'Cinzel',serif;color:rgba(228,109,64,.2)}
+#tips-widget .tp-art{display:grid;place-items:center;width:108px;height:108px;margin-bottom:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#FDE6D9 70%);box-shadow:inset 0 0 0 1px rgba(228,109,64,.2)}
+#tips-widget .tp-art svg{width:86px;height:86px;overflow:visible}
+#tips-widget .tp-h{margin:0 0 8px;font:700 19px/1.2 'Cinzel',serif;font-variant:small-caps;color:var(--teal);letter-spacing:.02em}
+#tips-widget .tp-p{margin:0;font:400 15.5px/1.65 'Playfair Display',serif;color:#5A4A42}
+#tips-widget .tp-card:nth-child(even) .tp-h{color:var(--or)}
+
+/* vector motion (runs only while open) */
+#tips-widget .tp-zone[open] .tp-shoe{transform-box:fill-box;transform-origin:20% 100%;animation:tpStep 1.6s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-step{animation:tpFade 1.6s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-rays{transform-box:fill-box;transform-origin:50% 50%;animation:tpSpin 9s linear infinite}
+#tips-widget .tp-zone[open] .tp-wave{animation:tpWave 2.2s linear infinite}
+#tips-widget .tp-zone[open] .tp-drop{animation:tpDrop 2s ease-in infinite}
+#tips-widget .tp-zone[open] .tp-drop.d2{animation-delay:1s}
+#tips-widget .tp-zone[open] .tp-flag{transform-box:fill-box;transform-origin:0 50%;animation:tpFlag 1.2s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-flame{transform-box:fill-box;transform-origin:50% 100%;animation:tpFlame .9s ease-in-out infinite alternate}
+#tips-widget .tp-zone[open] .tp-note{animation:tpNote 2.4s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-w1{animation:tpSig 2s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-w2{animation:tpSig 2s ease-in-out .3s infinite}
+#tips-widget .tp-zone[open] .tp-w3{animation:tpSig 2s ease-in-out .6s infinite}
+#tips-widget .tp-zone[open] .tp-route{animation:tpDash 1.4s linear infinite}
+#tips-widget .tp-zone[open] .tp-pin{animation:tpBounce 1.4s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-shadow{transform-box:fill-box;transform-origin:50% 50%;animation:tpShadow 1.4s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-star{transform-box:fill-box;transform-origin:50% 50%;animation:tpTwinkle 1.8s ease-in-out infinite}
+#tips-widget .tp-zone[open] .tp-star.s2{animation-delay:.6s}
+#tips-widget .tp-zone[open] .tp-star.s3{animation-delay:1.2s}
+#tips-widget .tp-zone[open] .tp-check{stroke-dasharray:24;animation:tpCheck 2.8s ease-in-out infinite}
+
+@keyframes tpSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes tpTag{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes tpIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tpRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tpCard{0%{opacity:0;transform:translateY(34px) rotateX(-35deg) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes tpStep{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg) translateY(-2px)}}
+@keyframes tpFade{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes tpSpin{to{transform:rotate(360deg)}}
+@keyframes tpWave{from{transform:translateX(0)}to{transform:translateX(-20px)}}
+@keyframes tpDrop{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes tpFlag{0%,100%{transform:skewY(0)}50%{transform:skewY(-12deg)}}
+@keyframes tpFlame{from{transform:scale(.85,.9) rotate(-4deg)}to{transform:scale(1.1,1.15) rotate(4deg)}}
+@keyframes tpNote{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes tpSig{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes tpDash{to{stroke-dashoffset:-16}}
+@keyframes tpBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes tpShadow{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(.6);opacity:.15}}
+@keyframes tpTwinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.5) rotate(45deg);opacity:.5}}
+@keyframes tpCheck{0%{stroke-dashoffset:24}30%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-24}}
+
+@media (max-width:900px){#tips-widget .tp-zone[open] .tp-grid{grid-template-columns:1fr 1fr;gap:14px;padding:20px 16px 24px}}
+@media (max-width:600px){
+  #tips-widget .tp-kit{gap:14px;padding:16px 16px 16px 12px}
+  #tips-widget .tp-case{width:88px}
+  #tips-widget .tp-zone[open] .tp-head{padding:28px 54px 4px}
+  #tips-widget .tp-zone[open] .tp-grid{grid-template-columns:1fr}
+  #tips-widget .tp-card{display:grid;grid-template-columns:76px 1fr;column-gap:14px;padding:18px 16px}
+  #tips-widget .tp-art{grid-row:1 / span 2;width:76px;height:76px;margin:0}
+  #tips-widget .tp-art svg{width:60px;height:60px}
+  #tips-widget .tp-no{top:10px;right:12px;font-size:24px}
+  #tips-widget .tp-h{font-size:16.5px;padding-right:30px;align-self:end}
+  #tips-widget .tp-p{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){#tips-widget *,#tips-widget *::before,#tips-widget *::after{animation:none!important}}
+</style>
+<div id="tips-widget">
+  <details class="tp-zone">
+    <summary aria-label="Tips and suggestions">
+      <span class="tp-kit">
+        <svg class="tp-case" viewBox="0 0 120 110" aria-hidden="true">
+  <path d="M46 26v-8a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v8" fill="none" stroke="#005656" stroke-width="4"/>
+  <rect x="16" y="26" width="88" height="66" rx="10" fill="#E46D40" stroke="#005656" stroke-width="3"/>
+  <path d="M36 26v66M84 26v66" stroke="#005656" stroke-width="3"/><path d="M16 50h88" stroke="#F59B77" stroke-width="3"/>
+  <circle cx="30" cy="98" r="5" fill="#005656"/><circle cx="90" cy="98" r="5" fill="#005656"/>
+  <g transform="rotate(-12 58 60)"><rect x="44" y="50" width="26" height="16" rx="3" fill="#FFF6EF" stroke="#005656" stroke-width="2"/><path d="M48 56h18M48 60h12" stroke="#005656" stroke-width="1.6"/></g>
+  <circle cx="94" cy="38" r="7" fill="#F6B94A" stroke="#005656" stroke-width="2"/><path d="M91 38l2 2 4-4" fill="none" stroke="#005656" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="tp-tag"><path d="M104 40l10 4-4 12-10-4z" fill="#FFF6EF" stroke="#005656" stroke-width="2"/><circle cx="106" cy="45" r="1.6" fill="#005656"/></g>
+</svg>
+        <span class="tp-kit-t">
+          <span class="tp-kick">Before you go</span>
+          <span class="tp-title">Tips &amp; Suggestions</span>
+          <span class="tp-sub">Pack these ideas for a smooth visit</span>
+          <span class="tp-btn"><b>6</b>Open travel tips</span>
+        </span>
+      </span>
+      <span class="tp-head"><span class="tp-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="tp-title">TIPS &amp; SUGGESTIONS</span><span class="tp-rule"></span></span>
+    </summary>
+    <div class="tp-grid">
+      <article class="tp-card tp-dress" style="--i:0">
+        <span class="tp-no">01</span>
+        <span class="tp-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M18 22l9-6h6a5 5 0 0 0 10 0h6l9 6-5 9-5-3v26H28V28l-5 3z" fill="#FFF6EF" stroke="#005656" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M33 16a5 5 0 0 0 10 0" fill="none" stroke="#005656" stroke-width="2.2"/><path d="M28 38h20" stroke="#E46D40" stroke-width="2.2" stroke-dasharray="3 3"/>
+  <g class="tp-shoe"><path d="M44 58c0-4 2-6 4-6l4 3c3 2 7 2 10 3 3 1 4 3 4 5v2H44z" fill="#E46D40" stroke="#005656" stroke-width="2" stroke-linejoin="round"/><path d="M44 63h22" stroke="#005656" stroke-width="2"/><path d="M50 55l2-2M53 57l2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+  <path class="tp-step" d="M14 66h6M24 66h4" stroke="#E46D40" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3 class="tp-h">Dress Comfortably</h3>
+        <p class="tp-p">Wear weather-appropriate clothing and footwear, especially at sites requiring long walks.</p>
+      </article>
+      <article class="tp-card tp-water" style="--i:1">
+        <span class="tp-no">02</span>
+        <span class="tp-art"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="tp-sun" cx="60" cy="18" r="7" fill="#F6B94A"/><g class="tp-rays" stroke="#F6B94A" stroke-width="2" stroke-linecap="round"><path d="M60 5v3M60 28v3M47 18h3M70 18h3M51 9l2 2M67 25l2 2M69 9l-2 2M53 25l-2 2"/></g>
+  <path d="M33 14h10v6l4 5v40a4 4 0 0 1-4 4H33a4 4 0 0 1-4-4V25l4-5z" fill="#FFF6EF" stroke="#005656" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="32" y="9" width="12" height="6" rx="2" fill="#E46D40" stroke="#005656" stroke-width="2"/>
+  <clipPath id="tpbot"><path d="M33 20l-4 5v40a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V25l-4-5z"/></clipPath>
+  <g clip-path="url(#tpbot)"><path class="tp-wave" d="M10 42q5-4 10 0t10 0 10 0 10 0 10 0 10 0V75H10z" fill="#7FC3C0" opacity=".85"/></g>
+  <path d="M29 34h18" stroke="#005656" stroke-width="1.6" opacity=".4"/>
+  <path class="tp-drop d1" d="M16 40c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#E46D40"/>
+  <path class="tp-drop d2" d="M60 46c-2 3-3 4.5-3 6a3 3 0 0 0 6 0c0-1.5-1-3-3-6z" fill="#005656"/></svg></span>
+        <h3 class="tp-h">Stay Hydrated</h3>
+        <p class="tp-p">Carry water, especially in hot climates.</p>
+      </article>
+      <article class="tp-card tp-norms" style="--i:2">
+        <span class="tp-no">03</span>
+        <span class="tp-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="tp-flag" d="M40 6v8M40 6l9 3-9 3" fill="#E46D40" stroke="#005656" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M36 18h8l-1-4h-6zM31 26h18l-2-8H33zM27 36h26l-3-10H30zM23 48h34l-3-12H26zM19 62h42l-3-14H22z" fill="#FFF6EF" stroke="#005656" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M35 62V53a5 5 0 0 1 10 0v9" fill="#E46D40" stroke="#005656" stroke-width="2"/>
+  <path d="M30 31h2M38 31h4M48 31h2M27 42h3M38 42h4M50 42h3M24 55h3M53 55h3" stroke="#E46D40" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 66h56" stroke="#005656" stroke-width="2.2" stroke-linecap="round"/>
+  <g transform="translate(64 58)"><path d="M-7 0h14a7 4 0 0 1-14 0z" fill="#E46D40" stroke="#005656" stroke-width="1.6"/><path class="tp-flame" d="M0-1c-3-3-2-6 0-9 2 3 3 6 0 9z" fill="#F6B94A" stroke="#E46D40" stroke-width="1"/></g></svg></span>
+        <h3 class="tp-h">Respect Local Norms</h3>
+        <p class="tp-p">Follow dress codes and site-specific regulations.</p>
+      </article>
+      <article class="tp-card tp-cash" style="--i:3">
+        <span class="tp-no">04</span>
+        <span class="tp-art"><svg viewBox="0 0 80 80" aria-hidden="true"><rect class="tp-note" x="16" y="26" width="34" height="18" rx="2" fill="#BFE3D2" stroke="#005656" stroke-width="2" transform="rotate(-10 33 35)"/>
+  <circle cx="33" cy="34" r="4" fill="none" stroke="#005656" stroke-width="1.6" transform="rotate(-10 33 35)"/>
+  <rect x="12" y="36" width="46" height="30" rx="5" fill="#E46D40" stroke="#005656" stroke-width="2.2"/>
+  <path d="M40 46h18v12H40a6 6 0 0 1 0-12z" fill="#F38A61" stroke="#005656" stroke-width="2"/><circle cx="44" cy="52" r="2" fill="#fff"/>
+  <g transform="translate(64 30)" stroke-linecap="round" fill="none"><path class="tp-w1" d="M-4 0a5 5 0 0 1 8 0" stroke="#005656" stroke-width="2.4"/><path class="tp-w2" d="M-8-4a11 11 0 0 1 16 0" stroke="#005656" stroke-width="2.4"/><path class="tp-w3" d="M-12-8a17 17 0 0 1 24 0" stroke="#005656" stroke-width="2.4"/><circle cx="0" cy="4" r="2" fill="#005656" stroke="none"/></g></svg></span>
+        <h3 class="tp-h">Cash & Connectivity</h3>
+        <p class="tp-p">Keep some cash for entry fees or local purchases; internet signals may be weak in remote areas.</p>
+      </article>
+      <article class="tp-card tp-nav" style="--i:4">
+        <span class="tp-no">05</span>
+        <span class="tp-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 24l18-6 22 6 20-6v42l-20 6-22-6-18 6z" fill="#FFF6EF" stroke="#005656" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M28 18v42M50 24v42" stroke="#005656" stroke-width="2"/><path d="M28 18v42l22 6V24z" fill="#FCE3D5"/>
+  <path d="M28 18v42M50 24v42" stroke="#005656" stroke-width="2"/>
+  <path class="tp-route" d="M16 52c6-2 8-10 16-10s10 8 18 4 8-12 12-14" fill="none" stroke="#E46D40" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <circle cx="16" cy="52" r="3" fill="#005656"/>
+  <g class="tp-pin"><path d="M62 34c-6-6-9-10-9-14a9 9 0 0 1 18 0c0 4-3 8-9 14z" fill="#E46D40" stroke="#005656" stroke-width="2"/><circle cx="62" cy="20" r="3.4" fill="#fff"/></g>
+  <ellipse class="tp-shadow" cx="62" cy="36" rx="5" ry="1.6" fill="#005656" opacity=".3"/></svg></span>
+        <h3 class="tp-h">Navigation Ready</h3>
+        <p class="tp-p">Download offline maps and save important contact details.</p>
+      </article>
+      <article class="tp-card tp-safe" style="--i:5">
+        <span class="tp-no">06</span>
+        <span class="tp-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M30 10a16 16 0 1 0 18 22A13 13 0 0 1 30 10z" fill="#F6B94A" stroke="#E46D40" stroke-width="1.6"/>
+  <path class="tp-star s1" d="M60 10l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#E46D40"/>
+  <path class="tp-star s2" d="M12 38l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#005656"/>
+  <path class="tp-star s3" d="M68 34l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#005656"/>
+  <path d="M46 34l16 6v10c0 10-7 16-16 19-9-3-16-9-16-19V40z" fill="#005656" stroke="#005656" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 38l12 4.5V50c0 7.5-5 12-12 15-7-3-12-7.5-12-15v-7.5z" fill="#0B7070"/>
+  <path class="tp-check" d="M39 51l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 class="tp-h">Safe Exploration</h3>
+        <p class="tp-p">Avoid isolated areas after dark and always be aware of your surroundings.</p>
+      </article>
     </div>
-    <ul class="hv-tips">
-      <li class="hv-tip" style="--d:0ms">
-        <span class="hv-tn" aria-hidden="true">01</span>
-        <span class="hv-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg></span>
-        <h3 class="hv-th">Dress Comfortably</h3>
-        <p class="hv-tp">Wear weather-appropriate clothing and footwear, especially at sites requiring long walks.</p>
-      </li>
-      <li class="hv-tip" style="--d:90ms">
-        <span class="hv-tn" aria-hidden="true">02</span>
-        <span class="hv-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg></span>
-        <h3 class="hv-th">Stay Hydrated</h3>
-        <p class="hv-tp">Carry water, especially in hot climates.</p>
-      </li>
-      <li class="hv-tip" style="--d:180ms">
-        <span class="hv-tn" aria-hidden="true">03</span>
-        <span class="hv-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg></span>
-        <h3 class="hv-th">Respect Local Norms</h3>
-        <p class="hv-tp">Follow dress codes and site-specific regulations.</p>
-      </li>
-      <li class="hv-tip" style="--d:270ms">
-        <span class="hv-tn" aria-hidden="true">04</span>
-        <span class="hv-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg></span>
-        <h3 class="hv-th">Cash &amp; Connectivity</h3>
-        <p class="hv-tp">Keep some cash for entry fees or local purchases; internet signals may be weak in remote areas.</p>
-      </li>
-      <li class="hv-tip" style="--d:360ms">
-        <span class="hv-tn" aria-hidden="true">05</span>
-        <span class="hv-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg></span>
-        <h3 class="hv-th">Navigation Ready</h3>
-        <p class="hv-tp">Download offline maps and save important contact details.</p>
-      </li>
-      <li class="hv-tip" style="--d:450ms">
-        <span class="hv-tn" aria-hidden="true">06</span>
-        <span class="hv-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg></span>
-        <h3 class="hv-th">Safe Exploration</h3>
-        <p class="hv-tp">Avoid isolated areas after dark and always be aware of your surroundings.</p>
-      </li>
-    </ul>
-  </div>
+  </details>
+</div>
+</div>
 </section>
 
 <!-- ===================== 4. GOLDEN RULES OF HERITAGE ETIQUETTE ===================== -->
