@@ -1881,9 +1881,9 @@ section[aria-labelledby="h-q"] > .wrap.split.rev{max-width:1440px;gap:clamp(2rem
 @media (min-width:901px){#extraordinary{margin-top:-26vh}}
 /* People section: CEO on top, team in a grid; round photos with details beside them. */
 .ceo-card{display:flex;align-items:center;gap:clamp(1.25rem,3vw,2.5rem);margin:clamp(2rem,4vw,3rem) 0 clamp(2.5rem,5vw,3.5rem);padding-bottom:clamp(2rem,4vw,3rem);border-bottom:1px solid rgba(95,112,95,.25)}
-.person-ph{flex:0 0 auto;width:124px;height:124px;margin:0;border-radius:50%;overflow:hidden;background:var(--sand-d)}
+.person-ph{flex:0 0 auto;position:relative;width:124px;height:124px;margin:0;padding:0;border-radius:50%;overflow:hidden;background:var(--sand-d);outline:0;transform:none;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
 .person-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.person-ph.tm-empty{border:1px solid rgba(0,86,86,.18);background:#d5ddd6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='17' fill='%23005656' fill-opacity='.55'/%3E%3Cpath d='M16 92c3-19 17-30 34-30s31 11 34 30' fill='%23005656' fill-opacity='.55'/%3E%3C/svg%3E") center bottom/86% no-repeat}
+.person-ph.tm-empty{border:0;box-shadow:inset 0 0 0 1px rgba(0,86,86,.18);background:#d5ddd6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='39' r='17' fill='%23005656' fill-opacity='.55'/%3E%3Cpath d='M14 104c0-22 16-38 36-38s36 16 36 38z' fill='%23005656' fill-opacity='.55'/%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat}
 .people-slider .tm:nth-child(3n+2) .person-ph.tm-empty{background-color:#e3d6c3}
 .people-slider .tm:nth-child(3n) .person-ph.tm-empty{background-color:#d9d2dc}
 .ceo-ph.tm-empty{background-color:#d8e0d6}
