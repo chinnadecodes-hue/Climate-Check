@@ -1,7 +1,7 @@
 <!-- ==========================================================================
   BRIHADESHWARA TEMPLE, GANGAIKONDA CHOLAPURAM · COMBINED SECTIONS  (Elementor HTML widget / template)
-  Introduction · Local Flavours flip book · Travel · Pop-ups in one line (Climate · Emergency · Tips · Golden Rules) ·
-  Nearby Places · Bela Feedback Form · Closing line
+  Introduction · Local Flavours flip book · Travel · Nearby Places ·
+  Pop-ups in one line (Climate · Emergency · Tips · Heritage Etiquette) · Bela Feedback Form · Closing line
 
   Paste this whole file into ONE HTML widget. It has no <script>, so it also works when the
   template is shown through a shortcode. The scripts you already have in Elementor > Custom Code
@@ -623,6 +623,23 @@
     #hi-gcp-page .hi-pz #golden-rules-v2 { padding: 64px 14px 30px; }
   }
   @media (prefers-reduced-motion: reduce) { #hi-gcp-page .hi-kit * { animation: none !important; } }
+
+  /* Heritage Etiquette pop-up: compact rules (icon, title, subtitle only); 6 in one line on desktop, 3 + 3 on tablets, 2 per row on phones */
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-head { margin: 0 0 30px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-title { font-size: clamp(26px, 3.2vw, 38px); }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-hr { margin-top: 18px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-card { padding: 24px 12px 22px; justify-content: flex-start; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-num { top: 6px; right: 10px; font-size: 40px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-ring { width: 92px; height: 92px; margin: 0 0 16px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-ico { width: 56px; height: 56px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-h { gap: 6px; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-h1 { font-size: 16px; line-height: 1.3; }
+  #hi-gcp-page .hi-pz #golden-rules-v2 .gv-h2 { font-size: 10.5px; letter-spacing: 1.3px; line-height: 1.4; }
+  @media (max-width: 1099px) { #hi-gcp-page .hi-pz #golden-rules-v2 .gv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px)  { #hi-gcp-page .hi-pz #golden-rules-v2 .gv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #hi-gcp-page .hi-pz #golden-rules-v2 .gv-ring { width: 80px; height: 80px; } #hi-gcp-page .hi-pz #golden-rules-v2 .gv-ico { width: 48px; height: 48px; }
+    #hi-gcp-page .hi-pz #golden-rules-v2 .gv-h1 { font-size: 14.5px; } }
 
   /* ==========================================================
      4. GOLDEN RULES OF HERITAGE ETIQUETTE
@@ -1404,7 +1421,153 @@
 }'></div>
 </section>
 
-<!-- ===================== 2. TAP-TO-OPEN POP-UPS IN ONE LINE: Climate · Emergency · Tips & Suggestions · Golden Rules =====================
+<!-- ===================== 2. NEARBY PLACES TO VISIT ===================== -->
+<div id="hi-nearby-places">
+  <div class="hi-container">
+
+    <!-- filter state (no script needed) -->
+    <input type="radio" name="hi-nearby-filter" id="hi-f-all" class="hi-radio" checked>
+    <input type="radio" name="hi-nearby-filter" id="hi-f-unesco" class="hi-radio">
+    <input type="radio" name="hi-nearby-filter" id="hi-f-nearby" class="hi-radio">
+    <div class="hi-header">
+      <span class="hi-eyebrow">Explore the Chola Heartland</span>
+      <h2 class="hi-title">Nearby Places to Visit</h2>
+      <div class="hi-filters" role="group" aria-label="Filter nearby places">
+        <label for="hi-f-all" class="hi-pill">All 5 Stops</label>
+        <label for="hi-f-unesco" class="hi-pill">Great Living Chola Temples</label>
+        <label for="hi-f-nearby" class="hi-pill">Under 45 km</label>
+      </div>
+    </div>
+
+    <div class="hi-trail">
+      <span class="hi-trail-origin">Gangaikonda Cholapuram (0 km)</span>
+      <div class="hi-trail-line"></div>
+      <div class="hi-trail-stops">
+        <span><span class="hi-c-orange">30 km</span> Tribhuvanam</span>
+        <span class="hi-trail-dot">&bull;</span>
+        <span><span class="hi-c-orange">34 km</span> Kumbakonam</span>
+        <span class="hi-trail-dot">&bull;</span>
+        <span><span class="hi-c-teal">38 km</span> Darasuram</span>
+        <span class="hi-trail-dot">&bull;</span>
+        <span><span class="hi-c-orange">42 km</span> Swamimalai</span>
+        <span class="hi-trail-dot">&bull;</span>
+        <span><span class="hi-c-teal">70 km</span> Thanjavur</span>
+      </div>
+    </div>
+
+    <div class="hi-grid">
+
+      <article class="hi-card hi-span-2 hi-tag-nearby">
+        <div class="hi-media">
+          <img src="https://heritejindia.com/wp-content/uploads/2026/10/Kampahareswarar-Temple.jpeg"
+               onerror="this.onerror=null;this.src='https://placehold.co/800x520/6c7a82/FAF9F6?text=Kampaheswarar+Temple,+Tribhuvanam'"
+               alt="Kampaheswarar Temple in Tribhuvanam" loading="lazy" decoding="async"
+               data-elementor-open-lightbox="no">
+          <div class="hi-badges">
+            <span class="hi-badge-teal">30–32 km</span>
+            <span class="hi-badge-light">1–1½ hrs</span>
+          </div>
+        </div>
+        <div class="hi-body">
+          <span class="hi-card-kicker">Tribhuvanam</span>
+          <h3 class="hi-card-title">Kampaheswarar Temple</h3>
+          <p class="hi-card-text">Located approximately 30–32 km away, this temple in Tribhuvanam is known for its later Chola architecture and distinctive tall temple structure. Visitors can spend around 1–1½ hours exploring its architectural features.</p>
+        </div>
+      </article>
+
+      <article class="hi-card hi-span-2 hi-tag-nearby">
+        <div class="hi-media">
+          <img src="https://heritejindia.com/wp-content/uploads/2026/10/adi-temple23.jpeg"
+               onerror="this.onerror=null;this.src='https://placehold.co/800x520/8b6f5c/FAF9F6?text=Adi+Kumbeswarar+Temple,+Kumbakonam'"
+               alt="Adi Kumbeswarar Temple in Kumbakonam" loading="lazy" decoding="async"
+               data-elementor-open-lightbox="no">
+          <div class="hi-badges">
+            <span class="hi-badge-teal">34–36 km</span>
+            <span class="hi-badge-light">1–1½ hrs</span>
+          </div>
+        </div>
+        <div class="hi-body">
+          <span class="hi-card-kicker">Kumbakonam</span>
+          <h3 class="hi-card-title">Adi Kumbeswarar Temple</h3>
+          <p class="hi-card-text">Situated about 34–36 km away in Kumbakonam, this is a major urban temple that reflects the sacred religious significance of the town and can be explored in approximately 1–1½ hours.</p>
+        </div>
+      </article>
+
+      <article class="hi-card hi-span-2 hi-tag-nearby">
+        <div class="hi-media">
+          <img src="https://heritejindia.com/wp-content/uploads/2026/10/Swamimalaimuruga6.jpg"
+               onerror="this.onerror=null;this.src='https://placehold.co/800x520/708294/FAF9F6?text=Swamimalai+Temple+%26+Bronze+Workshops'"
+               alt="Swamimalai Murugan Temple" loading="lazy" decoding="async"
+               data-elementor-open-lightbox="no">
+          <div class="hi-badges">
+            <span class="hi-badge-teal">42–45 km</span>
+            <span class="hi-badge-light">2–3 hrs</span>
+          </div>
+        </div>
+        <div class="hi-body">
+          <span class="hi-card-kicker">Temple &amp; Bronze Craft Town</span>
+          <h3 class="hi-card-title">Swamimalai</h3>
+          <p class="hi-card-text">About 42–45 km away, Swamimalai is famous for its Murugan temple and traditional lost-wax bronze-making workshops, where visitors can spend around 2–3 hours experiencing its religious and artistic heritage.</p>
+        </div>
+      </article>
+
+      <article class="hi-card hi-span-3 hi-tag-nearby hi-tag-unesco">
+        <div class="hi-media">
+          <img src="https://heritejindia.com/wp-content/uploads/2026/10/The-Airavatesvara-Temple.jpg"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x560/5a6e82/FAF9F6?text=Airavatesvara+Temple,+Darasuram'"
+               alt="Airavatesvara Temple in Darasuram" loading="lazy" decoding="async"
+               data-elementor-open-lightbox="no">
+          <div class="hi-media-gradient"></div>
+          <div class="hi-badges">
+            <span class="hi-badge-orange">UNESCO Chola Temple</span>
+            <span class="hi-badge-light is-teal">38–40 km &middot; 1½–2½ hrs</span>
+          </div>
+          <span class="hi-media-location">Darasuram</span>
+        </div>
+        <div class="hi-body">
+          <div class="hi-title-row">
+            <h3 class="hi-card-title">Airavatesvara Temple</h3>
+            <a href="#airavatesvara-temple" class="hi-explore-trigger" aria-label="Explore Airavatesvara Temple">
+              <span class="hi-explore-text">Explore</span>
+              <svg class="hi-diag-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+          <div class="hi-accent-bar"></div>
+          <p class="hi-card-text">In Darasuram, located around 38–40 km away, this is another Great Living Chola Temple celebrated for its intricate architectural details and distinctive chariot-shaped mandapa, requiring approximately 1½–2½ hours to explore.</p>
+        </div>
+      </article>
+
+      <article class="hi-card hi-span-3 hi-tag-unesco">
+        <div class="hi-media">
+          <img src="https://heritejindia.com/wp-content/uploads/2026/10/Brihadisvara_Temple_Thanjavur_Tamil_Nadu_India_2009_19.jpg"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x560/8c6a43/FAF9F6?text=Brihadisvara+Temple,+Thanjavur'"
+               alt="Brihadisvara Temple in Thanjavur" loading="lazy" decoding="async"
+               data-elementor-open-lightbox="no">
+          <div class="hi-media-gradient"></div>
+          <div class="hi-badges">
+            <span class="hi-badge-orange">UNESCO Chola Temple</span>
+            <span class="hi-badge-light is-teal">70–80 km</span>
+          </div>
+          <span class="hi-media-location">Thanjavur</span>
+        </div>
+        <div class="hi-body">
+          <div class="hi-title-row">
+            <h3 class="hi-card-title">Brihadisvara Temple</h3>
+            <a href="#brihadisvara-temple" class="hi-explore-trigger" aria-label="Explore Brihadisvara Temple">
+              <span class="hi-explore-text">Explore</span>
+              <svg class="hi-diag-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+          <div class="hi-accent-bar"></div>
+          <p class="hi-card-text">In Thanjavur, situated approximately 70–80 km away depending on the route, this monument is an outstanding example of imperial Chola architecture built under Rajaraja I.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. TAP-TO-OPEN POP-UPS IN ONE LINE: Climate · Emergency · Tips & Suggestions · Golden Rules =====================
      Each closed card opens to full width when tapped; the X or a tap outside closes it. -->
 <section class="hi-pops" aria-label="Climate, emergency contacts, travel tips and golden rules">
 <div class="hi-pop hi-pop--climate">
@@ -1829,7 +1992,7 @@
 </div>
 <div class="hi-pop hi-pop--rules">
 <details class="hi-pz">
-  <summary aria-label="Golden Rules of Heritage Etiquette">
+  <summary aria-label="Heritage Etiquette: golden rules">
     <span class="hi-kit">
       <svg class="hi-kit-art hi-art-gr" viewBox="0 0 120 100" aria-hidden="true">
   <path d="M30 18h56a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8H30z" fill="#FFF6EF" stroke="#005656" stroke-width="3" stroke-linejoin="round"/>
@@ -1840,8 +2003,8 @@
   <g class="hi-spark" fill="#E46D40"><path d="M104 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g>
 </svg>
       <span class="hi-kit-t">
-        <span class="hi-kit-kick">Preservation guide</span>
-        <span class="hi-kit-title">Golden Rules</span>
+        <span class="hi-kit-kick">Golden rules</span>
+        <span class="hi-kit-title">Heritage Etiquette</span>
         <span class="hi-kit-sub">Six ways to care for heritage</span>
         <span class="hi-kit-btn"><b>6</b>Read the rules</span>
       </span>
@@ -1864,7 +2027,6 @@
           <img class="gv-ico" src="https://heritejindia.com/wp-content/uploads/2025/12/rule-image-3.webp" alt="" width="76" height="76" decoding="async" loading="lazy">
         </div>
         <h3 class="gv-h"><span class="gv-h1">Every sign is there for a reason</span><span class="gv-h2">respect the rules</span></h3>
-        <p class="gv-p">Barriers, restricted zones, and instructional signage exist because experts have identified specific vulnerabilities at those points. Bypassing a sign is not adventure — it is damage in slow motion.</p>
         <span class="gv-bar" aria-hidden="true"></span>
       </li>
       <li class="gv-card" style="--d:90ms">
@@ -1874,7 +2036,6 @@
           <img class="gv-ico" src="https://heritejindia.com/wp-content/uploads/2025/12/rule-image-1.webp" alt="" width="76" height="76" decoding="async" loading="lazy">
         </div>
         <h3 class="gv-h"><span class="gv-h1">Look, don't touch</span><span class="gv-h2">preserve, don't disturb</span></h3>
-        <p class="gv-p">The oils and acids on human skin are among the most damaging everyday forces acting on ancient stonework. Admire from a respectful distance, and let your eyes do what your hands must not.</p>
         <span class="gv-bar" aria-hidden="true"></span>
       </li>
       <li class="gv-card" style="--d:180ms">
@@ -1884,7 +2045,6 @@
           <img class="gv-ico" src="https://heritejindia.com/wp-content/uploads/2025/12/rule-image-2.webp" alt="" width="76" height="76" decoding="async" loading="lazy">
         </div>
         <h3 class="gv-h"><span class="gv-h1">Leave only footprints</span><span class="gv-h2">take your waste with you</span></h3>
-        <p class="gv-p">Waste, especially plastic, contributes directly to moisture retention and chemical damage in stone monuments. What you bring in, you take out. Every scrap matters.</p>
         <span class="gv-bar" aria-hidden="true"></span>
       </li>
       <li class="gv-card" style="--d:270ms">
@@ -1894,7 +2054,6 @@
           <img class="gv-ico" src="https://heritejindia.com/wp-content/uploads/2025/12/rule-image-4.webp" alt="" width="76" height="76" decoding="async" loading="lazy">
         </div>
         <h3 class="gv-h"><span class="gv-h1">Soak in the history peacefully</span><span class="gv-h2">admire in silence</span></h3>
-        <p class="gv-p">Heritage sites are sacred spaces of collective memory. Noise, disruption, and chaos diminish the experience for all and disturb the fragile ecology of living monuments. Come to absorb, not perform.</p>
         <span class="gv-bar" aria-hidden="true"></span>
       </li>
       <li class="gv-card" style="--d:360ms">
@@ -1904,7 +2063,6 @@
           <img class="gv-ico" src="https://heritejindia.com/wp-content/uploads/2025/12/rule-image-5.webp" alt="" width="76" height="76" decoding="async" loading="lazy">
         </div>
         <h3 class="gv-h"><span class="gv-h1">Monuments aren't your canvas</span><span class="gv-h2">don't deface history</span></h3>
-        <p class="gv-p">Scratching your name or spraying graffiti onto a 900-year-old temple is not self-expression — it is destruction. No personal statement is worth erasing what took civilisations centuries to create.</p>
         <span class="gv-bar" aria-hidden="true"></span>
       </li>
       <li class="gv-card" style="--d:450ms">
@@ -1914,7 +2072,6 @@
           <img class="gv-ico" src="https://heritejindia.com/wp-content/uploads/2026/11/rule-image-6.png" alt="" width="76" height="76" decoding="async" loading="lazy">
         </div>
         <h3 class="gv-h"><span class="gv-h1">Heritage belongs to everyone</span><span class="gv-h2">don't block others</span></h3>
-        <p class="gv-p">Stand aside for photographs, give space to fellow visitors, and be mindful of the shared nature of these spaces. Heritage is not owned by any individual; its joy lies in the collective encounter.</p>
         <span class="gv-bar" aria-hidden="true"></span>
       </li>
     </ul>
@@ -1924,152 +2081,6 @@
 </details>
 </div>
 </section>
-
-<!-- ===================== 3. NEARBY PLACES TO VISIT ===================== -->
-<div id="hi-nearby-places">
-  <div class="hi-container">
-
-    <!-- filter state (no script needed) -->
-    <input type="radio" name="hi-nearby-filter" id="hi-f-all" class="hi-radio" checked>
-    <input type="radio" name="hi-nearby-filter" id="hi-f-unesco" class="hi-radio">
-    <input type="radio" name="hi-nearby-filter" id="hi-f-nearby" class="hi-radio">
-    <div class="hi-header">
-      <span class="hi-eyebrow">Explore the Chola Heartland</span>
-      <h2 class="hi-title">Nearby Places to Visit</h2>
-      <div class="hi-filters" role="group" aria-label="Filter nearby places">
-        <label for="hi-f-all" class="hi-pill">All 5 Stops</label>
-        <label for="hi-f-unesco" class="hi-pill">Great Living Chola Temples</label>
-        <label for="hi-f-nearby" class="hi-pill">Under 45 km</label>
-      </div>
-    </div>
-
-    <div class="hi-trail">
-      <span class="hi-trail-origin">Gangaikonda Cholapuram (0 km)</span>
-      <div class="hi-trail-line"></div>
-      <div class="hi-trail-stops">
-        <span><span class="hi-c-orange">30 km</span> Tribhuvanam</span>
-        <span class="hi-trail-dot">&bull;</span>
-        <span><span class="hi-c-orange">34 km</span> Kumbakonam</span>
-        <span class="hi-trail-dot">&bull;</span>
-        <span><span class="hi-c-teal">38 km</span> Darasuram</span>
-        <span class="hi-trail-dot">&bull;</span>
-        <span><span class="hi-c-orange">42 km</span> Swamimalai</span>
-        <span class="hi-trail-dot">&bull;</span>
-        <span><span class="hi-c-teal">70 km</span> Thanjavur</span>
-      </div>
-    </div>
-
-    <div class="hi-grid">
-
-      <article class="hi-card hi-span-2 hi-tag-nearby">
-        <div class="hi-media">
-          <img src="https://heritejindia.com/wp-content/uploads/2026/10/Kampahareswarar-Temple.jpeg"
-               onerror="this.onerror=null;this.src='https://placehold.co/800x520/6c7a82/FAF9F6?text=Kampaheswarar+Temple,+Tribhuvanam'"
-               alt="Kampaheswarar Temple in Tribhuvanam" loading="lazy" decoding="async"
-               data-elementor-open-lightbox="no">
-          <div class="hi-badges">
-            <span class="hi-badge-teal">30–32 km</span>
-            <span class="hi-badge-light">1–1½ hrs</span>
-          </div>
-        </div>
-        <div class="hi-body">
-          <span class="hi-card-kicker">Tribhuvanam</span>
-          <h3 class="hi-card-title">Kampaheswarar Temple</h3>
-          <p class="hi-card-text">Located approximately 30–32 km away, this temple in Tribhuvanam is known for its later Chola architecture and distinctive tall temple structure. Visitors can spend around 1–1½ hours exploring its architectural features.</p>
-        </div>
-      </article>
-
-      <article class="hi-card hi-span-2 hi-tag-nearby">
-        <div class="hi-media">
-          <img src="https://heritejindia.com/wp-content/uploads/2026/10/adi-temple23.jpeg"
-               onerror="this.onerror=null;this.src='https://placehold.co/800x520/8b6f5c/FAF9F6?text=Adi+Kumbeswarar+Temple,+Kumbakonam'"
-               alt="Adi Kumbeswarar Temple in Kumbakonam" loading="lazy" decoding="async"
-               data-elementor-open-lightbox="no">
-          <div class="hi-badges">
-            <span class="hi-badge-teal">34–36 km</span>
-            <span class="hi-badge-light">1–1½ hrs</span>
-          </div>
-        </div>
-        <div class="hi-body">
-          <span class="hi-card-kicker">Kumbakonam</span>
-          <h3 class="hi-card-title">Adi Kumbeswarar Temple</h3>
-          <p class="hi-card-text">Situated about 34–36 km away in Kumbakonam, this is a major urban temple that reflects the sacred religious significance of the town and can be explored in approximately 1–1½ hours.</p>
-        </div>
-      </article>
-
-      <article class="hi-card hi-span-2 hi-tag-nearby">
-        <div class="hi-media">
-          <img src="https://heritejindia.com/wp-content/uploads/2026/10/Swamimalaimuruga6.jpg"
-               onerror="this.onerror=null;this.src='https://placehold.co/800x520/708294/FAF9F6?text=Swamimalai+Temple+%26+Bronze+Workshops'"
-               alt="Swamimalai Murugan Temple" loading="lazy" decoding="async"
-               data-elementor-open-lightbox="no">
-          <div class="hi-badges">
-            <span class="hi-badge-teal">42–45 km</span>
-            <span class="hi-badge-light">2–3 hrs</span>
-          </div>
-        </div>
-        <div class="hi-body">
-          <span class="hi-card-kicker">Temple &amp; Bronze Craft Town</span>
-          <h3 class="hi-card-title">Swamimalai</h3>
-          <p class="hi-card-text">About 42–45 km away, Swamimalai is famous for its Murugan temple and traditional lost-wax bronze-making workshops, where visitors can spend around 2–3 hours experiencing its religious and artistic heritage.</p>
-        </div>
-      </article>
-
-      <article class="hi-card hi-span-3 hi-tag-nearby hi-tag-unesco">
-        <div class="hi-media">
-          <img src="https://heritejindia.com/wp-content/uploads/2026/10/The-Airavatesvara-Temple.jpg"
-               onerror="this.onerror=null;this.src='https://placehold.co/900x560/5a6e82/FAF9F6?text=Airavatesvara+Temple,+Darasuram'"
-               alt="Airavatesvara Temple in Darasuram" loading="lazy" decoding="async"
-               data-elementor-open-lightbox="no">
-          <div class="hi-media-gradient"></div>
-          <div class="hi-badges">
-            <span class="hi-badge-orange">UNESCO Chola Temple</span>
-            <span class="hi-badge-light is-teal">38–40 km &middot; 1½–2½ hrs</span>
-          </div>
-          <span class="hi-media-location">Darasuram</span>
-        </div>
-        <div class="hi-body">
-          <div class="hi-title-row">
-            <h3 class="hi-card-title">Airavatesvara Temple</h3>
-            <a href="#airavatesvara-temple" class="hi-explore-trigger" aria-label="Explore Airavatesvara Temple">
-              <span class="hi-explore-text">Explore</span>
-              <svg class="hi-diag-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-          </div>
-          <div class="hi-accent-bar"></div>
-          <p class="hi-card-text">In Darasuram, located around 38–40 km away, this is another Great Living Chola Temple celebrated for its intricate architectural details and distinctive chariot-shaped mandapa, requiring approximately 1½–2½ hours to explore.</p>
-        </div>
-      </article>
-
-      <article class="hi-card hi-span-3 hi-tag-unesco">
-        <div class="hi-media">
-          <img src="https://heritejindia.com/wp-content/uploads/2026/10/Brihadisvara_Temple_Thanjavur_Tamil_Nadu_India_2009_19.jpg"
-               onerror="this.onerror=null;this.src='https://placehold.co/900x560/8c6a43/FAF9F6?text=Brihadisvara+Temple,+Thanjavur'"
-               alt="Brihadisvara Temple in Thanjavur" loading="lazy" decoding="async"
-               data-elementor-open-lightbox="no">
-          <div class="hi-media-gradient"></div>
-          <div class="hi-badges">
-            <span class="hi-badge-orange">UNESCO Chola Temple</span>
-            <span class="hi-badge-light is-teal">70–80 km</span>
-          </div>
-          <span class="hi-media-location">Thanjavur</span>
-        </div>
-        <div class="hi-body">
-          <div class="hi-title-row">
-            <h3 class="hi-card-title">Brihadisvara Temple</h3>
-            <a href="#brihadisvara-temple" class="hi-explore-trigger" aria-label="Explore Brihadisvara Temple">
-              <span class="hi-explore-text">Explore</span>
-              <svg class="hi-diag-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-          </div>
-          <div class="hi-accent-bar"></div>
-          <p class="hi-card-text">In Thanjavur, situated approximately 70–80 km away depending on the route, this monument is an outstanding example of imperial Chola architecture built under Rajaraja I.</p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</div>
 
 <!-- ===================== 4. BELA FEEDBACK FORM ===================== -->
 <section class="bela-form" aria-labelledby="bela-form-title">
