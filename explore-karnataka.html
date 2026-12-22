@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #E46D
 .menu{justify-self:end;width:60px;height:44px;background:none;border:0;padding:0;cursor:pointer;display:grid;align-content:center;gap:4px}
 .menu i{height:2px;background:var(--hero-title)}
 .menu i:nth-child(2){background:var(--hero-accent);margin-left:14px}
-.hero{max-width:1300px;min-height:clamp(400px,25vw,490px);margin:auto;padding:8px 16px 52px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(40px,5vw,96px);align-items:center}
+.hero{max-width:1300px;margin:auto;padding:clamp(40px,3vw,56px) 16px clamp(72px,5vw,96px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(40px,5vw,96px);align-items:center}
 .map{height:clamp(310px,19.5vw,380px);max-width:100%;margin:auto;display:block;fill:var(--map)}
 .eyebrow{margin:0;font-size:13px;letter-spacing:3px;color:var(--hero-accent)}
 h1{margin:14px 0 12px;font:500 clamp(42px,2.9vw,56px)/1.15 Cinzel,serif;color:var(--hero-title)}
@@ -41,7 +41,7 @@ h1{margin:14px 0 12px;font:500 clamp(42px,2.9vw,56px)/1.15 Cinzel,serif;color:va
 .btns a.on{background:var(--btn-active);border-color:var(--btn-active);color:var(--btn-active-ink);font-weight:600}
 
 /* listing: unchanged from the current page */
-main{max-width:min(1713px,92vw);margin:auto;padding:29px 16px 78px}
+main{max-width:min(1713px,92vw);margin:auto;padding:clamp(36px,3vw,56px) 16px 78px}
 .search{display:flex;align-items:center;gap:14px;height:75px;padding:0 28px;background:#D9D9D9;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.05)}
 .search input{flex:1;min-width:0;border:0;background:none;font:14px Poppins,sans-serif;color:#181818}
 .search input::placeholder{color:#777}
@@ -55,7 +55,7 @@ h3{margin:12px 0 0;min-height:56px;font:600 clamp(18px,1.2vw,23px)/28px Cinzel,s
 .pages{display:flex;justify-content:center;align-items:center;gap:60px;margin-top:24px}
 .pages svg{width:32px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:48px}}
-@media(max-width:760px){.bar{height:100px}.hero{grid-template-columns:1fr;gap:36px;padding:16px 16px 64px}.map{height:260px}}
+@media(max-width:760px){.bar{height:100px}.hero{grid-template-columns:1fr;gap:36px;padding:28px 16px 72px}.map{height:260px}}
 @media(max-width:520px){.grid,.btns{grid-template-columns:1fr}.btns a{padding:14px 8px}h1{font-size:40px}}
 </style>
 </head>
