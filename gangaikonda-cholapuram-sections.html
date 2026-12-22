@@ -551,15 +551,21 @@
 
   /* ==========================================================
      POP-UPS ROW: Climate · Emergency · Tips · Golden Rules as four closed cards in one line.
-     The card you open moves below the row at full width; the X or a tap outside closes it.
+     A tapped card opens as a pop-up layered over the page, right where the card is:
+     nothing around it moves and the page does not scroll. The X or a tap outside closes it.
      ========================================================== */
-  #hi-gcp-page .hi-pops { --pop-h: 320px; max-width: 1200px; margin: 0 auto; padding: 72px 20px 0; box-sizing: border-box;
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px 22px; }
-  #hi-gcp-page .hi-pops > .hi-pop { flex: 0 0 calc((100% - 66px) / 4); min-width: 0; position: relative; }
-  #hi-gcp-page .hi-pops > .hi-pop:has(details[open]) { flex-basis: 100%; z-index: 50; }
-  @media (min-width: 1100px) { #hi-gcp-page .hi-pops > .hi-pop:has(details[open]) { order: 1; } }
-  @media (max-width: 1099px) { #hi-gcp-page .hi-pops > .hi-pop { flex-basis: calc((100% - 22px) / 2); } }
-  @media (max-width: 560px)  { #hi-gcp-page .hi-pops { padding-top: 56px; } #hi-gcp-page .hi-pops > .hi-pop { flex-basis: 100%; } }
+  #hi-gcp-page .hi-pops { --pop-h: 320px; --pop-gap: 36px; position: relative; max-width: 1260px; margin: 0 auto; padding: 72px 20px 0; box-sizing: border-box;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px var(--pop-gap); }
+  /* each slot keeps its closed-card height, so opening a pop-up never shifts the page */
+  #hi-gcp-page .hi-pops > .hi-pop { flex: 0 0 calc((100% - 3 * var(--pop-gap)) / 4); min-width: 0; min-height: calc(var(--pop-h) + 34px); position: static; }
+  #hi-gcp-page .hi-pops #emg-widget, #hi-gcp-page .hi-pops #emg-widget:has(.em-zone[open]),
+  #hi-gcp-page .hi-pops #tips-widget, #hi-gcp-page .hi-pops #tips-widget:has(.tp-zone[open]) { position: static; z-index: auto; }
+  /* the open pop-up: starts at the top of the tapped card and spans the row */
+  #hi-gcp-page .hi-pops > .hi-pop details[open] { position: absolute; z-index: 70; top: auto; left: 20px; right: 20px; margin: 4px 0 0;
+    box-shadow: 0 30px 60px -28px rgba(120, 50, 20, .55), 0 12px 24px -16px rgba(120, 50, 20, .3); }
+  @media (max-width: 1099px) { #hi-gcp-page .hi-pops { --pop-gap: 28px; max-width: 760px; } #hi-gcp-page .hi-pops > .hi-pop { flex-basis: calc((100% - var(--pop-gap)) / 2); } }
+  @media (max-width: 560px)  { #hi-gcp-page .hi-pops { padding: 56px 16px 0; row-gap: 10px; } #hi-gcp-page .hi-pops > .hi-pop { flex-basis: 100%; }
+    #hi-gcp-page .hi-pops > .hi-pop details[open] { left: 12px; right: 12px; } }
 
   /* the two pasted widgets, made the same compact size as the others while closed */
   #hi-gcp-page .hi-pops .em-fold { width: 100%; margin: 14px 0 20px; }
