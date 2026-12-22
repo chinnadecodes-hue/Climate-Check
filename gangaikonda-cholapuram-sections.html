@@ -561,11 +561,33 @@
   #hi-gcp-page .hi-pops #emg-widget, #hi-gcp-page .hi-pops #emg-widget:has(.em-zone[open]),
   #hi-gcp-page .hi-pops #tips-widget, #hi-gcp-page .hi-pops #tips-widget:has(.tp-zone[open]) { position: static; z-index: auto; }
   /* the open pop-up: starts at the top of the tapped card and spans the row */
-  #hi-gcp-page .hi-pops > .hi-pop details[open] { position: absolute; z-index: 70; top: auto; left: 20px; right: 20px; margin: 4px 0 0;
+  #hi-gcp-page .hi-pops > .hi-pop details[open] { position: absolute; z-index: 70; top: auto; left: 24px; right: 24px; margin: 4px 0 0;
     box-shadow: 0 30px 60px -28px rgba(120, 50, 20, .55), 0 12px 24px -16px rgba(120, 50, 20, .3); }
   @media (max-width: 1099px) { #hi-gcp-page .hi-pops { --pop-gap: 28px; max-width: 760px; } #hi-gcp-page .hi-pops > .hi-pop { flex-basis: calc((100% - var(--pop-gap)) / 2); } }
   @media (max-width: 560px)  { #hi-gcp-page .hi-pops { padding: 56px 16px 0; row-gap: 10px; } #hi-gcp-page .hi-pops > .hi-pop { flex-basis: 100%; }
     #hi-gcp-page .hi-pops > .hi-pop details[open] { left: 12px; right: 12px; } }
+
+  /* section heading + a neater, evenly aligned card layout */
+  #hi-gcp-page .hi-pops { --pop-h: 340px; --pop-gap: 40px; max-width: 1300px; padding: 120px 24px 40px; row-gap: 18px; }
+  #hi-gcp-page .hi-pops-head { flex: 0 0 100%; text-align: center; margin: 0 0 26px; }
+  #hi-gcp-page .hi-pops-kick { display: block; margin: 0 0 10px; font: 600 10px/1 'Poppins', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #E46D40; }
+  #hi-gcp-page .hi-pops-title { margin: 0; font: 400 clamp(28px, 4vw, 44px)/1.15 'Cinzel', serif; letter-spacing: .06em; text-transform: uppercase; color: #111111; }
+  #hi-gcp-page .hi-pops-rule { display: block; width: 72px; height: 2px; margin: 20px auto 16px; border-radius: 2px; background: #E46D40; }
+  #hi-gcp-page .hi-pops-sub { margin: 0; font: italic 400 16px/1.5 'Playfair Display', serif; color: #7A4A35; }
+  /* cards: icon in a soft round badge at the top, text below, button pinned to the bottom */
+  #hi-gcp-page section.hi-pops .hi-kit, #hi-gcp-page section.hi-pops .tp-kit { justify-content: flex-start; gap: 0; padding: 30px 20px 26px; border-radius: 22px; }
+  #hi-gcp-page section.hi-pops .hi-kit-art, #hi-gcp-page section.hi-pops .tp-case { box-sizing: content-box; flex: none; width: 66px; height: 66px; padding: 18px; margin: 0 0 18px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #FFF1E8 70%, #FCE0CF 100%); box-shadow: inset 0 0 0 1px rgba(228, 109, 64, .18), 0 10px 20px -14px rgba(120, 50, 20, .5); }
+  #hi-gcp-page section.hi-pops .hi-kit-t, #hi-gcp-page section.hi-pops .tp-kit-t { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+  #hi-gcp-page section.hi-pops .hi-kit-title, #hi-gcp-page section.hi-pops .tp-kit .tp-title { margin: 10px 0 8px; font-size: 22px; line-height: 1.2; }
+  #hi-gcp-page section.hi-pops .hi-kit-sub, #hi-gcp-page section.hi-pops .tp-sub { font-size: 14px; }
+  #hi-gcp-page section.hi-pops .hi-kit-btn, #hi-gcp-page section.hi-pops .tp-btn { margin-top: auto; }
+  #hi-gcp-page section.hi-pops .hi-kit-sub + .hi-kit-btn, #hi-gcp-page section.hi-pops .tp-sub + .tp-btn { position: relative; top: 0; }
+  #hi-gcp-page section.hi-pops .hi-kit-t::after, #hi-gcp-page section.hi-pops .tp-kit-t::after { content: none; }
+  #hi-gcp-page section.hi-pops .em-sheet { border-radius: 18px; }
+  @media (max-width: 1099px) { #hi-gcp-page .hi-pops { --pop-gap: 32px; max-width: 780px; padding-top: 96px; } }
+  @media (max-width: 560px)  { #hi-gcp-page .hi-pops { --pop-h: 320px; padding: 80px 18px 24px; row-gap: 14px; } #hi-gcp-page .hi-pops-head { margin-bottom: 16px; }
+    #hi-gcp-page .hi-pops-sub { font-size: 14.5px; } }
 
   /* the two pasted widgets, made the same compact size as the others while closed */
   #hi-gcp-page .hi-pops .em-fold { width: 100%; margin: 14px 0 20px; }
@@ -1627,6 +1649,12 @@
 <!-- ===================== 3. TAP-TO-OPEN POP-UPS IN ONE LINE: Climate · Emergency · Tips & Suggestions · Golden Rules =====================
      Each closed card opens to full width when tapped; the X or a tap outside closes it. -->
 <section class="hi-pops" aria-label="Climate, emergency contacts, travel tips and golden rules">
+<header class="hi-pops-head">
+  <span class="hi-pops-kick">Before you set out</span>
+  <h2 class="hi-pops-title">Plan Your Visit</h2>
+  <span class="hi-pops-rule" aria-hidden="true"></span>
+  <p class="hi-pops-sub">Weather, helplines, travel tips and temple etiquette. Tap a card to open it.</p>
+</header>
 <div class="hi-pop hi-pop--climate">
 <details class="hi-pz">
   <summary aria-label="Climate: live weather and forecast">
