@@ -1,0 +1,89 @@
+<!-- ==========================================================================
+  HERITEJ INDIA FOOTER  (Elementor HTML widget)
+  Paste this whole file into ONE HTML widget in your Elementor footer template.
+  Replace every href="#" below with your real page / social profile links.
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400&family=PT+Serif&display=swap');
+/* the box-shadow + clip-path pair paints the brown edge to edge, even inside a boxed container */
+#hj-footer { --hj-bg:#22130E; --hj-text:#F5EFEB; --hj-hover:#E0A98A;
+  background: var(--hj-bg); box-shadow: 0 0 0 100vmax var(--hj-bg); clip-path: inset(0 -100vmax);
+  width: 100%; margin: 0; padding: 29px 0 0; color: var(--hj-text); font-family: 'PT Serif', Georgia, serif; font-weight: 400; -webkit-font-smoothing: antialiased; }
+#hj-footer, #hj-footer *, #hj-footer *::before { box-sizing: border-box; }
+#hj-footer ul { list-style: none; margin: 0; padding: 0; }
+#hj-footer li { margin: 0; padding: 0; }
+#hj-footer li::marker { content: none; }
+#hj-footer a { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; transition: color .2s ease; }
+#hj-footer a:hover { color: var(--hj-hover); }
+#hj-footer a:focus-visible { outline: 1px solid var(--hj-hover); outline-offset: 4px; }
+
+/* layout */
+#hj-footer .hj-inner { display: grid; grid-template-columns: 465px 1fr; width: 828px; max-width: 100%; height: 281px; margin: 0 auto; padding: 0 0 0 50px; align-items: start; }
+
+/* left column */
+#hj-footer .hj-brand { margin: 20px 0 0 -1px; font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; font-size: 19.5px; line-height: 24px; letter-spacing: 9.1px; text-transform: uppercase; white-space: nowrap; }
+#hj-footer .hj-j { display: inline-block; width: 6px; height: 14px; margin: 0 9.4px 0 0; vertical-align: baseline; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; } /* drawn J that sits on the baseline, as in the design */
+#hj-footer .hj-links { display: flex; margin: 22px 0 0; font-size: 15.5px; line-height: 24px; letter-spacing: 1.55px; white-space: nowrap; }
+#hj-footer .hj-links li + li::before { content: "|"; margin: 0 8px 0 8px; }
+#hj-footer .hj-social { display: flex; align-items: center; margin: 37px 0 0; }
+#hj-footer .hj-social a { position: relative; display: block; }
+#hj-footer .hj-social a::after { content: ""; position: absolute; inset: -12px; } /* bigger tap area */
+#hj-footer .hj-social svg { display: block; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+#hj-footer .hj-copy { margin: 54px 0 0; font-size: 12.5px; line-height: 20px; letter-spacing: 1.1px; white-space: nowrap; }
+
+/* right column */
+#hj-footer .hj-info { height: 156px; padding: 15px 0 0 49px; border-left: 1px solid var(--hj-text); font-size: 14.5px; line-height: 24px; letter-spacing: 1.75px; white-space: nowrap; }
+#hj-footer .hj-info > ul > li + li { margin-top: 5px; }
+#hj-footer .hj-info ul ul { margin: 6px 0 7px; padding: 0 0 0 20px; font-size: 13.5px; line-height: 21px; letter-spacing: 1.55px; }
+
+/* tablet + mobile */
+@media (max-width: 880px) {
+  #hj-footer { padding: 40px 24px 32px; }
+  #hj-footer .hj-inner { display: flex; flex-direction: column; align-items: stretch; width: 100%; height: auto; padding: 0; }
+  #hj-footer .hj-left { display: contents; }
+  #hj-footer .hj-brand { margin: 0; }
+  #hj-footer .hj-links { flex-wrap: wrap; row-gap: 6px; }
+  #hj-footer .hj-info { order: 1; height: auto; margin: 32px 0 0; padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--hj-text); white-space: normal; }
+  #hj-footer .hj-info > ul > li + li { margin-top: 10px; }
+  #hj-footer .hj-info ul ul { line-height: 28px; }
+  #hj-footer .hj-copy { order: 2; margin: 32px 0 0; white-space: normal; }
+}
+@media (max-width: 400px) {
+  #hj-footer .hj-links { font-size: 14px; letter-spacing: .5px; }
+  #hj-footer .hj-links li + li::before { margin: 0 6px; }
+}
+</style>
+
+<div id="hj-footer">
+  <div class="hj-inner">
+    <div class="hj-left">
+      <div class="hj-brand"><a href="/" aria-label="Heritej India">Herite<svg class="hj-j" viewBox="0 0 6 14" aria-hidden="true"><path d="M5.2 .3v9.6c0 2.1-.9 3.3-2.6 3.3-.9 0-1.7-.4-2.3-1.1"/></svg> India</a></div>
+      <ul class="hj-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Explore</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Products</a></li>
+      </ul>
+      <ul class="hj-social">
+        <li style="margin-left:1px"><a href="#" aria-label="X"><svg width="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.2 1.5h3.4l10.2 13h-3.4zM14 1.5 8.8 7.2M7 9.1l-5 5.4"/></svg></a></li>
+        <li style="margin-left:25px"><a href="#" aria-label="Instagram"><svg width="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3.4"/><circle cx="8" cy="8" r="3.6"/><circle cx="12" cy="4" r=".4"/></svg></a></li>
+        <li style="margin-left:25px"><a href="#" aria-label="Facebook"><svg width="12" viewBox="0 0 12 16" aria-hidden="true"><path d="M4 14.5h3V8.9h2.3l.5-2.6H7V4.7c0-.8.4-1.2 1.2-1.2h1.6V1.2H7.6C5.2 1.2 4 2.5 4 4.5v1.8H1.7v2.6H4z"/></svg></a></li>
+        <li style="margin-left:25px"><a href="#" aria-label="YouTube"><svg width="20" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1.5" width="18" height="13" rx="2.6"/><path d="M8 5.4v5.2L12.3 8z"/></svg></a></li>
+        <li style="margin-left:24px"><a href="#" aria-label="LinkedIn"><svg width="18" viewBox="0 0 18 16" aria-hidden="true"><circle cx="2.9" cy="2.5" r="1.5"/><path d="M1.5 5.7h2.8v8.8H1.5zM6.7 5.7h2.7v1.2c.6-.9 1.6-1.5 3-1.5 2.7 0 4.1 1.6 4.1 4.3v4.8h-2.8V10c0-1.4-.6-2.2-1.9-2.2S9.5 8.7 9.5 10v4.5H6.7z"/></svg></a></li>
+      </ul>
+      <div class="hj-copy">Copyright © 2026 HeriTej India. All Rights Reserved.</div>
+    </div>
+    <div class="hj-info">
+      <ul>
+        <li><a href="#">Helpful Info</a>
+          <ul>
+            <li><a href="#">General Information</a></li>
+            <li><a href="#">Going to See Cultural Properties</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Copyright</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
