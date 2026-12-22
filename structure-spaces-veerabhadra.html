@@ -1,0 +1,310 @@
+<!-- ==========================================================================
+  STRUCTURE & SPACES  (Elementor HTML widget) - Veerabhadra Temple, Lepakshi
+  Paste this whole file into ONE HTML widget. Set its container to Full Width
+  with 0 padding, so the wide photographs can reach the edges of the screen.
+  Replace SERIOUS_READER_URL (near the end) with the link for the VIEW button.
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+#spaces { --ss-ivory:#FBF9F5; --ss-line:#D9DED9; --ss-ink:#181818; --ss-body:#4A4744; --ss-teal:#005656; --ss-orange:#E46D40; --ss-rust:#B04E2E;
+  --ss-gap: clamp(24px, 3.4vw, 56px); --ss-room: clamp(72px, 10vw, 168px); --ss-side: clamp(20px, 5vw, 72px);
+  background: var(--ss-ivory); color: var(--ss-body); width: 100%; overflow: hidden; font-family: 'Playfair Display', serif; font-size: 18px; line-height: 1.75; }
+#spaces *, #spaces *::before, #spaces *::after { box-sizing: border-box; }
+#spaces .ss-in { max-width: calc(1264px + 2 * var(--ss-side)); margin: 0 auto; padding: 0 var(--ss-side); }
+#spaces .ss-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ss-gap); }
+#spaces .ss-room { margin-top: var(--ss-room); scroll-margin-top: 110px; }
+
+/* type */
+#spaces h2, #spaces h3, #spaces h4, #spaces h5 { margin: 0; padding: 0; font-family: 'Cinzel', serif; font-weight: 400; color: var(--ss-ink); text-wrap: balance; }
+#spaces h2 { font-size: clamp(38px, 5.4vw, 80px); line-height: 1.05; }
+#spaces h3 { font-size: clamp(40px, 7vw, 104px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+#spaces h4 { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.1; }
+#spaces p { margin: 0; padding: 0; font: inherit; color: inherit; max-width: 62ch; text-wrap: pretty; }
+#spaces .ss-kick { margin: 14px 0 22px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; line-height: 1.5; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ss-rust); }
+#spaces .ss-lead { font-size: clamp(20px, 1.75vw, 25px); line-height: 1.6; color: var(--ss-ink); }
+#spaces .ss-term { font-weight: 600; color: var(--ss-ink); border-bottom: 2px solid var(--ss-orange); }
+
+/* photographs */
+#spaces figure { margin: 0; }
+#spaces .ss-pic { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: #E9E4DB; box-shadow: none; overflow: hidden; cursor: zoom-in; line-height: 0; }
+#spaces .ss-pic img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+#spaces .ss-pic svg { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; padding: 13px; background: var(--ss-ivory); color: var(--ss-ink); transition: background .25s ease, color .25s ease; }
+#spaces .ss-pic:hover img { transform: scale(1.025); }
+#spaces .ss-pic:hover svg, #spaces .ss-pic:focus-visible svg { background: var(--ss-orange); color: #fff; }
+#spaces .ss-pic:focus-visible { outline: 3px solid var(--ss-teal); outline-offset: 4px; }
+#spaces figcaption { margin: 0; padding: 14px 0 0; font-family: 'Poppins', sans-serif; font-style: italic; font-size: 13px; line-height: 1.6; color: #4F6765; text-align: left; }
+#spaces .ss-wide figcaption { padding-left: max(var(--ss-side), calc((100% - 1264px) / 2)); padding-right: var(--ss-side); }
+
+/* opening */
+#spaces .ss-hero .ss-pic { height: clamp(320px, 62vw, 820px); }
+#spaces .ss-hero .ss-pic img { object-position: 50% 42%; }
+#spaces .ss-open { position: relative; z-index: 1; margin-top: clamp(-150px, -9vw, -40px); pointer-events: none; }
+#spaces .ss-open h2 { grid-column: 1 / 7; align-self: start; margin-left: calc(-1 * var(--ss-side)); padding: clamp(28px, 4vw, 60px) var(--ss-side) 0; background: var(--ss-ivory); border-image: linear-gradient(var(--ss-ivory), var(--ss-ivory)) fill 0 / 0 / 0 0 0 100vw; }
+#spaces .ss-open p { grid-column: 7 / 13; padding-top: calc(clamp(40px, 9vw, 150px) + 44px); }
+
+/* gallery guide */
+#spaces .ss-guide { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: var(--ss-gap); }
+#spaces .ss-guide div { border-top: 1px solid var(--ss-ink); padding-top: 18px; }
+#spaces .ss-guide b { display: block; font-family: 'Cinzel', serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: var(--ss-ink); text-transform: uppercase; }
+#spaces .ss-guide ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 28px; }
+#spaces .ss-guide li { margin: 0; padding: 0; }
+#spaces .ss-guide a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; color: var(--ss-body); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: color .2s ease, text-decoration-color .2s ease; }
+#spaces .ss-guide a:hover { color: var(--ss-rust); text-decoration-color: currentColor; }
+#spaces .ss-guide a:focus-visible, #spaces .ss-more a:focus-visible { outline: 3px solid var(--ss-teal); outline-offset: 3px; }
+
+/* wing titles */
+#spaces .ss-wing { margin-top: clamp(96px, 13vw, 208px); scroll-margin-top: 110px; }
+#spaces .ss-wing + .ss-room { margin-top: clamp(32px, 4.5vw, 72px); }
+
+/* rooms */
+#spaces .ss-gate > figure { grid-column: 1 / 8; }
+#spaces .ss-gate .ss-pic { aspect-ratio: 5 / 6; }
+#spaces .ss-gate .ss-side { grid-column: 8 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+#spaces .ss-gate .ss-side figure { width: 72%; margin-left: auto; }
+#spaces .ss-gate .ss-side .ss-pic { aspect-ratio: 4 / 5; }
+
+#spaces .ss-pan .ss-pic { aspect-ratio: 21 / 9; }
+#spaces .ss-below { margin-top: clamp(28px, 3.4vw, 56px); }
+#spaces .ss-below > div { grid-column: 1 / 7; }
+#spaces .ss-below > p { grid-column: 7 / 13; }
+
+#spaces .ss-lata { align-items: center; }
+#spaces .ss-lata > div { grid-column: 1 / 6; }
+#spaces .ss-lata > figure { grid-column: 7 / 13; }
+#spaces .ss-lata .ss-pic { aspect-ratio: 4 / 5; }
+
+#spaces .ss-vim { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ss-gap); align-items: end; padding-right: max(var(--ss-side), calc((100% - 1264px) / 2)); }
+#spaces .ss-vim .ss-pic { aspect-ratio: 3 / 2; }
+#spaces .ss-vim figcaption { padding-left: max(var(--ss-side), calc((100vw - 1264px) / 2)); }
+#spaces .ss-vim > div { padding-bottom: 36px; }
+
+#spaces .ss-hall .ss-pic { height: clamp(300px, 58vw, 900px); }
+#spaces .ss-pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--ss-gap)); margin-top: clamp(40px, 5vw, 80px); }
+#spaces .ss-pair > div { position: relative; }
+#spaces .ss-pair > div + div::before { content: ""; position: absolute; left: calc(-1 * var(--ss-gap)); top: 0; bottom: 0; width: 1px; background: var(--ss-line); }
+
+#spaces .ss-up-t { margin-bottom: clamp(28px, 3.6vw, 60px); }
+#spaces .ss-up-t h4 { font-size: clamp(38px, 5.4vw, 80px); }
+#spaces .ss-up > figure { grid-column: 1 / 9; }
+#spaces .ss-up .ss-pic { aspect-ratio: 3 / 2; }
+#spaces .ss-up .ss-side { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; }
+#spaces .ss-up h5 { margin: 0 0 20px; padding: 0; font-family: 'Cinzel', serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15; color: var(--ss-ink); }
+
+#spaces .ss-hang > figure { grid-column: 1 / 6; }
+#spaces .ss-hang > figure .ss-pic { aspect-ratio: 800 / 1400; }
+#spaces .ss-hang .ss-side { grid-column: 6 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+#spaces .ss-hang .ss-side .ss-pic { aspect-ratio: 4 / 3; }
+
+#spaces .ss-sanc > div { grid-column: 1 / 6; align-self: end; padding-bottom: 36px; }
+#spaces .ss-sanc > figure { grid-column: 6 / 10; }
+#spaces .ss-sanc > figure + figure { grid-column: 10 / 13; align-self: end; }
+#spaces .ss-sanc .ss-pic { aspect-ratio: 2 / 3; }
+
+/* paired photographs end on the same line */
+#spaces .ss-gate > figure .ss-pic, #spaces .ss-hang > figure .ss-pic { height: 100%; }
+
+/* serious reader */
+#spaces .ss-more { padding-bottom: clamp(56px, 7vw, 112px); }
+#spaces .ss-more a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 3vw, 44px) clamp(20px, 3.4vw, 52px); background: var(--ss-orange); color: #fff; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(24px, 2.8vw, 40px); line-height: 1.15; }
+#spaces .ss-more span { flex: none; padding: 12px 26px; background: #fff; color: var(--ss-rust); font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; line-height: 20px; transition: background .25s ease, color .25s ease; }
+#spaces .ss-more a:hover span { background: var(--ss-ink); color: #fff; }
+
+/* enlarged photograph */
+#ss-box { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #121110; color: #F4F1EA; }
+#ss-box[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#ss-box::backdrop { background: #121110; }
+#ss-box img { width: 100%; height: 100%; max-width: none; object-fit: contain; padding: 72px 16px 8px; box-sizing: border-box; }
+#ss-box .ss-bar { display: flex; align-items: center; gap: 8px; padding: 12px 20px 20px; }
+#ss-box p { flex: 1; min-width: 0; margin: 0; font: italic 400 14px/1.5 'Poppins', sans-serif; color: inherit; }
+#ss-box button { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; padding: 13px; border: 1px solid rgba(244, 241, 234, .4); border-radius: 0; background: #121110; color: #F4F1EA; cursor: pointer; }
+#ss-box button:hover { background: #E46D40; border-color: #E46D40; color: #fff; }
+#ss-box button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#ss-box .ss-x { position: absolute; top: 14px; right: 20px; }
+#ss-box svg { display: block; width: 20px; height: 20px; }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  #spaces .ss-up { row-gap: 32px; }
+  #spaces .ss-up > figure, #spaces .ss-up .ss-side { grid-column: 1 / -1; }
+  #spaces .ss-up .ss-side { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ss-gap); }
+}
+@media (max-width: 767px) {
+  #spaces { font-size: 17px; }
+  #spaces .ss-grid, #spaces .ss-vim, #spaces .ss-pair, #spaces .ss-guide { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  #spaces .ss-grid > * { grid-column: 1 / -1 !important; }
+  #spaces .ss-gate > figure .ss-pic, #spaces .ss-hang > figure .ss-pic { height: auto; }
+  #spaces .ss-pic svg { right: 10px; bottom: 10px; width: 36px; height: 36px; padding: 10px; }
+  #spaces .ss-open { row-gap: 20px; }
+  #spaces .ss-open h2 { margin-right: 15%; }
+  #spaces .ss-open p { padding-top: 0; }
+  #spaces .ss-gate .ss-side, #spaces .ss-up .ss-side, #spaces .ss-hang .ss-side { gap: 32px; }
+  #spaces .ss-pan .ss-pic { aspect-ratio: 4 / 3; }
+  #spaces .ss-vim { padding-right: 0; }
+  #spaces .ss-vim > div { padding: 0 var(--ss-side); }
+  #spaces .ss-below { row-gap: 0; }
+  #spaces .ss-lata > div, #spaces .ss-sanc > div { order: 2; padding-bottom: 0; }
+  #spaces .ss-pair { row-gap: 56px; }
+  #spaces .ss-pair > div + div::before { left: 0; right: 0; top: -28px; bottom: auto; width: auto; height: 1px; }
+  /* the two shrine photographs stay side by side */
+  #spaces .ss-sanc { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  #spaces .ss-sanc > figure:nth-of-type(1) { grid-column: 1 !important; }
+  #spaces .ss-sanc > figure:nth-of-type(2) { grid-column: 2 !important; align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { #spaces * { transition: none !important; } #spaces .ss-pic:hover img { transform: none; } }
+</style>
+
+<section id="spaces" aria-labelledby="ss-title">
+
+  <figure class="ss-hero">
+    <button class="ss-pic" type="button"><img src="https://heritejindia.com/wp-content/uploads/2026/12/Nagalinga.jpg" width="2048" height="1365" fetchpriority="high" alt="The Nagalinga at Lepakshi, a coiled, many-hooded serpent carved from a boulder in the temple courtyard"></button>
+  </figure>
+  <div class="ss-in">
+    <div class="ss-grid ss-open">
+      <h2 id="ss-title">Structure &amp; Spaces</h2>
+      <p class="ss-lead">At Lepakshi, the builders worked with the contours of Kurmasaila, a low granite hill resembling a tortoise. Natural boulders were absorbed into the temple complex, while stone walls, gateways and pillared halls created a series of spaces around the shrines. The result is a north-facing temple complex that developed in stages, rather than a single building laid out on level ground.</p>
+    </div>
+    <nav class="ss-guide" aria-label="Spaces of the temple">
+      <div><b>Exterior</b><ul>
+        <li><a href="#ss-gateway">The Gateway</a></li><li><a href="#ss-prakaras">The Prakaras</a></li><li><a href="#ss-lata">Lata Mandapa</a></li><li><a href="#ss-vimanas">The Vimanas</a></li>
+      </ul></div>
+      <div><b>Interior</b><ul>
+        <li><a href="#ss-mandapas">Mukha and Natya Mandapas</a></li><li><a href="#ss-lookup">Look Up</a></li><li><a href="#ss-hanging">The Hanging Pillar</a></li><li><a href="#ss-sanctum">The Sanctum</a></li>
+      </ul></div>
+    </nav>
+  </div>
+
+  <!-- EXTERIOR -->
+  <div class="ss-in ss-wing"><h3>Exterior</h3></div>
+
+  <div class="ss-in ss-room" id="ss-gateway"><div class="ss-grid ss-gate">
+    <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Gopuram-Gate1.jpg" width="1365" height="2048" alt="Side view of the gateway, with moulded granite walls below a tiered superstructure"></button></figure>
+    <div class="ss-side">
+      <div>
+        <h4>The Gateway</h4>
+        <p class="ss-kick">Entering the complex</p>
+        <p>A short flight of steps leads to the northern entrance. Its massive granite doorway supports a brick and stucco superstructure. Look for the carved jambs, stone mouldings and miniature shrine forms on the entrance.</p>
+      </div>
+      <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Gopuram-Gate.jpg" width="1365" height="2048" alt="Front view of the gateway, with stone steps rising to a pillared doorway"></button></figure>
+    </div>
+  </div></div>
+
+  <div class="ss-room" id="ss-prakaras">
+    <figure class="ss-pan"><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Mukhamandapa.jpg" width="2048" height="1365" alt="A long pillared cloister running along the edge of a bare granite courtyard"></button></figure>
+    <div class="ss-in"><div class="ss-grid ss-below">
+      <div><h4>The Prakaras</h4><p class="ss-kick">Enclosures and cloisters</p></div>
+      <p>Three successive stone enclosures, the inner, middle and outer <span class="ss-term">prakaras</span>, surround the complex. The outer cloister provides a covered passage, while the inner precincts contain the shrines and ritual halls. An oblong cistern, cut into rock, survives in the western part of the complex.</p>
+    </div></div>
+  </div>
+
+  <div class="ss-in ss-room" id="ss-lata"><div class="ss-grid ss-lata">
+    <div>
+      <h4>Lata Mandapa</h4>
+      <p class="ss-kick">A hall of creepers</p>
+      <p>Nearby, rows of granite pillars carry different patterns of curling stems, leaves and flowers. This lata (creeper) ornamentation invites a closer look: designs change from face to face rather than repeating throughout the hall.</p>
+    </div>
+    <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/granite-pillar.jpg" width="1365" height="2048" alt="Granite pillar carved with a creeper that curls into a column of lotus roundels"></button></figure>
+  </div></div>
+
+  <div class="ss-room ss-vim" id="ss-vimanas">
+    <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Vimanas.jpg" width="2048" height="1365" alt="Two stepped, domed towers rising from the flat stone roof of the temple"></button><figcaption>The vimanas above the clustered shrines.</figcaption></figure>
+    <div>
+      <h4>The Vimanas</h4>
+      <p class="ss-kick">Above the sanctums</p>
+      <p>The compact, stepped towers distinguish the shrine chambers from the lower, horizontally spreading halls. The granite walls rise from moulded <span class="ss-term">adhisthanas</span> (raised bases); pilasters and miniature architectural motifs articulate their surfaces.</p>
+    </div>
+  </div>
+
+  <!-- INTERIOR -->
+  <div class="ss-in ss-wing"><h3>Interior</h3></div>
+
+  <div class="ss-room" id="ss-mandapas">
+    <figure class="ss-hall ss-wide"><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/INTERIOR-lepakshi.jpg" width="2048" height="1365" alt="Pillared hall lined with sculpted figures, looking straight through to the inner doorway"></button><figcaption>The pillared interior, where the spaces lead towards the sanctum.</figcaption></figure>
+    <div class="ss-in"><div class="ss-pair">
+      <div>
+        <h4>Mukha Mandapa</h4>
+        <p class="ss-kick">The structure within the walls</p>
+        <p>The broad rectangular hall accommodates worshippers before they approach the sanctums. The rectangular plan has long rows of pillars, with substantial sculptural reliefs on their shafts and paintings above. The long hall links the ceremonial entrance to the inner shrines.</p>
+      </div>
+      <div>
+        <h4>Natya Mandapa</h4>
+        <p class="ss-kick">The structure within the walls</p>
+        <p>The ornate hall, traditionally described as having seventy pillars, has a central court framed by twelve richly carved columns. Musicians, dancers and divine figures are represented on the pillars, making sculpture part of the hall’s ritual architecture.</p>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="ss-in ss-room" id="ss-lookup">
+    <div class="ss-up-t"><h4>Look Up</h4></div>
+    <div class="ss-grid ss-up">
+      <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Painted-walls.jpg" width="1024" height="683" alt="Painted panel of figures in patterned dress on a red ground, between decorative borders"></button></figure>
+      <div class="ss-side">
+        <div>
+          <h5>Stories above the halls</h5>
+          <p>The painted ceiling panels depict subjects including Kiratarjuniyam, the marriage of Shiva and Parvati, and Draupadi’s swayamvara. Their decorative borders divide the narratives into distinct compositions between the stone beams.</p>
+        </div>
+        <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/ceiling.jpg" width="2048" height="1365" alt="Carved stone ceiling seen from directly below, with rings set inside rotated squares"></button></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="ss-in ss-room" id="ss-hanging"><div class="ss-grid ss-hang">
+    <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/hanging-pillar.jpg" width="800" height="1456" alt="The hanging pillar at full height, among the other carved pillars of the hall"></button></figure>
+    <div class="ss-side">
+      <div>
+        <h4>The Hanging Pillar</h4>
+        <p class="ss-kick">Akasha stambha</p>
+        <p>One pillar in the Natya Mandapa has a small visible gap between part of its base and the stone floor. The gap has made it famous, but it should not be mistaken for a column floating free of the building. Observe its relationship to the beams and surrounding pillars.</p>
+      </div>
+      <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/hanging-pillar1.jpg" width="1200" height="900" alt="Close view of the pillar’s base, showing the thin gap between the stone and the floor"></button></figure>
+    </div>
+  </div></div>
+
+  <div class="ss-in ss-room" id="ss-sanctum"><div class="ss-grid ss-sanc">
+    <div>
+      <h4>The Sanctum</h4>
+      <p class="ss-kick">Garbhagriha and ardha mandapa</p>
+      <p>The Veerabhadra, Papanasesvara and Raghunatha shrines form the nucleus of the complex. They share a connected hall rather than standing as three isolated temples. Additional shrines, including those of Ganapati, Parvati, Bhadrakali and Ramalingesvara, occupy the adjoining spaces.</p>
+    </div>
+    <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Parvati-shrine.jpg" width="1365" height="2048" alt="The Parvati shrine, with the adorned deity seen through a carved stone doorway"></button></figure>
+    <figure><button class="ss-pic" type="button"><img loading="lazy" src="https://heritejindia.com/wp-content/uploads/2026/12/Inner-shrine.jpg" width="1365" height="2048" alt="An inner shrine lit at the end of a dark pillared hall"></button></figure>
+  </div></div>
+
+  <div class="ss-in ss-room ss-more"><a href="SERIOUS_READER_URL">For the serious reader <span>View</span></a></div>
+</section>
+
+<dialog id="ss-box" aria-label="Enlarged photograph">
+  <img alt="">
+  <div class="ss-bar">
+    <p aria-live="polite"></p>
+    <button type="button" class="ss-prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button type="button" class="ss-next" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+  <button type="button" class="ss-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+
+<script>
+(function () {
+  var root = document.getElementById('spaces'), box = document.getElementById('ss-box');
+  if (!root || !box || !box.showModal) return;
+  var pics = Array.prototype.slice.call(root.querySelectorAll('.ss-pic'));
+  var big = box.querySelector('img'), cap = box.querySelector('p'), at = 0;
+  function show(i) {
+    at = (i + pics.length) % pics.length;
+    var img = pics[at].querySelector('img');
+    big.src = img.src; big.alt = img.alt; cap.textContent = img.alt;
+  }
+  pics.forEach(function (pic, i) {
+    pic.setAttribute('aria-label', 'Enlarge photograph: ' + pic.querySelector('img').alt);
+    pic.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M10 21H3v-7M21 3l-8 8M3 21l8-8"/></svg>');
+    pic.addEventListener('click', function () { show(i); box.showModal(); document.documentElement.style.overflow = 'hidden'; });
+  });
+  box.querySelector('.ss-prev').addEventListener('click', function () { show(at - 1); });
+  box.querySelector('.ss-next').addEventListener('click', function () { show(at + 1); });
+  box.querySelector('.ss-x').addEventListener('click', function () { box.close(); });
+  box.addEventListener('click', function (e) { if (e.target === big) box.close(); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  box.addEventListener('close', function () { document.documentElement.style.overflow = ''; pics[at].focus({ preventScroll: true }); pics[at].scrollIntoView({ block: 'nearest' }); });
+})();
+</script>
