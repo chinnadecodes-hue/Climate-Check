@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explore Karnataka</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@500;600&family=Jost:wght@400&family=Playfair+Display&family=Poppins:wght@400;500;600&family=PT+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@500;600&family=Playfair+Display&family=Poppins:wght@400;500;600&display=swap">
 <style>
 :root{
   --hero-bg:#000000CF;      /* header + hero background (81% black over the white page) */
@@ -14,7 +14,7 @@
   --hero-accent:#F28A5E;    /* EXPLORE label, menu middle line */
   --btn-bg:rgba(250,249,246,.06);
   --btn-line:rgba(250,249,246,.45);
-  --btn-active:#E46D40;     /* selected button */
+  --btn-active:#FAF9F6;     /* selected button + hover */
   --btn-active-ink:#181818;
 }
 *{box-sizing:border-box}
@@ -37,7 +37,7 @@ h1{margin:18px 0 16px;font:500 clamp(46px,3.5vw,66px)/1.15 Cinzel,serif;color:va
 .hero p.d{margin:0 0 30px;font:clamp(16px,.95vw,18px)/1.7 'Playfair Display',serif;color:var(--hero-body)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .btns a{border:1px solid var(--btn-line);border-radius:4px;background:var(--btn-bg);padding:15px 8px;text-align:center;font:500 14px/1.2 Inter,sans-serif;transition:.2s}
-.btns a:hover{background:var(--map);border-color:var(--map);color:#181818}
+.btns a:hover{background:var(--btn-active);border-color:var(--btn-active);color:var(--btn-active-ink)}
 .btns a.on{background:var(--btn-active);border-color:var(--btn-active);color:var(--btn-active-ink);font-weight:600}
 
 /* listing: unchanged from the current page */
@@ -54,13 +54,8 @@ h3{margin:12px 0 0;min-height:56px;font:600 clamp(18px,1.2vw,23px)/28px Cinzel,s
 .card p{display:flex;justify-content:space-between;margin:10px 0 16px;font-size:14px;color:#444}
 .pages{display:flex;justify-content:center;align-items:center;gap:60px;margin-top:24px}
 .pages svg{width:32px}
-footer{background:#21130E;color:#F3EDE6;font:13px/1.7 'PT Serif',serif;letter-spacing:.6px;padding:22px 16px 48px}
-.foot{max-width:594px;margin:auto;display:grid;grid-template-columns:354px 1fr;gap:37px}
-.foot b{font:400 17px/1 Jost,sans-serif;letter-spacing:5px}
-.foot>div:first-child{padding-top:18px;border-right:1px solid #8a4a30}
-.foot p{margin:16px 0 0}.foot div+div p{margin:10px 0 0}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:48px}}
-@media(max-width:760px){.bar{height:100px}.hero{grid-template-columns:1fr;gap:36px;padding:16px 16px 64px}.map{height:300px}.foot{grid-template-columns:1fr;gap:16px}.foot>div:first-child{border:0}}
+@media(max-width:760px){.bar{height:100px}.hero{grid-template-columns:1fr;gap:36px;padding:16px 16px 64px}.map{height:300px}}
 @media(max-width:520px){.grid,.btns{grid-template-columns:1fr}.btns a{padding:14px 8px}h1{font-size:44px}}
 </style>
 </head>
@@ -154,9 +149,94 @@ footer{background:#21130E;color:#F3EDE6;font:13px/1.7 'PT Serif',serif;letter-sp
   </div>
   <div class="pages"><svg viewBox="0 0 32 12" fill="none" stroke="#bbb" stroke-width="1.5"><path d="M32 6H1M7 1 1 6l6 5"/></svg>01/03<svg viewBox="0 0 32 12" fill="none" stroke="#181818" stroke-width="1.5"><path d="M0 6h31M25 1l6 5-6 5"/></svg></div>
 </main>
-<footer><div class="foot">
-  <div><b>HERITEJ INDIA</b><p>Our Story | Explore | Blogs | Products</p><p style="margin-top:52px;font-size:11px">Copyright © 2026 HeriTej India. All Rights Reserved.</p></div>
-  <div><p>Helpful Info</p><p style="margin:2px 0 0 15px;font-size:12px;line-height:1.4">General Information<br>Going to See Cultural Properties</p><p>Privacy Policy</p><p>Copyright</p></div>
-</div></footer>
+<!-- ==========================================================================
+  HERITEJ INDIA FOOTER  (Elementor HTML widget)
+  Paste this whole file into ONE HTML widget in your Elementor footer template.
+  Replace every remaining href="#" below with your real page / social profile links.
+  ========================================================================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400&family=PT+Serif&display=swap');
+/* the box-shadow + clip-path pair paints the brown edge to edge, even inside a boxed container */
+#hj-footer { --hj-bg:#22130E; --hj-text:#F5EFEB; --hj-orange:#E46D40;
+  background: var(--hj-bg); box-shadow: 0 0 0 100vmax var(--hj-bg); clip-path: inset(0 -100vmax);
+  width: 100%; margin: 0; padding: 29px 0 0; color: var(--hj-text); font-family: 'PT Serif', Georgia, serif; font-weight: 400; -webkit-font-smoothing: antialiased; }
+#hj-footer, #hj-footer *, #hj-footer *::before { box-sizing: border-box; }
+#hj-footer ul { list-style: none; margin: 0; padding: 0; }
+#hj-footer li { margin: 0; padding: 0; }
+#hj-footer li::marker { content: none; }
+#hj-footer a { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; transition: color .2s ease; }
+#hj-footer a:hover { color: var(--hj-orange); }
+#hj-footer a:focus-visible { outline: 1px solid var(--hj-orange); outline-offset: 4px; }
+
+/* layout */
+#hj-footer .hj-inner { display: grid; grid-template-columns: 465px 1fr; width: 828px; max-width: 100%; height: 281px; margin: 0 auto; padding: 0 0 0 50px; align-items: start; }
+
+/* left column */
+#hj-footer .hj-brand { margin: 20px 0 0 -1px; font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; font-size: 19.5px; line-height: 24px; letter-spacing: 9.1px; text-transform: uppercase; white-space: nowrap; }
+#hj-footer .hj-j { display: inline-block; width: 6px; height: 14px; margin: 0 9.4px 0 0; vertical-align: baseline; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; } /* drawn J that sits on the baseline, as in the design */
+#hj-footer .hj-links { display: flex; margin: 22px 0 0; font-size: 15.5px; line-height: 24px; letter-spacing: 1.55px; white-space: nowrap; }
+#hj-footer .hj-links li + li::before { content: "|"; margin: 0 8px 0 8px; }
+#hj-footer .hj-social { display: flex; align-items: center; margin: 37px 0 0; }
+#hj-footer .hj-social a { position: relative; display: block; }
+#hj-footer .hj-social a::after { content: ""; position: absolute; inset: -12px; } /* bigger tap area */
+#hj-footer .hj-social svg { display: block; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+#hj-footer .hj-copy { margin: 54px 0 0; font-size: 12.5px; line-height: 20px; letter-spacing: 1.1px; white-space: nowrap; }
+
+/* right column */
+#hj-footer .hj-info { height: 156px; padding: 15px 0 0 49px; border-left: 1px solid var(--hj-orange); font-size: 14.5px; line-height: 24px; letter-spacing: 1.75px; white-space: nowrap; }
+#hj-footer .hj-info > ul > li + li { margin-top: 5px; }
+#hj-footer .hj-info ul ul { margin: 6px 0 7px; padding: 0 0 0 20px; font-size: 13.5px; line-height: 21px; letter-spacing: 1.55px; }
+
+/* tablet + mobile */
+@media (max-width: 880px) {
+  #hj-footer { padding: 40px 24px 32px; }
+  #hj-footer .hj-inner { display: flex; flex-direction: column; align-items: stretch; width: 100%; height: auto; padding: 0; }
+  #hj-footer .hj-left { display: contents; }
+  #hj-footer .hj-brand { margin: 0; }
+  #hj-footer .hj-links { flex-wrap: wrap; row-gap: 6px; }
+  #hj-footer .hj-info { order: 1; height: auto; margin: 32px 0 0; padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--hj-orange); white-space: normal; }
+  #hj-footer .hj-info > ul > li + li { margin-top: 10px; }
+  #hj-footer .hj-info ul ul { line-height: 28px; }
+  #hj-footer .hj-copy { order: 2; margin: 32px 0 0; white-space: normal; }
+}
+@media (max-width: 400px) {
+  #hj-footer .hj-links { font-size: 14px; letter-spacing: .5px; }
+  #hj-footer .hj-links li + li::before { margin: 0 6px; }
+}
+</style>
+
+<div id="hj-footer">
+  <div class="hj-inner">
+    <div class="hj-left">
+      <div class="hj-brand"><a href="/" aria-label="Heritej India">Herite<svg class="hj-j" viewBox="0 0 6 14" aria-hidden="true"><path d="M5.2 .3v9.6c0 2.1-.9 3.3-2.6 3.3-.9 0-1.7-.4-2.3-1.1"/></svg> India</a></div>
+      <ul class="hj-links">
+        <li><a href="https://heritejindia.com/why-pleach-testing/">Our Story</a></li>
+        <li><a href="https://heritejindia.com/full-list-sites/">Explore</a></li>
+        <li><a href="https://heritejindia.com/blog/">Blogs</a></li>
+        <li><a href="https://heritejindia.com/products/">Products</a></li>
+      </ul>
+      <ul class="hj-social">
+        <li style="margin-left:1px"><a href="#" aria-label="X"><svg width="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.2 1.5h3.4l10.2 13h-3.4zM14 1.5 8.8 7.2M7 9.1l-5 5.4"/></svg></a></li>
+        <li style="margin-left:25px"><a href="#" aria-label="Instagram"><svg width="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3.4"/><circle cx="8" cy="8" r="3.6"/><circle cx="12" cy="4" r=".4"/></svg></a></li>
+        <li style="margin-left:25px"><a href="#" aria-label="Facebook"><svg width="12" viewBox="0 0 12 16" aria-hidden="true"><path d="M4 14.5h3V8.9h2.3l.5-2.6H7V4.7c0-.8.4-1.2 1.2-1.2h1.6V1.2H7.6C5.2 1.2 4 2.5 4 4.5v1.8H1.7v2.6H4z"/></svg></a></li>
+        <li style="margin-left:25px"><a href="#" aria-label="YouTube"><svg width="20" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1.5" width="18" height="13" rx="2.6"/><path d="M8 5.4v5.2L12.3 8z"/></svg></a></li>
+        <li style="margin-left:24px"><a href="#" aria-label="LinkedIn"><svg width="18" viewBox="0 0 18 16" aria-hidden="true"><circle cx="2.9" cy="2.5" r="1.5"/><path d="M1.5 5.7h2.8v8.8H1.5zM6.7 5.7h2.7v1.2c.6-.9 1.6-1.5 3-1.5 2.7 0 4.1 1.6 4.1 4.3v4.8h-2.8V10c0-1.4-.6-2.2-1.9-2.2S9.5 8.7 9.5 10v4.5H6.7z"/></svg></a></li>
+      </ul>
+      <div class="hj-copy">Copyright © 2026 HeriTej India. All Rights Reserved.</div>
+    </div>
+    <div class="hj-info">
+      <ul>
+        <li><a href="#">Helpful Info</a>
+          <ul>
+            <li><a href="#">General Information</a></li>
+            <li><a href="#">Going to See Cultural Properties</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Copyright</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
 </body>
 </html>
