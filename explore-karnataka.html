@@ -24,19 +24,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #E46D
 
 /* header + hero share one background so the transparent black is not doubled */
 .top{background:var(--hero-bg);color:var(--hero-title)}
-.bar{max-width:1420px;margin:auto;height:112px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.bar{max-width:1420px;margin:auto;height:104px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .logo{justify-self:start}.logo img{display:block;width:clamp(150px,13vw,240px);height:auto}
 .lang{background:none;border:0;color:inherit;font:600 16px Poppins,sans-serif;cursor:pointer;padding:12px}
 .menu{justify-self:end;width:60px;height:44px;background:none;border:0;padding:0;cursor:pointer;display:grid;align-content:center;gap:4px}
 .menu i{height:2px;background:var(--hero-title)}
 .menu i:nth-child(2){background:var(--hero-accent);margin-left:14px}
-.hero{max-width:1300px;min-height:clamp(460px,29.4vw,580px);margin:auto;padding:12px 16px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(40px,5vw,96px);align-items:center}
-.map{height:clamp(350px,23vw,450px);max-width:100%;margin:auto;display:block;fill:var(--map)}
-.eyebrow{margin:0;font-size:14px;letter-spacing:3px;color:var(--hero-accent)}
-h1{margin:18px 0 16px;font:500 clamp(46px,3.5vw,66px)/1.15 Cinzel,serif;color:var(--hero-title)}
-.hero p.d{margin:0 0 30px;font:clamp(16px,.95vw,18px)/1.7 'Playfair Display',serif;color:var(--hero-body)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.btns a{border:1px solid var(--btn-line);border-radius:4px;background:var(--btn-bg);padding:15px 8px;text-align:center;font:500 14px/1.2 Inter,sans-serif;transition:.2s}
+.hero{max-width:1300px;min-height:clamp(400px,25vw,490px);margin:auto;padding:8px 16px 52px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(40px,5vw,96px);align-items:center}
+.map{height:clamp(310px,19.5vw,380px);max-width:100%;margin:auto;display:block;fill:var(--map)}
+.eyebrow{margin:0;font-size:13px;letter-spacing:3px;color:var(--hero-accent)}
+h1{margin:14px 0 12px;font:500 clamp(42px,2.9vw,56px)/1.15 Cinzel,serif;color:var(--hero-title)}
+.hero p.d{margin:0 0 24px;font:16px/1.65 'Playfair Display',serif;color:var(--hero-body)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns a{border:1px solid var(--btn-line);border-radius:4px;background:var(--btn-bg);padding:13px 8px;text-align:center;font:500 13.5px/1.2 Inter,sans-serif;transition:.2s}
 .btns a:hover{background:var(--btn-active);border-color:var(--btn-active);color:var(--btn-active-ink)}
 .btns a.on{background:var(--btn-active);border-color:var(--btn-active);color:var(--btn-active-ink);font-weight:600}
 
@@ -55,8 +55,8 @@ h3{margin:12px 0 0;min-height:56px;font:600 clamp(18px,1.2vw,23px)/28px Cinzel,s
 .pages{display:flex;justify-content:center;align-items:center;gap:60px;margin-top:24px}
 .pages svg{width:32px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:48px}}
-@media(max-width:760px){.bar{height:100px}.hero{grid-template-columns:1fr;gap:36px;padding:16px 16px 64px}.map{height:300px}}
-@media(max-width:520px){.grid,.btns{grid-template-columns:1fr}.btns a{padding:14px 8px}h1{font-size:44px}}
+@media(max-width:760px){.bar{height:100px}.hero{grid-template-columns:1fr;gap:36px;padding:16px 16px 64px}.map{height:260px}}
+@media(max-width:520px){.grid,.btns{grid-template-columns:1fr}.btns a{padding:14px 8px}h1{font-size:40px}}
 </style>
 </head>
 <body>
