@@ -46,7 +46,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #E46D
 .city .capital text{font-size:15px;font-weight:700;fill:#8A1C2B}
 .ring{fill:var(--map);stroke:#8A1C2B;stroke-width:2.2}
 .core{fill:#8A1C2B}
-.capital .ping{fill:#8A1C2B;animation-duration:2.6s}
 @keyframes blink{50%{opacity:.35}}
 @keyframes ping{from{transform:scale(1);opacity:.75}to{transform:scale(3.6);opacity:0}}
 @media(max-width:1500px){.city text{font-size:13px}}
@@ -110,7 +109,7 @@ body.searching .card.v.match{display:block!important}
     <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
   </header>
   <section class="hero">
-    <figure class="mapbox"><svg class="map" viewBox="86 50 660 1040" role="img" aria-label="Map of Karnataka marking the state capital Bengaluru, UNESCO World Heritage sites and cities rich in monuments">
+    <figure class="mapbox"><svg class="map" viewBox="86 50 660 1040" role="img" aria-label="Map of Karnataka marking the state capital Bengaluru and UNESCO World Heritage sites">
   <path class="land" d="M561 52L554 52L545 60L543 67L525 84L519 95L514 96L509 92L500 94L496 102L496 129L491 135L484 137L477 144L469 160L458 160L453 156L442 156L433 172L412 182L412 189L416 194L416 214L414 216L382 216L377 220L362 220L354 224L328 211L323 205L312 201L308 206L308 221L305 224L305 227L312 234L312 241L308 249L316 258L316 273L311 279L294 280L289 276L266 276L249 292L244 291L233 280L210 280L199 303L191 311L174 316L166 332L162 332L157 328L150 328L137 336L130 336L120 342L120 377L124 382L139 388L143 392L144 409L136 422L135 431L128 438L128 449L121 460L104 461L92 474L93 479L106 479L108 481L108 501L120 526L120 553L116 558L116 569L111 579L103 587L88 594L88 605L104 622L112 626L112 637L116 642L116 649L124 654L124 661L128 666L128 673L136 690L136 701L140 706L144 725L160 746L160 753L164 758L164 769L168 774L168 789L172 794L172 829L176 834L176 845L184 862L184 877L188 882L188 893L192 898L192 905L196 913L206 919L217 919L222 923L229 923L239 928L247 936L249 943L256 950L263 952L275 964L277 971L283 976L293 995L308 1010L315 1012L320 1018L335 1020L348 1038L369 1039L375 1036L380 1042L381 1051L395 1052L408 1066L415 1068L426 1079L434 1075L439 1076L446 1087L485 1087L491 1077L492 1068L502 1059L517 1059L522 1063L537 1063L542 1059L557 1059L562 1063L573 1063L579 1053L579 1046L584 1040L607 1038L623 1013L617 1000L606 1000L601 996L584 995L584 992L598 979L603 969L603 954L596 947L599 941L599 933L615 930L622 923L624 916L642 899L647 900L652 910L663 904L674 915L690 915L692 904L704 892L713 891L719 894L722 891L723 874L738 859L743 849L743 838L711 821L711 802L715 797L715 789L690 788L680 783L668 771L675 749L668 747L659 737L649 732L630 736L619 755L609 760L602 760L587 771L583 770L578 756L569 748L538 748L533 752L530 764L512 763L508 756L515 745L515 734L503 725L503 709L510 707L512 709L512 721L530 731L541 731L546 727L557 727L572 712L582 707L583 686L577 680L562 680L557 684L550 684L537 676L530 676L519 687L514 688L496 675L495 662L479 637L479 630L491 605L491 582L481 580L479 573L489 571L494 575L509 575L514 579L521 579L535 561L535 538L531 533L520 527L519 518L515 513L515 478L519 473L519 446L526 439L537 439L542 435L565 435L570 439L586 439L587 430L583 425L583 402L598 375L598 372L586 372L581 368L570 368L565 364L561 364L560 360L570 351L572 344L579 337L579 282L583 277L583 266L578 256L567 249L567 242L571 237L571 230L576 220L587 214L592 208L610 199L607 193L598 192L593 188L586 188L579 181L579 170L594 159L591 150L606 120L603 117L603 106L599 101L599 94L595 89L594 80L589 76L580 75L574 64Z"/>
   <!-- Rivers: Natural Earth (public domain) -->
   <g class="river">
@@ -124,21 +123,11 @@ body.searching .card.v.match{display:block!important}
     <g class="unesco" transform="translate(343 432) scale(2.6)" style="--i:1"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="8" y="4">Pattadakal</text></g>
     <g class="unesco" transform="translate(359 847) scale(2.6)" style="--i:2"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text y="-9" text-anchor="middle">Belur – Halebidu</text></g>
     <g class="unesco" transform="translate(497 985) scale(2.6)" style="--i:3"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text y="17" text-anchor="middle">Somanathapura</text></g>
-    <g transform="translate(322 436) scale(2.6)" style="--i:4"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="4" text-anchor="end">Badami</text></g>
-    <g transform="translate(464 980) scale(2.6)" style="--i:5"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="4" text-anchor="end">Mysuru</text></g>
-    <g transform="translate(427 691) scale(2.6)" style="--i:7"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="4" text-anchor="end">Chitradurga</text></g>
-    <g transform="translate(327 300) scale(2.6)" style="--i:8"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="8" y="4">Vijayapura</text></g>
-    <g transform="translate(490 224) scale(2.6)" style="--i:9"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text y="17" text-anchor="middle">Kalaburagi</text></g>
-    <g transform="translate(590 137) scale(2.6)" style="--i:10"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="4" text-anchor="end">Bidar</text></g>
-    <g transform="translate(152 447) scale(2.6)" style="--i:11"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="10" y="-15" text-anchor="middle">Belagavi</text></g>
-    <g transform="translate(204 889) scale(2.6)" style="--i:12"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="8" y="4">Mangaluru</text></g>
-    <g transform="translate(316 510) scale(2.6)" style="--i:13"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="4" text-anchor="end">Gadag</text></g>
-    <g transform="translate(283 606) scale(2.6)" style="--i:14"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="4" text-anchor="end">Haveri</text></g>
     <g class="unesco" transform="translate(232 785) scale(2.6)" style="--i:15"><circle class="ping" r="4"/><circle class="dot" r="3.4"/><text x="-8" y="-9">Western Ghats</text></g>
-    <g class="capital" transform="translate(600 880) scale(2.6)" style="--i:6"><circle class="ping" r="6"/><circle class="ring" r="7"/><circle class="core" r="3.6"/><text x="0" y="-13" text-anchor="middle">Bengaluru</text></g>
+    <g class="capital" transform="translate(600 880) scale(2.6)" style="--i:6"><circle class="ring" r="7"/><circle class="core" r="3.6"/><text x="0" y="-13" text-anchor="middle">Bengaluru</text></g>
   </g>
 </svg>
-      <figcaption><span class="k c">State capital</span><span class="k u">UNESCO World Heritage</span><span class="k">Major monument cities</span></figcaption></figure>
+      <figcaption><span class="k c">State capital</span><span class="k u">UNESCO World Heritage</span></figcaption></figure>
     <div>
       <p class="eyebrow">EXPLORE</p>
       <h1>KARNATAKA</h1>
