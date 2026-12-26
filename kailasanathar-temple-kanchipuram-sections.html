@@ -1403,7 +1403,7 @@
             </div>
             <div id="journey" class="journey-map-block">
                 <figure class="jr-map" aria-label="Schematic map of how to reach the Kailasanathar Temple in Kanchipuram">
-                    <svg id="jr-svg" viewBox="60 50 690 320" role="img" aria-label="Map: flights land at Chennai, trains run from Chennai to Kanchipuram station, then road continues to the Kailasanathar Temple in Kanchipuram">
+                    <svg id="jr-svg" viewBox="60 50 690 320" role="img" aria-label="Map: Chennai and its airport lie east-northeast of Kanchipuram; trains run from Chennai to Kanchipuram station, about 2 km east of the Kailasanathar Temple, and the Palar River flows south of the town">
                         <defs>
                             <clipPath id="jr-clip"><rect x="60" y="50" width="690" height="320"/></clipPath>
                             <linearGradient id="jr-trail" x1="1" y1="0" x2="0" y2="0">
@@ -1415,9 +1415,9 @@
                             <rect class="jr-land" x="60" y="50" width="690" height="320"/>
                             <g id="jr-graticule"></g>
                             <g id="jr-contours"></g>
-                            <path class="jr-river" d="M-600 205 L60 205 C170 178 270 228 390 205 C480 188 560 214 750 196 L1400 196"/>
+                            <path class="jr-river" d="M-600 268 L60 268 C170 241 270 291 390 268 C480 251 560 277 750 259 L1400 259"/>
                             <g id="jr-waves"></g>
-                            <text class="jr-geo" x="215" y="190" text-anchor="middle">Palar River</text>
+                            <text class="jr-geo" x="215" y="253" text-anchor="middle">Palar River</text>
                             <g class="jr-legend" data-side="left" transform="translate(80 357)">
                                 <circle class="l-dot" cx="0" cy="-4" r="1.7"/><circle class="l-dot" cx="6" cy="-4" r="1.7"/><circle class="l-dot" cx="12" cy="-4" r="1.7"/><circle class="l-dot" cx="18" cy="-4" r="1.7"/>
                                 <text x="26" y="0">Flight</text>
@@ -1451,7 +1451,7 @@
                                 <text class="sub" id="jr-site-sub" x="565" y="104" data-small-y="100" text-anchor="middle">Kanchipuram</text>
                             </g>
                             <g class="jr-hotel" id="jr-hotel">
-                                <g transform="translate(448 282) scale(.88)">
+                                <g transform="translate(648 236) scale(.88)">
                                     <g class="badge">
                                         <path class="pin" d="M0 0 C-4.5 -9 -15 -15.5 -15 -26 A15 15 0 0 1 15 -26 C15 -15.5 4.5 -9 0 0 Z"/>
                                         <rect class="glyph" x="-8.5" y="-33" width="2.2" height="12" rx=".8"/>
@@ -1461,9 +1461,9 @@
                                         <rect class="glyph" x="1.2" y="-29" width="7.3" height="3.6" rx="1.4"/>
                                     </g>
                                 </g>
-                                <g class="label" data-x="420" data-cy="238" data-align="right">
-                                    <rect class="tag" x="214" y="226" width="206" height="24" rx="12"/>
-                                    <text x="227" y="242.4">Kanchipuram · stay in town</text>
+                                <g class="label" data-x="620" data-cy="216" data-align="right">
+                                    <rect class="tag" x="414" y="204" width="206" height="24" rx="12"/>
+                                    <text x="427" y="220.4">Kanchipuram · stay in town</text>
                                 </g>
                             </g>
                             <g id="jr-vehicles"></g>
@@ -1521,36 +1521,36 @@
 {
   "temple": {"x": 565, "y": 140},
   "cities": {
-    "maa": {"x": 190, "y": 290, "name": "Chennai Airport", "short": "Chennai Airport", "dx": 0, "dy": -16, "anchor": "middle"},
-    "mas": {"x": 300, "y": 108, "name": "Chennai", "dx": 0, "dy": -16, "anchor": "middle"},
-    "kpm": {"x": 470, "y": 290, "name": "Kanchipuram Station", "short": "Kanchipuram Stn", "dx": 14, "dy": 5, "anchor": "start"}
+    "mas": {"x": 716, "y": 58, "name": "Chennai", "short": "Chennai", "dx": -12, "dy": 4, "anchor": "end", "smallDy": 6},
+    "maa": {"x": 700, "y": 120, "name": "Chennai Airport", "short": "Chennai Airport", "dx": -10, "dy": -14, "anchor": "middle", "smallDy": -18},
+    "kpm": {"x": 630, "y": 176, "name": "Kanchipuram Stn", "short": "Kanchipuram Stn", "dx": 12, "dy": 4, "anchor": "start"}
   },
-  "entries": {"air": {"edge": "left", "y": 335}, "railN": {"edge": "top", "x": 250}, "railS": {"edge": "bottom", "x": 330}},
-  "waves": [[119, 197], [237, 205], [337, 211], [444, 199], [532, 201], [648, 202]],
+  "entries": {"air": {"edge": "left", "y": 70}, "railN": {"edge": "top", "x": 640}, "railS": {"edge": "bottom", "x": 330}},
+  "waves": [[119, 260], [237, 268], [337, 274], [444, 262], [532, 264], [648, 265]],
   "modes": {
     "air": { "dwell": 15, "steps": [
-      {"k": "flight", "from": "@air", "to": "maa", "curve": 0.14, "start": 0.4, "dur": 4.2},
-      {"k": "lit", "city": "maa", "at": 4.6},
-      {"k": "leg", "from": "maa", "to": "temple", "type": "road", "vehicle": "taxi", "curve": 0.1, "start": 5.2, "dur": 4.8, "chip": {"text": "65–70 km", "at": 0.4}},
-      {"k": "arrive", "at": 10.2}
+      {"k": "flight", "from": "@air", "to": "maa", "curve": -0.12, "start": 0.4, "dur": 4.4},
+      {"k": "lit", "city": "maa", "at": 4.8},
+      {"k": "leg", "from": "maa", "to": "temple", "type": "road", "vehicle": "taxi", "curve": -0.12, "start": 5.3, "dur": 4.2, "chip": {"text": "65–70 km", "at": 0.5}},
+      {"k": "arrive", "at": 9.8}
     ] },
-    "train": { "dwell": 16, "steps": [
-      {"k": "leg", "from": "@railN", "to": "mas", "type": "rail", "vehicle": "train", "curve": -0.08, "start": 0.4, "dur": 3.4},
-      {"k": "lit", "city": "mas", "at": 3.8},
-      {"k": "leg", "from": "mas", "to": "kpm", "type": "rail", "vehicle": "train", "curve": 0.08, "start": 4.2, "dur": 3.6},
-      {"k": "lit", "city": "kpm", "at": 7.8},
-      {"k": "leg", "from": "kpm", "to": "temple", "type": "road", "vehicle": "taxi", "curve": 0.1, "start": 8.2, "dur": 2.6, "chip": {"text": "in town", "at": 0.45}},
-      {"k": "arrive", "at": 11.0}
-    ] },
-    "road": { "dwell": 12, "steps": [
+    "train": { "dwell": 15, "steps": [
       {"k": "lit", "city": "mas", "at": 0.3},
-      {"k": "leg", "from": "mas", "to": "temple", "type": "road", "vehicle": "taxi", "curve": 0.1, "start": 0.8, "dur": 4.0, "chip": {"text": "by bus or taxi", "at": 0.5}},
-      {"k": "arrive", "at": 5.0}
+      {"k": "leg", "from": "mas", "to": "kpm", "type": "rail", "vehicle": "train", "curve": 0.22, "start": 0.8, "dur": 4.6},
+      {"k": "lit", "city": "kpm", "at": 5.4},
+      {"k": "leg", "from": "kpm", "to": "temple", "type": "road", "vehicle": "taxi", "curve": 0.1, "start": 5.8, "dur": 2.4, "chip": {"text": "~2 km", "at": 0.5}},
+      {"k": "arrive", "at": 8.4}
+    ] },
+    "road": { "dwell": 13, "steps": [
+      {"k": "lit", "city": "mas", "at": 0.3},
+      {"k": "leg", "from": "mas", "to": "temple", "via": "maa", "type": "road", "vehicle": "taxi", "curve": -0.1, "start": 0.8, "dur": 5.0, "chip": {"text": "~75 km", "at": 0.7}},
+      {"k": "lit", "city": "maa", "at": 2.8},
+      {"k": "arrive", "at": 6.0}
     ] },
     "stay": { "dwell": 12, "steps": [
       {"k": "lit", "city": "kpm", "at": 0.3},
       {"k": "hotel", "at": 1.0},
-      {"k": "leg", "from": "kpm", "to": "temple", "type": "faint", "curve": 0.1, "start": 1.8, "dur": 2.2, "chip": {"text": "stay in town", "pos": {"x": 500, "y": 205}}},
+      {"k": "leg", "from": "kpm", "to": "temple", "type": "faint", "curve": 0.1, "start": 1.8, "dur": 2.2},
       {"k": "arrive", "at": 4.2}
     ] }
   }
@@ -1637,9 +1637,9 @@
       </article>
       <article class="hi-card hi-span-2 hi-tag-nearby hi-tag-unesco">
         <div class="hi-media">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vaikunta_Perumal,_Uthiramerur1.JPG?width=1000"
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vaikunta_perumal_temple,_Kanchipuram.JPG?width=1000"
                onerror="this.onerror=null;this.src='https://placehold.co/800x520/708294/FAF9F6?text=Vaikunta+Perumal+Temple'"
-               alt="Vaikunta Perumal Temple" loading="lazy" decoding="async"
+               alt="Vaikunta Perumal Temple in Kanchipuram" loading="lazy" decoding="async"
                data-elementor-open-lightbox="no">
           <div class="hi-badges">
             <span class="hi-badge-teal">2.4 km</span>
