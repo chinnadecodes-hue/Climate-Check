@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brihadisvara temple page</title>
-<meta name="claude:search" content="A full heritage website page for the Brihadisvara Temple at Gangaikonda Cholapuram. It opens with a four-photo hero slider, then an introduction with a map of Tamil Nadu, a large heading that stays in the middle and changes (Chronicles, Architecture, Your Convenience) while small left and large right photo cards scroll past, with an orange dot that travels along a dashed path from card to card, a side menu and a dark brown footer.">
+<meta name="claude:search" content="A full heritage website page for the Brihadisvara Temple at Gangaikonda Cholapuram. It opens with a four-photo hero slider, then an introduction with a map of Tamil Nadu, a large heading that stays in the middle and changes (Chronicles, Architecture, Your Convenience) while small left and large right photo cards scroll past, with an orange dot that travels along a dashed path from card to card, then a photo-and-quote slider, a side menu and a dark brown footer.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@500;900&family=Playfair+Display:wght@400;700&family=PT+Serif:wght@700&family=Tinos&display=swap" rel="stylesheet">
 <style>
 /* ===== Change these to adjust the design ===== */
@@ -111,14 +111,14 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 /* Journey: the heading stays in the middle while the cards scroll past it */
 .track{position:relative;width:calc(1912*var(--u));height:calc(2905*var(--u));margin:auto}
 .titles{position:sticky;top:calc(130*var(--u));height:calc(240*var(--u))}
-.titles h2,.mh{margin:0;font:400 calc(157*var(--u))/1 "Times New Roman",Tinos,Times,serif;letter-spacing:-.04em;text-align:center;color:#1d1c1c;white-space:nowrap}
+.titles h2,.mh,.voices h2{margin:0;font:400 calc(157*var(--u))/1 "Times New Roman",Tinos,Times,serif;letter-spacing:-.04em;text-align:center;color:#1d1c1c;white-space:nowrap}
 .titles h2{position:absolute;inset:0;padding-top:calc(74*var(--u));opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .titles h2.on{opacity:1;visibility:visible}
-.titles small,.mh small{font:400 max(17px,calc(34*var(--u)))/1 Arial,Helvetica,sans-serif;letter-spacing:0;color:#56545a}
+.titles small,.mh small,.voices small{font:400 max(17px,calc(34*var(--u)))/1 Arial,Helvetica,sans-serif;letter-spacing:0;color:#56545a}
 .titles small{position:absolute;top:calc(34*var(--u));left:calc(50% - 117*var(--u));transform:translateX(-50%)}
 .mh,.link{display:none}
 .anchor{position:absolute;left:0}
-.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lines path{fill:none;stroke:#2b2b2b;stroke-width:2;stroke-dasharray:9 6}
 .lines text{font:600 15px Arial,sans-serif;letter-spacing:.14em;fill:#8a8582;text-anchor:middle}
 .card{position:absolute;left:calc(498*var(--u));width:calc(287*var(--u));aspect-ratio:3/4;overflow:hidden;box-shadow:calc(14*var(--u)) calc(14*var(--u)) calc(34*var(--u)) #f0725059;text-decoration:none}
@@ -139,6 +139,27 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .link .dot circle{r:6px}.link .dot .halo{r:12px;animation:none}
 .card{transition:transform .5s ease-out,box-shadow .5s}
 .card.lit{transform:translateY(calc(-10*var(--u))) scale(1.025);box-shadow:0 0 0 3px #f96b3f,calc(14*var(--u)) calc(18*var(--u)) calc(44*var(--u)) #f0725080}
+
+/* Quotes slider */
+.voices{padding:calc(110*var(--u)) 0 calc(130*var(--u))}
+.voices h2{position:relative;height:calc(215*var(--u));padding-top:calc(50*var(--u))}
+.voices h2 small{position:absolute;top:0;left:calc(50% - 90*var(--u));transform:translateX(-50%)}
+.quotes{position:relative;z-index:1;display:grid;width:max(calc(1180*var(--u)),860px);margin:calc(65*var(--u)) auto 0;background:#fff;box-shadow:calc(14*var(--u)) calc(14*var(--u)) calc(44*var(--u)) #f0725059;transition:box-shadow .5s}
+.quotes.lit{box-shadow:0 0 0 3px #f96b3f,calc(14*var(--u)) calc(18*var(--u)) calc(50*var(--u)) #f0725080}
+.q{grid-area:1/1;display:grid;grid-template-columns:42% 58%;margin:0;min-height:max(calc(540*var(--u)),400px);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.q.on{opacity:1;visibility:visible}
+.q>img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;position:relative;contain:size}
+.q>div{position:relative;display:flex;flex-direction:column;justify-content:center;padding:max(calc(64*var(--u)),44px) max(calc(72*var(--u)),44px) 104px;transform:translateX(36px);transition:transform .8s ease-out}
+.q.on>div{transform:none}
+.q>div::before{content:"“";height:.62em;font:700 max(calc(150*var(--u)),104px)/1 "Playfair Display",Georgia,serif;color:var(--orange);margin-left:-.04em}
+.q blockquote{margin:0 0 26px;font:400 max(calc(36*var(--u)),23px)/1.42 "Playfair Display",Georgia,serif;color:#2a2624;text-wrap:pretty}
+.q figcaption{font:400 16px/1.5 Arial,Helvetica,sans-serif;color:#66615e}
+.q figcaption b{display:block;font:700 max(calc(25*var(--u)),20px)/1.35 "Playfair Display",Georgia,serif;color:#1d1c1c}
+.q figcaption small{display:block;margin-top:10px;font-size:14px;color:#a8410f}
+.qnav{grid-area:1/1;z-index:2;align-self:end;justify-self:end;display:flex;align-items:center;gap:14px;padding:0 max(calc(60*var(--u)),36px) 34px;font:400 15px Arial,Helvetica,sans-serif;color:#66615e}
+.qnav button{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--orange);border-radius:50%;color:#b8430f;transition:background .2s,color .2s}
+.qnav button:hover{background:var(--orange);color:#fff}
+.qnav svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Side menu */
 .side{position:fixed;right:max(12px,calc(24*var(--u)));top:50%;z-index:5;transform:translateY(-50%);display:grid;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -172,6 +193,14 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   .card,.card.r{position:relative;top:auto!important;display:block;left:auto;width:56%}
   .card.r{width:76%;margin-left:auto}
   .card span,.card.r span{font-size:clamp(14px,3.6vw,20px)}
+  .voices{padding:0 22px 72px;max-width:680px;margin:-40px auto 0}
+  .voices h2{height:auto;padding:0;font-size:clamp(46px,13vw,96px)}
+  .voices h2 small{position:static;display:block;margin:0 0 6px;font-size:clamp(18px,4vw,28px);transform:translateX(-14%)}
+  .quotes{width:auto;margin-top:34px}
+  .q{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(190px,46vw,320px) 1fr}
+  .q>div{justify-content:flex-start;padding:30px 24px 100px}
+  .q>div::before{font-size:92px}
+  .qnav{justify-self:start;padding:0 24px 28px}
   .link{display:block;width:100%;height:auto;overflow:visible}
   .link path{fill:none;stroke:#2b2b2b;stroke-width:1.5;stroke-dasharray:7 5}
   .link text{font:600 11px Arial,sans-serif;letter-spacing:.14em;fill:#6f6a67;text-anchor:middle}
@@ -186,7 +215,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   .foot li,.foot li li{padding-block:7px}
   .foot p a{display:inline-block;padding:9px 0}
 }
-@media(prefers-reduced-motion:reduce){.titles h2,.card,.card img,.side *{transition:none!important}.halo{animation:none!important}.card.lit{transform:none}.card:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.titles h2,.card,.card img,.side *{transition:none!important}.halo{animation:none!important}.card.lit{transform:none}.q,.q>div{transition:none!important}.card:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -247,7 +276,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
 <section class="track">
   <div class="titles"><h2 class=on><small>From the</small> Chronicles</h2><h2><small>Art &amp;</small> Architecture</h2><h2><small>For</small> Your Convenience</h2></div>
   <div class="anchor" id="chronicles" style="top:calc(-120*var(--u))"></div><div class="anchor" id="art" style="top:calc(775*var(--u))"></div><div class="anchor" id="visit" style="top:calc(1700*var(--u))"></div>
-  <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><g class="trip" data-to="1"><path class="faint" d="M785 596C930 700 1090 755 1283 755"/><mask id="k0" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M785 596C930 700 1090 755 1283 755"/></mask><path d="M785 596C930 700 1090 755 1283 755" mask="url(#k0)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><g class="trip" data-to="2"><path class="faint" d="M1312 1020C1190 1170 1010 1308 785 1348"/><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M1312 1020C1190 1170 1010 1308 785 1348"/></mask><path d="M1312 1020C1190 1170 1010 1308 785 1348" mask="url(#k1)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><g class="trip" data-to="3"><path class="faint" d="M785 1521C930 1625 1090 1680 1283 1680"/><mask id="k2" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M785 1521C930 1625 1090 1680 1283 1680"/></mask><path d="M785 1521C930 1625 1090 1680 1283 1680" mask="url(#k2)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><g class="trip" data-to="4"><path class="faint" d="M1312 1945C1190 2095 1010 2233 785 2273"/><mask id="k3" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M1312 1945C1190 2095 1010 2233 785 2273"/></mask><path d="M1312 1945C1190 2095 1010 2233 785 2273" mask="url(#k3)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><g class="trip" data-to="5"><path class="faint" d="M785 2446C930 2550 1090 2605 1283 2605"/><mask id="k4" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M785 2446C930 2550 1090 2605 1283 2605"/></mask><path d="M785 2446C930 2550 1090 2605 1283 2605" mask="url(#k4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">HISTORY</textPath></text></svg>
+  <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><g class="trip" data-to="1"><path class="faint" d="M785 596C930 700 1090 755 1283 755"/><mask id="k0" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 596C930 700 1090 755 1283 755"/></mask><path d="M785 596C930 700 1090 755 1283 755" mask="url(#k0)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><g class="trip" data-to="2"><path class="faint" d="M1312 1020C1190 1170 1010 1308 785 1348"/><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1020C1190 1170 1010 1308 785 1348"/></mask><path d="M1312 1020C1190 1170 1010 1308 785 1348" mask="url(#k1)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><g class="trip" data-to="3"><path class="faint" d="M785 1521C930 1625 1090 1680 1283 1680"/><mask id="k2" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 1521C930 1625 1090 1680 1283 1680"/></mask><path d="M785 1521C930 1625 1090 1680 1283 1680" mask="url(#k2)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><g class="trip" data-to="4"><path class="faint" d="M1312 1945C1190 2095 1010 2233 785 2273"/><mask id="k3" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1945C1190 2095 1010 2233 785 2273"/></mask><path d="M1312 1945C1190 2095 1010 2233 785 2273" mask="url(#k3)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><g class="trip" data-to="5"><path class="faint" d="M785 2446C930 2550 1090 2605 1283 2605"/><mask id="k4" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 2446C930 2550 1090 2605 1283 2605"/></mask><path d="M785 2446C930 2550 1090 2605 1283 2605" mask="url(#k4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">HISTORY</textPath></text><g class="trip" data-to="6"><path class="faint" d="M1505 2870C1610 3010 1590 3190 1400 3295"/><mask id="k5" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1505 2870C1610 3010 1590 3190 1400 3295"/></mask><path d="M1505 2870C1610 3010 1590 3190 1400 3295" mask="url(#k5)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w5" d="M1400 3295C1590 3190 1610 3010 1505 2870" style="stroke:none"/><text dy="-8"><textPath href="#w5" startOffset="50%">VOICES</textPath></text></svg>
 
   <h2 class="mh"><small>From the</small> Chronicles</h2>
   <a class="card" id="legend" href="#legend" style="top:calc(270*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2025/12/Gangoikonda-Cholapuram-Legend.jpg" alt="Line drawing of Rajendra Chola I pouring water from a pot" loading="lazy" style="object-position:62% 50%"><span>Legend Has It</span></a>
@@ -263,11 +292,40 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   <a class="card" id="flavors" href="#flavors" style="top:calc(2120*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/05/local-flavors-banner-official.webp" alt="Brass bowls of food and an oil lamp under pink bougainvillea" loading="lazy" style="object-position:47% 50%"><span>Local Flavors</span></a>
   <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><g class="trip" data-to="5"><path class="faint" d="M100 14C112 56 170 70 222 92"/><mask id="n4" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M100 14C112 56 170 70 222 92"/></mask><path d="M100 14C112 56 170 70 222 92" mask="url(#n4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><text x="196" y="58">HISTORY</text></svg>
   <a class="card r" id="shop" href="#shop" style="top:calc(2277*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Pleach-Shop-Banner.png" alt="Puzzle box, laptop, tablet and phone on a wooden desk" loading="lazy" style="object-position:60% 50%"><span>Pleach Shop</span></a>
+  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><g class="trip" data-to="6"><path class="faint" d="M236 14C230 60 196 64 172 94"/><mask id="n9" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M236 14C230 60 196 64 172 94"/></mask><path d="M236 14C230 60 196 64 172 94" mask="url(#n9)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><text x="262" y="62">VOICES</text></svg>
+</section>
+
+<!-- Quotes: the path ends here -->
+<section class="voices" id="voices" aria-label="In their words">
+  <h2><small>In Their</small> Words</h2>
+  <div class="quotes" role="region" aria-roledescription="carousel" aria-label="Quotes about the temple">
+    <figure class="q on" role="group" aria-label="1 of 5">
+      <img src="img/relief.jpg" alt="" loading="lazy" style="object-position:56% 50%">
+      <div><blockquote>In spite of its almost cloying richness viewed as a whole, there is a fine fully matured beauty in this Chola masterpiece.</blockquote><figcaption><b>Percy Brown</b>Historian of Indian architecture</figcaption></div>
+    </figure>
+    <figure class="q" role="group" aria-label="2 of 5" aria-hidden="true">
+      <img src="img/temple.jpg" alt="" loading="lazy" style="object-position:50% 50%">
+      <div><blockquote>…a graceful upward curving movement, contrasting with the straight and severe tower at Thanjavur.</blockquote><figcaption><b>UNESCO World Heritage Centre</b>On the tower at Gangaikonda Cholapuram</figcaption></div>
+    </figure>
+    <figure class="q" role="group" aria-label="3 of 5" aria-hidden="true">
+      <img src="img/carving.jpg" alt="" loading="lazy" style="object-position:50% 50%">
+      <div><blockquote>…an outstanding creative achievement in the architectural conception of the pure form of the dravida type of temple.</blockquote><figcaption><b>World Heritage Committee</b>On the three Great Living Chola Temples, 2004</figcaption></div>
+    </figure>
+    <figure class="q" role="group" aria-label="4 of 5" aria-hidden="true">
+      <img src="img/nandi.jpg" alt="" loading="lazy" style="object-position:72% 50%">
+      <div><blockquote>Your visitor’s own words go here. Two or three short sentences read best in this space.</blockquote><figcaption><b>Visitor name</b>City, month and year of visit<small>Sample, to be replaced</small></figcaption></div>
+    </figure>
+    <figure class="q" role="group" aria-label="5 of 5" aria-hidden="true">
+      <img src="img/sculpture.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+      <div><blockquote>Another visitor’s words go here. Ask what they noticed first, or what stayed with them.</blockquote><figcaption><b>Visitor name</b>City, month and year of visit<small>Sample, to be replaced</small></figcaption></div>
+    </figure>
+    <div class="qnav"><button type="button" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-live="polite"></span><button type="button" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
 </section>
 </main>
 
 <!-- Side menu -->
-<div class="side" role="navigation" aria-label="Page sections"><a href="#intro"><span>Introduction</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#chronicles"><span>From the Chronicles</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#art"><span>Art &amp; Architecture</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#visit"><span>For Your Convenience</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a></div>
+<div class="side" role="navigation" aria-label="Page sections"><a href="#intro"><span>Introduction</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#chronicles"><span>From the Chronicles</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#art"><span>Art &amp; Architecture</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#visit"><span>For Your Convenience</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a><a href="#voices"><span>In Their Words</span><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M12 16C9 13 1 13 0 8c2-3 5-3 7-2C7 3 9 0 12 0s5 3 5 6c2-1 5-1 7 2-1 5-9 5-12 8z"/></svg></a></div>
 
 <footer><div class="foot">
   <div><p class="word">HERITEJ INDIA</p>
@@ -318,12 +376,12 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
     side.classList.toggle('show',y($('#intro'))<mid&&y($('footer'))>mid*.6);
     let n=0;firsts.forEach((c,i)=>{if(i&&y(c)<520*u)n=i});
     heads.forEach((h,i)=>h.classList.toggle('on',i===n));
-    const at=y($('.track'))<mid?n+1:0;
+    const at=y($('#voices'))<mid?4:y($('.track'))<mid?n+1:0;
     links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
   addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
   /* travelling path: an orange dot runs from card to card as the page scrolls and draws the line behind it.
      START = where on the screen each trip begins (.8 = near the bottom) */
-  const START=.8,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cards=[...document.querySelectorAll('.card')];
+  const START=.8,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cards=[...document.querySelectorAll('.card,.quotes')];
   const trips=[...document.querySelectorAll('.trip')].map(g=>{const p=g.querySelector('.go');
     return{p,svg:g.closest('svg'),dot:g.querySelector('.dot'),len:p.getTotalLength(),y:p.getPointAtLength(0).y,to:cards[g.dataset.to],now:0,goal:0}});
   let running=0,last=0;
@@ -341,6 +399,18 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
       t.goal=Math.min(1,Math.max(0,(scrollY-t.from)/Math.max(1,stop-t.from)))});
     if(!running){running=1;last=performance.now()-16;requestAnimationFrame(draw)}};
   addEventListener('scroll',travel,{passive:true});addEventListener('resize',travel);addEventListener('load',travel);travel();
+  /* quotes: arrows, swipe, and a change every 7 seconds that waits while someone is reading */
+  const box=$('.quotes'),qs=[...box.querySelectorAll('.q')],[back,next]=box.querySelectorAll('button'),count=box.querySelector('.qnav span');
+  let qi=0,hold=false,seen=false,sx=0;
+  const quote=n=>{qi=(n+qs.length)%qs.length;qs.forEach((q,i)=>{q.classList.toggle('on',i===qi);i===qi?q.removeAttribute('aria-hidden'):q.setAttribute('aria-hidden','true')});count.textContent=`${qi+1} of ${qs.length}`};
+  let timer;const wait=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!hold&&seen&&!document.hidden)quote(qi+1)},7000)};
+  back.onclick=()=>{quote(qi-1);wait()};next.onclick=()=>{quote(qi+1);wait()};
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});box.addEventListener('pointerleave',()=>hold=false);
+  box.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold=true});box.addEventListener('focusout',()=>hold=false);
+  box.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>45){quote(qi+(d<0?1:-1));wait()}});
+  const watch=new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.4});watch.observe(box);
+  quote(0);wait();
   /* sample links stay put until the real addresses are added */
   document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(a.getAttribute('href')==='#'||a.classList.contains('card')))e.preventDefault()});
 }
