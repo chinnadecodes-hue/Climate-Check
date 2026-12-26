@@ -109,7 +109,7 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .here::before{content:"";position:absolute;right:100%;top:50%;width:.48em;height:.48em;border-radius:50%;background:#f96b3f;transform:translateY(-46%)}
 
 /* Journey: the heading stays in the middle while the cards scroll past it */
-.track{position:relative;width:calc(1912*var(--u));height:calc(3295*var(--u));margin:auto}
+.track{position:relative;width:calc(1912*var(--u));height:calc(3500*var(--u));margin:auto}
 .titles{position:sticky;top:calc(130*var(--u));height:calc(240*var(--u))}
 .titles h2,.mh,.voices h2{margin:0;font:400 calc(157*var(--u))/1 "Times New Roman",Tinos,Times,serif;letter-spacing:-.04em;text-align:center;color:#1d1c1c;white-space:nowrap}
 .titles h2{position:absolute;inset:0;padding-top:calc(74*var(--u));opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
@@ -141,18 +141,24 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .card.lit{transform:translateY(calc(-10*var(--u))) scale(1.025);box-shadow:0 0 0 3px #f96b3f,calc(14*var(--u)) calc(18*var(--u)) calc(44*var(--u)) #f0725080}
 
 /* Tributes: a text-only slider */
-.voices{min-height:calc(100vh - 600*var(--u));padding:0 0 calc(110*var(--u));scroll-margin-top:calc(390*var(--u))}
+.voices{min-height:calc(100vh - 600*var(--u));padding:0 0 calc(110*var(--u));scroll-margin-top:calc(340*var(--u))}
 .voices h2{display:none}
 .quotes{position:relative;z-index:1;width:max(calc(1240*var(--u)),860px);margin:0 auto}
 .slides{display:grid;align-items:center;padding-top:calc(62*var(--u))}
 .slides blockquote{max-width:calc(100% - 2*max(calc(130*var(--u)),60px))}
-.q{grid-area:1/1;margin:0;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s,visibility .6s,transform .6s ease-out}
-.q.on{opacity:1;visibility:visible;transform:none;transition-delay:.15s}
+.q{grid-area:1/1;margin:0;text-align:center;visibility:hidden;transition:visibility .3s}
+.q.on{visibility:visible}
 .q blockquote{margin:0 auto;font:400 max(calc(45*var(--u)),27px)/1.42 "Playfair Display",Georgia,serif;color:#2a2624;text-wrap:balance}
-.q blockquote::before{content:"“"}.q blockquote::after{content:"”"}
 .q figcaption{margin-top:max(calc(34*var(--u)),24px);font:400 max(calc(18*var(--u)),16px)/1.5 Arial,Helvetica,sans-serif;color:#66615e}
 .q figcaption b{display:block;font:700 max(calc(27*var(--u)),20px)/1.4 "Playfair Display",Georgia,serif;color:#1d1c1c}
 .q figcaption small{display:block;margin-top:8px;font-size:14px;color:#a8410f}
+/* the quote waits for the dot to land, then arrives word by word */
+.quotes .w{display:inline-block;transition:opacity .55s ease-out,transform .7s ease-out,filter .55s;transition-delay:calc(var(--i)*45ms)}
+.quotes figcaption{transition:opacity .7s,transform .7s ease-out;transition-delay:calc(var(--n)*45ms + .15s)}
+.quotes .q:not(.on) .w,.quotes.wait:not(.lit) .w{opacity:0;transform:translateY(.45em);filter:blur(5px);transition-duration:.3s;transition-delay:0s}
+.quotes .q:not(.on) figcaption,.quotes.wait:not(.lit) figcaption{opacity:0;transform:translateY(12px);transition-duration:.3s;transition-delay:0s}
+.turns{transition:opacity .6s 1.1s,visibility .6s 1.1s}
+.quotes.wait:not(.lit) .turns{opacity:0;visibility:hidden;transition-delay:0s}
 .turns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:max(calc(34*var(--u)),22px)}
 .turn{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#77716f;transition:color .2s,background .2s}
 .turn:hover{color:#b8430f;background:#f0653a1a}
@@ -213,7 +219,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   .foot li,.foot li li{padding-block:7px}
   .foot p a{display:inline-block;padding:9px 0}
 }
-@media(prefers-reduced-motion:reduce){.titles h2,.card,.card img,.side *{transition:none!important}.halo{animation:none!important}.card.lit{transform:none}.q{transition:none!important}.card:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.titles h2,.card,.card img,.side *{transition:none!important}.halo{animation:none!important}.card.lit{transform:none}.q,.quotes *{transition:none!important}.card:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -274,7 +280,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
 <section class="track">
   <div class="titles"><h2 class=on><small>From the</small> Chronicles</h2><h2><small>Art &amp;</small> Architecture</h2><h2><small>For</small> Your Convenience</h2><h2><small>Garland of</small> Tributes</h2></div>
   <div class="anchor" id="chronicles" style="top:calc(-120*var(--u))"></div><div class="anchor" id="art" style="top:calc(775*var(--u))"></div><div class="anchor" id="visit" style="top:calc(1700*var(--u))"></div>
-  <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><g class="trip" data-to="1"><path class="faint" d="M785 596C930 700 1090 755 1283 755"/><mask id="k0" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 596C930 700 1090 755 1283 755"/></mask><path d="M785 596C930 700 1090 755 1283 755" mask="url(#k0)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><g class="trip" data-to="2"><path class="faint" d="M1312 1020C1190 1170 1010 1308 785 1348"/><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1020C1190 1170 1010 1308 785 1348"/></mask><path d="M1312 1020C1190 1170 1010 1308 785 1348" mask="url(#k1)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><g class="trip" data-to="3"><path class="faint" d="M785 1521C930 1625 1090 1680 1283 1680"/><mask id="k2" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 1521C930 1625 1090 1680 1283 1680"/></mask><path d="M785 1521C930 1625 1090 1680 1283 1680" mask="url(#k2)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><g class="trip" data-to="4"><path class="faint" d="M1312 1945C1190 2095 1010 2233 785 2273"/><mask id="k3" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1945C1190 2095 1010 2233 785 2273"/></mask><path d="M1312 1945C1190 2095 1010 2233 785 2273" mask="url(#k3)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><g class="trip" data-to="5"><path class="faint" d="M785 2446C930 2550 1090 2605 1283 2605"/><mask id="k4" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 2446C930 2550 1090 2605 1283 2605"/></mask><path d="M785 2446C930 2550 1090 2605 1283 2605" mask="url(#k4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">HISTORY</textPath></text><g class="trip last" data-to="6"><path class="faint" d="M1505 2870C1560 2960 1420 2975 1250 2950C1080 2925 850 2900 839 3068"/><mask id="k5" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1505 2870C1560 2960 1420 2975 1250 2950C1080 2925 850 2900 839 3068"/></mask><path d="M1505 2870C1560 2960 1420 2975 1250 2950C1080 2925 850 2900 839 3068" mask="url(#k5)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w5" d="M839 3068C850 2900 1080 2925 1250 2950C1420 2975 1560 2960 1505 2870" style="stroke:none"/><text dy="-8" class="late"><textPath href="#w5" startOffset="50%">VOICES</textPath></text></svg>
+  <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><g class="trip" data-to="1"><path class="faint" d="M785 596C930 700 1090 755 1283 755"/><mask id="k0" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 596C930 700 1090 755 1283 755"/></mask><path d="M785 596C930 700 1090 755 1283 755" mask="url(#k0)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><g class="trip" data-to="2"><path class="faint" d="M1312 1020C1190 1170 1010 1308 785 1348"/><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1020C1190 1170 1010 1308 785 1348"/></mask><path d="M1312 1020C1190 1170 1010 1308 785 1348" mask="url(#k1)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><g class="trip" data-to="3"><path class="faint" d="M785 1521C930 1625 1090 1680 1283 1680"/><mask id="k2" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 1521C930 1625 1090 1680 1283 1680"/></mask><path d="M785 1521C930 1625 1090 1680 1283 1680" mask="url(#k2)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><g class="trip" data-to="4"><path class="faint" d="M1312 1945C1190 2095 1010 2233 785 2273"/><mask id="k3" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1945C1190 2095 1010 2233 785 2273"/></mask><path d="M1312 1945C1190 2095 1010 2233 785 2273" mask="url(#k3)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><g class="trip" data-to="5"><path class="faint" d="M785 2446C930 2550 1090 2605 1283 2605"/><mask id="k4" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 2446C930 2550 1090 2605 1283 2605"/></mask><path d="M785 2446C930 2550 1090 2605 1283 2605" mask="url(#k4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">HISTORY</textPath></text><g class="trip last" data-to="6"><path class="faint" d="M1505 2870C1600 3010 1480 3100 1250 3080C1020 3060 850 3060 839 3271"/><mask id="k5" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1505 2870C1600 3010 1480 3100 1250 3080C1020 3060 850 3060 839 3271"/></mask><path d="M1505 2870C1600 3010 1480 3100 1250 3080C1020 3060 850 3060 839 3271" mask="url(#k5)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w5" d="M839 3271C850 3060 1020 3060 1250 3080C1480 3100 1600 3010 1505 2870" style="stroke:none"/><text dy="-8" class="late"><textPath href="#w5" startOffset="50%">VOICES</textPath></text></svg>
 
   <h2 class="mh"><small>From the</small> Chronicles</h2>
   <a class="card" id="legend" href="#legend" style="top:calc(270*var(--u))"><img src="img/legend.jpg" alt="Line drawing of Rajendra Chola I pouring water from a pot" loading="lazy" style="object-position:62% 50%"><span>Legend Has It</span></a>
@@ -299,19 +305,19 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   <div class="quotes" role="region" aria-roledescription="carousel" aria-label="Quotes about the temple">
     <div class="slides">
       <figure class="q on" role="group" aria-label="1 of 5">
-        <blockquote>In spite of its almost cloying richness viewed as a whole, there is a fine fully matured beauty in this Chola masterpiece.</blockquote><figcaption><b>Percy Brown</b>Historian of Indian architecture</figcaption>
+        <blockquote>“In spite of its almost cloying richness viewed as a whole, there is a fine fully matured beauty in this Chola masterpiece.”</blockquote><figcaption><b>Percy Brown</b>Historian of Indian architecture</figcaption>
       </figure>
       <figure class="q" role="group" aria-label="2 of 5" aria-hidden="true">
-        <blockquote>…a graceful upward curving movement, contrasting with the straight and severe tower at Thanjavur.</blockquote><figcaption><b>UNESCO World Heritage Centre</b>On the tower at Gangaikonda Cholapuram</figcaption>
+        <blockquote>“…a graceful upward curving movement, contrasting with the straight and severe tower at Thanjavur.”</blockquote><figcaption><b>UNESCO World Heritage Centre</b>On the tower at Gangaikonda Cholapuram</figcaption>
       </figure>
       <figure class="q" role="group" aria-label="3 of 5" aria-hidden="true">
-        <blockquote>…an outstanding creative achievement in the architectural conception of the pure form of the dravida type of temple.</blockquote><figcaption><b>World Heritage Committee</b>On the three Great Living Chola Temples, 2004</figcaption>
+        <blockquote>“…an outstanding creative achievement in the architectural conception of the pure form of the dravida type of temple.”</blockquote><figcaption><b>World Heritage Committee</b>On the three Great Living Chola Temples, 2004</figcaption>
       </figure>
       <figure class="q" role="group" aria-label="4 of 5" aria-hidden="true">
-        <blockquote>Your visitor’s own words go here. Two or three short sentences read best in this space.</blockquote><figcaption><b>Visitor name</b>City, month and year of visit<small>Sample, to be replaced</small></figcaption>
+        <blockquote>“Your visitor’s own words go here. Two or three short sentences read best in this space.”</blockquote><figcaption><b>Visitor name</b>City, month and year of visit<small>Sample, to be replaced</small></figcaption>
       </figure>
       <figure class="q" role="group" aria-label="5 of 5" aria-hidden="true">
-        <blockquote>Another visitor’s words go here. Ask what they noticed first, or what stayed with them.</blockquote><figcaption><b>Visitor name</b>City, month and year of visit<small>Sample, to be replaced</small></figcaption>
+        <blockquote>“Another visitor’s words go here. Ask what they noticed first, or what stayed with them.”</blockquote><figcaption><b>Visitor name</b>City, month and year of visit<small>Sample, to be replaced</small></figcaption>
       </figure>
     </div>
     <div class="turns"><button class="turn prev" type="button" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><span class="count" aria-live="polite"></span><button class="turn next" type="button" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
@@ -370,8 +376,8 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   const mark=()=>{const u=Math.min(innerWidth,1912)/1912,mid=innerHeight/2,y=e=>e.getBoundingClientRect().top;
     side.classList.toggle('show',y($('#intro'))<mid&&y($('footer'))>mid*.6);
     let n=0;firsts.forEach((c,i)=>{if(i&&y(c)<520*u)n=i});
-    /* the quotes title takes over as the slider comes up, and then stays above it */
-    const q=y($('.quotes'));if(q<920*u)n=3;
+    /* the quotes title takes over only when the last card has moved past the heading, and then stays above the quotes */
+    const q=y($('.quotes'));if(q<780*u)n=3;
     heads.forEach((h,i)=>h.classList.toggle('on',i===n));
     const at=y($('.track'))<mid?n+1:0;
     links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
@@ -393,17 +399,22 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
     trips.forEach(t=>{const b=t.svg.getBoundingClientRect();t.live=b.height>0;t.from=scrollY+b.top+t.y*b.height/t.svg.viewBox.baseVal.height-vh*START});
     const shown=trips.filter(t=>t.live),u=Math.min(innerWidth,1912)/1912,rest=scrollY+$('.quotes').getBoundingClientRect().top;
     /* the last trip is timed to land on the heading as it comes to rest above the quotes */
-    const final=shown.find(t=>t.late);if(final)final.from=rest-850*u;
-    shown.forEach((t,i)=>{if(t.late){const k=Math.min(1,Math.max(0,(scrollY-t.from)/(Math.min(rest-290*u,end-10)-t.from)));t.goal=k**1.6;return}
+    const final=shown.find(t=>t.late);if(final)final.from=rest-810*u;
+    shown.forEach((t,i)=>{if(t.late){const k=Math.min(1,Math.max(0,(scrollY-t.from)/(Math.min(rest-350*u,end-10)-t.from)));t.goal=k;return}
       const next=shown[i+1],stop=Math.min(next?next.from-vh*.06:1e9,t.from+vh*.55,end-10);
       t.goal=Math.min(1,Math.max(0,(scrollY-t.from)/Math.max(1,stop-t.from)))});
     if(!running){running=1;last=performance.now()-16;requestAnimationFrame(draw)}};
   addEventListener('scroll',travel,{passive:true});addEventListener('resize',travel);addEventListener('load',travel);travel();
-  /* quotes: arrows, swipe, and a change every 7 seconds that waits while someone is reading */
+  /* quotes: arrows, swipe, and a change every 8 seconds that waits while someone is reading */
   const box=$('.quotes'),qs=[...box.querySelectorAll('.q')],back=box.querySelector('.prev'),next=box.querySelector('.next'),count=box.querySelector('.count');
   let qi=0,hold=false,seen=false,sx=0;
   const quote=n=>{qi=(n+qs.length)%qs.length;qs.forEach((q,i)=>{q.classList.toggle('on',i===qi);i===qi?q.removeAttribute('aria-hidden'):q.setAttribute('aria-hidden','true')});count.textContent=`${qi+1} of ${qs.length}`};
-  let timer;const wait=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!hold&&seen&&!document.hidden)quote(qi+1)},7000)};
+  /* each word gets its own turn; reading time only counts while the quote is showing */
+  qs.forEach(q=>{const b=q.querySelector('blockquote'),words=b.textContent.trim().split(/\s+/);b.textContent='';
+    words.forEach((t,i)=>{const w=document.createElement('span');w.className='w';w.style.setProperty('--i',i);w.textContent=t;b.append(w,' ')});q.style.setProperty('--n',words.length)});
+  box.classList.add('wait');
+  let read=0;const wait=()=>{read=0};
+  if(!calm)setInterval(()=>{if(!box.classList.contains('lit'))read=0;else if(!hold&&seen&&!document.hidden&&(read+=500)>=8000){quote(qi+1);wait()}},500);
   back.onclick=()=>{quote(qi-1);wait()};next.onclick=()=>{quote(qi+1);wait()};
   box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});box.addEventListener('pointerleave',()=>hold=false);
   box.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold=true});box.addEventListener('focusout',()=>hold=false);
