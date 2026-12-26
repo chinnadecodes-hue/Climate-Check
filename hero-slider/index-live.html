@@ -14,7 +14,7 @@
   --title-size:clamp(34px,4.5vw,92px);
   --side-size:clamp(18px,1.89vw,38px);
   --side-edge:3.04vw;                        /* distance from the left and right ends */
-  --side-drop:2.25;                          /* how far below the middle: bigger = lower */
+  --side-drop:2.42;                          /* how far below the middle: bigger = lower */
   --glass:#ffffff24;                         /* card tint: last two digits = strength */
   --glass-blur:14px;
   --float:7px;                               /* how far the card floats up and down */
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slide.on{opacity:1;visibility:visible;z-index:1;transition:opacity 1s}
 .slide img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 0s 1s}
 .slide.on img{transform:none;transition:transform var(--zoom-time) linear}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000a6,#0000004d 45%,#00000014 85%)}
+.slide::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 42% at 50% 52%,#00000080,#00000059 45%,#0000 100%),linear-gradient(#00000059,#0000 20%,#0000 78%,#00000066),#0000001f}   /* soft shade behind the text, header and scroll button */
 
 /* Text: title, century and place move together */
 .text{position:absolute;inset:0;z-index:1;font-family:"Playfair Display",Georgia,serif;font-weight:700;transform:translateY(30px);transition:transform .45s;text-shadow:0 2px 6px #000000a6,0 0 26px #0000008c}
@@ -41,10 +41,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* fade each part, not .text itself: fading .text would switch off the glass blur */
 .text>*{opacity:0;transition:opacity .45s}
 .on .text>*{opacity:1;transition:opacity .8s .45s}
-.title{position:absolute;top:50%;left:50%;width:min(13.75em,calc(100% - 32px));font-size:var(--title-size);line-height:.965;text-align:center;color:var(--title-color);transform:translate(-50%,-50%)}
+.title{position:absolute;top:50%;left:50%;width:min(13.75em,calc(100% - 32px));font-size:var(--title-size);line-height:1.02;text-align:center;color:var(--title-color);transform:translate(-50%,-50%)}
 .title h2,.title p,.title blockquote{margin:0;font:inherit}
 .title blockquote{position:relative}
-cite{position:absolute;top:calc(100% + .9em);left:0;right:0;font:400 max(12px,.96vw)/1.2 Inter,sans-serif;text-transform:uppercase}
+cite{position:absolute;top:calc(100% + .9em);left:0;right:0;font:600 max(12px,1.05vw)/1.2 Inter,sans-serif;text-transform:uppercase}
 .title:has(span){width:min(19em,calc(100% - 90px))}      /* title with the century in brackets: three lines on desktop */
 .title:has(span) h2{text-wrap:balance;font-feature-settings:"lnum"}
 .century{white-space:nowrap}
@@ -68,16 +68,17 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
 /* Dots and scroll button */
 .dots{position:absolute;right:4px;top:50%;z-index:2;transform:translateY(-50%)}
 .dots button{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid transparent}
-.dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 5px #000000b3}
 .dots [aria-current=true]{border-color:#fff}
-.down{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);padding:10px 20px;border:1px solid #ffffff80;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.25em;color:#ffffffd9;text-decoration:none;white-space:nowrap}
+.down{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);padding:10px 20px;border:1px solid #ffffffb3;border-radius:4px;background:#00000059;font-size:11px;font-weight:600;letter-spacing:.25em;color:#fff;text-decoration:none;white-space:nowrap}
 .down:hover{background:#fff;color:#1d1410}
 #next{min-height:50vh;display:grid;place-content:center;padding:40px 20px;text-align:center;color:#ffffffb3}
 
 /* Phones and tablets: the place card goes under the title */
 @media(max-width:1020px){
   header{padding:0 18px;height:72px}
-  .slide::after{background:linear-gradient(0deg,#00000059,#00000073 50%,#00000026)}
+  .slide::after{background:linear-gradient(0deg,#00000059,#0000008c 50%,#00000040)}
+  .title h2,.title blockquote p{text-wrap:balance}
   .text{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 30px 60px;text-align:center}
   .desk{display:none}
   .title,.title:has(span){position:static;transform:none;width:100%;line-height:1.05}
@@ -110,7 +111,7 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
   <article class="slide" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
     <img src="https://heritejindia.com/wp-content/uploads/2026/10/BRIHADEESWARA-TEMPLE-Gangaikonda-Cholapuram-Banner-2.jpeg" alt="Carved stone figures on the temple wall" style="object-position:50% 50%">
     <div class="text">
-      <div class="title"><blockquote><p>“There is a fine, fully matured beauty in this chola masterpiece…”</p><cite>- Percy Brown, British Historian and Archaeologist</cite></blockquote></div>
+      <div class="title"><blockquote><p>“There is a fine, <br class="desk">fully matured beauty in <br class="desk">this chola masterpiece…”</p><cite>- Percy Brown, British Historian and Archaeologist</cite></blockquote></div>
       <p class="place">Gangaikonda Cholapuram,<br>Ariyalur District, Tamil Nadu</p>
     </div>
   </article>
@@ -118,7 +119,7 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
   <article class="slide" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
     <img src="https://heritejindia.com/wp-content/uploads/2026/05/Brihadeshwara-gangaikonda-cholapuram-banner-3.webp" alt="The large Nandi bull statue beside a tree" style="object-position:70% 50%">
     <div class="text">
-      <div class="title"><h2>Brihadisvara Temple: The Imperial Dream of Rajendra Chola</h2><p class="century">11th cen. CE</p></div>
+      <div class="title"><h2>Brihadisvara Temple: <br class="desk">The Imperial Dream <br class="desk">of Rajendra Chola</h2><p class="century">11th cen. CE</p></div>
       <p class="place">Gangaikonda Cholapuram,<br>Ariyalur District, Tamil Nadu</p>
     </div>
   </article>
@@ -126,7 +127,7 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
   <article class="slide" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
     <img src="https://heritejindia.com/wp-content/uploads/2026/05/Brihadeshwara-gangaikonda-cholapuram-banner-7.webp" alt="Sunlit stone relief of a seated deity" style="object-position:50% 50%">
     <div class="text">
-      <div class="title"><blockquote><p>“There is a fine, fully matured beauty in this chola masterpiece…”</p><cite>- Percy Brown, British Historian and Archaeologist</cite></blockquote></div>
+      <div class="title"><blockquote><p>“There is a fine, <br class="desk">fully matured beauty in <br class="desk">this chola masterpiece…”</p><cite>- Percy Brown, British Historian and Archaeologist</cite></blockquote></div>
       <p class="place">Gangaikonda Cholapuram,<br>Ariyalur District, Tamil Nadu</p>
     </div>
   </article>
