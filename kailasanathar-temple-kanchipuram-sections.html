@@ -1,14 +1,14 @@
 <!-- ==========================================================================
   KAILASANATHAR TEMPLE, KANCHIPURAM · COMBINED SECTIONS  (Elementor HTML widget / template)
-  Travel (with Entrance Information) · Nearby Places ·
+  Introduction · Local Flavours flip book · Travel (with Entrance Information) · Nearby Places ·
   Pop-ups in one line (Climate · Emergency · Tips · Heritage Etiquette) · Bela Feedback Form · Closing line
 
   Paste this whole file into ONE HTML widget. It has no <script>, so it also works when the
   template is shown through a shortcode. The scripts you already have in Elementor > Custom Code
   (Journey map, Weather forecast, Emergency/Tips and Golden Rules animations) keep working, because
   all the section ids and classes are unchanged.
-  The Local Flavours book and the introduction are not in this file yet: they need Kanchipuram text
-  and images. Add them above the Travel section when they are ready.
+  Book page-turn sound, mute button and swipe: local-flavours-book-sound.html in Custom Code (optional;
+  without it the book still turns, silently).
 
   BACKGROUND: one image behind all the sections. Change it in "--hi-page-bg" below, and how light it is in "--hi-page-bg-opacity".
   ========================================================================== -->
@@ -931,9 +931,9 @@
   /* -------------------------------------------------------------------------
      PAGE IMAGES (each spread is one image; the book shows its two halves)
   ------------------------------------------------------------------------- */
-  #hi-local-flavours .hi-lf-img-1 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Fairs-Festivals.png"); }
-  #hi-local-flavours .hi-lf-img-2 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Art-Craft.png"); }
-  #hi-local-flavours .hi-lf-img-3 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Culinary-Items.png"); }
+  #hi-local-flavours .hi-lf-img-1 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Kailasanathar_Fairs_and_Festivals-11.png"); }
+  #hi-local-flavours .hi-lf-img-2 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Kailasanathar_Art_and_Craft-12.png"); }
+  #hi-local-flavours .hi-lf-img-3 { background-image: url("https://heritejindia.com/wp-content/uploads/2026/12/Kailasanathar_Culinary_Experiences-13.png"); }
 
   #hi-local-flavours {
     --hi-lf-teal: #005656;
@@ -1268,6 +1268,79 @@
 <div id="hi-gcp-page">
 <div class="hi-page-bg" aria-hidden="true"></div>
 <div class="hi-page-end" aria-hidden="true"></div>
+
+<div class="hi-top-clean">
+<!-- ===================== INTRODUCTION ===================== -->
+<div class="hi-intro-wrap">
+  <p class="hi-intro">Let your visit to <strong>Kailasanathar Temple</strong> take you a little further. Discover Kanchipuram’s festivals, its celebrated silk weaving and its temple food, explore the nearby temples of this ancient city and find practical travel and entrance information, all brought together to help you plan with ease, experience local life and care for the heritage you encounter.</p>
+</div>
+
+<!-- ===================== LOCAL FLAVOURS: 3D PAGE-FLIP BOOK =====================
+     Page images: see "LOCAL FLAVOURS BOOK" styles. Page-turn sound, mute button and swipe:
+     local-flavours-book-sound.html in Elementor > Custom Code (optional). -->
+<div id="hi-local-flavours" data-sound="https://heritejindia.com/wp-content/uploads/2026/12/flipping-book-sound.mp3">
+  <div class="hi-lf-wrap">
+
+    <div class="hi-lf-bar">
+      <label for="hi-lf-mute" class="hi-lf-btn hi-lf-sound" title="Page-turn sound on/off">
+        <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <span class="hi-lf-sr">Mute page-turn sound</span>
+      </label>
+
+      <div class="hi-lf-nav">
+        <input type="checkbox" id="hi-lf-mute" class="hi-lf-state" aria-label="Mute page-turn sound">
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s1" class="hi-lf-state" aria-label="Page 1: Fairs and Festivals" checked>
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s2" class="hi-lf-state" aria-label="Page 2: Art and Craft">
+        <input type="radio" name="hi-lf-slide" id="hi-lf-s3" class="hi-lf-state" aria-label="Page 3: Culinary Experiences">
+
+        <div class="hi-lf-arrows hi-lf-arrows-1">
+          <span class="hi-lf-btn is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
+          <label for="hi-lf-s2" class="hi-lf-btn" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg><span class="hi-lf-sr">Next page</span></label>
+        </div>
+        <div class="hi-lf-arrows hi-lf-arrows-2">
+          <label for="hi-lf-s1" class="hi-lf-btn" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hi-lf-sr">Previous page</span></label>
+          <label for="hi-lf-s3" class="hi-lf-btn" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg><span class="hi-lf-sr">Next page</span></label>
+        </div>
+        <div class="hi-lf-arrows hi-lf-arrows-3">
+          <label for="hi-lf-s2" class="hi-lf-btn" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hi-lf-sr">Previous page</span></label>
+          <span class="hi-lf-btn is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hi-lf-book" role="img" aria-label="Local Flavours booklet: Fairs and Festivals, Art and Craft, and Culinary Experiences">
+      <div class="hi-lf-half is-left hi-lf-img-1"></div>
+      <div class="hi-lf-half is-right hi-lf-img-3"></div>
+      <div class="hi-lf-leaf hi-lf-leaf-1">
+        <div class="hi-lf-face is-front hi-lf-img-1"></div>
+        <div class="hi-lf-face is-back hi-lf-img-2"></div>
+      </div>
+      <div class="hi-lf-leaf hi-lf-leaf-2">
+        <div class="hi-lf-face is-front hi-lf-img-2"></div>
+        <div class="hi-lf-face is-back hi-lf-img-3"></div>
+      </div>
+      <div class="hi-lf-gutter"></div>
+    </div>
+
+    <div class="hi-lf-sr">
+      <h3>Fairs &amp; Festivals</h3>
+      <p>Maha Shivaratri (February–March): The biggest night at Kailasanathar Temple, when devotees fast, keep a night-long vigil and offer prayers to Shiva.</p>
+      <p>Panguni Uthiram (March–April): Kanchipuram’s great temple festival at Ekambareswarar, with processions of the deities through the town.</p>
+      <p>Garuda Sevai (May–June): During the Vaikasi Brahmotsavam at Varadaraja Perumal Temple, the deity is carried out on Garuda at dawn before large crowds.</p>
+      <p>Masi Brahmotsavam (February–March): A festival of processions and chariot rituals for Goddess Kamakshi at the Kamakshi Amman Temple.</p>
+      <h3>Art &amp; Craft</h3>
+      <p>Kanchipuram silk: See the city’s famous handloom silk sarees being woven, with their heavy silk, rich colours and gold zari borders, and buy from weavers’ cooperatives or trusted shops.</p>
+      <p>Stone carving: The Pallava sandstone sculptures of Kailasanathar Temple belong to a long tradition of temple carving that still continues in the region’s workshops.</p>
+      <h3>Culinary Experiences</h3>
+      <p>Kanchipuram idli: Try the town’s own idli, steamed with pepper, cumin, ginger and ghee, a recipe linked to the Varadaraja Perumal Temple.</p>
+      <p>A banana-leaf meal: Stop for rice with sambar, rasam, vegetable sides and pickle at a vegetarian eatery in town.</p>
+      <p>Filter coffee and temple prasadam: Finish with a tumbler of filter coffee, and taste prasadam such as puliyodharai and sweet pongal offered at the temples.</p>
+    </div>
+
+  </div>
+</div>
+</div>
 
 <!-- ===================== 1. TO TRAVEL (journey map) ===================== -->
 <section class="journey-section" id="journey-timeline" aria-labelledby="journey-heading">
