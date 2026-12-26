@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brihadisvara temple page</title>
-<meta name="claude:search" content="A full heritage website page for the Brihadisvara Temple at Gangaikonda Cholapuram. It opens with a four-photo hero slider, then an introduction with a map of Tamil Nadu, a large heading that stays in the middle and changes (Chronicles, Architecture, Your Convenience) while small left and large right photo cards joined by dashed paths scroll past, a side menu and a dark brown footer.">
+<meta name="claude:search" content="A full heritage website page for the Brihadisvara Temple at Gangaikonda Cholapuram. It opens with a four-photo hero slider, then an introduction with a map of Tamil Nadu, a large heading that stays in the middle and changes (Chronicles, Architecture, Your Convenience) while small left and large right photo cards scroll past, with a dashed path that travels from card to card, a side menu and a dark brown footer.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@500;900&family=Playfair+Display:wght@400;700&family=PT+Serif:wght@700&family=Tinos&display=swap" rel="stylesheet">
 <style>
 /* ===== Change these to adjust the design ===== */
@@ -94,17 +94,19 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
 
 /* ===== Page below the slider =====
    Desktop sizes are measured on a 1912px wide screen and scale with it: 1912 * --u = full width */
-:root{--u:calc(min(100vw,1912px)/1912);--paper:#fbf9f6;--text:#56514e;--orange:#ee6430}
+:root{--u:calc(min(100vw,1912px)/1912);--paper:#fbf9f6;--text:#58585a;--orange:#ee6430}
 body{background:var(--paper);color:var(--text);overflow-x:clip}
 .serif,.intro p{font-family:"Playfair Display",Georgia,serif}
 
-/* Introduction */
-.intro{position:relative;width:max(calc(856*var(--u)),640px);margin:auto;padding:calc(215*var(--u)) 0 calc(125*var(--u));text-align:center}
-.intro p{margin:0 0 1.75em;font-size:max(17px,calc(25*var(--u)));line-height:1.74;font-feature-settings:"lnum"}
+/* Introduction: map behind the text, orange dot beside the first word */
+.intro{--v:max(var(--u),.68px);position:relative;width:calc(857*var(--v));margin:auto;padding:calc(214*var(--v)) 0 calc(125*var(--v));text-align:center}
+.intro p{position:relative;margin:0 0 1.75em;font-size:calc(24.48*var(--v));line-height:1.765}
 .intro p:last-child{margin:0}
-.map{position:absolute;right:calc(100% + 34*var(--u));top:calc(105*var(--u));width:calc(225*var(--u));margin:0}
-.map img{display:block;width:100%}
-.map i{position:absolute;left:78%;top:43%;width:max(8px,calc(13*var(--u)));aspect-ratio:1;border-radius:50%;background:var(--orange);transform:translate(-50%,-50%)}
+.map{position:absolute;left:calc(-40*var(--v));top:calc(104*var(--v));width:calc(209*var(--v))}
+.map svg{display:block;width:100%;overflow:visible}
+.map path{fill:none;stroke:#111;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.here{position:relative}
+.here::before{content:"";position:absolute;right:100%;top:50%;width:.48em;height:.48em;border-radius:50%;background:#f96b3f;transform:translateY(-46%)}
 
 /* Journey: the heading stays in the middle while the cards scroll past it */
 .track{position:relative;width:calc(1912*var(--u));height:calc(2905*var(--u));margin:auto}
@@ -126,6 +128,10 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .card::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#2a201d00,#2a201dd9)}
 .card span{position:absolute;inset:auto 6px 4.2%;z-index:1;text-align:center;font:700 max(13px,calc(17*var(--u)))/1.2 "Playfair Display",Georgia,serif;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #000000b3}
 .card.r span{font-size:max(14px,calc(19*var(--u)))}
+
+/* travelling path: the dark line follows the faint one as the page scrolls */
+.lines .faint,.link .faint{opacity:.2}
+.lines .go,.link .go{stroke:#fff;stroke-width:14;stroke-dasharray:1 1.1;stroke-dashoffset:0}
 
 /* Side menu */
 .side{position:fixed;right:max(12px,calc(24*var(--u)));top:50%;z-index:5;transform:translateY(-50%);display:grid;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -150,8 +156,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
 
 /* Tablets and phones: same left and right cards, one below the other */
 @media(max-width:1020px){
-  .intro{width:auto;max-width:680px;padding:56px 22px 64px}
-  .map{position:relative;right:auto;top:auto;width:150px;margin:0 auto 34px}
+  .intro{--v:.74px}
   .track{width:auto;max-width:680px;height:auto;padding:0 22px 72px}
   .titles,.lines,.side,.anchor{display:none}
   .mh{display:block;font-size:clamp(46px,13vw,96px);margin:0 0 34px}
@@ -165,6 +170,9 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   .link text{font:600 11px Arial,sans-serif;letter-spacing:.14em;fill:#6f6a67;text-anchor:middle}
 }
 @media(max-width:840px){
+  .intro{width:auto;padding:128px 24px 64px}
+  .intro p{font-size:17px}
+  .map{left:12px;top:44px;width:150px}
   .foot{width:auto;grid-template-columns:minmax(0,1fr);padding:30px 24px 40px;gap:26px}
   .foot>div+div{order:-1;padding:0 0 0 20px}
   .word{font-size:18px;letter-spacing:.24em}
@@ -219,11 +227,12 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   <div class="dots" role="group" aria-label="Choose a slide"></div>
   <a class="down" href="#intro">SCROLL DOWN</a>
 </section>
+<!-- Tamil Nadu outline: svg-maps (CC BY 4.0) -->
 <main>
 <!-- Introduction -->
 <section class="intro" id="intro">
-  <figure class="map"><img src="img/tamil-nadu.png" alt="Outline map of Tamil Nadu with Gangaikonda Cholapuram marked"><i></i></figure>
-  <p><strong>Gangaikonda Cholapuram</strong> was once the <strong>seat of Chola power</strong>, and its <strong>Brihadisvara Temple</strong> still commands the landscape. Located in <strong>Ariyalur district, Tamil Nadu</strong>, this temple dedicated to <strong>Shiva</strong> was built by <strong>Rajendra Chola I (1014–1044 CE)</strong>, son of <strong>Rajaraja Chola I (985–1014 CE)</strong>, in his new imperial capital. Its gracefully curving tower draws the eye upwards, while the finely carved sculptures invite a closer look at the work of <strong>Chola craftsmen</strong>.</p>
+  <div class="map"><svg viewBox="168.295 551.219 86.227 116.547" role="img" aria-label="Outline map of Tamil Nadu"><path d="m 232.906,641.22647 0.477,0.35867 -0.431,0.6186 0.239,0.43726 2.384,2.20037 -2.954,-1.881 -1.762,-0.15314 -0.215,-0.49568 0.337,-0.31334 0.988,-0.0232 0.937,-0.74857 z m -22.853,-73.11506 0.137,0.80398 -0.782,0.72742 1.561,-0.22669 0.545,0.83622 1.63,0.88257 1.911,-0.11989 -0.041,-0.96317 0.647,-0.0222 0.102,-0.86241 0.358,0.0363 0.114,-0.0373 0.176,0.51281 0.487,-0.12694 -0.044,-1.25333 0.762,-0.57729 0.916,-3.18974 0.439,0.004 -0.691,-1.28657 0.784,-0.83925 0.893,0.29117 0.182,-1.11328 0.912,0.23071 2.722,-0.87753 0.123,1.42964 0.895,0.0232 -0.653,-0.35463 0.438,-0.70223 1.365,-0.1884 1.873,1.34098 1.751,0.14709 0.758,-1.66338 0.615,-0.41508 0.001,-0.68107 1.027,-0.12191 0.849,0.95309 0.976,-0.70625 -0.142,-0.71633 1.591,-0.52491 -0.045,-0.45337 0.5,-0.17732 -0.197,-0.28109 -0.529,0.38083 0.297,-1.49009 -1.056,-0.46748 1.136,-0.44229 2.238,0.27001 0.271,0.94604 0.66,0.46849 1.848,-0.78686 0.1,1.12941 0.476,-0.0957 -0.153,0.57025 0.714,-0.31132 0.451,0.57931 0.848,-0.61457 -1.332,-1.04981 0.687,-0.6579 0.538,0.44632 0.429,-0.47957 1.065,0.0191 1.556,-0.70021 0.587,-0.82111 -0.441,-0.65085 0.644,-0.29217 -0.029,-0.71935 0.702,-0.17632 0.22,-0.60953 0.631,0.0705 -0.069,-0.37378 -0.891,-0.17833 0.083,-0.42113 1.577,-0.17228 1.73,1.26642 1.638,0.0433 0.956,1.89007 0.756,0.42516 -0.001,-1.1425 0,0 0.687,3.21392 -0.959,2.88144 -0.924,7.65899 -2.047,6.72907 -5.699,8.68463 -0.988,2.66382 0,0 -0.832,-0.49267 -1.277,1.20698 -0.444,-1.28959 0.772,-0.25792 -0.375,-0.31736 -0.604,0.36269 -0.561,-0.89768 -0.725,0.70626 0,0 0,0 0,0 1.144,0.30527 -0.437,0.75965 0.583,0.16826 0.395,0.79592 -0.199,0.35464 -0.681,-0.63674 -0.499,0.83622 0.937,0.58637 0.963,-0.47655 0.049,0.77275 0.62,-0.33852 0.39,0.68308 0,0 -0.907,5.23496 1.698,4.46623 0.343,8.09121 0,0 -1.112,-0.21762 -0.377,0.403 -1.078,-0.42113 0.285,0.93193 -0.877,-0.18135 0.486,1.16064 1.719,0.64076 0.091,1.13848 0.793,0.007 0,0 0.587,11.02403 -0.913,0.44934 -1.942,0.006 -7.478,-0.88761 -1.901,1.1949 -1.378,2.47844 -0.012,1.11227 0.814,1.15258 -2.35,2.24571 -0.697,1.65431 -2.675,3.10712 -1.244,2.14295 -0.762,2.70815 0.861,1.57069 2.599,2.24672 2.657,0.39997 -2.023,0.46043 -2.902,-0.26598 -1.715,0.3365 -3.047,1.01455 -0.192,0.39494 -1.268,-0.0473 -0.326,0.39595 0.314,0.34254 -1.657,0.56017 -3.506,0.41207 -4.221,3.23608 -0.844,1.63718 -0.238,2.34445 0.622,-0.10579 0.901,0.58939 -1.273,0.0997 -1.349,1.96059 -0.175,1.49009 0.884,-0.15919 -0.174,1.94245 -1.367,1.63618 -0.325,0.83521 0.366,0.20553 -5.506,2.5933 -1.198,1.50016 -3.582,0.88156 -0.518,1.25132 -4.919,-0.94 -4.595,-3.7489 0,0 0.533,-0.52692 0.79,0.22165 -0.52,-1.39941 1.563,-1.25333 -0.481,-1.17877 1.278,-0.16926 0.369,-0.76469 -2.299,-4.24055 0.444,0.0544 0.798,-0.86342 0.593,-1.77118 -0.801,-1.23318 -0.508,0.0353 -0.005,-0.66293 -1.005,-1.37523 1.045,-0.5239 0.288,-1.1022 1.17,-1.15762 -0.317,-0.76771 0.632,-0.62968 0,-1.74197 0.362,-0.77577 0.569,-0.0101 0.48,-2.19131 0.928,-0.41811 0.37,-0.97324 -0.957,-0.6317 -0.202,-1.46087 -0.337,0.67703 -0.429,-0.63371 -1.032,0.59644 -1.237,-0.8332 -0.922,-0.0393 0.796,-2.32832 0.383,-0.13098 0.033,-1.23821 0.506,-0.18336 -0.524,-0.55312 0.309,-0.73346 -0.514,-0.36068 0.745,-1.63416 0.509,-0.22467 -0.229,-1.42259 -1.262,-1.53845 1.507,-0.56621 0.433,-1.87596 -0.71,-0.28411 0.084,-0.70525 -0.755,-1.10926 0.16,-0.73446 -1.239,-0.12795 -2.326,1.29463 -0.279,0.79492 -1.418,0.84125 -1.367,-0.34355 -0.904,-0.9007 0.042,-0.48965 -0.539,0.26497 -0.395,-0.37478 0.412,-1.37222 -0.67,-1.17675 0.469,-3.62598 -0.518,-0.88056 1.416,-0.0655 -0.358,-0.97727 0.879,-2.03616 -0.193,-0.62061 -1.002,-0.16624 -0.479,-1.15459 -3.525,-1.33091 1.201,-2.28802 1.799,-0.23475 -1.159,-0.10881 0.034,-1.57572 -0.996,-0.49569 0.72,-1.37423 -0.599,-0.48057 -1.547,0.97626 -2.834,-0.36572 -0.73,0.48259 -0.133,-1.07399 1.963,-1.32285 -0.042,-1.26642 -0.601,0.10579 -1.279,-0.74253 -0.795,-1.1153 -1.606,-0.53699 -0.268,0.30023 -0.897,-0.63875 -0.794,0.31837 -0.3,-2.24067 0.946,-0.60853 0.564,0.61054 1.093,-0.39393 0.626,-0.84932 0.937,-0.0191 -0.028,-0.77175 0,0 0.584,0.0897 1.106,-0.91783 0.758,0.58939 0.412,1.29161 3.897,-0.009 1.471,0.28512 0.435,0.48562 0.285,-0.58435 -0.469,-0.90473 1.49,-2.97817 1.254,0.38789 0.276,-0.76872 0.663,-0.0413 0.57,0.40804 -0.195,0.41106 0.716,-0.26598 0.316,1.11429 0.789,0.26195 -0.136,-1.07601 2.601,-0.44128 0.308,-0.39998 0.902,0.0877 0.864,0.84327 0.699,-0.42416 1.251,0.60148 0.775,-1.89309 -0.073,-1.05888 0.505,0.26901 0.157,-1.20799 3.686,-0.12292 0.607,-1.53744 1.654,-2.04925 -0.881,-1.32284 -5.457,-0.74958 0.095,-1.27851 1.518,-0.46849 1.279,-1.50318 0.34,-1.17273 0.107,-1.47699 -1.043,0.19042 0.649,-0.67402 -0.583,-0.15515 -0.177,-1.09314 0.582,-1.35407 -0.157,-0.78484 1.339,-0.35666 0.504,0.54002 0.533,-0.52994 0.578,0.20956 1.425,-2.63965 -0.306,-1.00951 2.781,-0.95813 0.35,0.48058 -0.528,0.73245 0.326,0.17833 0.435,-0.7657 0.75,1.15459 0.42,0.004 0.281,-1.08407 0.666,0.0756 1.548,1.55456 2.088,0.37177 z"/></svg></div>
+  <p><strong class="here">Gangaikonda</strong> <strong>Cholapuram</strong> was once the <strong>seat of Chola power</strong>, and its <strong>Brihadisvara Temple</strong> still commands the landscape. Located in <strong>Ariyalur district, Tamil Nadu</strong>, this temple dedicated to <strong>Shiva</strong> was built by <strong>Rajendra Chola I (1014–1044 CE)</strong>, son of <strong>Rajaraja Chola I (985–1014 CE)</strong>, in his new imperial capital. Its gracefully curving tower draws the eye upwards, while the finely carved sculptures invite a closer look at the work of <strong>Chola craftsmen</strong>.</p>
   <p>Today, the temple is a <strong>protected monument under the Archaeological Survey of India (ASI)</strong> and one of the three temples forming UNESCO’s <strong>Great Living Chola Temples World Heritage Site</strong>, alongside the <strong>Brihadisvara Temple at Thanjavur</strong> and the <strong>Airavatesvara Temple at Darasuram</strong>. These Chola-era temples continue to function as <strong>active places of worship</strong>, preserving <strong>traditional rituals, festivals and religious practices</strong>.</p>
 </section>
 
@@ -231,21 +240,21 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
 <section class="track">
   <div class="titles"><h2 class=on><small>From the</small> Chronicles</h2><h2><small>Art &amp;</small> Architecture</h2><h2><small>For</small> Your Convenience</h2></div>
   <div class="anchor" id="chronicles" style="top:calc(-120*var(--u))"></div><div class="anchor" id="art" style="top:calc(775*var(--u))"></div><div class="anchor" id="visit" style="top:calc(1700*var(--u))"></div>
-  <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><path d="M785 596C930 700 1090 755 1283 755"/><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><path d="M1312 1020C1190 1170 1010 1308 785 1348"/><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><path d="M785 1521C930 1625 1090 1680 1283 1680"/><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><path d="M1312 1945C1190 2095 1010 2233 785 2273"/><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><path d="M785 2446C930 2550 1090 2605 1283 2605"/><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">STORY</textPath></text></svg>
+  <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><path class="faint" d="M785 596C930 700 1090 755 1283 755"/><mask id="k0" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M785 596C930 700 1090 755 1283 755"/></mask><path d="M785 596C930 700 1090 755 1283 755" mask="url(#k0)"/><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><path class="faint" d="M1312 1020C1190 1170 1010 1308 785 1348"/><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M1312 1020C1190 1170 1010 1308 785 1348"/></mask><path d="M1312 1020C1190 1170 1010 1308 785 1348" mask="url(#k1)"/><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><path class="faint" d="M785 1521C930 1625 1090 1680 1283 1680"/><mask id="k2" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M785 1521C930 1625 1090 1680 1283 1680"/></mask><path d="M785 1521C930 1625 1090 1680 1283 1680" mask="url(#k2)"/><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><path class="faint" d="M1312 1945C1190 2095 1010 2233 785 2273"/><mask id="k3" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M1312 1945C1190 2095 1010 2233 785 2273"/></mask><path d="M1312 1945C1190 2095 1010 2233 785 2273" mask="url(#k3)"/><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><path class="faint" d="M785 2446C930 2550 1090 2605 1283 2605"/><mask id="k4" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="2905"><path class="go" pathLength="1" d="M785 2446C930 2550 1090 2605 1283 2605"/></mask><path d="M785 2446C930 2550 1090 2605 1283 2605" mask="url(#k4)"/><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">HISTORY</textPath></text></svg>
 
   <h2 class="mh"><small>From the</small> Chronicles</h2>
   <a class="card" id="legend" href="#legend" style="top:calc(270*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2025/12/Gangoikonda-Cholapuram-Legend.jpg" alt="Line drawing of Rajendra Chola I pouring water from a pot" loading="lazy" style="object-position:62% 50%"><span>Legend Has It</span></a>
-  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><path id="m0" d="M100 14C112 56 170 70 222 92"/><text x="196" y="58">PAST</text></svg>
+  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><path class="faint" d="M100 14C112 56 170 70 222 92"/><mask id="n0" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M100 14C112 56 170 70 222 92"/></mask><path d="M100 14C112 56 170 70 222 92" mask="url(#n0)"/><text x="196" y="58">PAST</text></svg>
   <a class="card r" id="history" href="#history" style="top:calc(427*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/05/Brihadeesvara-Temple-Gangoikonda-Cholapuram-info.webp" alt="Illustrated timeline of the Chola dynasty" loading="lazy" style="object-position:50% 50%"><span>History Speaks</span></a>
 
   <h2 class="mh"><small>Art &amp;</small> Architecture</h2>
   <a class="card" id="structure" href="#structure" style="top:calc(1195*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/05/layout-e1794313454879.webp" alt="Illustrated plan of the temple complex" loading="lazy" style="object-position:50% 50%"><span>Structures &amp; Spaces</span></a>
-  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><path id="m2" d="M100 14C112 56 170 70 222 92"/><text x="196" y="58">LEGACY</text></svg>
+  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><path class="faint" d="M100 14C112 56 170 70 222 92"/><mask id="n2" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M100 14C112 56 170 70 222 92"/></mask><path d="M100 14C112 56 170 70 222 92" mask="url(#n2)"/><text x="196" y="58">LEGACY</text></svg>
   <a class="card r" id="sculpture" href="#sculpture" style="top:calc(1352*var(--u))"><img src="img/sculpture.jpg" alt="A row of carved stone figures in the temple grounds" loading="lazy" style="object-position:50% 50%"><span>Sculptural Art</span></a>
 
   <h2 class="mh"><small>For</small> Your Convenience</h2>
   <a class="card" id="flavors" href="#flavors" style="top:calc(2120*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/05/local-flavors-banner-official.webp" alt="Brass bowls of food and an oil lamp under pink bougainvillea" loading="lazy" style="object-position:47% 50%"><span>Local Flavors</span></a>
-  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><path id="m4" d="M100 14C112 56 170 70 222 92"/><text x="196" y="58">STORY</text></svg>
+  <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><path class="faint" d="M100 14C112 56 170 70 222 92"/><mask id="n4" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M100 14C112 56 170 70 222 92"/></mask><path d="M100 14C112 56 170 70 222 92" mask="url(#n4)"/><text x="196" y="58">HISTORY</text></svg>
   <a class="card r" id="shop" href="#shop" style="top:calc(2277*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Pleach-Shop-Banner.png" alt="Puzzle box, laptop, tablet and phone on a wooden desk" loading="lazy" style="object-position:60% 50%"><span>Pleach Shop</span></a>
 </section>
 </main>
@@ -305,6 +314,12 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
     const at=y($('.track'))<mid?n+1:0;
     links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
   addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+  /* travelling path: starts as a card's lower edge comes into view, arrives at the next card further up */
+  const trips=[...document.querySelectorAll('.go')].map(p=>{const q=p.getPointAtLength(0);return{p,svg:p.closest('svg'),y:q.y}});
+  const travel=()=>{for(const t of trips){const b=t.svg.getBoundingClientRect();if(!b.height)continue;
+    const y=b.top+t.y*b.height/t.svg.viewBox.baseVal.height,k=Math.min(1,Math.max(0,(.9-y/innerHeight)/.38));
+    t.p.style.strokeDashoffset=1-k}};
+  addEventListener('scroll',travel,{passive:true});addEventListener('resize',travel);travel();
   /* sample links stay put until the real addresses are added */
   document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(a.getAttribute('href')==='#'||a.classList.contains('card')))e.preventDefault()});
 }
