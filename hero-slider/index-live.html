@@ -11,7 +11,7 @@
 :root{
   --title-color:#ffffff;
   --side-color:#ffffff;                      /* place card text */
-  --brand:#ff4d0a;                           /* logo orange: place card on slides 2 and 4 */
+  --card-orange:#ff9838;                     /* light orange: place card on slides 2 and 4 */
   --title-size:clamp(34px,4.5vw,92px);
   --side-size:clamp(18px,1.89vw,38px);
   --side-edge:3.04vw;                        /* distance from the left and right ends */
@@ -57,7 +57,7 @@ cite{position:absolute;top:calc(100% + .9em);left:0;right:0;font:600 max(12px,1.
   border:1px solid #ffffff47;border-radius:.8em;box-shadow:0 14px 40px #00000047;text-shadow:0 1px 3px #00000080;animation:float var(--float-time) ease-in-out infinite alternate}
 .place{display:flex;align-items:center;gap:.6em}
 .place svg{flex:none;height:1.9em;filter:drop-shadow(0 1px 2px #00000080)}
-.place.orange{color:var(--brand);background:#140a06b8}     /* darker glass so the orange stays readable */
+.place.orange{color:var(--card-orange);background:#140a068c}     /* darker glass so the orange stays readable */
 @keyframes float{from{transform:translateY(calc(var(--float)*-1))}to{transform:translateY(var(--float))}}
 
 /* Header */
