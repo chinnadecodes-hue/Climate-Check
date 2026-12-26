@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .title h2,.title p,.title blockquote{margin:0;font:inherit}
 .title blockquote{position:relative}
 cite{position:absolute;top:calc(100% + .9em);left:0;right:0;font:400 max(12px,.96vw)/1.2 Inter,sans-serif;text-transform:uppercase}
-.title:has(span){width:min(19em,calc(100% - 90px))}      /* title with the century in brackets: two even lines */
+.title:has(span){width:min(19em,calc(100% - 90px))}      /* title with the century in brackets: three lines on desktop */
 .title:has(span) h2{text-wrap:balance;font-feature-settings:"lnum"}
 .century{white-space:nowrap}
 .title p.century{position:absolute;top:calc(100% + .55em);left:0;right:0;font-size:calc(var(--side-size)*1.1);line-height:1.2;font-feature-settings:"lnum"}   /* century on its own line */
@@ -79,6 +79,7 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
   header{padding:0 18px;height:72px}
   .slide::after{background:linear-gradient(0deg,#00000059,#00000073 50%,#00000026)}
   .text{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 30px 60px;text-align:center}
+  .desk{display:none}
   .title,.title:has(span){position:static;transform:none;width:100%;line-height:1.05}
   .title{font-size:clamp(28px,9vw,52px)}
   .title p.century{position:static;margin-top:14px}
@@ -101,7 +102,7 @@ nav[hidden]{display:none}nav a{padding:8px 20px;font:700 clamp(24px,3vw,40px)/1.
   <article class="slide on" aria-roledescription="slide" aria-label="1 of 4">
     <img src="img/temple.jpg" alt="The temple tower seen through the ruined gateway" style="object-position:50% 50%">
     <div class="text">
-      <div class="title"><h2>Brihadisvara Temple <span class="century">(11th cen. CE):</span> The Imperial Dream of Rajendra Chola</h2></div>
+      <div class="title"><h2>Brihadisvara Temple <span class="century">(11th cen. CE):</span> <br class="desk">The Imperial Dream <br class="desk">of Rajendra Chola</h2></div>
       <p class="place">Gangaikonda Cholapuram,<br>Ariyalur District, Tamil Nadu</p>
     </div>
   </article>
