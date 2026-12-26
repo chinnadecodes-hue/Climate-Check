@@ -1,0 +1,111 @@
+<!-- HERITEJ INDIA: header with menu and languages. Paste this whole file into ONE HTML widget in your Elementor HEADER template. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;500&display=swap');
+#hj-top{position:fixed;left:0;right:0;top:0;z-index:990;margin:0;font:500 16px/1.5 Poppins,sans-serif;color:#FAF9F6}
+#hj-top::before{content:"";position:absolute;inset:0;background:#000000CF;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .35s}
+#hj-top.clear::before{opacity:0}
+body.admin-bar #hj-top{top:var(--wp-admin--admin-bar--height,32px)}
+#hj-top,#hj-top *{box-sizing:border-box}
+#hj-top .bar{position:relative;display:flex;align-items:center;gap:8px;max-width:1340px;height:78px;margin:auto;padding:0 20px;transition:height .35s}
+#hj-top.clear .bar{height:96px}
+#hj-top .logo{margin-right:auto}#hj-top .logo img{display:block;width:auto;height:50px;max-width:none}
+#hj-top ul{list-style:none;margin:0;padding:0}#hj-top li{margin:0;padding:0}#hj-top li::marker{content:none}
+#hj-top a{color:inherit;text-decoration:none}
+#hj-top button{margin:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;box-shadow:none;letter-spacing:normal;text-transform:none;cursor:pointer}
+#hj-top svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hj-top .ch{width:14px;height:14px;transition:transform .25s}#hj-top [aria-expanded=true] .ch{transform:rotate(180deg)}
+#hj-top nav>ul{display:flex}
+#hj-top nav>ul>li{position:relative}
+#hj-top nav>ul>li>a,#hj-top nav>ul>li>button{position:relative;display:flex;align-items:center;gap:8px;padding:14px 18px;white-space:nowrap;transition:color .2s}
+/* the small petal under a link */
+#hj-top nav>ul>li>a::after,#hj-top nav>ul>li>button::after{content:"";position:absolute;left:50%;bottom:0;width:15px;height:14px;margin-left:-8px;background:#FF6F4B;-webkit-mask:var(--pt) center/contain no-repeat;mask:var(--pt) center/contain no-repeat;opacity:0;transform:translateY(-6px);transition:.25s}
+#hj-top{--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3C/svg%3E")}
+#hj-top nav>ul>li:hover>*::after,#hj-top nav>ul>li>:focus-visible::after,#hj-top nav>ul>li>[aria-expanded=true]::after,#hj-top nav>ul>li>[aria-current]::after{opacity:1;transform:none}
+#hj-top nav>ul>li>a:hover,#hj-top nav>ul>li>button:hover{color:#FF9A72}
+#hj-top .drop{position:absolute;top:100%;left:0;min-width:230px;padding:10px;border-radius:12px;background:#262625;box-shadow:0 16px 40px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.22s}
+#hj-top [aria-expanded=true]+.drop{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (min-width:1001px){#hj-top nav li:hover>.drop{opacity:1;visibility:visible;transform:none}}
+#hj-top .drop a,#hj-top .drop button{display:block;width:100%;padding:10px 14px;border-radius:8px;text-align:left;font-weight:400;white-space:nowrap;transition:background .15s}
+#hj-top .drop a:hover,#hj-top .drop button:hover{background:#3E3D3A}
+#hj-top .lang{position:relative;margin-left:10px}
+#hj-top .lang>button{display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(250,249,246,.55);border-radius:30px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+#hj-top .lang>button:hover,#hj-top .lang>button[aria-expanded=true]{background:#FAF9F6;border-color:#FAF9F6;color:#262625}
+#hj-top .lang .gl{width:19px;height:19px;stroke-width:1.5}
+#hj-top .lang .drop{left:auto;right:0;top:calc(100% + 12px);width:330px;max-width:calc(100vw - 40px)}
+#hj-top .lang ul{display:grid;grid-template-columns:1fr 1fr}
+#hj-top .lang [aria-pressed=true]{background:#C2410C;color:#fff}
+#hj-top .lang p{margin:8px 4px 0;padding:10px 10px 2px;border-top:1px solid #4A4945;font:400 13.5px/1.5 Poppins,sans-serif;color:#CFCBC2}
+#hj-top .ham{display:none}
+#hj-top :focus-visible{outline:3px solid #FF8A5C;outline-offset:2px}
+#hj-sp{height:78px}
+#hj-gt{position:absolute;width:0;height:0;overflow:hidden}
+/* Google's own bar would push the page down; its credit is shown in the language box instead */
+html.hj-tr body{top:0!important;position:static!important}body>.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
+@media(min-width:1001px) and (max-width:1300px){html.hj-tr #hj-top nav>ul>li>*{padding-left:10px;padding-right:10px;font-size:14.5px}html.hj-tr #hj-top .drop a{font-size:14.5px}}
+@media(max-width:1000px){
+#hj-top .bar,#hj-top.clear .bar{height:72px}#hj-top .logo img{height:42px}
+#hj-top .ham{display:grid;gap:7px;margin-right:-6px;padding:14px 6px;position:relative;z-index:2}#hj-top .ham i{display:block;width:34px;height:2px;background:#FAF9F6;transition:.3s}#hj-top .ham i:nth-child(2){width:22px;margin-left:12px;background:#FF8A5C}
+#hj-top .ham[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}#hj-top .ham[aria-expanded=true] i:nth-child(2){opacity:0}#hj-top .ham[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+#hj-top .logo,#hj-top .lang{z-index:2;position:relative}
+#hj-top .lang .drop{position:fixed;left:20px;right:20px;top:76px;width:auto}
+#hj-top nav{position:fixed;inset:0;z-index:1;overflow:auto;padding:100px 20px 40px;background:#262625;visibility:hidden;clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .5s cubic-bezier(.6,0,.2,1),visibility .5s}
+#hj-top.open nav{visibility:visible;clip-path:circle(150% at calc(100% - 40px) 36px)}
+#hj-top nav>ul{display:block}
+#hj-top nav>ul>li>a,#hj-top nav>ul>li>button{padding:12px 0;font:600 28px/1.3 Cinzel,serif}#hj-top nav>ul>li>*::after{display:none}
+#hj-top nav>ul>li>button .ch{display:none}#hj-top nav>ul>li>button{pointer-events:none}
+#hj-top nav .drop{position:static;opacity:1;visibility:visible;transform:none;padding:0 0 8px 4px;background:none;box-shadow:none}#hj-top nav .drop a{padding:9px 14px;border-left:2px dashed #FF8A5C;border-radius:0;font-size:17px}
+#hj-sp{height:72px}
+}
+@media(prefers-reduced-motion:reduce){#hj-top,#hj-top *{transition:none!important}}
+</style>
+<header id="hj-top"><div class="bar"><a class="logo notranslate" href="https://heritejindia.com/"><img src="https://heritejindia.com/wp-content/uploads/2026/12/HeriTej-India-Official-768x256.png" alt="HeriTej India" width="768" height="256"></a>
+<nav id="hj-nav" aria-label="Main menu"><ul><li><a href="https://heritejindia.com/why-pleach-testing/">Our Story</a></li><li><button type="button" aria-expanded="false" aria-controls="hj-ex">Explore <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><ul class="drop" id="hj-ex"><li><a href="https://heritejindia.com/full-list-sites/">Full list</a></li><li><a href="https://heritejindia.com/search-by-state/">Search by state</a></li><li><a href="https://heritejindia.com/search-by-categories/">Search by category</a></li><li><a href="https://heritejindia.com/search-by-timeline/">Search by timeline</a></li></ul></li><li><a href="https://heritejindia.com/blog/">Blogs</a></li><li><a href="https://heritejindia.com/products/">Products</a></li></ul></nav>
+<div class="lang notranslate" translate="no"><button type="button" aria-expanded="false" aria-controls="hj-la" aria-label="Choose language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3.200 3 4.300 6 4.300 9.500S15.200 18.500 12 21.500C8.800 18.500 7.700 15.500 7.700 12S8.800 5.500 12 2.500z"/></svg><span>EN</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="drop" id="hj-la"><ul><li><button type="button" data-l="en" lang="en">English</button></li><li><button type="button" data-l="hi" lang="hi">हिन्दी</button></li><li><button type="button" data-l="kn" lang="kn">ಕನ್ನಡ</button></li><li><button type="button" data-l="ta" lang="ta">தமிழ்</button></li><li><button type="button" data-l="te" lang="te">తెలుగు</button></li><li><button type="button" data-l="ml" lang="ml">മലയാളം</button></li><li><button type="button" data-l="mr" lang="mr">मराठी</button></li><li><button type="button" data-l="bn" lang="bn">বাংলা</button></li><li><button type="button" data-l="gu" lang="gu">ગુજરાતી</button></li><li><button type="button" data-l="pa" lang="pa">ਪੰਜਾਬੀ</button></li><li><button type="button" data-l="or" lang="or">ଓଡ଼ିଆ</button></li><li><button type="button" data-l="as" lang="as">অসমীয়া</button></li></ul><p>Translated by Google</p></div></div>
+<button type="button" class="ham" aria-expanded="false" aria-controls="hj-nav" aria-label="Menu"><i></i><i></i><i></i></button></div></header><div id="hj-sp" hidden></div>
+<script>
+{
+  const top = document.getElementById('hj-top'), sp = document.getElementById('hj-sp'), $ = q => top.querySelector(q), $$ = q => [...top.querySelectorAll(q)], root = document.documentElement;
+  // see-through on the big photo of the home page, dark everywhere else
+  const ham = $('.ham');
+  const isHome = () => document.querySelector('#hj-page .hero');
+  const paint = () => { const h = isHome(); sp.hidden = !!h; top.classList.toggle('clear', !!h && scrollY < 60 && !top.classList.contains('open')); };
+  addEventListener('scroll', paint, { passive: true }); document.addEventListener('DOMContentLoaded', paint); paint();
+  $$('nav a').forEach(a => { if (a.pathname === location.pathname && a.host === location.host) a.setAttribute('aria-current', 'page'); });
+  // boxes that open
+  const menu = o => { top.classList.toggle('open', o); ham.setAttribute('aria-expanded', o); root.style.overflow = o ? 'hidden' : ''; paint(); };
+  const drops = $$('[aria-controls]').filter(b => b !== ham), shut = x => drops.forEach(b => { if (b !== x) b.setAttribute('aria-expanded', false); });
+  drops.forEach(b => b.addEventListener('click', () => { shut(b); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); }));
+  ham.addEventListener('click', () => { shut(); menu(!top.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!top.contains(e.target)) shut(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; const b = drops.find(b => b.getAttribute('aria-expanded') === 'true'); if (b) { shut(); b.focus(); } else if (top.classList.contains('open')) { menu(false); ham.focus(); } });
+  matchMedia('(min-width:1001px)').addEventListener('change', () => menu(false));
+  // languages, by Google Translate; nothing is loaded from Google until a language is picked
+  const box = $('.lang'), btn = box.querySelector('button'), note = box.querySelector('p'), langs = [...box.querySelectorAll('[data-l]')], usual = note.textContent;
+  const cook = v => { const e = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT', h = location.hostname.replace(/^www\./, ''); ['', h && ';domain=.' + h].forEach(d => { document.cookie = 'googtrans=' + (v || '') + ';path=/' + d + e; }); };
+  const now = () => (document.cookie.match(/googtrans=\/[a-z]+\/([\w-]+)/) || [])[1] || 'en';
+  const show = l => { langs.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); btn.querySelector('span').textContent = l.toUpperCase(); };
+  let kit;
+  const load = () => kit || (kit = new Promise((ok, no) => {
+    const g = document.createElement('div'); g.id = 'hj-gt'; document.body.append(g);
+    window.hjGoogle = () => { new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: langs.map(b => b.dataset.l).join(','), autoDisplay: false }, 'hj-gt'); ok(); };
+    const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=hjGoogle'; s.onerror = no; document.head.append(s); setTimeout(no, 12000);
+  }).catch(e => { kit = null; throw e; }));
+  const until = (f, n = 80) => new Promise((ok, no) => { const t = () => { const r = f(); r ? ok(r) : n-- ? setTimeout(t, 100) : no(); }; t(); });
+  const speak = async l => {
+    if (l === 'en') { cook(''); if (root.classList.contains('hj-tr')) location.reload(); else show('en'); return; }
+    note.textContent = 'Translating…'; root.classList.add('hj-tr'); cook('/en/' + l);
+    try {
+      await load(); const c = await until(() => { const x = document.querySelector('.goog-te-combo'); return x && x.options.length > 1 && x; });
+      if (c.value !== l || !/translated/.test(root.className)) { c.value = l; c.dispatchEvent(new Event('change')); }
+      await until(() => /translated-/.test(root.className)); show(l); note.textContent = usual;
+    } catch (e) { cook(''); if (!/translated-/.test(root.className)) root.classList.remove('hj-tr'); note.textContent = 'Translation could not load here. Please check your internet connection and try again.'; btn.setAttribute('aria-expanded', true); }
+  };
+  // text that a page adds later (lists, search results) is sent for translation too
+  let again; new MutationObserver(ms => {
+    if (!/translated-/.test(root.className) || !ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && n.tagName !== 'FONT' && !n.closest('.notranslate,.skiptranslate,#hj-gt') && !n.querySelector('font') && /[a-z]{3}/i.test(n.textContent)))) return;
+    clearTimeout(again); again = setTimeout(() => { const c = document.querySelector('.goog-te-combo'); if (c && c.value) c.dispatchEvent(new Event('change')); }, 250);
+  }).observe(document.body, { childList: true, subtree: true });
+  langs.forEach(b => b.addEventListener('click', () => { speak(b.dataset.l).then(() => { if (note.textContent === usual) shut(); }); }));
+  show('en'); if (langs.some(b => b.dataset.l === now()) && now() !== 'en') speak(now());
+}
+</script>
