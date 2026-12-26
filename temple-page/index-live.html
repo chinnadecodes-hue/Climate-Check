@@ -109,7 +109,7 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .here::before{content:"";position:absolute;right:100%;top:50%;width:.48em;height:.48em;border-radius:50%;background:#f96b3f;transform:translateY(-46%)}
 
 /* Journey: the heading stays in the middle while the cards scroll past it */
-.track{position:relative;width:calc(1912*var(--u));height:calc(2905*var(--u));margin:auto}
+.track{position:relative;width:calc(1912*var(--u));margin:auto}
 .titles{position:sticky;top:calc(130*var(--u));height:calc(240*var(--u))}
 .titles h2,.mh,.voices h2{margin:0;font:400 calc(157*var(--u))/1 "Times New Roman",Tinos,Times,serif;letter-spacing:-.04em;text-align:center;color:#1d1c1c;white-space:nowrap}
 .titles h2{position:absolute;inset:0;padding-top:calc(74*var(--u));opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
@@ -118,7 +118,7 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .titles small{position:absolute;top:calc(34*var(--u));left:calc(50% - 117*var(--u));transform:translateX(-50%)}
 .mh,.link{display:none}
 .anchor{position:absolute;left:0}
-.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lines{position:absolute;top:0;left:0;width:100%;height:calc(2905*var(--u));overflow:visible;pointer-events:none}
 .lines path{fill:none;stroke:#2b2b2b;stroke-width:2;stroke-dasharray:9 6}
 .lines text{font:600 15px Arial,sans-serif;letter-spacing:.14em;fill:#8a8582;text-anchor:middle}
 .card{position:absolute;left:calc(498*var(--u));width:calc(287*var(--u));aspect-ratio:3/4;overflow:hidden;box-shadow:calc(14*var(--u)) calc(14*var(--u)) calc(34*var(--u)) #f0725059;text-decoration:none}
@@ -141,10 +141,9 @@ body{background:var(--paper);color:var(--text);overflow-x:clip}
 .card.lit{transform:translateY(calc(-10*var(--u))) scale(1.025);box-shadow:0 0 0 3px #f96b3f,calc(14*var(--u)) calc(18*var(--u)) calc(44*var(--u)) #f0725080}
 
 /* Quotes slider */
-.voices{padding:calc(110*var(--u)) 0 calc(130*var(--u))}
-.voices h2{position:relative;height:calc(215*var(--u));padding-top:calc(50*var(--u))}
-.voices h2 small{position:absolute;top:0;left:calc(50% - 90*var(--u));transform:translateX(-50%)}
-.quotes{position:relative;z-index:1;display:grid;width:max(calc(1180*var(--u)),860px);margin:calc(65*var(--u)) auto 0;background:#fff;box-shadow:calc(14*var(--u)) calc(14*var(--u)) calc(44*var(--u)) #f0725059;transition:box-shadow .5s}
+.voices{margin-top:calc(2665*var(--u));padding:calc(390*var(--u)) 0 calc(130*var(--u))}
+.voices h2{display:none}
+.quotes{position:relative;z-index:1;display:grid;width:max(calc(1180*var(--u)),860px);margin:0 auto;background:#fff;box-shadow:calc(14*var(--u)) calc(14*var(--u)) calc(44*var(--u)) #f0725059;transition:box-shadow .5s}
 .quotes.lit{box-shadow:0 0 0 3px #f96b3f,calc(14*var(--u)) calc(18*var(--u)) calc(50*var(--u)) #f0725080}
 .q{grid-area:1/1;display:grid;grid-template-columns:42% 58%;margin:0;min-height:max(calc(540*var(--u)),400px);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
 .q.on{opacity:1;visibility:visible}
@@ -193,9 +192,9 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   .card,.card.r{position:relative;top:auto!important;display:block;left:auto;width:56%}
   .card.r{width:76%;margin-left:auto}
   .card span,.card.r span{font-size:clamp(14px,3.6vw,20px)}
-  .voices{padding:0 22px 72px;max-width:680px;margin:-40px auto 0}
-  .voices h2{height:auto;padding:0;font-size:clamp(46px,13vw,96px)}
-  .voices h2 small{position:static;display:block;margin:0 0 6px;font-size:clamp(18px,4vw,28px);transform:translateX(-14%)}
+  .voices{padding:0;margin:32px 0 0}
+  .voices h2{display:block;font-size:clamp(46px,13vw,96px)}
+  .voices h2 small{display:block;margin:0 0 6px;font-size:clamp(18px,4vw,28px);transform:translateX(-14%)}
   .quotes{width:auto;margin-top:34px}
   .q{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(190px,46vw,320px) 1fr}
   .q>div{justify-content:flex-start;padding:30px 24px 100px}
@@ -274,7 +273,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
 
 <!-- Journey: three headings, six cards -->
 <section class="track">
-  <div class="titles"><h2 class=on><small>From the</small> Chronicles</h2><h2><small>Art &amp;</small> Architecture</h2><h2><small>For</small> Your Convenience</h2></div>
+  <div class="titles"><h2 class=on><small>From the</small> Chronicles</h2><h2><small>Art &amp;</small> Architecture</h2><h2><small>For</small> Your Convenience</h2><h2><small>In Their</small> Words</h2></div>
   <div class="anchor" id="chronicles" style="top:calc(-120*var(--u))"></div><div class="anchor" id="art" style="top:calc(775*var(--u))"></div><div class="anchor" id="visit" style="top:calc(1700*var(--u))"></div>
   <svg class="lines" viewBox="0 0 1912 2905" aria-hidden="true"><g class="trip" data-to="1"><path class="faint" d="M785 596C930 700 1090 755 1283 755"/><mask id="k0" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 596C930 700 1090 755 1283 755"/></mask><path d="M785 596C930 700 1090 755 1283 755" mask="url(#k0)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w0" d="M785 596C930 700 1090 755 1283 755" style="stroke:none"/><text dy="-8"><textPath href="#w0" startOffset="50%">PAST</textPath></text><g class="trip" data-to="2"><path class="faint" d="M1312 1020C1190 1170 1010 1308 785 1348"/><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1020C1190 1170 1010 1308 785 1348"/></mask><path d="M1312 1020C1190 1170 1010 1308 785 1348" mask="url(#k1)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w1" d="M785 1348C1010 1308 1190 1170 1312 1020" style="stroke:none"/><text dy="-8"><textPath href="#w1" startOffset="50%">PRESENT</textPath></text><g class="trip" data-to="3"><path class="faint" d="M785 1521C930 1625 1090 1680 1283 1680"/><mask id="k2" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 1521C930 1625 1090 1680 1283 1680"/></mask><path d="M785 1521C930 1625 1090 1680 1283 1680" mask="url(#k2)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w2" d="M785 1521C930 1625 1090 1680 1283 1680" style="stroke:none"/><text dy="-8"><textPath href="#w2" startOffset="50%">LEGACY</textPath></text><g class="trip" data-to="4"><path class="faint" d="M1312 1945C1190 2095 1010 2233 785 2273"/><mask id="k3" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1312 1945C1190 2095 1010 2233 785 2273"/></mask><path d="M1312 1945C1190 2095 1010 2233 785 2273" mask="url(#k3)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w3" d="M785 2273C1010 2233 1190 2095 1312 1945" style="stroke:none"/><text dy="-8"><textPath href="#w3" startOffset="50%">JOURNEY</textPath></text><g class="trip" data-to="5"><path class="faint" d="M785 2446C930 2550 1090 2605 1283 2605"/><mask id="k4" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M785 2446C930 2550 1090 2605 1283 2605"/></mask><path d="M785 2446C930 2550 1090 2605 1283 2605" mask="url(#k4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w4" d="M785 2446C930 2550 1090 2605 1283 2605" style="stroke:none"/><text dy="-8"><textPath href="#w4" startOffset="50%">HISTORY</textPath></text><g class="trip" data-to="6"><path class="faint" d="M1505 2870C1610 3010 1590 3190 1400 3295"/><mask id="k5" maskUnits="userSpaceOnUse" x="0" y="0" width="1912" height="3700"><path class="go" pathLength="1" d="M1505 2870C1610 3010 1590 3190 1400 3295"/></mask><path d="M1505 2870C1610 3010 1590 3190 1400 3295" mask="url(#k5)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><path id="w5" d="M1400 3295C1590 3190 1610 3010 1505 2870" style="stroke:none"/><text dy="-8"><textPath href="#w5" startOffset="50%">VOICES</textPath></text></svg>
 
@@ -293,7 +292,6 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><g class="trip" data-to="5"><path class="faint" d="M100 14C112 56 170 70 222 92"/><mask id="n4" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M100 14C112 56 170 70 222 92"/></mask><path d="M100 14C112 56 170 70 222 92" mask="url(#n4)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><text x="196" y="58">HISTORY</text></svg>
   <a class="card r" id="shop" href="#shop" style="top:calc(2277*var(--u))"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Pleach-Shop-Banner.png" alt="Puzzle box, laptop, tablet and phone on a wooden desk" loading="lazy" style="object-position:60% 50%"><span>Pleach Shop</span></a>
   <svg class="link" viewBox="0 0 340 100" aria-hidden="true"><g class="trip" data-to="6"><path class="faint" d="M236 14C230 60 196 64 172 94"/><mask id="n9" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="100"><path class="go" pathLength="1" d="M236 14C230 60 196 64 172 94"/></mask><path d="M236 14C230 60 196 64 172 94" mask="url(#n9)"/><g class="dot"><circle class="halo" r="22"/><circle r="10"/></g></g><text x="262" y="62">VOICES</text></svg>
-</section>
 
 <!-- Quotes: the path ends here -->
 <section class="voices" id="voices" aria-label="In their words">
@@ -321,6 +319,7 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
     </figure>
     <div class="qnav"><button type="button" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-live="polite"></span><button type="button" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
+</section>
 </section>
 </main>
 
@@ -375,10 +374,10 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#ff9838}
   const mark=()=>{const u=Math.min(innerWidth,1912)/1912,mid=innerHeight/2,y=e=>e.getBoundingClientRect().top;
     side.classList.toggle('show',y($('#intro'))<mid&&y($('footer'))>mid*.6);
     let n=0;firsts.forEach((c,i)=>{if(i&&y(c)<520*u)n=i});
-    /* once "In Their Words" comes into view the centre heading steps aside (1250u: on very tall windows it still gets its turn) */
-    const words=y($('.voices h2'))<Math.min(innerHeight,1250*u);
-    heads.forEach((h,i)=>h.classList.toggle('on',i===n&&!words));
-    const at=words?4:y($('.track'))<mid?n+1:0;
+    /* the quotes title takes over as the slider comes up, and leaves just before the slider reaches it */
+    const q=y($('.quotes'));if(q<920*u)n=3;
+    heads.forEach((h,i)=>h.classList.toggle('on',i===n&&!(n===3&&q<365*u)));
+    const at=y($('.track'))<mid?n+1:0;
     links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
   addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
   /* travelling path: an orange dot runs from card to card as the page scrolls and draws the line behind it.
