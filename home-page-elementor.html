@@ -1,6 +1,6 @@
 <!-- HERITEJ INDIA: full home page, without header and footer. Paste this whole file into ONE Elementor HTML widget inside a Full Width container with 0 padding. -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Yellowtail&family=Poppins:wght@400;500;600&display=swap');
 #hj-page{--dark:#303030;--cream:#FAF9F6;--ink:#262625;--soft:#55524C;--or:#FF6F4B;--btn:#C2410C;--petal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3C/svg%3E");overflow-x:clip;background:var(--dark)}
 #hj-page .p,#hj-page .p *,#hj-page .p *::before,#hj-page .p *::after{box-sizing:border-box}
 #hj-page .p{position:relative;margin:0;font:400 17px/1.7 Poppins,sans-serif;letter-spacing:normal;color:var(--ink);background:var(--cream)}
@@ -38,12 +38,21 @@
 #hj-page .hero .sl img{width:100%;height:100%;object-fit:cover}
 #hj-page .hero .on img,#hj-page .hero .go img{animation:hp-zoom 9s linear both}
 @keyframes hp-zoom{from{transform:scale(1.02)}to{transform:scale(1.13)}}
-#hj-page .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,0) 24%),linear-gradient(75deg,rgba(24,20,17,.88) 0,rgba(24,20,17,.58) 38%,rgba(24,20,17,0) 72%),linear-gradient(0deg,rgba(24,20,17,.75) 0,rgba(24,20,17,0) 38%)}
+#hj-page .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 62% 46% at 50% 40%,rgba(24,20,17,.62),rgba(24,20,17,0)),linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.12) 24%),linear-gradient(60deg,rgba(24,20,17,.9) 0,rgba(24,20,17,.5) 34%,rgba(24,20,17,0) 64%),linear-gradient(0deg,rgba(24,20,17,.75) 0,rgba(24,20,17,0) 38%)}
 #hj-page .hero .in{z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
-#hj-page .hero h1{font:600 clamp(36px,6vw,98px)/1.08 Cinzel,serif;text-transform:uppercase;color:var(--cream);max-width:13em}
-#hj-page .hero h1 .ln:last-child{color:#FF8A5C}
-#hj-page .hero .tx>p{max-width:33em;margin:22px 0 30px;font-size:clamp(16px,1.25vw,20px);line-height:1.6;color:#F1EEE7}
-#hj-page .hero .ft{display:flex;align-items:center;gap:32px;margin-top:clamp(34px,6vh,72px);padding-top:20px;border-top:1px solid rgba(250,249,246,.3)}
+/* the line that stays the same on every slide, written once like a pen stroke */
+#hj-page .hero h1{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:96px;font:400 clamp(50px,min(7.6vw,13vh),132px)/1.02 Yellowtail,cursive;color:var(--cream);text-align:center;text-shadow:0 2px 26px rgba(20,14,10,.55)}
+#hj-page .hero h1 span{display:block;padding:.08em .18em .16em;margin-bottom:-.14em}
+#hj-page .hero h1 span+span{color:#FF9A72}
+#hj-page.js .hero h1 span{-webkit-mask:linear-gradient(100deg,#000 48%,transparent 54%) 100% 0/230% 100% no-repeat;mask:linear-gradient(100deg,#000 48%,transparent 54%) 100% 0/230% 100% no-repeat;animation:hp-write 1.7s .35s cubic-bezier(.45,.1,.4,1) forwards}
+#hj-page.js .hero h1 span+span{animation-delay:1.65s;animation-duration:1.4s}
+@keyframes hp-write{to{-webkit-mask-position:0 0;mask-position:0 0}}
+#hj-page .hero h2{font:600 clamp(21px,2.1vw,34px)/1.2 Cinzel,serif;text-transform:uppercase;color:var(--cream)}
+#hj-page .hero h2 .ln:last-child{color:#FF9A72}
+#hj-page .hero .tx>p{max-width:27em;margin:12px 0 20px;font-size:16px;line-height:1.6;color:#F1EEE7}
+#hj-page .hero .tx .btn{padding:11px 24px;font-size:15px}
+#hj-page .hero .cd b:empty{display:none}
+#hj-page .hero .ft{display:flex;align-items:center;gap:32px;margin-top:clamp(22px,3.4vh,40px);padding-top:18px;border-top:1px solid rgba(250,249,246,.3)}
 #hj-page .hero .cd{flex:1;min-height:3.2em;font-size:15px;line-height:1.6;color:#F1EEE7}
 #hj-page .hero .cd b{display:block;font:600 17px/1.5 Cinzel,serif;color:#FF9A72}
 #hj-page .hero .rds{display:flex;gap:10px}
@@ -147,20 +156,20 @@
 #hj-page .blog .btn{margin-top:32px}
 
 /* 8 shop */
-#hj-page .shop{padding:clamp(80px,8vw,140px) 0;background:#A93A10;color:#FFF1E9;overflow:hidden}
-#hj-page .shop .big{font-size:clamp(40px,8.2vw,136px);text-align:center;color:#FFF1E9;line-height:1}
+#hj-page .shop{padding:clamp(80px,8vw,140px) 0;background:#C3CEB6;color:#343A2B;overflow:hidden}
+#hj-page .shop .big{font-size:clamp(40px,8.2vw,136px);text-align:center;color:#626A53;line-height:1}
 #hj-page .shop .sub{margin:20px auto 0!important;text-align:center;font-size:19px}
 #hj-page .shop .tr{margin:clamp(20px,3vw,48px) 0 clamp(20px,2.500vw,40px);overflow-x:auto;scrollbar-width:none}
 #hj-page .shop .tr::-webkit-scrollbar{display:none}
 #hj-page .shop ul{display:flex;justify-content:center;width:max-content;min-width:100%;gap:28px;padding:44px max(20px,5vw)}
 #hj-page .shop li{flex:none;width:clamp(240px,20vw,330px)}
-#hj-page .shop li a{display:block;padding:14px 14px 22px;border-radius:14px;background:var(--cream);color:var(--ink);text-align:center;box-shadow:0 18px 40px rgba(60,14,0,.32);transform:rotate(calc(var(--r) + var(--sw,0deg)));transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+#hj-page .shop li a{display:block;padding:14px 14px 22px;border-radius:14px;background:var(--cream);color:var(--ink);text-align:center;box-shadow:0 18px 38px rgba(52,60,38,.3);transform:rotate(calc(var(--r) + var(--sw,0deg)));transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 #hj-page .shop li a:hover{transform:rotate(0) translateY(-14px)}
 #hj-page .shop li img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
 #hj-page .shop li b{display:block;margin:16px 0 4px;font:600 20px/1.3 Cinzel,serif}
 #hj-page .shop li span{display:block;font-size:14.5px;line-height:1.5;color:var(--soft)}
 #hj-page .shop .c{text-align:center}
-#hj-page .p.shop .btn{background:var(--cream);color:var(--ink)}#hj-page .p.shop .btn:hover{background:var(--ink);color:#fff}
+#hj-page .p.shop .btn{background:#343A2B;color:#fff}#hj-page .p.shop .btn:hover{background:var(--btn);color:#fff}
 
 @media(min-width:861px){#hj-page .soon .row li:not(.on) b{font-size:clamp(11px,1.13vw,17px)}#hj-page .soon .row li:not(.on) .nm{left:12px;right:6px;font-size:13px}}
 /* landing: the cards arrive as one pile, then open out like a hand of cards */
@@ -174,7 +183,7 @@
 
 }
 @media(max-width:860px){
-#hj-page .hero::after{background:linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.1) 22%,rgba(24,20,17,.72) 48%,rgba(24,20,17,.9))}
+#hj-page .hero::after{background:linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.42) 26%,rgba(24,20,17,.72) 52%,rgba(24,20,17,.9))}#hj-page .hero h1{padding-top:72px;font-size:clamp(44px,14.5vw,92px);line-height:1}#hj-page .hero .tx>p{margin:8px 0 16px}
 #hj-page .hero .in{padding-bottom:26px}#hj-page .hero .ft{flex-wrap:wrap;gap:12px 20px;margin-top:28px}#hj-page .hero .cd{flex:1 0 100%;font-size:14.5px;min-height:4.8em}#hj-page .hero .rds{margin-left:auto;gap:8px}#hj-page .hero .rd{width:44px;height:44px}
 #hj-page .story .in,#hj-page .blog .g{grid-template-columns:minmax(0,1fr)}#hj-page .story .arch{width:min(100%,400px);margin:auto}
 #hj-page .soon .hd{grid-template-columns:minmax(0,1fr)}#hj-page .soon .rds{display:none}
@@ -186,7 +195,7 @@
 #hj-page .shop ul{justify-content:flex-start;gap:20px}#hj-page .shop .tr{scroll-snap-type:x proximity}
 }
 /* Indian scripts need taller lines */
-html.hj-tr #hj-page .big,html.hj-tr #hj-page h1{line-height:1.4!important;font-size:clamp(30px,4.6vw,76px)}html.hj-tr #hj-page .ln{padding-top:.1em}
+html.hj-tr #hj-page .big,html.hj-tr #hj-page h1{line-height:1.4!important;font-size:clamp(30px,4.6vw,76px)}html.hj-tr #hj-page .hero h2{line-height:1.45}html.hj-tr #hj-page .ln{padding-top:.1em}
 html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 @media(max-width:860px){
 #hj-page .insta{--u:calc(100vw/1060);--fw:560;--fh:600;--ls:200;--tg:20;padding-bottom:80px}
@@ -199,12 +208,13 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 #hj-page .insta .f6{display:none}
 #hj-page .insta .f7{left:auto;right:20px;top:98px;width:88px;height:117px}
 }
-@media(prefers-reduced-motion:reduce){#hj-page *{animation:none!important;transition:none!important}#hj-page.js .shop li{opacity:1;transform:none}#hj-page.js .up,#hj-page.js .ln>span{opacity:1;transform:none}#hj-page.js .story .arch,#hj-page.js .story .say span{background-position:0 0!important}#hj-page .hero .sl.go{-webkit-mask:none;mask:none}#hj-page .band a{flex-wrap:wrap;width:auto}}
+@media(max-width:860px) and (max-height:760px){#hj-page .hero h1{font-size:min(11vw,60px)}}
+@media(prefers-reduced-motion:reduce){#hj-page *{animation:none!important;transition:none!important}#hj-page.js .hero h1 span{-webkit-mask:none;mask:none}#hj-page.js .shop li{opacity:1;transform:none}#hj-page.js .up,#hj-page.js .ln>span{opacity:1;transform:none}#hj-page.js .story .arch,#hj-page.js .story .say span{background-position:0 0!important}#hj-page .hero .sl.go{-webkit-mask:none;mask:none}#hj-page .band a{flex-wrap:wrap;width:auto}}
 
 /* the journey line at the side */
 #hj-rail{position:fixed;left:22px;top:50%;z-index:50;height:56vh;margin-top:-28vh;width:40px;color:#FF7F57;opacity:0;visibility:hidden;transition:color .4s,opacity .5s,visibility .5s}
 #hj-rail.show{opacity:1;visibility:visible}
-#hj-rail.w{color:#FFF1E9}
+#hj-rail.w{color:#525B41}
 #hj-rail::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(currentColor 0 7px,transparent 7px 12px);opacity:.6;transition:opacity .45s}
 #hj-rail a,#hj-rail a:hover{color:inherit}
 #hj-rail a{position:absolute;left:4px;width:32px;height:32px;margin-top:-16px;display:grid;place-items:center;text-decoration:none}
@@ -220,8 +230,8 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 @media(max-width:1499px){#hj-rail{display:none}}
 </style>
 <div id="hj-page">
-<section class="p dk hero" aria-roledescription="carousel" aria-label="Highlights"><div class="sl on"><img src="https://heritejindia.com/wp-content/uploads/2026/11/connecting-roots-banner-2.jpg" alt="" decoding="async"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/11/mind-body-soul-banner-2.jpeg" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/11/Palace-Sunset-Market-Puppets.png" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Pleach-Shop-Banner.png" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Travel-with-Heritej.jpeg" alt="" decoding="async" loading="lazy"></div><div class="vh src" aria-hidden="true"><div><p>300 historical sites.</p><p>Countless stories.</p><p>Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.</p><p>Featured monument</p><p>300+ archaeological sites • Living traditions • Past &amp; present stories • India’s cultural roots</p><p>Explore the sites</p></div><div><p>Discover its Mind,</p><p>Body &amp; Soul.</p><p>Explore the history, art, architecture and living legacy behind every historical place.</p><p>Featured monument</p><p>Hampi • Vijayanagara ruins • Stone chariot • Tungabhadra landscape</p><p>Explore by timeline</p></div><div><p>Every place has</p><p>more to offer.</p><p>Discover regional flavours, crafts, festivals and traditions that enrich your journey.</p><p>Featured monument</p><p>Regional cuisine • Traditional crafts • Festival food • Cultural markets</p><p>Read the stories</p></div><div><p>Explore. Play.</p><p>Take it home.</p><p>Discover heritage-inspired products, puzzles, games and digital experiences.</p><p>Heritage to take home</p><p>Puzzles • Books • Keepsakes • Digital experiences</p><p>See the shop</p></div><div><p>Do you wish</p><p>to travel.</p><p>Plan your visits with heritage guides, local insights and nearby attractions.</p><p>Your heritage journey</p><p>Historic places • Local insights • Travel guides • Nearby attractions</p><p>Plan by state</p></div></div>
-<div class="in"><div class="tx"><h1><span class="ln" style="--d:0"><span>300 historical sites.</span></span> <span class="ln" style="--d:1"><span>Countless stories.</span></span></h1><p>Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.</p><a class="btn" href="https://heritejindia.com/full-list-sites/">Explore the sites <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<section class="p dk hero" aria-roledescription="carousel" aria-label="Highlights"><div class="sl on"><img src="https://heritejindia.com/wp-content/uploads/2026/11/connecting-roots-banner-2.jpg" alt="" decoding="async"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/11/mind-body-soul-banner-2.jpeg" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/11/Palace-Sunset-Market-Puppets.png" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Pleach-Shop-Banner.png" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Travel-with-Heritej.jpeg" alt="" decoding="async" loading="lazy"></div><div class="vh src" aria-hidden="true"><div><p>300 historical sites.</p><p>Countless stories.</p><p>Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.</p><p>Featured monument</p><p>300+ archaeological sites • Living traditions • Past &amp; present stories • India’s cultural roots</p><p>Explore the sites</p></div><div><p>Discover its Mind,</p><p>Body &amp; Soul.</p><p>Explore the history, art, architecture and living legacy behind every historical place.</p><p></p><p>History • Art • Architecture • Living legacy</p><p>Explore by timeline</p></div><div><p>Every place has</p><p>more to offer.</p><p>Discover local flavours, crafts, festivals and traditions that enrich your journey.</p><p>Featured monument</p><p>Local cuisine • Traditional crafts • Festival food • Cultural markets</p><p>Read the stories</p></div><div><p>Explore. Play.</p><p>Take it home.</p><p>Discover heritage-inspired products, puzzles, games and digital experiences.</p><p>Heritage to take home</p><p>Puzzles • Books • Digital experiences</p><p>See the shop</p></div><div><p>Do you wish</p><p>to travel.</p><p>Plan your visits with heritage guides, local insights and nearby attractions.</p><p>Your heritage journey</p><p>Historic places • Local insights • Travel guides • Nearby attractions</p><p>Plan by state</p></div></div>
+<div class="in"><h1><span>Explore Indian Heritage</span> <span>Like Never Before</span></h1><div class="tx"><h2><span class="ln" style="--d:0"><span>300 historical sites.</span></span> <span class="ln" style="--d:1"><span>Countless stories.</span></span></h2><p>Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.</p><a class="btn" href="https://heritejindia.com/full-list-sites/">Explore the sites <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <div class="ft"><div class="cd"><b>Featured monument</b>300+ archaeological sites • Living traditions • Past &amp; present stories • India’s cultural roots</div>
 <div class="rds"><button type="button" class="rd prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rd play" aria-label="Pause slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="rd next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></section>
 <section class="p story"><div class="in"><div class="tx v"><h2 class="big"><span class="ln" style="--d:0"><span>Our</span></span> <span class="ln" style="--d:1"><span>Story</span></span></h2>
@@ -278,7 +288,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 #hj-home .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:14px}
 #hj-home .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 /* four ways to explore */
-#hj-home .opts{display:grid;gap:12px}
+#hj-home .opts{display:grid;gap:12px;padding-top:clamp(0px,7cqw,92px)}
 #hj-home .opt{background:#303030;border:1px solid var(--line);border-radius:16px;transition:background .25s,border-color .25s}
 #hj-home .opt.on{background:var(--box);border-color:#8B8983}
 #hj-home .opt:not(.on):hover{border-color:var(--acc)}
@@ -360,7 +370,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 #hj-home .ph a:only-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
 #hj-home .ph a:only-child>span:last-child{grid-column:2/-1;margin:0;font-size:15px}
 @media(max-width:1080px){#hj-home .duo{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px}}
-@media(max-width:860px){#hj-home .duo{grid-template-columns:minmax(0,1fr)}#hj-home .duo{padding-top:11cqw}#hj-home .bd{min-height:0}}
+@media(max-width:860px){#hj-home .duo{grid-template-columns:minmax(0,1fr)}#hj-home .duo{padding-top:11cqw}#hj-home .opts{padding-top:0}#hj-home .bd{min-height:0}}
 @media(max-width:480px){#hj-home .cards a{flex-basis:calc((100% - 10px)/2.2)}#hj-home .opt .bd{padding:4px 14px 18px}#hj-home h3 button{padding:14px;gap:14px}#hj-home h3 b{font-size:18px}#hj-home .ph,#hj-home .tiles{gap:8px}#hj-home .rail label{width:104px}#hj-home .rib{margin:0 -4px}}
 @media(prefers-reduced-motion:reduce){#hj-home .ping{animation:none!important;opacity:.3!important}#hj-home .pan,#hj-home .s,#hj-home .pt{transition:none}}
 </style>
@@ -410,7 +420,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 <p class="how" aria-live="polite">Hover over a state to see its name. Click to open its map.</p>
 <ul class="key"><li><i style="background:#E4541B"></i>UNESCO World Heritage</li><li><i style="background:#6F9A94"></i>Other heritage sites</li><li><i style="background:#8B8983"></i>State coming soon</li><li><a href="https://www.amcharts.com/" target="_blank" rel="noopener" style="text-decoration:underline">Map: amCharts</a></li></ul></div>
 <div class="opts">
-<section class="opt on" data-o="full"><h3><button type="button" aria-expanded="true" aria-controls="hj-p-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span><b>Full list</b><small>All 265 sites in one place</small></span><i aria-hidden="true"></i></button></h3>
+<section class="opt" data-o="full"><h3><button type="button" aria-expanded="false" aria-controls="hj-p-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span><b>Full list</b><small>All 265 sites in one place</small></span><i aria-hidden="true"></i></button></h3>
 <div class="pan" id="hj-p-full"><div><div class="bd"><label class="find"><span class="vh">Search all heritage sites</span><input type="search" placeholder="Search a site, like Hampi" autocomplete="off"></label><div class="abc" role="group" aria-label="First letter"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">A</button><button type="button" aria-pressed="false">B</button><button type="button" aria-pressed="false">C</button><button type="button" aria-pressed="false">D</button><button type="button" aria-pressed="false">E</button><button type="button" aria-pressed="false">F</button><button type="button" aria-pressed="false">G</button><button type="button" aria-pressed="false">H</button><button type="button" aria-pressed="false">I</button><button type="button" aria-pressed="false">J</button><button type="button" aria-pressed="false">K</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">N</button><button type="button" aria-pressed="false">O</button><button type="button" aria-pressed="false">P</button><button type="button" aria-pressed="false">Q</button><button type="button" aria-pressed="false">R</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">T</button><button type="button" aria-pressed="false">U</button><button type="button" aria-pressed="false">V</button><button type="button" aria-pressed="false">W</button></div><div class="lh"><b></b><span></span><button type="button" class="ar back" aria-label="Previous sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ar more" aria-label="More sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cards"></div>
 <a class="go" href="https://heritejindia.com/full-list-sites/">See the full list</a></div></div></div></section>
 <section class="opt" data-o="state"><h3><button type="button" aria-expanded="false" aria-controls="hj-p-state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span><b>Search by state</b><small>Pick a state and see its map</small></span><i aria-hidden="true"></i></button></h3>
@@ -432,7 +442,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
   const make = (t, o) => Object.assign(document.createElement(t), o);
   const link = n => marks[n].getAttribute('href');
   const cats = $$('.chips button').map(b => b.textContent), eras = $$('.rail span').map(s => s.textContent);
-  let mode = 'full', cat = 0, era = 0;
+  let mode = '', cat = 0, era = 0;
   const idle = matchMedia('(hover:none)').matches ? 'Tap a state to open its map.' : 'Hover over a state to see its name. Click to open its map.'; how.textContent = idle;
   // keep only some markers on the map, or show them all with only(null)
   const only = keep => { map.classList.toggle('f', !!keep); marks.forEach((a, n) => a.classList.toggle('hit', !!keep && keep(n))); return keep ? marks.filter((a, n) => keep(n)).length : 0; };
@@ -543,12 +553,12 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
   $$('.v').forEach(e => eye.observe(e));
 
   // hero
-  const S = [["300 historical sites.", "Countless stories.", "Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.", "Featured monument", "300+ archaeological sites • Living traditions • Past & present stories • India’s cultural roots", "https://heritejindia.com/full-list-sites/", "Explore the sites"], ["Discover its Mind,", "Body & Soul.", "Explore the history, art, architecture and living legacy behind every historical place.", "Featured monument", "Hampi • Vijayanagara ruins • Stone chariot • Tungabhadra landscape", "https://heritejindia.com/search-by-timeline/", "Explore by timeline"], ["Every place has", "more to offer.", "Discover regional flavours, crafts, festivals and traditions that enrich your journey.", "Featured monument", "Regional cuisine • Traditional crafts • Festival food • Cultural markets", "https://heritejindia.com/blog/", "Read the stories"], ["Explore. Play.", "Take it home.", "Discover heritage-inspired products, puzzles, games and digital experiences.", "Heritage to take home", "Puzzles • Books • Keepsakes • Digital experiences", "https://heritejindia.com/products/", "See the shop"], ["Do you wish", "to travel.", "Plan your visits with heritage guides, local insights and nearby attractions.", "Your heritage journey", "Historic places • Local insights • Travel guides • Nearby attractions", "https://heritejindia.com/search-by-state/", "Plan by state"]], hero = $('.hero'), sl = $$('.sl', hero), box = $('.tx', hero), src = $$('.src>div', hero), card = $('.cd', hero), play = $('.play', hero);
+  const S = [["300 historical sites.", "Countless stories.", "Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.", "Featured monument", "300+ archaeological sites • Living traditions • Past & present stories • India’s cultural roots", "https://heritejindia.com/full-list-sites/", "Explore the sites"], ["Discover its Mind,", "Body & Soul.", "Explore the history, art, architecture and living legacy behind every historical place.", "", "History • Art • Architecture • Living legacy", "https://heritejindia.com/search-by-timeline/", "Explore by timeline"], ["Every place has", "more to offer.", "Discover local flavours, crafts, festivals and traditions that enrich your journey.", "Featured monument", "Local cuisine • Traditional crafts • Festival food • Cultural markets", "https://heritejindia.com/blog/", "Read the stories"], ["Explore. Play.", "Take it home.", "Discover heritage-inspired products, puzzles, games and digital experiences.", "Heritage to take home", "Puzzles • Books • Digital experiences", "https://heritejindia.com/products/", "See the shop"], ["Do you wish", "to travel.", "Plan your visits with heritage guides, local insights and nearby attractions.", "Your heritage journey", "Historic places • Local insights • Travel guides • Nearby attractions", "https://heritejindia.com/search-by-state/", "Plan by state"]], hero = $('.hero'), sl = $$('.sl', hero), box = $('.tx', hero), src = $$('.src>div', hero), card = $('.cd', hero), play = $('.play', hero);
   let at = 0, busy = false, auto = !calm, seen = true, timer;
   const fill = n => {
     const u = S[n][5], [a, b, t, k, c, w] = [...src[n].children].map(e => () => [...e.childNodes].map(x => x.cloneNode(true)));
     const line = (x, d) => { const o = make('span', { className: 'ln' }), i = make('span', {}); i.append(...x()); o.style.setProperty('--d', d); o.append(i); return o; };
-    $('h1', box).replaceChildren(line(a, 0), ' ', line(b, 1)); $('p', box).replaceChildren(...t());
+    $('h2', box).replaceChildren(line(a, 0), ' ', line(b, 1)); $('p', box).replaceChildren(...t());
     const go = $('.btn', box); go.href = u; go.replaceChildren(...w(), ' ', go.querySelector('svg'));
     const kb = make('b', {}); kb.append(...k()); card.replaceChildren(kb, ...c()); box.classList.remove('see'); box.offsetWidth; requestAnimationFrame(() => box.classList.add('see'));
   };
@@ -640,7 +650,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
     // the petal glides from dot to dot, only when the section changes
     const to = `translateY(${Math.round(i / (secs.length - 1) * rail.offsetHeight)}px)`; if (to !== spot) pt.style.transform = spot = to;
     if (i !== stop) { stop = i; rail.classList.toggle('w', i === secs.length - 1); stops.forEach((a, k) => a.classList.toggle('now', k === i)); }
-    rail.classList.toggle('show', tops[0] <= 0);
+    rail.classList.toggle('show', tops[0] <= 0 && $('.shop').getBoundingClientRect().bottom > rail.getBoundingClientRect().bottom + 20);
   };
   const loop = t => { draw(); if (t < until) requestAnimationFrame(loop); else run = false; };
   const wake = () => { until = performance.now() + 1400; if (!run) { run = true; requestAnimationFrame(loop); } };
