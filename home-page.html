@@ -143,36 +143,31 @@ html.hj-tr body{top:0!important;position:static!important}body>.skiptranslate,.g
 #hj-page .hero .sl.on,#hj-page .hero .sl.go{visibility:visible}
 #hj-page .hero .sl.go{z-index:1;-webkit-mask:var(--petal) 50% 30%/auto 0 no-repeat;mask:var(--petal) 50% 30%/auto 0 no-repeat;animation:hp-open 2.1s linear forwards}
 @keyframes hp-open{0%{-webkit-mask-size:auto 0;mask-size:auto 0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}32%{-webkit-mask-size:auto calc(var(--pt)*1);mask-size:auto calc(var(--pt)*1);animation-timing-function:linear}46%{-webkit-mask-size:auto calc(var(--pt)*1*1.07);mask-size:auto calc(var(--pt)*1*1.07);animation-timing-function:cubic-bezier(.75,0,.35,1)}100%{-webkit-mask-size:auto 480vh;mask-size:auto 480vh}}
-/* the petal that opens the next slide: a bright photo with a glowing edge, while the title steps back for a moment */
+/* the petal that opens the next slide, while the title steps back for a moment */
 #hj-page .hero{--pt:min(60vh,82vw)}
-#hj-page .hero .edge{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1.2 38 36'%3E%3Cpath fill='none' stroke='%23FF7A4F' stroke-opacity='.28' stroke-width='2.2' stroke-linejoin='round' d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3Cpath fill='none' stroke='%23FF7A4F' stroke-width='.72' stroke-linejoin='round' d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3C/svg%3E") 50% 30%/auto 0 no-repeat}
-#hj-page .hero .edge+.edge{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1.2 38 36'%3E%3Cpath fill='none' stroke='%23FFE3D2' stroke-width='.35' stroke-linejoin='round' d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3C/svg%3E")}
-#hj-page .hero.turn .edge{visibility:visible;animation:hp-edge 2.1s linear both}
-#hj-page .hero.turn .edge+.edge{animation:hp-echo 2.1s linear both}
-@keyframes hp-edge{0%{background-size:auto 0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}32%{background-size:auto calc(var(--pt)*1.125);animation-timing-function:linear}46%{background-size:auto calc(var(--pt)*1.125*1.07);animation-timing-function:cubic-bezier(.75,0,.35,1)}100%{background-size:auto 540vh}}
-@keyframes hp-echo{0%{background-size:auto 0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}32%{background-size:auto calc(var(--pt)*1.3);animation-timing-function:linear}46%{background-size:auto calc(var(--pt)*1.3*1.07);animation-timing-function:cubic-bezier(.75,0,.35,1)}100%{background-size:auto 624vh}}
 /* the new photo opens above the dark layer in its real colours; its own dark layer then fades in */
 #hj-page .hero.turn .sl.go{z-index:3}
 #hj-page .hero.turn .sl.go::after{animation:hp-shade 2.1s linear both}
 @keyframes hp-shade{0%,46%{opacity:.12}92%,100%{opacity:1}}
 #hj-page .hero.turn h1{animation:hp-dip 2.1s ease both}
-@keyframes hp-dip{0%{opacity:1}13%,44%{opacity:.06}58%,100%{opacity:1}}
+@keyframes hp-dip{0%{opacity:1}15%,42%{opacity:.16}60%,100%{opacity:1}}
 #hj-page .hero .sl img{width:100%;height:100%;object-fit:cover}
 #hj-page .hero .on img,#hj-page .hero .go img{animation:hp-zoom 9s linear both}
 @keyframes hp-zoom{from{transform:scale(1.02)}to{transform:scale(1.13)}}
-#hj-page .hero::after,#hj-page .hero .sl.go::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(24,20,17,.3),rgba(24,20,17,.3)),radial-gradient(ellipse 75% 42% at 50% 38%,rgba(24,20,17,.5),rgba(24,20,17,0)),linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.12) 24%),linear-gradient(60deg,rgba(24,20,17,.9) 0,rgba(24,20,17,.5) 34%,rgba(24,20,17,0) 64%),linear-gradient(0deg,rgba(24,20,17,.75) 0,rgba(24,20,17,0) 38%)}
+#hj-page .hero::after,#hj-page .hero .sl.go::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(24,20,17,.17),rgba(24,20,17,.17)),radial-gradient(ellipse 75% 46% at 50% 44%,rgba(24,20,17,.46),rgba(24,20,17,0)),linear-gradient(180deg,rgba(24,20,17,.46) 0,rgba(24,20,17,.04) 24%),linear-gradient(60deg,rgba(24,20,17,.82) 0,rgba(24,20,17,.36) 32%,rgba(24,20,17,0) 56%),linear-gradient(0deg,rgba(24,20,17,.62) 0,rgba(24,20,17,0) 34%)}
 #hj-page .hero .in{z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
 /* the big line: HERITAGE as wide as the page; every letter rolls over when the slide changes */
 #hj-page .hero h1{--s:min(calc((min(100vw,1340px) - 40px)/5.56),calc((max(100vh,620px) - 460px)*.7));flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:88px;font:700 var(--s)/1 Cinzel,serif;text-transform:uppercase;color:var(--cream)}
 #hj-page .hero h1 .art{display:block;width:max-content;max-width:100%}
 #hj-page .hero h1 .rw{display:flex;align-items:center;gap:.4em;font-size:.235em;font-weight:600;letter-spacing:.05em;white-space:nowrap}
 #hj-page .hero h1 .rw::after{content:"";flex:1;height:2px;background:currentColor;opacity:.7;transform-origin:0 50%}
-#hj-page .hero h1 .rw.z{color:#FF9A72}
+#hj-page .hero h1 .rw.z{color:#FFA783}
 #hj-page .hero h1 .rw.z::before{content:"";flex:1;height:2px;background:currentColor;opacity:.8;transform-origin:100% 50%}#hj-page .hero h1 .rw.z::after{content:none}
 #hj-page .hero h1 .r{display:block;line-height:1;white-space:nowrap;clip-path:inset(0 -.2em)}
 #hj-page .hero h1 .w{line-height:.86;margin:.03em 0 .05em}
 #hj-page .hero h1 i{display:inline-block;position:relative;font-style:normal;white-space:pre}
 #hj-page .hero h1 i::after{content:attr(data-c);position:absolute;left:0;top:100%}
+#hj-page .hero h1{text-shadow:0 1px 4px rgba(24,20,17,.5)}#hj-page .hero .tx{text-shadow:0 1px 3px rgba(24,20,17,.55),0 2px 22px rgba(24,20,17,.6)}#hj-page .hero .btn{text-shadow:none}
 #hj-page .hero h1 .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #hj-page .hero h1.first i{animation:hp-rise 1.15s calc(.25s + var(--n)*.05s) cubic-bezier(.2,.8,.2,1) both}
 #hj-page .hero h1.roll i{animation:hp-roll 1.05s calc(.8s + var(--n)*.045s) cubic-bezier(.65,0,.15,1) both}
@@ -338,7 +333,7 @@ html.hj-tr #hj-page .hero h1.first .full>span,html.hj-tr #hj-page .hero h1.roll 
 
 }
 @media(max-width:860px){
-#hj-page .hero::after,#hj-page .hero .sl.go::after{background:linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.6) 22%,rgba(24,20,17,.72) 52%,rgba(24,20,17,.9))}#hj-page .hero h1{--s:calc((100vw - 40px)/5.56);padding-top:72px}#hj-page .hero h1 .rw{font-size:.36em;letter-spacing:.02em}#hj-page .hero h1 .w{margin:.1em 0 .13em}#hj-page .hero .tx>p{margin:8px 0 16px}
+#hj-page .hero::after,#hj-page .hero .sl.go::after{background:linear-gradient(180deg,rgba(24,20,17,.44) 0,rgba(24,20,17,.44) 24%,rgba(24,20,17,.58) 50%,rgba(24,20,17,.8))}#hj-page .hero h1{--s:calc((100vw - 40px)/5.56);padding-top:72px}#hj-page .hero h1 .rw{font-size:.36em;letter-spacing:.02em}#hj-page .hero h1 .w{margin:.1em 0 .13em}#hj-page .hero .tx>p{margin:8px 0 16px}
 #hj-page .hero .in{padding-bottom:26px}#hj-page .hero .ft{flex-wrap:wrap;gap:12px 20px;margin-top:28px}#hj-page .hero .cd{flex:1 0 100%;font-size:14.5px;min-height:4.8em}#hj-page .hero .rds{margin-left:auto;gap:8px}#hj-page .hero .rd{width:44px;height:44px}
 #hj-page .story .in,#hj-page .blog .g{grid-template-columns:minmax(0,1fr)}#hj-page .story .arch{width:min(100%,400px);margin:auto}
 #hj-page .soon .hd{grid-template-columns:minmax(0,1fr)}#hj-page .soon .rds{display:none}
@@ -719,7 +714,6 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
     const go = $('.btn', box); go.href = u; go.replaceChildren(...w(), ' ', go.querySelector('svg'));
     const kb = make('b', {}); kb.append(...k()); card.replaceChildren(kb, ...c()); box.classList.remove('see'); box.offsetWidth; requestAnimationFrame(() => box.classList.add('see'));
   };
-  sl.at(-1).after(make('div', { className: 'edge' }), make('div', { className: 'edge' }));
   const next = n => {
     n = (n + S.length) % S.length; if (busy) { later = n; return; } if (n === at) return; busy = true;
     const from = sl[at], to = sl[n]; at = n; sharp($('img', to)); fill(n); roll();
