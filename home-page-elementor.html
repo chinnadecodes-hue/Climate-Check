@@ -74,6 +74,7 @@ html.hj-tr #hj-page .hero h1.first .full>span,html.hj-tr #hj-page .hero h1.roll 
 #hj-page .hero .tx .btn{padding:11px 24px;font-size:15px}
 #hj-page .hero .cd b:empty{display:none}
 #hj-page .hero .ft{display:flex;align-items:center;gap:32px;margin-top:clamp(22px,3.4vh,40px);padding-top:18px;border-top:1px solid rgba(250,249,246,.3)}
+#hj-page .hero .ft{position:relative}#hj-page .hero .bar{position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:2px;background:#FF8A5C;transform:scaleX(0);transform-origin:0 50%}
 #hj-page .hero .cd{flex:1;min-height:3.2em;font-size:15px;line-height:1.6;color:#F1EEE7}
 #hj-page .hero .cd b{display:block;font:600 17px/1.5 Cinzel,serif;color:#FF9A72}
 #hj-page .hero .rds{display:flex;gap:10px}
@@ -271,7 +272,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 <div id="hj-page">
 <section class="p dk hero" aria-roledescription="carousel" aria-label="Highlights"><div class="sl on"><img src="https://heritejindia.com/wp-content/uploads/2026/11/connecting-roots-banner-2.jpg" alt="" decoding="async"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/11/mind-body-soul-banner-2.jpeg" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/11/Palace-Sunset-Market-Puppets.png" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Pleach-Shop-Banner.png" alt="" decoding="async" loading="lazy"></div><div class="sl"><img src="https://heritejindia.com/wp-content/uploads/2026/10/Travel-with-Heritej.jpeg" alt="" decoding="async" loading="lazy"></div><div class="vh src" aria-hidden="true"><div><p>300 historical sites.</p><p>Countless stories.</p><p>Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.</p><p>Featured monument</p><p>300+ archaeological sites • Living traditions • Past &amp; present stories • India’s cultural roots</p><p>Explore the sites</p></div><div><p>Discover its Mind,</p><p>Body &amp; Soul.</p><p>Explore the history, art, architecture and living legacy behind every historical place.</p><p></p><p>History • Art • Architecture • Living legacy</p><p>Explore by timeline</p></div><div><p>Every place has</p><p>more to offer.</p><p>Discover local flavours, crafts, festivals and traditions that enrich your journey.</p><p>Featured monument</p><p>Local cuisine • Traditional crafts • Festival food • Cultural markets</p><p>Read the stories</p></div><div><p>Explore. Play.</p><p>Take it home.</p><p>Discover heritage-inspired products, puzzles, games and digital experiences.</p><p>Heritage to take home</p><p>Puzzles • Books • Digital experiences</p><p>See the shop</p></div><div><p>Do you wish</p><p>to travel.</p><p>Plan your visits with heritage guides, local insights and nearby attractions.</p><p>Your heritage journey</p><p>Historic places • Local insights • Travel guides • Nearby attractions</p><p>Plan by state</p></div></div>
 <div class="in"><h1><span class="art notranslate" translate="no" aria-hidden="true"><span class="rw"><span class="r">Explore Indian</span></span><span class="r w">Heritage</span><span class="rw z"><span class="r">Like never before</span></span></span><span class="full"><span>Explore Indian heritage like never before</span></span></h1><div class="tx"><h2><span class="ln" style="--d:0"><span>300 historical sites.</span></span> <span class="ln" style="--d:1"><span>Countless stories.</span></span></h2><p>Explore India’s ancient cities, temples, forts and monuments, each with a story worth discovering.</p><a class="btn" href="https://heritejindia.com/full-list-sites/">Explore the sites <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<div class="ft"><div class="cd"><b>Featured monument</b>300+ archaeological sites • Living traditions • Past &amp; present stories • India’s cultural roots</div>
+<div class="ft"><span class="bar" aria-hidden="true"></span><div class="cd"><b>Featured monument</b>300+ archaeological sites • Living traditions • Past &amp; present stories • India’s cultural roots</div>
 <div class="rds"><button type="button" class="rd prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rd play" aria-label="Pause slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="rd next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></section>
 <section class="p story"><a class="cover" href="https://heritejindia.com/why-pleach-testing/" tabindex="-1" aria-hidden="true"></a><div class="in"><div class="tx v"><h2 class="big"><span class="ln" style="--d:0"><span>Our</span></span> <span class="ln" style="--d:1"><span>Story</span></span></h2>
 <p class="say">A beautiful journey into the stories, places and living heritage of India.</p>
@@ -596,7 +597,10 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
   // the big line: letters are split only for the eye; readers and translators get the plain sentence
   const h1 = $('h1', hero); $$('.r', h1).forEach((e, k) => e.replaceChildren(...[...e.textContent].map((c, n) => { const i = make('i', { textContent: c }); i.dataset.c = c; i.style.setProperty('--n', [0, 2, 9][k] + n * [.5, 1, .5][k]); return i; }))); h1.classList.add('first');
   const roll = () => { h1.classList.remove('first', 'roll'); h1.offsetWidth; h1.classList.add('roll'); };
-  let at = 0, busy = false, later = null, auto = !calm, seen = true, timer;
+  let at = 0, busy = false, later = null, auto = !calm, seen = true, tick, bar = $('.bar', hero);
+  // the line is the clock: it fills, and when it is full the next slide comes. Pausing keeps its place.
+  const hold = () => { if (!tick) return; if (auto && seen && !document.hidden) tick.play(); else tick.pause(); };
+  const clock = ms => { if (tick) tick.cancel(); tick = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, fill: 'both' }); tick.onfinish = () => next(at + 1); hold(); };
   const fill = n => {
     const u = S[n][5], [a, b, t, k, c, w] = [...src[n].children].map(e => () => [...e.childNodes].map(x => x.cloneNode(true)));
     const line = (x, d) => { const o = make('span', { className: 'ln' }), i = make('span', {}); i.append(...x()); o.style.setProperty('--d', d); o.append(i); return o; };
@@ -606,18 +610,18 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
   };
   const next = n => {
     n = (n + S.length) % S.length; if (busy) { later = n; return; } if (n === at) return; busy = true;
-    const from = sl[at], to = sl[n]; at = n; sharp($('img', to)); fill(n); roll();
+    const from = sl[at], to = sl[n]; at = n; sharp($('img', to)); fill(n); roll(); clock(calm ? 6500 : 8600);
     const end = () => { from.classList.remove('on'); to.classList.remove('go'); to.classList.add('on'); hero.classList.remove('turn'); busy = false; if (later !== null) { const l = later; later = null; if (l !== at) return next(l); } wait(); };
     to.classList.add('go'); if (calm) end(); else { hero.classList.add('turn'); setTimeout(end, 2110); }
   };
-  const wait = () => { clearTimeout(timer); if (seen) setTimeout(() => sharp($('img', sl[(at + 1) % S.length])), 900); if (auto && seen && !document.hidden) timer = setTimeout(() => next(at + 1), 6500); };
+  const wait = () => { hold(); if (seen) setTimeout(() => sharp($('img', sl[(at + 1) % S.length])), 900); };
   $('.prev', hero).addEventListener('click', () => next(at - 1)); $('.next', hero).addEventListener('click', () => next(at + 1));
   const showPlay = () => { play.setAttribute('aria-label', auto ? 'Pause slides' : 'Play slides'); $('path', play).setAttribute('d', auto ? 'M9 6v12M15 6v12' : 'M8 5.500l10 6.500-10 6.500z'); };
   play.addEventListener('click', () => { auto = !auto; showPlay(); wait(); }); showPlay();
   let sx = null; hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) next(at + (d < 0 ? 1 : -1)); });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; wait(); }).observe(hero); document.addEventListener('visibilitychange', wait);
-  requestAnimationFrame(() => box.classList.add('see')); sharp($('img', sl[0]));
+  requestAnimationFrame(() => box.classList.add('see')); sharp($('img', sl[0])); clock(7500);
 
   // our story: the line fills with ink
   const say = $('.say'), ink = make('span', { textContent: say.textContent }); say.replaceChildren(ink);
