@@ -210,7 +210,7 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 #hj-page .insta .f6{display:none}
 #hj-page .insta .f7{left:auto;right:20px;top:98px;width:88px;height:117px}
 }
-/* version 3 of the first screen: HERITAGE stands behind the monument, and the words of the slide sit on a cream panel */
+/* version 3 of the first screen: HERITAGE stands behind the monument, and the words of the slide sit on a clear glass strip */
 #hj-page .hero{height:min(100svh,1040px);isolation:isolate;--drk:24,20,17}
 #hj-page .hero::after{content:none}
 #hj-page .hero .sl,#hj-page .hero .fr{position:absolute;inset:0;overflow:hidden;visibility:hidden}
@@ -224,55 +224,68 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 #hj-page .hero .fr .bx{-webkit-mask:var(--cut) 0 0/100% 100% no-repeat;mask:var(--cut) 0 0/100% 100% no-repeat}
 /* the sky is a little darker than the monument, so the word shines and the monument steps forward */
 #hj-page .hero .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(var(--drk),.62) 0,rgba(var(--drk),.42) 30%,rgba(var(--drk),.12) 62%,rgba(var(--drk),0) 80%)}
-#hj-page .hero .low{position:absolute;inset:32% 0 0;z-index:6;pointer-events:none;background:linear-gradient(rgba(var(--drk),0),rgba(var(--drk),.58) 48%,rgba(var(--drk),.8))}
-/* one slide opens over the other in the petal shape */
+#hj-page .hero .low{position:absolute;inset:40% 0 0;z-index:6;pointer-events:none;background:linear-gradient(rgba(var(--drk),0),rgba(var(--drk),.34) 50%,rgba(var(--drk),.6))}
+/* the change of slide is a flight: the old scene and its words rush past, the next ones come from far away */
+#hj-page .hero .sl,#hj-page .hero .fr{transform-origin:50% var(--vy,30%)}
 #hj-page .hero.turn .on{z-index:1}#hj-page .hero.turn .fr.on{z-index:2}#hj-page .hero.turn .sl.go{z-index:3}#hj-page .hero.turn .fr.go{z-index:5}
-#hj-page .hero .go{-webkit-mask:var(--petal) 50% 42%/auto 0 no-repeat;mask:var(--petal) 50% 42%/auto 0 no-repeat;animation:h3-open 1.5s cubic-bezier(.6,0,.3,1) forwards}
-@keyframes h3-open{to{-webkit-mask-size:auto 480vh;mask-size:auto 480vh}}
+#hj-page.js .hero.turn .sl.on{animation:h3-pass 1.7s cubic-bezier(.6,.05,.8,.5) both;--to:1.6}#hj-page.js .hero.turn .fr.on{animation:h3-pass 1.7s cubic-bezier(.6,.05,.8,.5) both;--to:1.8}
+@keyframes h3-pass{to{scale:var(--to)}}
+#hj-page .hero .go{-webkit-mask:var(--petal) 50% var(--py,42%)/auto 0 no-repeat;mask:var(--petal) 50% var(--py,42%)/auto 0 no-repeat;animation:h3-open 1.3s .32s cubic-bezier(.55,0,.35,1) both}
+@keyframes h3-open{from{-webkit-mask-size:auto 0;mask-size:auto 0}to{-webkit-mask-size:auto 480vh;mask-size:auto 480vh}}
+#hj-page.js .hero.turn .on,#hj-page.js .hero.turn h1 .art>span{will-change:scale}
 /* words */
 #hj-page .hero .in{position:static;z-index:auto;height:100%;display:block;padding:0}
 #hj-page .hero h1{display:block;margin:0;padding:0;font:700 16px/1 Cinzel,serif;text-transform:uppercase;color:var(--cream)}
-#hj-page .hero h1 .art>span{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%)}
+#hj-page .hero h1 .art>span,#hj-page .hero .gh>span{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%)}
 #hj-page .hero{--gut:max(20px,2.2vw);--w:min(calc((100vw - 2*var(--gut))/5.62),calc(max(100svh,620px)*.4),410px);--a:calc(var(--w)*.17);--t0:96px}
-#hj-page .hero h1 .l1{top:var(--t0);z-index:7;font-size:var(--a);font-weight:600;letter-spacing:.34em;margin-left:.17em}
-#hj-page .hero h1 .hw{z-index:4;top:calc(var(--t0) + var(--a) + var(--w)*.02);font-size:var(--w);line-height:.86;text-shadow:0 .01em .12em rgba(var(--drk),.45)}
+#hj-page .hero :is(h1,.gh) .l1{top:var(--t0);z-index:7;font-size:var(--a);font-weight:600;letter-spacing:.34em;margin-left:.17em}
+#hj-page .hero :is(h1,.gh) .hw{z-index:4;top:calc(var(--t0) + var(--a) + var(--w)*.02);font-size:var(--w);line-height:.86;text-shadow:0 .01em .12em rgba(var(--drk),.45)}
 #hj-page .hero h1 .hw i{display:inline-block;font-style:normal}
-#hj-page .hero h1 .l3{z-index:7;bottom:calc(var(--dk,230px) + clamp(18px,3vh,34px));font-size:min(calc((100vw - 2*var(--gut))/10.9),calc(max(100svh,620px)*.088),92px);font-weight:700;color:#FFB593;text-shadow:0 2px 18px rgba(var(--drk),.75),0 1px 3px rgba(var(--drk),.6)}
+#hj-page .hero :is(h1,.gh) .l3{z-index:7;top:calc(var(--t0) + var(--a) + var(--w)*.86 + clamp(26px,6.4vh,66px));font-size:min(calc((100vw - 2*var(--gut))/10.9),calc(max(100svh,620px)*.088),92px);font-weight:700;color:#FFC3A4;text-shadow:0 0 .32em rgba(var(--drk),.8),0 1px 3px rgba(var(--drk),.75)}
 #hj-page .hero h1 .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#hj-page.js .hero h1 .hw i{animation:h3-up 1.25s calc(.25s + var(--n)*.075s) cubic-bezier(.16,.8,.2,1) both}
-#hj-page.js .hero h1 .l1{animation:h3-in 1s .1s ease both}#hj-page.js .hero h1 .l3{animation:h3-line 1.1s .95s cubic-bezier(.3,.7,.2,1) both}
-#hj-page.js .hero h1.out .hw i{animation:h3-down .5s calc(var(--n)*.018s) cubic-bezier(.6,0,.9,.5) both}#hj-page.js .hero h1.out .l3{animation:h3-off .4s ease both}#hj-page.js .hero h1.out .l1{animation:none}
-#hj-page.js .hero h1.rise .hw i{animation-delay:calc(.75s + var(--n)*.075s)}#hj-page.js .hero h1.rise .l3{animation-delay:1.35s}#hj-page.js .hero h1.rise .l1{animation:none}
-@keyframes h3-up{from{transform:translateY(72%);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
-@keyframes h3-down{to{transform:translateY(60%);opacity:0}}
-@keyframes h3-in{from{opacity:0}to{opacity:1}}
-@keyframes h3-off{to{opacity:0}}
-@keyframes h3-line{from{opacity:0;clip-path:inset(-.2em 50%)}to{opacity:1;clip-path:inset(-.2em -.2em)}}
+#hj-page .hero h1 .art>span{transform-origin:0 var(--oy,50%)}
+#hj-page .hero :is(h1,.gh) .l3::before{content:"";position:absolute;z-index:-1;inset:-1.15em -2.2em;background:radial-gradient(closest-side,rgba(var(--drk),.52),rgba(var(--drk),.4) 35%,rgba(var(--drk),.17) 68%,rgba(var(--drk),.04) 88%,rgba(var(--drk),0))}
+#hj-page.js .hero h1 .art>span{animation:h3-fly 1.45s .5s cubic-bezier(.13,.72,.16,1) both}#hj-page.js .hero h1 .art>.l1{animation-delay:.42s}#hj-page.js .hero h1 .art>.l3{animation-delay:.68s}
+@keyframes h3-fly{from{scale:.1;opacity:0}40%{opacity:1}to{scale:1;opacity:1}}
+/* two copies of the old words: one starts behind the monument, the other passes in front of everything */
+#hj-page .hero .gh{position:absolute;inset:0;z-index:1;visibility:hidden;pointer-events:none;font:700 16px/1 Cinzel,serif;text-transform:uppercase;color:var(--cream);transform-origin:50% var(--vy,30%)}
+#hj-page .hero .gh.f{z-index:7}#hj-page .hero .gh>span{text-shadow:none!important}
+#hj-page.js .hero.turn .gh{visibility:visible;will-change:scale,opacity;animation:h3-past 1.45s cubic-bezier(.62,.04,.78,.42) both}
+#hj-page.js .hero.turn .gh.f{animation-name:h3-past2}
+@keyframes h3-past{to{scale:5.6}}
+#hj-page .hero .gh:not(.f) :is(.l1,.l3){display:none}#hj-page.js .hero.turn .gh.f .hw{animation:h3-front 1.45s linear both}
+@keyframes h3-past2{45%{opacity:.85}72%{opacity:.42}100%{scale:5.6;opacity:0}}@keyframes h3-front{0%,16%{opacity:0}40%,100%{opacity:1}}
+/* the strip */
 /* the panel */
-#hj-page .hero .dock{position:absolute;z-index:8;left:50%;bottom:clamp(14px,2.6vh,28px);transform:translateX(-50%);width:min(1300px,calc(100vw - 40px));box-sizing:border-box;padding:26px 36px 18px;border-radius:22px;background:var(--cream);color:#262625;box-shadow:0 18px 50px rgba(var(--drk),.4);overflow:hidden}
-#hj-page .hero .dock::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:#FF6F4B;transform-origin:0 50%}
-#hj-page.js .hero.auto .dock::before{animation:h3-time 8.1s linear both}#hj-page.js .hero.auto .dock.b::before{animation-name:h3-time2}
+#hj-page .hero .dock{position:absolute;z-index:8;left:50%;bottom:clamp(14px,2.6vh,28px);transform:translateX(-50%);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;gap:4px clamp(24px,2.8vw,54px);width:min(1760px,calc(100vw - 40px));box-sizing:border-box;padding:18px 34px;border:1px solid rgba(255,255,255,.34);border-radius:22px;color:var(--cream);background:linear-gradient(112deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.07) 26%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.16) 100%),rgba(var(--drk),.3);-webkit-backdrop-filter:blur(5px) saturate(1.35) brightness(.72);backdrop-filter:blur(5px) saturate(1.35) brightness(.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),0 16px 40px rgba(var(--drk),.35);overflow:hidden}
+/* the blur rests while the photos fly; a slightly deeper tint keeps the same look */
+#hj-page .hero.turn .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:rgba(var(--drk),.5)}
+#hj-page .hero .dock::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:#FF8A5C;transform-origin:0 50%}
+#hj-page .hero .dock::after{content:"";position:absolute;inset:0 auto 0 0;width:22%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0));transform:translateX(-130%) skewX(-16deg)}
+#hj-page.js .hero.turn .dock::after{animation:h3-gloss 1.6s .2s ease-in-out both}
+@keyframes h3-gloss{to{transform:translateX(600%) skewX(-16deg)}}
+#hj-page.js .hero.auto .dock::before{animation:h3-time 8.3s linear both}#hj-page.js .hero.auto .dock.b::before{animation-name:h3-time2}
 @keyframes h3-time{from{transform:scaleX(0)}to{transform:none}}@keyframes h3-time2{from{transform:scaleX(0)}to{transform:none}}
-#hj-page .hero .tx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px clamp(28px,4vw,72px);align-items:center;text-shadow:none}
-#hj-page .hero h2{margin:0;font:700 clamp(26px,2.75vw,42px)/1.14 Cinzel,serif;color:#262625}#hj-page .hero h2 .ln:last-child{color:#C2410C}@media(min-width:1101px){#hj-page .hero h2{min-width:11.2em}html:not(.hj-tr) #hj-page .hero h2 .ln{white-space:nowrap}}
-#hj-page .hero .tx>p{margin:0;max-width:32em;font-size:17px;line-height:1.55;color:#3A3836}
-#hj-page .hero .tx .btn{padding:16px 30px;font-size:17px;white-space:nowrap}
-#hj-page .hero .ft{gap:28px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(38,38,37,.18)}
-#hj-page .hero .cd{min-height:0;font-size:15.5px;line-height:1.5;color:#3A3836}#hj-page .hero .cd b{display:inline;margin-right:12px;font-size:16px;color:#C2410C}
-#hj-page .hero .rd{width:44px;height:44px;color:#262625}
+#hj-page .hero .tx,#hj-page .hero .ft{display:contents}
+#hj-page .hero h2{grid-row:1/3;margin:0;font:700 clamp(24px,2.1vw,38px)/1.16 Cinzel,serif;color:var(--cream);text-shadow:0 1px 8px rgba(var(--drk),.5)}#hj-page .hero h2 .ln:last-child{color:#FFB593}@media(min-width:1101px){html:not(.hj-tr) #hj-page .hero h2 .ln{white-space:nowrap}}
+#hj-page .hero .tx>p{grid-column:2;grid-row:1;align-self:end;margin:0;max-width:none;font-size:17px;line-height:1.5;color:#fff;text-shadow:0 1px 6px rgba(var(--drk),.6)}
+#hj-page .hero .tx .btn{grid-column:3;grid-row:1/3;padding:15px 28px;font-size:16.5px;white-space:nowrap;text-shadow:none}
+#hj-page .hero .cd{grid-column:2;grid-row:2;align-self:start;min-height:0;font-size:15px;line-height:1.5;color:#F6F2EA;text-shadow:0 1px 6px rgba(var(--drk),.6)}#hj-page .hero .cd b{display:inline;margin-right:12px;font-size:15.5px;color:#FFB593}
+#hj-page .hero .rds{grid-column:4;grid-row:1/3}#hj-page .hero .rd{width:44px;height:44px;color:var(--cream)}
 #hj-page.js .hero .tx>p,#hj-page.js .hero .tx .btn{opacity:0;transform:translateY(14px)}
 #hj-page.js .hero .tx.see>p,#hj-page.js .hero .tx.see .btn{opacity:1;transform:none;transition:opacity .7s .3s,transform .7s .3s cubic-bezier(.2,.75,.2,1),background .25s,color .25s}#hj-page.js .hero .tx.see .btn{transition-delay:.42s,.42s,0s,0s}
-@media(max-height:760px) and (min-width:861px){#hj-page .hero{--t0:84px}#hj-page .hero .dock{padding:18px 30px 12px}#hj-page .hero .ft{margin-top:10px;padding-top:8px}#hj-page .hero h2{font-size:clamp(24px,2.3vw,32px)}#hj-page .hero .tx>p{font-size:16px}#hj-page .hero .tx .btn{padding:12px 26px;font-size:16px}}
-@media(max-width:1100px) and (min-width:861px){#hj-page .hero .tx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 30px}#hj-page .hero .tx .btn{grid-column:2;justify-self:start}#hj-page .hero h2{grid-row:1/3}}
-@media(max-width:860px){#hj-page .hero{--gut:16px;--t0:80px;--a:calc((100vw - 2*var(--gut))/9.9);min-height:660px}#hj-page .hero h1 .l1{letter-spacing:.09em;margin-left:.045em}#hj-page .hero h1 .hw{top:calc(var(--t0) + var(--a)*1.05)}
-#hj-page .hero .dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;width:calc(100vw - 24px);bottom:12px;padding:20px 18px 14px;border-radius:18px}#hj-page .hero .tx,#hj-page .hero .ft{display:contents}
-#hj-page .hero h2{grid-column:1/3;font-size:clamp(23px,6.7vw,38px)}#hj-page .hero .tx>p{grid-column:1/3;max-width:none;margin:8px 0 14px;font-size:16px;line-height:1.5}#hj-page .hero .tx .btn{justify-self:start;padding:12px 20px;font-size:15.5px;gap:8px}
-#hj-page .hero .rds{grid-row:3;grid-column:2;gap:6px;margin:0}#hj-page .hero .rd{width:42px;height:42px}#hj-page .hero .cd{grid-column:1/3;margin-top:14px;padding-top:10px;border-top:1px solid rgba(38,38,37,.18);font-size:13.5px;min-height:0}#hj-page .hero .cd b{display:inline;font-size:14px;margin-right:8px}}
-@media(max-width:560px){#hj-page .hero .tx .btn{padding:11px 14px;font-size:14.5px;white-space:normal;text-align:center}#hj-page .hero .tx .btn svg{display:none}#hj-page .hero .rds{gap:5px}#hj-page .hero .rd{width:38px;height:38px}#hj-page .hero .tx>p{min-height:4.5em}#hj-page .hero .cd{min-height:4.5em}}
+@media(max-height:760px) and (min-width:861px){#hj-page .hero{--t0:84px}#hj-page .hero .dock{padding:13px 26px}#hj-page .hero .tx>p{font-size:15.5px}#hj-page .hero .cd{font-size:14px}#hj-page .hero .tx .btn{padding:12px 24px;font-size:15.5px}}
+@media(max-width:1240px) and (min-width:861px){#hj-page .hero .dock{grid-template-columns:auto minmax(0,1fr) auto}#hj-page .hero .tx .btn{grid-row:1}#hj-page .hero .rds{grid-column:3;grid-row:2;justify-self:center}}
+@media(max-width:860px){#hj-page .hero{--gut:16px;--t0:80px;--a:calc((100vw - 2*var(--gut))/9.9);min-height:660px}#hj-page .hero :is(h1,.gh) .l1{letter-spacing:.09em;margin-left:.045em}#hj-page .hero :is(h1,.gh) .hw{top:calc(var(--t0) + var(--a)*1.05)}#hj-page .hero :is(h1,.gh) .l3{top:auto;bottom:calc(var(--dk,290px) + clamp(24px,8vh,84px))}
+#hj-page .hero .dock{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;gap:0 8px;width:calc(100vw - 24px);bottom:12px;padding:16px 18px 12px;border-radius:18px}
+#hj-page .hero h2{grid-column:1/3;grid-row:auto;font-size:clamp(22px,6.4vw,36px)}#hj-page .hero .tx>p{grid-column:1/3;grid-row:auto;margin:6px 0 12px;font-size:15.5px}#hj-page .hero .tx .btn{grid-column:1;grid-row:3;justify-self:start;padding:12px 20px;font-size:15.5px;gap:8px}
+#hj-page .hero .rds{grid-row:3;grid-column:2;gap:6px;margin:0}#hj-page .hero .rd{width:42px;height:42px}#hj-page .hero .cd{grid-column:1/3;grid-row:auto;margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.28);font-size:13.5px}#hj-page .hero .cd b{font-size:14px;margin-right:8px}}
+@media(max-width:560px){#hj-page .hero .tx .btn{padding:11px 14px;font-size:14.5px;white-space:normal;text-align:center}#hj-page .hero .tx .btn svg{display:none}#hj-page .hero .rds{gap:5px}#hj-page .hero .rd{width:38px;height:38px}}
 @media(max-width:350px){#hj-page .hero .rds .play{display:none}}
-html.hj-tr #hj-page .hero h1 .art{display:none}
+html.hj-tr #hj-page .hero h1 .art,html.hj-tr #hj-page .hero .gh{display:none}
 html.hj-tr #hj-page .hero h1 .full{z-index:7;left:50%;top:110px;transform:translateX(-50%);width:min(1100px,calc(100vw - 40px));height:auto;overflow:visible;clip-path:none;text-align:center;text-transform:none;font-size:clamp(30px,5vw,84px);line-height:1.35;text-shadow:0 2px 18px rgba(var(--drk),.7)}
-@media(prefers-reduced-motion:reduce){#hj-page .hero .go{-webkit-mask:none;mask:none}#hj-page.js .hero .tx>p,#hj-page.js .hero .tx .btn{opacity:1;transform:none}}
+html.hj-tr #hj-page.js .hero h1 .full{transform-origin:0 50%;animation:h3-fly 1.4s .5s cubic-bezier(.13,.72,.16,1) both}
+@media(prefers-reduced-motion:reduce){#hj-page.js .hero.turn .gh{visibility:hidden}#hj-page .hero .go{-webkit-mask:none;mask:none}#hj-page.js .hero .tx>p,#hj-page.js .hero .tx .btn{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#hj-page *{animation:none!important;transition:none!important}#hj-page.js .shop li{opacity:1;transform:none}#hj-page.js .up,#hj-page.js .ln>span{opacity:1;transform:none}#hj-page.js .story .arch,#hj-page.js .story .say span{background-position:0 0!important}#hj-page .hero .sl.go{-webkit-mask:none;mask:none}#hj-page .band a{flex-wrap:wrap;width:auto}}
 
 /* the journey line at the side */
@@ -621,17 +634,22 @@ html.hj-tr #hj-page .hero h1 .full{z-index:7;left:50%;top:110px;transform:transl
   const TOP = [[0.474,0.474,0.478,0.476,0.476,0.473,0.471,0.469,0.466,0.464,0.464,0.442,0.44,0.425,0.418,0.417,0.415,0.372,0.327,0.328,0.279,0.243,0.204,0.194,0.19,0.165,0.158,0.196,0.202,0.226,0.286,0.347,0.347,0.422,0.423,0.434,0.439,0.437,0.454,0.531,0.532,0.531,0.537,0.537,0.519,0.51,0.502,0.512,0.519,0.514,0.498,0.524,0.522,0.522,0.512,0.524,0.519,0.519,0.483,0.427,0.425,0.393,0.381,0.418,0.451,0.509,0.5,0.488,0.493,0.488,0.486,0.478,0.485,0.503,0.51,0.505,0.473,0.471,0.469,0.483,0.461,0.395,0.413,0.413,0.369,0.354,0.352,0.35,0.35,0.367,0.376,0.362,0.32,0.299,0.321,0.355,0.376,0.423,0.48,0.485],[0.391,0.394,0.396,0.405,0.41,0.415,0.419,0.428,0.431,0.424,0.396,0.372,0.328,0.33,0.301,0.296,0.278,0.276,0.256,0.251,0.238,0.247,0.237,0.247,0.237,0.242,0.227,0.204,0.209,0.195,0.209,0.198,0.213,0.203,0.222,0.204,0.195,0.205,0.188,0.192,0.193,0.178,0.186,0.172,0.144,0.131,0.13,0.096,0.119,0.13,0.133,0.143,0.179,0.197,0.192,0.204,0.2,0.208,0.206,0.215,0.198,0.209,0.197,0.205,0.193,0.205,0.197,0.23,0.236,0.23,0.24,0.23,0.241,0.229,0.241,0.259,0.256,0.254,0.244,0.235,0.22,0.179,0.158,0.162,0.131,0.135,0.103,0.104,0.106,0.09,0.084,0.091,0.079,0.07,0.068,0.068,0.065,0.061,0.048,0.061],[0.387,0.382,0.381,0.376,0.379,0.382,0.375,0.37,0.364,0.359,0.357,0.353,0.35,0.348,0.344,0.339,0.335,0.336,0.335,0.33,0.327,0.326,0.323,0.329,0.327,0.327,0.317,0.255,0.268,0.268,0.261,0.264,0.256,0.258,0.253,0.234,0.225,0.21,0.2,0.221,0.204,0.204,0.207,0.201,0.201,0.194,0.194,0.159,0.16,0.182,0.173,0.175,0.169,0.167,0.144,0.136,0.145,0.142,0.129,0.126,0.13,0.153,0.15,0.142,0.16,0.139,0.064,0.083,0.116,0.15,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319,0.319],[0.404,0.403,0.4,0.399,0.397,0.396,0.394,0.391,0.39,0.388,0.387,0.385,0.382,0.381,0.379,0.378,0.381,0.397,0.412,0.428,0.444,0.459,0.391,0.396,0.441,0.427,0.237,0.233,0.233,0.231,0.23,0.23,0.228,0.227,0.225,0.225,0.224,0.222,0.222,0.221,0.219,0.219,0.218,0.216,0.216,0.215,0.213,0.213,0.216,0.379,0.573,0.573,0.573,0.19,0.185,0.187,0.188,0.188,0.19,0.191,0.193,0.193,0.194,0.196,0.197,0.197,0.199,0.2,0.2,0.201,0.203,0.204,0.204,0.206,0.207,0.209,0.222,0.218,0.219,0.221,0.222,0.224,0.225,0.227,0.228,0.23,0.231,0.233,0.234,0.236,0.237,0.239,0.24,0.241,0.243,0.244,0.246,0.247,0.25,0.255],[0.534,0.544,0.552,0.533,0.479,0.452,0.427,0.41,0.388,0.362,0.339,0.31,0.292,0.26,0.252,0.238,0.26,0.301,0.343,0.382,0.43,0.456,0.457,0.457,0.461,0.466,0.496,0.492,0.492,0.494,0.497,0.476,0.477,0.479,0.481,0.483,0.486,0.519,0.549,0.552,0.539,0.552,0.547,0.541,0.547,0.549,0.547,0.543,0.55,0.528,0.532,0.532,0.536,0.538,0.54,0.54,0.541,0.54,0.421,0.411,0.419,0.417,0.413,0.409,0.407,0.404,0.401,0.399,0.394,0.391,0.389,0.387,0.387,0.384,0.381,0.379,0.372,0.361,0.367,0.364,0.361,0.36,0.358,0.354,0.352,0.35,0.348,0.337,0.334,0.328,0.337,0.356,0.377,0.41,0.428,0.456,0.506,0.507,0.488,0.486]], AR = [2.0416, 1.4733, 1.7768, 1.7768, 1.3333];
   // the big word stands behind the monument: TOP holds the sky line of each photo, AR its shape
   const h1 = $('h1', hero), word = $('.hw', h1), fr = $$('.fr', hero), dock = $('.dock', hero);
+  // two copies of the words fly past when the slide changes
+  const ghosts = ['gh notranslate', 'gh f notranslate'].map(k => { const g = make('div', { className: k, translate: false }); g.setAttribute('aria-hidden', 'true'); g.append(...[...$('.art', h1).children].map(e => e.cloneNode(true))); return g; });
+  fr[0].before(ghosts[0]); dock.before(ghosts[1]);
   word.replaceChildren(...[...word.textContent].map((c, n) => { const i = make('i', { textContent: c }); i.style.setProperty('--n', n); return i; }));
   // every photo is used three times: the scene, a mirrored strip that adds sky, and the monument in front
   sl.forEach((s, n) => { const img = $('img', s); img.decoding = 'sync'; const up = img.cloneNode(), top = img.cloneNode(); up.className = 'up2'; if (n !== 1) $('.bx', s).append(up); $('.bx', fr[n]).append(top); });
   // the sharp photo is swapped in only when it is fully ready, on all layers together, and never in the middle of a change
   const ready = n => { const all = $$('img', sl[n]).concat($$('img', fr[n])), u = all[0].dataset.hi; all.forEach(i => { i.loading = 'eager'; }); if (!u) return; all.forEach(i => delete i.dataset.hi);
-    const big = new Image(); big.src = u; big.decode().then(() => { const put = () => hero.classList.contains('turn') || h1.className === 'out' ? setTimeout(put, 200) : all.forEach(i => { i.src = u; }); put(); }, () => {}); };
+    const big = new Image(); big.src = u; big.decode().then(() => { const put = () => hero.classList.contains('turn') ? setTimeout(put, 200) : all.forEach(i => { i.src = u; }); put(); }, () => {}); };
   // places each photo so that its towers cover only the lower part of the letters
   const FX = [.27, .48, .5, .34, .3], WX = [.5, .4, .5, .5, .5], ZOOM = [1, 1.25, 1, 1, 1], TALL = [1.06, 1, 1, 1.12, 1.16], SKY = [.14, .4, .17, .17, .22];
   const fit = () => {
     const W = hero.clientWidth, H = hero.clientHeight, f = parseFloat(getComputedStyle(word).fontSize), y0 = word.offsetTop + f * .029 - f * .04, cap = f * .7, x0 = word.offsetLeft - word.offsetWidth / 2;
     const L = [...word.children].map(i => [x0 + i.offsetLeft, x0 + i.offsetLeft + i.offsetWidth]); hero.style.setProperty('--dk', H - dock.offsetTop + 'px');
+    // everything flies out of one point: the middle of the big word
+    const vy = y0 + cap / 2; hero.style.setProperty('--vy', vy + 'px'); hero.style.setProperty('--py', vy / H * 100 + '%'); $$('.art>span', h1).forEach(e => e.style.setProperty('--oy', vy - e.offsetTop + 'px'));
     sl.forEach((s, n) => {
       const wide = W > H, h = wide ? Math.max(H * .94, W / AR[n]) * ZOOM[n] : Math.max(H * TALL[n], W / AR[n]), w = h * AR[n], left = Math.min(0, Math.max(W - w, W / 2 - w * (wide ? WX : FX)[n]));
       const over = t => { const c = L.map(([a, b]) => { let q = 0; for (let k = 0; k < 8; k++) { const x = a + (b - a) * (k + .5) / 8, i = Math.max(0, Math.min(99, Math.floor((x - left) / w * 100))); q += Math.max(0, Math.min(1, (y0 + cap - t - TOP[n][i] * h) / cap)); } return q / 8; }); return [Math.max(...c), c.reduce((a, b) => a + b) / 8]; };
@@ -651,10 +669,10 @@ html.hj-tr #hj-page .hero h1 .full{z-index:7;left:50%;top:110px;transform:transl
   };
   const next = n => {
     n = (n + S.length) % S.length; if (busy) { later = n; return; } if (n === at) return; busy = true;
-    const o = at; at = n; ready(n); fill(n); h1.className = 'out';
+    const o = at; at = n; ready(n); fill(n); 
     const end = () => { [sl[o], fr[o]].forEach(e => e.classList.remove('on')); [sl[n], fr[n]].forEach(e => { e.classList.remove('go'); e.classList.add('on'); }); hero.classList.remove('turn'); busy = false; if (later !== null) { const l = later; later = null; if (l !== at) return next(l); } wait(); };
-    const go = () => { [sl[n], fr[n]].forEach(e => e.classList.add('go')); hero.classList.add('turn'); h1.className = 'rise'; };
-    if (calm) { go(); end(); } else setTimeout(() => { go(); setTimeout(end, 1520); }, 560);
+    const go = () => { [sl[n], fr[n]].forEach(e => e.classList.add('go')); hero.classList.add('turn'); h1.style.display = 'none'; h1.offsetWidth; h1.style.display = ''; };
+    if (calm) { go(); end(); } else { go(); setTimeout(end, 1850); }
   };
   const wait = () => { clearTimeout(timer); hero.classList.toggle('auto', auto && seen); dock.classList.toggle('b'); if (seen) setTimeout(() => ready((at + 1) % S.length), 900); if (auto && seen && !document.hidden) timer = setTimeout(() => next(at + 1), 6500); };
   $('.prev', hero).addEventListener('click', () => next(at - 1)); $('.next', hero).addEventListener('click', () => next(at + 1));
