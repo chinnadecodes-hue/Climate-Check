@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Text-only entrances (teal + orange, no logos) for every pop-up.
+Reads page.html (the review page the user uploaded) and school/../scratchpad/school-style-elementor.html,
+writes the new review page and one Elementor file per pop-up into OUT."""
+import os, re
+
+D = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(os.path.join(D, '..'))  # the session scratchpad
+PAGE = open(os.path.join(D, 'page.html')).read()
+SCHOOL = open(os.path.join(D, 'scratchpad', 'school-style-elementor.html')).read()
+
+FONTS = "@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@600;700&display=swap');"
+T, O = '#005656', '#E46D40'
+LS = "'League Spartan','Arial Black',sans-serif"
+PF = "'Playfair Display',Georgia,serif"
+PP = "'Poppins',sans-serif"
+
+def L(word, start=0, cls=''):
+    c = f' class="{cls}"' if cls else ''
+    return ''.join(f'<b{c} style="--i:{start + i}">{ch}</b>' if ch != ' ' else '<b class="sp"> </b>' for i, ch in enumerate(word))
+
+SQUARE_H = '<span class="kx-H" aria-hidden="true"><svg viewBox="0 0 776 1139"><path fill="#DF642C" d="M0 0H263V435H510V0H776V1139H510V700H263V1139H0Z"/></svg></span>'
+
+# ---------------------------------------------------------------- designs
+def trivia_word():
+    return f'<span class="tw tw-tv" aria-hidden="true"><span class="w">{L("TRIVIA")}</span><i class="q">?</i></span>'
+
+def trivia_css(W):
+    return f'''{W} .tw-tv{{display:inline-flex;align-items:flex-end;padding:8px 6px 4px;font:800 54px/1 {LS};letter-spacing:.02em;color:{T};white-space:nowrap}}
+{W} .tw-tv .w{{display:inline-flex;perspective:420px}}
+{W} .tw-tv b{{display:inline-block;font-weight:inherit;transform-origin:50% 60%;backface-visibility:hidden;animation:twFlipIn .6s cubic-bezier(.2,1.4,.4,1) calc(.1s + var(--i) * .08s) both,twFlip 5.2s ease-in-out calc(2.2s + var(--i) * .1s) infinite}}
+{W} .tw-tv .q{{display:inline-block;margin:0 0 -.04em .06em;font:italic 700 1.25em/1 {PF};color:{O};transform-origin:50% 88%;animation:twPop .55s cubic-bezier(.3,1.7,.5,1) .7s both,twThink 2.8s ease-in-out 1.4s infinite}}
+{W} summary:hover .tw-tv b{{color:{O}}}{W} summary:hover .tw-tv .q{{color:{T}}}
+@keyframes twFlipIn{{from{{opacity:0;transform:rotateX(-90deg)}}to{{opacity:1;transform:none}}}}
+@keyframes twFlip{{0%,78%{{transform:rotateX(0)}}90%,100%{{transform:rotateX(360deg)}}}}
+@keyframes twPop{{from{{opacity:0;transform:scale(0) rotate(-40deg)}}to{{opacity:1;transform:none}}}}
+@keyframes twThink{{0%,100%{{transform:rotate(0) translateY(0)}}30%{{transform:rotate(14deg) translateY(-4px)}}60%{{transform:rotate(-8deg) translateY(0)}}}}'''
+
+def dyk_word():
+    return (f'<span class="tw tw-dk" aria-hidden="true"><span class="top">Did you</span>'
+            f'<span class="mid">{L("KNOW")}<i class="q">?</i></span></span>')
+
+def dyk_css(W):
+    return f'''{W} .tw-dk{{display:inline-flex;flex-direction:column;align-items:flex-start;padding:6px 8px 4px;white-space:nowrap;text-align:left}}
+{W} .tw-dk .top{{font:700 17px/1 {PP};letter-spacing:.42em;text-transform:uppercase;color:{O};margin:0 0 4px 3px;animation:twSlideR .6s cubic-bezier(.2,1.2,.4,1) .1s both}}
+{W} .tw-dk .mid{{display:flex;align-items:flex-start;font:800 62px/.95 {LS};color:{T}}}
+{W} .tw-dk .mid b{{display:inline-block;font-weight:inherit;transform-origin:50% 100%;animation:twBounce .6s cubic-bezier(.3,1.8,.5,1) calc(.35s + var(--i) * .09s) both,twNod 4.4s ease-in-out calc(2s + var(--i) * .12s) infinite}}
+{W} .tw-dk .q{{display:inline-block;margin-left:.04em;font:italic 700 1.08em/.9 {PF};color:{O};transform-origin:50% 0;animation:twPop .55s cubic-bezier(.3,1.7,.5,1) .8s both,twSwing 2.4s ease-in-out 1.4s infinite}}
+{W} summary:hover .tw-dk .mid b{{color:{O}}}{W} summary:hover .tw-dk .q{{color:{T}}}
+@keyframes twSlideR{{from{{opacity:0;transform:translateX(-24px)}}to{{opacity:1;transform:none}}}}
+@keyframes twBounce{{0%{{opacity:0;transform:scale(.2) translateY(30px)}}100%{{opacity:1;transform:none}}}}
+@keyframes twNod{{0%,80%,100%{{transform:none}}86%{{transform:scaleY(.86) scaleX(1.08)}}92%{{transform:translateY(-6px)}}}}
+@keyframes twSwing{{0%,100%{{transform:rotate(-14deg)}}50%{{transform:rotate(14deg)}}}}
+@keyframes twPop{{from{{opacity:0;transform:scale(0) rotate(-40deg)}}to{{opacity:1;transform:none}}}}'''
+
+def dm_word():
+    return f'<span class="tw tw-dm" aria-hidden="true"><span class="a">{L("DON’T")}</span><span class="b">{L("MISS", 5)}</span></span>'
+
+def dm_css(W):
+    return f'''{W} .tw-dm{{display:inline-flex;flex-direction:column;align-items:center;padding:10px 8px 6px;white-space:nowrap;transform:rotate(-4deg);animation:twSlam .55s cubic-bezier(.3,1.5,.5,1) .1s both,twThump 3.6s ease-in-out 1.6s infinite}}
+{W} .tw-dm .a{{font:800 34px/1 {LS};letter-spacing:.14em;margin-right:-.14em;color:{T}}}
+{W} .tw-dm .b{{font:800 66px/.9 {LS};letter-spacing:.02em;color:{O}}}
+{W} .tw-dm b{{display:inline-block;font-weight:inherit}}
+{W} .tw-dm .b b{{animation:twJolt 3.6s ease-in-out calc(1.6s + (var(--i) - 5) * .06s) infinite}}
+{W} summary:hover .tw-dm .a{{color:{O}}}{W} summary:hover .tw-dm .b{{color:{T}}}
+@keyframes twSlam{{0%{{opacity:0;transform:scale(2.4) rotate(-12deg)}}70%{{opacity:1;transform:scale(.94) rotate(-3deg)}}100%{{opacity:1;transform:rotate(-4deg)}}}}
+@keyframes twThump{{0%,84%,100%{{transform:rotate(-4deg) scale(1)}}89%{{transform:rotate(-6deg) scale(1.08)}}94%{{transform:rotate(-3deg) scale(.98)}}}}
+@keyframes twJolt{{0%,84%,100%{{transform:none}}89%{{transform:translateY(-7px)}}94%{{transform:translateY(2px)}}}}'''
+
+def tmn_word():
+    return (f'<span class="tw tw-tm" aria-hidden="true"><span class="l1">{L("TOUCH")}<i class="me">me</i></span>'
+            f'<span class="l2">{L("NOT", 6)}</span></span>')
+
+def tmn_css(W):
+    return f'''{W} .tw-tm{{display:inline-flex!important;flex-direction:column!important;align-items:center!important;padding:6px 8px 4px!important;white-space:nowrap!important;cursor:pointer}}
+{W} .tw-tm .l1{{display:flex!important;align-items:baseline!important;font:800 46px/1 {LS}!important;color:{T}!important}}
+{W} .tw-tm .l2{{display:flex!important;font:800 58px/.92 {LS}!important;letter-spacing:.12em!important;margin-right:-.12em!important;color:{O}!important}}
+{W} .tw-tm .me{{display:inline-block!important;margin:0 0 0 .14em!important;font:italic 700 46px/1 {PF}!important;color:{O}!important;animation:twGrow .6s cubic-bezier(.3,1.6,.5,1) calc(.1s + 5 * .07s) both,twFold 5s ease-in-out calc(2.2s + 5 * .08s) infinite!important}}
+{W} .tw-tm b{{display:inline-block!important;font-weight:inherit!important;transform-origin:50% 100%!important;animation:twGrow .6s cubic-bezier(.3,1.6,.5,1) calc(.1s + var(--i) * .07s) both,twFold 5s ease-in-out calc(2.2s + var(--i) * .08s) infinite!important;transition:transform .25s ease!important}}
+{W} .pleach-tmn-trigger:hover .tw-tm b,{W} .pleach-tmn-trigger:hover .tw-tm .me{{animation:none!important;transform:scaleY(.25)!important}}
+@keyframes twGrow{{from{{opacity:0;transform:scaleY(0)}}to{{opacity:1;transform:none}}}}
+@keyframes twFold{{0%,74%,100%{{transform:none}}80%{{transform:scaleY(.2) scaleX(1.12)}}88%{{transform:scaleY(1.06)}}}}'''
+
+def kx_word():
+    return (f'<span class="tw tw-kx" aria-hidden="true"><span class="k">Know the</span>'
+            f'<span class="n">{L("Historian")}</span><span class="who">P. V. Jagadisa Ayyar</span></span>')
+
+def kx_css(W):
+    return f'''{W} .tw-kx{{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px 4px;white-space:nowrap}}
+{W} .tw-kx .k{{font:700 13px/1 {PP};letter-spacing:.46em;margin-right:-.46em;text-transform:uppercase;color:{O};animation:twDrop .5s ease .1s both}}
+{W} .tw-kx .n{{display:flex;margin:6px 0 4px;font:700 50px/1 {PF};color:{T}}}
+{W} .tw-kx .n b{{display:inline-block;font-weight:inherit;animation:twInkIn .55s ease calc(.3s + var(--i) * .07s) both,twGlint 6s ease-in-out calc(2.4s + var(--i) * .1s) infinite}}
+{W} .tw-kx .who{{font:italic 700 18px/1.2 {PF};color:{O};animation:twRise .5s ease 1.1s both}}
+{W} summary:hover .tw-kx .n b{{color:{O}}}
+@keyframes twDrop{{from{{opacity:0;transform:translateY(-10px)}}to{{opacity:1;transform:none}}}}
+@keyframes twRise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
+@keyframes twInkIn{{from{{opacity:0;filter:blur(6px);transform:translateX(-8px)}}to{{opacity:1;filter:none;transform:none}}}}
+@keyframes twGlint{{0%,82%,100%{{color:{T}}}88%{{color:{O}}}}}'''
+
+def ka_word():
+    return (f'<span class="tw tw-ka" aria-hidden="true"><span class="k">Know the</span>'
+            f'<span class="n">{L("ARCHAEOLOGIST")}</span><span class="who">Dr. Ghulam Yazdani</span></span>')
+
+def ka_css(W):
+    return f'''{W} .tw-ka{{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px 4px;white-space:nowrap}}
+{W} .tw-ka .k{{font:700 13px/1 {PP};letter-spacing:.46em;margin-right:-.46em;text-transform:uppercase;color:{T};animation:twDrop .5s ease .1s both}}
+{W} .tw-ka .n{{display:flex;margin:8px 0 6px;font:800 34px/1 {LS};letter-spacing:.02em;color:{O}}}
+{W} .tw-ka .n b{{display:inline-block;font-weight:inherit;transform-origin:50% 100%;animation:twDig .6s cubic-bezier(.2,1.3,.4,1) calc(.25s + var(--i) * .06s) both,twDust 4.8s ease-in-out calc(2.2s + var(--i) * .07s) infinite}}
+{W} .tw-ka .who{{font:italic 700 18px/1.2 {PF};color:{T};animation:twRise .5s ease 1.2s both}}
+{W} summary:hover .tw-ka .n b{{color:{T}}}
+@keyframes twDrop{{from{{opacity:0;transform:translateY(-10px)}}to{{opacity:1;transform:none}}}}
+@keyframes twRise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
+@keyframes twDig{{from{{opacity:0;filter:blur(5px);transform:translateY(80%)}}to{{opacity:1;filter:none;transform:none}}}}
+@keyframes twDust{{0%,80%,100%{{transform:none}}85%{{transform:rotate(-6deg) translateY(-3px)}}90%{{transform:rotate(4deg)}}95%{{transform:rotate(-1deg)}}}}'''
+
+REDUCED = '@media (prefers-reduced-motion:reduce){{{W} .tw,{W} .tw *{{animation:none!important}}}}'
+
+# widget id, summary class, close class, zone class, word, css, file
+SPEC = {
+ 's-ticket':   dict(W='#btv-widget',  S='btv-stage', X='btv-x', Z='btv-zone', word=trivia_word, css=trivia_css, f='trivia-ticket-elementor.html'),
+ 's-stamp':    dict(W='#btvs-widget', S='btv-stage', X='btv-x', Z='btv-zone', word=trivia_word, css=trivia_css, f='trivia-stamp-elementor.html'),
+ 's-note':     dict(W='#btvn-widget', S='btv-stage', X='btv-x', Z='btv-zone', word=trivia_word, css=trivia_css, f='trivia-banknote-elementor.html'),
+ 's-portrait': dict(W='#dykc-widget', S='dyk-stage', X='dyk-x', Z='dyk-zone', word=dyk_word,    css=dyk_css,    f='did-you-know-crown-elementor.html'),
+ 's-petal':    dict(W='#dm-widget',   S='dm-icon',   X='dm-x',  Z='dm-zone',  word=dm_word,     css=dm_css,     f='dont-miss-elementor.html'),
+ 's-hist':     dict(W='#kx-widget',   S='kx-icon',   X='kx-x',  Z='kx-zone',  word=kx_word,     css=kx_css,     f='know-the-historian-elementor.html'),
+ 's-arch':     dict(W='#ka-widget',   S='ka-icon',   X='ka-x',  Z='ka-zone',  word=ka_word,     css=ka_css,     f='know-the-archaeologist-elementor.html'),
+}
+
+def textify_summary(code, sp):
+    W, S, X, Z = sp['W'], sp['S'], sp['X'], sp['Z']
+    m = re.search(r'<summary class="' + S + r'"[^>]*>', code)
+    assert m, S
+    code = code[:m.end()] + sp['word']() + code[m.end():]
+    css = f'''<style>
+{FONTS}
+/* ---------- text-only entrance: no logo, just the name in teal and orange ---------- */
+{W} .{S} > :not(.tw):not(.{X}){{display:none!important}}
+{W} .{S}{{display:flex!important;justify-content:center;align-items:center}}
+{W} .{Z}[open] .tw{{visibility:hidden}}
+{W} .{Z} .{S} > .tw.tw{{display:inline-flex!important}}
+{W} .tw{{cursor:pointer;-webkit-tap-highlight-color:transparent}}
+{sp['css'](W)}
+{REDUCED.format(W=W)}
+</style>'''
+    return code + css
+
+def widget_code(sec):
+    a = sec.index('<div class="row-trigger">') + len('<div class="row-trigger">')
+    b = sec.rindex('</div>')
+    return a, b
+
+page = PAGE
+files = {}
+for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
+    sid = m.group(1)
+    j = page.index('</section>', page.index(m.group(0)))
+    start = page.index(m.group(0)) + len(m.group(0))
+    sec = page[start:j]
+    a, b = widget_code(sec)
+    code = sec[a:b]
+    if sid == 's-wide':
+        W = '#pleach-tmn-wrapper'
+        i = code.index('<div class="pleach-tmn-trigger">') + len('<div class="pleach-tmn-trigger">')
+        code = code[:i] + tmn_word() + code[i:]
+        code = code.replace('<!-- ELEMENTOR HTML WIDGET START:', '<style>\n' + FONTS + f'\n/* ---------- text-only entrance: no hand icon, just the name in teal and orange ---------- */\n{W} .pleach-tmn-trigger > :not(.tw){{display:none!important}}\n' + tmn_css(W) + '\n' + REDUCED.format(W=W) + '\n</style>\n<!-- ELEMENTOR HTML WIDGET START:', 1)
+        f = 'touch-me-not-elementor.html'
+    else:
+        sp = SPEC[sid]
+        code = textify_summary(code, sp)
+        if sid == 's-hist':
+            img = '<img class="kx-tint" src="https://heritejindia.com/wp-content/uploads/2026/12/Historian-Icon.png" alt="">'
+            code = code.replace(img, SQUARE_H)  # the one left is the card's small label
+            code += ('<style>#kx-widget .kx-H{position:relative;z-index:1;display:grid;place-items:center;color:#DF642C}'
+                     '#kx-widget .kx-kick .kx-H{width:20px;height:20px}#kx-widget .kx-kick .kx-H svg{display:block;width:auto;height:15px}</style>')
+        f = sp['f']
+    page = page[:start] + sec[:a] + code + sec[b:] + page[j:]
+    std = code.replace('<div data-card="right" id="btvn-widget"', '<div id="btvn-widget"', 1)
+    files[f] = std
+
+# School & Style row (new, row 09)
+row = f'''<section class="row " id="s-school">
+  <div class="row-copy">
+    <span class="row-num">09</span>
+    <h2>School &amp; Style</h2>
+    <p class="row-shape"><span class="shape-ic"><svg viewBox="0 0 40 28"><path d="M6 2h28l4 4v16l-4 4H6l-4-4V6z"/></svg></span>Card opens as a <b>blueprint sheet</b></p>
+    <p class="row-blurb">The architecture note for the temple, drawn like an architect's sheet with cut corners.</p>
+  </div>
+  <div class="row-trigger">{SCHOOL}</div>
+</section>
+'''
+k = page.rindex('</section>') + len('</section>\n')
+page = page[:k] + row + page[k:]
+files['school-style-elementor.html'] = SCHOOL
+
+# relabel blurbs that still talk about icons
+
+
+BLURB = {
+ 's-ticket': 'Entrance: just the word TRIVIA in teal with an orange question mark. The letters flip like a scoreboard. Its card is a cinema ticket.',
+ 's-portrait': 'Entrance: DID YOU in orange over a big teal KNOW, with an orange question mark that swings. Its card is the tall orange poster.',
+ 's-petal': 'Entrance: DON\u2019T in teal and MISS in orange, slammed down like a rubber stamp that thumps on a loop. Its card is shaped like a petal.',
+ 's-wide': 'Entrance: TOUCH in teal and me NOT in orange. The letters fold shut like the touch-me-not plant, and fold when you hover. Its card is a cinema-wide strip.',
+ 's-hist': 'Entrance: KNOW THE in orange over Historian in teal, with his name below. The letters ink in one by one. Its card opens a book that turns its pages.',
+ 's-arch': 'Entrance: KNOW THE in teal over ARCHAEOLOGIST in orange, with his name below. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
+ 's-stamp': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on one big perforated stamp with a postmark.',
+ 's-note': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on a banknote with a security thread.',
+}
+for sid, txt in BLURB.items():
+    i = page.index(f'id="{sid}"'); a = page.index('<p class="row-blurb">', i) + len('<p class="row-blurb">'); b = page.index('</p>', a)
+    page = page[:a] + txt + page[b:]
+# review page only: the School & Style row sits on the right, so open its card toward the left there
+page = page.replace('</head>', """<style>
+#s-school #ss-widget .ss-card{left:auto;right:0;transform:none}
+#s-school #ss-widget .ss-zone[open] .ss-card{animation-name:ssCardInR}
+#s-school #ss-widget .ss-zone[open] .ss-x{left:auto;right:16px}
+@keyframes ssCardInR{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:760px){#s-school #ss-widget .ss-card{left:50%;right:auto;transform:translateX(-50%)}#s-school #ss-widget .ss-zone[open] .ss-card{animation-name:ssCardIn}#s-school #ss-widget .ss-zone[open] .ss-x{left:calc(50% + var(--sw) / 2 - 48px);right:auto}}
+</style>
+</head>""", 1)
+
+open(os.path.join(OUT, 'popup-shapes-preview.html'), 'w').write(page)
+for f, c in files.items():
+    open(os.path.join(OUT, f), 'w').write(c)
+print('page', len(page)); [print(' ', f, len(c)) for f, c in files.items()]
