@@ -1,17 +1,11 @@
 <!-- ======================================================= -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@600;700&display=swap');
-/* ---------- text-only entrance: no hand icon, just the name in teal and orange ---------- */
-#pleach-tmn-wrapper .pleach-tmn-trigger > :not(.tw){display:none!important}
-#pleach-tmn-wrapper .tw-tm{display:inline-flex!important;flex-direction:column!important;align-items:center!important;padding:6px 8px 4px!important;white-space:nowrap!important;cursor:pointer}
-#pleach-tmn-wrapper .tw-tm .l1{display:flex!important;align-items:baseline!important;font:800 46px/1 'League Spartan','Arial Black',sans-serif!important;color:#005656!important}
-#pleach-tmn-wrapper .tw-tm .l2{display:flex!important;font:800 58px/.92 'League Spartan','Arial Black',sans-serif!important;letter-spacing:.12em!important;margin-right:-.12em!important;color:#E46D40!important}
-#pleach-tmn-wrapper .tw-tm .me{display:inline-block!important;margin:0 0 0 .14em!important;font:italic 700 46px/1 'Playfair Display',Georgia,serif!important;color:#E46D40!important;animation:twGrow .6s cubic-bezier(.3,1.6,.5,1) calc(.1s + 5 * .07s) both,twFold 5s ease-in-out calc(2.2s + 5 * .08s) infinite!important}
-#pleach-tmn-wrapper .tw-tm b{display:inline-block!important;font-weight:inherit!important;transform-origin:50% 100%!important;animation:twGrow .6s cubic-bezier(.3,1.6,.5,1) calc(.1s + var(--i) * .07s) both,twFold 5s ease-in-out calc(2.2s + var(--i) * .08s) infinite!important;transition:transform .25s ease!important}
-#pleach-tmn-wrapper .pleach-tmn-trigger:hover .tw-tm b,#pleach-tmn-wrapper .pleach-tmn-trigger:hover .tw-tm .me{animation:none!important;transform:scaleY(.25)!important}
-@keyframes twGrow{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
-@keyframes twFold{0%,74%,100%{transform:none}80%{transform:scaleY(.2) scaleX(1.12)}88%{transform:scaleY(1.06)}}
-@media (prefers-reduced-motion:reduce){#pleach-tmn-wrapper .tw,#pleach-tmn-wrapper .tw *{animation:none!important}}
+/* ---------- no hand icon: just TOUCH ME, and Not appears on hover as before ---------- */
+#pleach-tmn-wrapper .pleach-tmn-circle{display:none!important}
+#pleach-tmn-wrapper .pleach-tmn-trigger-inner{gap:.35rem!important}
+#pleach-tmn-wrapper .pleach-tmn-touch-text{font-size:1.6rem!important;letter-spacing:.14em!important}
+#pleach-tmn-wrapper .pleach-tmn-strike-horizontal{height:3px!important}
+#pleach-tmn-wrapper .pleach-tmn-breathe{font-size:2.3rem!important}
 </style>
 <!-- ELEMENTOR HTML WIDGET START: TOUCH ME NOT with a WIDE LANDSCAPE card (trigger unchanged) -->
 <!-- Copy everything from here down to the END comment.      -->
@@ -756,7 +750,7 @@
     " style="display:none !important;" aria-hidden="true" alt="">
 
     <!-- Inline Trigger Button (Radial Design) -->
-    <div class="pleach-tmn-trigger"><span class="tw tw-tm" aria-hidden="true"><span class="l1"><b style="--i:0">T</b><b style="--i:1">O</b><b style="--i:2">U</b><b style="--i:3">C</b><b style="--i:4">H</b><i class="me">me</i></span><span class="l2"><b style="--i:6">N</b><b style="--i:7">O</b><b style="--i:8">T</b></span></span>
+    <div class="pleach-tmn-trigger">
         <div class="pleach-tmn-trigger-inner">
 
             <!-- Circular Animated Icon -->

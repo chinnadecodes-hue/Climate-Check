@@ -120,8 +120,6 @@ SPEC = {
  's-ticket':   dict(W='#btv-widget',  S='btv-stage', X='btv-x', Z='btv-zone', word=trivia_word, css=trivia_css, f='trivia-ticket-elementor.html'),
  's-stamp':    dict(W='#btvs-widget', S='btv-stage', X='btv-x', Z='btv-zone', word=trivia_word, css=trivia_css, f='trivia-stamp-elementor.html'),
  's-note':     dict(W='#btvn-widget', S='btv-stage', X='btv-x', Z='btv-zone', word=trivia_word, css=trivia_css, f='trivia-banknote-elementor.html'),
- 's-portrait': dict(W='#dykc-widget', S='dyk-stage', X='dyk-x', Z='dyk-zone', word=dyk_word,    css=dyk_css,    f='did-you-know-crown-elementor.html'),
- 's-petal':    dict(W='#dm-widget',   S='dm-icon',   X='dm-x',  Z='dm-zone',  word=dm_word,     css=dm_css,     f='dont-miss-elementor.html'),
  's-hist':     dict(W='#kx-widget',   S='kx-icon',   X='kx-x',  Z='kx-zone',  word=kx_word,     css=kx_css,     f='know-the-historian-elementor.html'),
  's-arch':     dict(W='#ka-widget',   S='ka-icon',   X='ka-x',  Z='ka-zone',  word=ka_word,     css=ka_css,     f='know-the-archaeologist-elementor.html'),
 }
@@ -158,11 +156,31 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
     sec = page[start:j]
     a, b = widget_code(sec)
     code = sec[a:b]
-    if sid == 's-wide':
+    if sid == 's-portrait':
+        f = 'did-you-know-crown-elementor.html'   # the words DID YOU KNOW? stay exactly as they were
+    elif sid == 's-petal':
+        # keep the DON'T MISS letters exactly as they were; drop the museum, pin and birds
+        k = code.index('class="dm-lt')
+        v = code.rindex('<svg class="dm-sv" viewBox="0 0 1254 1254"', 0, k)
+        code = code[:v] + code[v:].replace('viewBox="0 0 1254 1254"', 'viewBox="770 360 490 610"', 1)
+        code += '''<style>
+/* ---------- text-only entrance: no museum or pin, just the words DON'T MISS ---------- */
+#dm-widget .dm-icon .dm-sv:not(:has(.dm-lt)),#dm-widget .dm-icon .dm-bird,#dm-widget .dm-icon .dm-ic > :not(.dm-sv){display:none!important}
+#dm-widget .dm-icon .dm-ic{display:flex!important;justify-content:center;width:auto!important;height:auto!important;margin:0 auto!important}
+#dm-widget .dm-icon .dm-sv:has(.dm-lt){position:static!important;display:block!important;width:120px!important;height:150px!important;inset:auto!important;transform:none!important}
+</style>'''
+        f = 'dont-miss-elementor.html'
+    elif sid == 's-wide':
         W = '#pleach-tmn-wrapper'
-        i = code.index('<div class="pleach-tmn-trigger">') + len('<div class="pleach-tmn-trigger">')
-        code = code[:i] + tmn_word() + code[i:]
-        code = code.replace('<!-- ELEMENTOR HTML WIDGET START:', '<style>\n' + FONTS + f'\n/* ---------- text-only entrance: no hand icon, just the name in teal and orange ---------- */\n{W} .pleach-tmn-trigger > :not(.tw){{display:none!important}}\n' + tmn_css(W) + '\n' + REDUCED.format(W=W) + '\n</style>\n<!-- ELEMENTOR HTML WIDGET START:', 1)
+        code = code.replace('<!-- ELEMENTOR HTML WIDGET START:', '<style>' + f'''
+/* ---------- no hand icon: just TOUCH ME, and Not appears on hover as before ---------- */
+{W} .pleach-tmn-circle{{display:none!important}}
+{W} .pleach-tmn-trigger-inner{{gap:.35rem!important}}
+{W} .pleach-tmn-touch-text{{font-size:1.6rem!important;letter-spacing:.14em!important}}
+{W} .pleach-tmn-strike-horizontal{{height:3px!important}}
+{W} .pleach-tmn-breathe{{font-size:2.3rem!important}}
+</style>
+<!-- ELEMENTOR HTML WIDGET START:''', 1)
         f = 'touch-me-not-elementor.html'
     else:
         sp = SPEC[sid]
@@ -197,9 +215,8 @@ files['school-style-elementor.html'] = SCHOOL
 
 BLURB = {
  's-ticket': 'Entrance: just the word TRIVIA in teal with an orange question mark. The letters flip like a scoreboard. Its card is a cinema ticket.',
- 's-portrait': 'Entrance: DID YOU in orange over a big teal KNOW, with an orange question mark that swings. Its card is the tall orange poster.',
- 's-petal': 'Entrance: DON\u2019T in teal and MISS in orange, slammed down like a rubber stamp that thumps on a loop. Its card is shaped like a petal.',
- 's-wide': 'Entrance: TOUCH in teal and me NOT in orange. The letters fold shut like the touch-me-not plant, and fold when you hover. Its card is a cinema-wide strip.',
+ 's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
+ 's-wide': 'Entrance: just the words TOUCH ME, without the hand. Hover and they are struck through and Not appears, as before. Its card is a cinema-wide strip.',
  's-hist': 'Entrance: KNOW THE in orange over Historian in teal, with his name below. The letters ink in one by one. Its card opens a book that turns its pages.',
  's-arch': 'Entrance: KNOW THE in teal over ARCHAEOLOGIST in orange, with his name below. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
  's-stamp': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on one big perforated stamp with a postmark.',
