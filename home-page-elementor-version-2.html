@@ -33,12 +33,26 @@
 #hj-page .hero{height:100vh;height:min(100svh,1000px);min-height:620px;overflow:hidden;background:#1d1b19;color:var(--cream)}
 #hj-page .hero .sl{position:absolute;inset:0;visibility:hidden;overflow:hidden}
 #hj-page .hero .sl.on,#hj-page .hero .sl.go{visibility:visible}
-#hj-page .hero .sl.go{z-index:1;-webkit-mask:var(--petal) 50% 30%/auto 0 no-repeat;mask:var(--petal) 50% 30%/auto 0 no-repeat;animation:hp-open 1.5s cubic-bezier(.7,0,.3,1) forwards}
-@keyframes hp-open{0%{-webkit-mask-size:auto 0;mask-size:auto 0}35%{-webkit-mask-size:auto 34vh;mask-size:auto 34vh}100%{-webkit-mask-size:auto 480vh;mask-size:auto 480vh}}
+#hj-page .hero .sl.go{z-index:1;-webkit-mask:var(--petal) 50% 30%/auto 0 no-repeat;mask:var(--petal) 50% 30%/auto 0 no-repeat;animation:hp-open 2.1s linear forwards}
+@keyframes hp-open{0%{-webkit-mask-size:auto 0;mask-size:auto 0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}32%{-webkit-mask-size:auto calc(var(--pt)*1);mask-size:auto calc(var(--pt)*1);animation-timing-function:linear}46%{-webkit-mask-size:auto calc(var(--pt)*1*1.07);mask-size:auto calc(var(--pt)*1*1.07);animation-timing-function:cubic-bezier(.75,0,.35,1)}100%{-webkit-mask-size:auto 480vh;mask-size:auto 480vh}}
+/* the petal that opens the next slide: a bright photo with a glowing edge, while the title steps back for a moment */
+#hj-page .hero{--pt:min(60vh,82vw)}
+#hj-page .hero .edge{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1.2 38 36'%3E%3Cpath fill='none' stroke='%23FF7A4F' stroke-opacity='.28' stroke-width='2.2' stroke-linejoin='round' d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3Cpath fill='none' stroke='%23FF7A4F' stroke-width='.72' stroke-linejoin='round' d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3C/svg%3E") 50% 30%/auto 0 no-repeat}
+#hj-page .hero .edge+.edge{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1.2 38 36'%3E%3Cpath fill='none' stroke='%23FFE3D2' stroke-width='.35' stroke-linejoin='round' d='M0 15.500C1 6 8 0 17 0s16 6 17 15.500C26 15.500 19.500 21 17 32 14.500 21 8 15.500 0 15.500z'/%3E%3C/svg%3E")}
+#hj-page .hero.turn .edge{visibility:visible;animation:hp-edge 2.1s linear both}
+#hj-page .hero.turn .edge+.edge{animation:hp-echo 2.1s linear both}
+@keyframes hp-edge{0%{background-size:auto 0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}32%{background-size:auto calc(var(--pt)*1.125);animation-timing-function:linear}46%{background-size:auto calc(var(--pt)*1.125*1.07);animation-timing-function:cubic-bezier(.75,0,.35,1)}100%{background-size:auto 540vh}}
+@keyframes hp-echo{0%{background-size:auto 0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}32%{background-size:auto calc(var(--pt)*1.3);animation-timing-function:linear}46%{background-size:auto calc(var(--pt)*1.3*1.07);animation-timing-function:cubic-bezier(.75,0,.35,1)}100%{background-size:auto 624vh}}
+/* the new photo opens above the dark layer in its real colours; its own dark layer then fades in */
+#hj-page .hero.turn .sl.go{z-index:3}
+#hj-page .hero.turn .sl.go::after{animation:hp-shade 2.1s linear both}
+@keyframes hp-shade{0%,46%{opacity:.12}92%,100%{opacity:1}}
+#hj-page .hero.turn h1{animation:hp-dip 2.1s ease both}
+@keyframes hp-dip{0%{opacity:1}13%,44%{opacity:.06}58%,100%{opacity:1}}
 #hj-page .hero .sl img{width:100%;height:100%;object-fit:cover}
 #hj-page .hero .on img,#hj-page .hero .go img{animation:hp-zoom 9s linear both}
 @keyframes hp-zoom{from{transform:scale(1.02)}to{transform:scale(1.13)}}
-#hj-page .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(24,20,17,.3),rgba(24,20,17,.3)),radial-gradient(ellipse 75% 42% at 50% 38%,rgba(24,20,17,.5),rgba(24,20,17,0)),linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.12) 24%),linear-gradient(60deg,rgba(24,20,17,.9) 0,rgba(24,20,17,.5) 34%,rgba(24,20,17,0) 64%),linear-gradient(0deg,rgba(24,20,17,.75) 0,rgba(24,20,17,0) 38%)}
+#hj-page .hero::after,#hj-page .hero .sl.go::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(24,20,17,.3),rgba(24,20,17,.3)),radial-gradient(ellipse 75% 42% at 50% 38%,rgba(24,20,17,.5),rgba(24,20,17,0)),linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.12) 24%),linear-gradient(60deg,rgba(24,20,17,.9) 0,rgba(24,20,17,.5) 34%,rgba(24,20,17,0) 64%),linear-gradient(0deg,rgba(24,20,17,.75) 0,rgba(24,20,17,0) 38%)}
 #hj-page .hero .in{z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
 /* the big line: HERITAGE as wide as the page; every letter rolls over when the slide changes */
 #hj-page .hero h1{--s:min(calc((min(100vw,1340px) - 40px)/5.56),calc((max(100vh,620px) - 460px)*.7));flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:88px;font:700 var(--s)/1 Cinzel,serif;text-transform:uppercase;color:var(--cream)}
@@ -47,7 +61,7 @@
 html.hj-tr #hj-page .hero h1 .art{display:none}
 html.hj-tr #hj-page .hero h1 .full{position:static;width:auto;height:auto;clip-path:none;text-align:center;text-transform:none;max-width:16em}
 html.hj-tr #hj-page .hero h1 .full>span{display:block}
-html.hj-tr #hj-page .hero h1.first .full>span,html.hj-tr #hj-page .hero h1.roll .full>span{animation:hp-rise 1.1s .3s cubic-bezier(.2,.75,.2,1) both}
+html.hj-tr #hj-page .hero h1.first .full>span,html.hj-tr #hj-page .hero h1.roll .full>span{animation:hp-rise 1.1s .3s cubic-bezier(.2,.75,.2,1) both}html.hj-tr #hj-page .hero h1.roll .full>span{animation-delay:.9s}
 #hj-page .hero h2{font:600 clamp(21px,2.1vw,34px)/1.2 Cinzel,serif;text-transform:uppercase;color:var(--cream)}
 #hj-page .hero h2 .ln:last-child{color:#FF9A72}
 #hj-page .hero .tx>p{max-width:27em;margin:12px 0 20px;font-size:16px;line-height:1.6;color:#F1EEE7}
@@ -202,7 +216,7 @@ html.hj-tr #hj-page .hero h1.first .full>span,html.hj-tr #hj-page .hero h1.roll 
 
 }
 @media(max-width:860px){
-#hj-page .hero::after{background:linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.6) 22%,rgba(24,20,17,.72) 52%,rgba(24,20,17,.9))}#hj-page .hero h1{--s:calc((100vw - 40px)/5.56);padding-top:72px}#hj-page .hero h1 .rw{font-size:.36em;letter-spacing:.02em}#hj-page .hero h1 .w{margin:.1em 0 .13em}#hj-page .hero .tx>p{margin:8px 0 16px}
+#hj-page .hero::after,#hj-page .hero .sl.go::after{background:linear-gradient(180deg,rgba(24,20,17,.5) 0,rgba(24,20,17,.6) 22%,rgba(24,20,17,.72) 52%,rgba(24,20,17,.9))}#hj-page .hero h1{--s:calc((100vw - 40px)/5.56);padding-top:72px}#hj-page .hero h1 .rw{font-size:.36em;letter-spacing:.02em}#hj-page .hero h1 .w{margin:.1em 0 .13em}#hj-page .hero .tx>p{margin:8px 0 16px}
 #hj-page .hero .in{padding-bottom:26px}#hj-page .hero .ft{flex-wrap:wrap;gap:12px 20px;margin-top:28px}#hj-page .hero .cd{flex:1 0 100%;font-size:14.5px;min-height:4.8em}#hj-page .hero .rds{margin-left:auto;gap:8px}#hj-page .hero .rd{width:44px;height:44px}
 #hj-page .story .in,#hj-page .blog .g{grid-template-columns:minmax(0,1fr)}#hj-page .story .arch{width:min(100%,400px);margin:auto}
 #hj-page .soon .hd{grid-template-columns:minmax(0,1fr)}#hj-page .soon .rds{display:none}
@@ -240,8 +254,8 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
 #hj-page .hero h1 .g2 u{width:100%;color:#F9E3D2}
 @supports (background-clip:text) or (-webkit-background-clip:text){#hj-page.js .hero h1 .g2 u{color:transparent;background-color:#F9E3D2;background-position:50% 42%;background-size:cover;-webkit-background-clip:text;background-clip:text;filter:saturate(1.35) drop-shadow(0 0 .006em #FFF3E8) drop-shadow(0 0 .006em #FFF3E8) drop-shadow(0 0 .006em #FFF3E8)}}
 #hj-page .hero h1.first .n{animation:hp-from 1.25s calc(.2s + var(--n)*.13s) cubic-bezier(.16,.8,.2,1) both}
-#hj-page .hero h1.roll .n{animation:hp-from 1.2s calc(.15s + var(--n)*.12s) cubic-bezier(.7,0,.12,1) both}
-#hj-page .hero h1.roll .o{visibility:visible;animation:hp-away 1.2s calc(.15s + var(--n)*.12s) cubic-bezier(.7,0,.12,1) both}
+#hj-page .hero h1.roll .n{animation:hp-from 1.1s calc(.72s + var(--n)*.09s) cubic-bezier(.7,0,.12,1) both}
+#hj-page .hero h1.roll .o{visibility:visible;animation:hp-away 1.1s calc(.72s + var(--n)*.09s) cubic-bezier(.7,0,.12,1) both}
 @keyframes hp-from{from{transform:translateX(calc(var(--s2)*112%))}to{transform:none}}
 @keyframes hp-away{from{transform:none}to{transform:translateX(calc(var(--s2)*-112%))}}
 @media(max-width:860px){#hj-page .hero h1{--w:min(calc(100vw - 40px),calc(min(100vh,1000px) - 480px));padding-top:72px}
@@ -601,7 +615,7 @@ html.hj-tr #hj-page .hero h1 .art{display:none}html.hj-tr #hj-page .hero h1{font
   const glass = (u, img) => { u.style.backgroundImage = `linear-gradient(rgba(255,216,188,.42),rgba(255,205,170,.42)),url("${img.currentSrc || img.src}")`; };
   $$('.pt', h1).forEach((e, k) => { const t = e.textContent; e.style.setProperty('--n', k); e.style.setProperty('--s2', k % 2 ? 1 : -1); e.replaceChildren(make('u', { className: 'n', textContent: t }), make('u', { className: 'o', textContent: t })); });
   const roll = () => { const n = $('.n', pane); $('.o', pane).style.backgroundImage = n.style.backgroundImage; glass(n, $('img', sl[at])); h1.classList.remove('first', 'roll'); h1.offsetWidth; h1.classList.add('roll'); };
-  let at = 0, busy = false, auto = !calm, seen = true, timer;
+  let at = 0, busy = false, later = null, auto = !calm, seen = true, timer;
   glass($('.n', pane), $('img', sl[0])); h1.classList.add('first');
   sl.forEach((s, i) => $('img', s).addEventListener('load', () => { if (i === at) glass($('.n', pane), $('img', s)); }));
   const fill = n => {
@@ -611,13 +625,14 @@ html.hj-tr #hj-page .hero h1 .art{display:none}html.hj-tr #hj-page .hero h1{font
     const go = $('.btn', box); go.href = u; go.replaceChildren(...w(), ' ', go.querySelector('svg'));
     const kb = make('b', {}); kb.append(...k()); card.replaceChildren(kb, ...c()); box.classList.remove('see'); box.offsetWidth; requestAnimationFrame(() => box.classList.add('see'));
   };
+  sl.at(-1).after(make('div', { className: 'edge' }), make('div', { className: 'edge' }));
   const next = n => {
-    n = (n + S.length) % S.length; if (busy || n === at) return; busy = true;
+    n = (n + S.length) % S.length; if (busy) { later = n; return; } if (n === at) return; busy = true;
     const from = sl[at], to = sl[n]; at = n; sharp($('img', to)); fill(n); roll();
-    const end = () => { from.classList.remove('on'); to.classList.remove('go'); to.classList.add('on'); busy = false; wait(); };
-    to.classList.add('go'); if (calm) end(); else setTimeout(end, 1520);
+    const end = () => { from.classList.remove('on'); to.classList.remove('go'); to.classList.add('on'); hero.classList.remove('turn'); busy = false; if (later !== null) { const l = later; later = null; if (l !== at) return next(l); } wait(); };
+    to.classList.add('go'); if (calm) end(); else { hero.classList.add('turn'); setTimeout(end, 2110); }
   };
-  const wait = () => { clearTimeout(timer); if (auto && seen && !document.hidden) timer = setTimeout(() => next(at + 1), 6500); };
+  const wait = () => { clearTimeout(timer); if (seen) setTimeout(() => sharp($('img', sl[(at + 1) % S.length])), 900); if (auto && seen && !document.hidden) timer = setTimeout(() => next(at + 1), 6500); };
   $('.prev', hero).addEventListener('click', () => next(at - 1)); $('.next', hero).addEventListener('click', () => next(at + 1));
   const showPlay = () => { play.setAttribute('aria-label', auto ? 'Pause slides' : 'Play slides'); $('path', play).setAttribute('d', auto ? 'M9 6v12M15 6v12' : 'M8 5.500l10 6.500-10 6.500z'); };
   play.addEventListener('click', () => { auto = !auto; showPlay(); wait(); }); showPlay();
