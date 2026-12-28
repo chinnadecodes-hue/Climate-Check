@@ -102,6 +102,7 @@ html.hj-tr #hj-page .hero h1.first .full>span,html.hj-tr #hj-page .hero h1.roll 
 #hj-page .story .arch{aspect-ratio:46/64}
 #hj-page.js .story .arch{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.2,.75,.2,1)}#hj-page.js .story .see .arch,#hj-page.js .story .arch.see{clip-path:inset(0)}
 #hj-page .story .arch img{position:absolute;left:0;top:0;width:100%;height:auto;min-height:118%;object-fit:cover;will-change:transform}
+#hj-page .story .arch canvas{position:absolute;left:0;top:0;width:100%;will-change:transform}
 
 /* 3 the map section keeps its own styles; its states appear one after another */
 #hj-home.wait .map [data-s],#hj-home.wait .map .l0{opacity:0}
@@ -673,13 +674,69 @@ html.hj-tr #hj-page font{background:none!important;box-shadow:none!important}
   }
   let last = scrollY, sway = 0;
 
+  // our story: the drawing itself moves slowly. Every person, bull, tree and monument has its own gentle turn.
+  // place (x, y, size), pivot, turn, growth and shift of each figure, on a 1600 wide copy of the artwork
+  const FIG = '895,702.5,40,55.5,895,738,55,12,0,0;895,643,30,33,895,676,170,0,4,2;985,702.5,40,55.5,985,738,55,12,0,0;985,643,30,33,985,676,170,0,4,2;1060,705,40,53,1060,738,55,12,0,0;1060,648,30,33,1060,681,170,0,4,2;1145,706,40,52,1145,738,55,12,0,0;1145,650,30,33,1145,683,170,0,4,2;762,1314.5,38,65.5,762,1360,55,12,0,0;762,1245,30,33,762,1278,170,0,4,2;835,1319.5,38,60.5,835,1360,55,12,0,0;835,1255,30,33,835,1288,170,0,4,2;925,1317,38,63,925,1360,55,12,0,0;925,1250,30,33,925,1283,170,0,4,2;1003,1323.5,38,56.5,1003,1360,55,12,0,0;1003,1263,30,33,1003,1296,170,0,4,2;1095,1327,38,53,1095,1360,55,12,0,0;1095,1270,30,33,1095,1303,170,0,4,2;1180,1322,38,58,1180,1360,55,12,0,0;1180,1260,30,33,1180,1293,170,0,4,2;1250,1328.5,38,51.5,1250,1360,55,12,0,0;1250,1273,30,33,1250,1306,170,0,4,2;1345,1323.5,38,56.5,1345,1360,55,12,0,0;1345,1263,30,33,1345,1296,170,0,4,2;1415,1330.5,38,49.5,1415,1360,55,12,0,0;1415,1277,30,33,1415,1310,170,0,4,2;1500,1330.5,38,49.5,1500,1360,55,12,0,0;1500,1277,30,33,1500,1310,170,0,4,2;75,1542,45,65,75,1587,55,12,0,0;75,1473,30,33,75,1506,170,0,4,2;180,1543,45,64,180,1587,55,12,0,0;180,1475,30,33,180,1508,170,0,4,2;275,1549,45,58,275,1587,55,12,0,0;275,1487,30,33,275,1520,170,0,4,2;362,1553,45,54,362,1587,55,12,0,0;362,1495,30,33,362,1528,170,0,4,2;462,1548,45,59,462,1587,55,12,0,0;462,1485,30,33,462,1518,170,0,4,2;437,2120.5,38,59.5,437,2160,55,12,0,0;437,2057,30,33,437,2090,170,0,4,2;522,2118,38,62,522,2160,55,12,0,0;522,2052,30,33,522,2085,170,0,4,2;590,2119.5,38,60.5,590,2160,55,12,0,0;590,2055,30,33,590,2088,170,0,4,2;690,2120.5,38,59.5,690,2160,55,12,0,0;690,2057,30,33,690,2090,170,0,4,2;768,2120.5,38,59.5,768,2160,55,12,0,0;768,2057,30,33,768,2090,170,0,4,2;843,2123,38,57,843,2160,55,12,0,0;843,2062,30,33,843,2095,170,0,4,2;435,623,26,32,435,655,-170,0,4,2;1280,840,26,32,1280,872,170,0,4,2;97,1330,26,32,97,1362,-170,0,4,2;1580,1510,26,32,1580,1542,170,0,4,2;1018,1920,26,32,1018,1952,-170,0,4,2;468,368,68,68,468,453,85,30,0,0;585,345,62,62,585,422.5,85,30,0,0;418,963,65,65,418,1044.25,85,30,0,0;303,1028,73,73,303,1119.25,85,30,0,0;520,1046,72,72,520,1136,85,30,0,0;1270,691,62,62,1270,768.5,85,30,0,0;1360,628,65,65,1360,709.25,85,30,0,0;1478,666,60,60,1478,741,85,30,0,0;1007,1592,62,62,1007,1669.5,85,30,0,0;1098,1645,55,55,1098,1713.75,85,30,0,0;412,1907,73,73,412,1998.25,85,30,0,0;533,1880,76,76,533,1975,85,30,0,0;662,1912,68,68,662,1997,85,30,0,0;1440,2162,70,70,1440,2249.5,85,30,0,0;1560,2212,70,70,1560,2299.5,85,30,0,0;330,1340,95,62,330,1405,0,35,0,0;300,1270,48,42,345,1305,170,0,3,3;500,1345,50,50,500,1403,0,40,0,0;482,1297,26,32,495,1330,-170,0,3,2;605,1355,42,38,605,1395,0,40,0,0;580,1325,28,24,600,1350,140,0,3,2;730,1126,78,62,730,1188,0,30,0,0;735,1008,50,52,735,1068,130,0,0,0;250,340,135,105,240,480,50,15,0,0;1170,2102,160,155,1170,2262,35,20,0,0;740,410,130,135,740,540,12,22,0,0;1265,390,150,170,1265,560,12,22,0,0;250,798,150,175,250,968,12,22,0,0;735,868,125,160,735,1098,12,22,0,0;1250,988,180,125,1250,1118,12,22,0,0;415,1260,45,85,415,1355,12,22,0,0;540,1245,55,90,540,1335,12,22,0,0;775,1675,240,115,775,1785,12,22,0,0;1290,1655,180,140,1290,1805,12,22,0,0;225,2072,120,190,225,2257,12,22,0,0';
+  let live;
+  const wakeArt = (img, box) => {
+    const cv = make('canvas', {}), W = 1600, NX = 132, NY = 198; cv.setAttribute('aria-hidden', 'true');
+    const gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) return;
+    const prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 p;attribute vec4 a,b,c;uniform vec4 s,f;uniform vec2 q;varying vec2 v;void main(){v=p;vec2 d=a.xy*s.x+a.zw*s.y+b.xy*s.z+b.zw*s.w+c.xy*q.x+c.zw*q.y;vec2 o=(p+d-f.xy)*f.zw;gl_Position=vec4(o.x*2.-1.,1.-o.y*2.,0.,1.);}'],
+     [gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D i;uniform float t;void main(){vec3 c=texture2D(i,v,-.6).rgb;float k=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));c*=1.+.1*smoothstep(.45,.75,k)*sin(v.x*11.+v.y*8.-t);gl_FragColor=vec4(c,1.);}']].forEach(([k, src]) => { const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); });
+    ['p', 'a', 'b', 'c'].forEach((n, k) => gl.bindAttribLocation(prog, k, n));
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return; gl.useProgram(prog);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(x => gl.texParameteri(gl.TEXTURE_2D, ...x));
+    const pic = make('canvas', { width: 1024, height: 2048 }), pen = pic.getContext('2d'); pen.imageSmoothingQuality = 'high'; pen.drawImage(img, 0, 0, 1024, 2048);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic); // stops here (picture stays still) if the browser does not allow it
+    gl.generateMipmap(gl.TEXTURE_2D);
+    const H = W * 2533 / 1697, F = FIG.split(';').map(x => x.split(',').map(Number)), N = 14, V = new Float32Array((NX + 1) * (NY + 1) * N), I = new Uint16Array(NX * NY * 6);
+    let n = 0;
+    for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) {
+      const o = y * (NX + 1) + x; V[o * N] = x / NX; V[o * N + 1] = y / NY;
+      if (x < NX && y < NY) { I[n++] = o; I[n++] = o + 1; I[n++] = o + NX + 1; I[n++] = o + 1; I[n++] = o + NX + 2; I[n++] = o + NX + 1; }
+    }
+    F.forEach(([cx, cy, rx, ry, px, py, turn, grow, sx, sy], m) => {
+      const A = turn / 1000, G = grow / 1000, C = Math.cos(m * 2.4), S = Math.sin(m * 2.4), lo = (v, r, s) => Math.max(0, Math.ceil((v - r * 1.5) / s)), hi = (v, r, s, e) => Math.min(e, Math.floor((v + r * 1.5) / s));
+      for (let y = lo(cy, ry, H / NY); y <= hi(cy, ry, H / NY, NY); y++) for (let x = lo(cx, rx, W / NX); x <= hi(cx, rx, W / NX, NX); x++) {
+        const X = x / NX * W, Y = y / NY * H, d = Math.hypot((X - cx) / rx, (Y - cy) / ry); if (d >= 1.5) continue;
+        const e = Math.min(1, (1.5 - d) / .65), w = e * e * (3 - 2 * e), u = X - px, z = Y - py, at = (y * (NX + 1) + x) * N + 2 + m % 3 * 4;
+        const dx = w * (-A * z + G * u + sx) / W, dy = w * (A * u + G * z + sy) / H;
+        V[at] += dx * C; V[at + 1] += dy * C; V[at + 2] += dx * S; V[at + 3] += dy * S;
+      }
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
+    [[2, 0], [4, 2], [4, 6], [4, 10]].forEach(([z, o], a) => { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, z, gl.FLOAT, false, N * 4, o * 4); });
+    const U = x => gl.getUniformLocation(prog, x), us = U('s'), uq = U('q'), uf = U('f'), ut = U('t');
+    const size = () => {
+      const w = img.offsetWidth, h = img.offsetHeight, r = Math.min(2, devicePixelRatio || 1), at = w / h, own = img.naturalWidth / img.naturalHeight; if (!w || !h) return;
+      cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + 'px'; gl.viewport(0, 0, cv.width, cv.height);
+      const sx = Math.min(1, at / own), sy = Math.min(1, own / at); gl.uniform4f(uf, (1 - sx) / 2, (1 - sy) / 2, 1 / sx, 1 / sy);
+    };
+    let on = false, prev = 0, t = 0;
+    const paint = now => {
+      if (!on) return; requestAnimationFrame(paint); if (now - prev < 30) return;
+      t += Math.min(60, now - prev) / 1000; prev = now;
+      const g = Math.min(1, t / 2.5), w = [1.16, .94, .78].map(x => x * t); // one slow swing takes 5 to 8 seconds
+      gl.uniform4f(us, Math.sin(w[0]) * g, Math.cos(w[0]) * g, Math.sin(w[1]) * g, Math.cos(w[1]) * g); gl.uniform2f(uq, Math.sin(w[2]) * g, Math.cos(w[2]) * g); gl.uniform1f(ut, t * .9);
+      gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0);
+    };
+    size(); addEventListener('resize', size); cv.style.transform = img.style.transform;
+    cv.addEventListener('webglcontextlost', () => { on = false; cv.remove(); live = null; });
+    img.after(cv); live = cv;
+    new IntersectionObserver(e => { const s = e[e.length - 1].isIntersecting; if (s && !on) { on = true; requestAnimationFrame(paint); } else if (!s) on = false; }).observe(box);
+  };
+  if (!calm) new IntersectionObserver((e, o) => { if (!e.some(x => x.isIntersecting)) return; o.disconnect(); const i = $('.story .arch img'), go = () => { try { wakeArt(i, i.parentNode); } catch (x) { /* the still picture stays */ } }; if (i.complete && i.naturalWidth) go(); else i.addEventListener('load', go, { once: true }); }, { rootMargin: '200px' }).observe($('.story .arch'));
+
   // movement tied to scrolling
   const art = $('.story .arch img'), arch = $('.story .arch'), shop = $('.shop ul'); let until = 0, run = false;
   const part = e => { const r = e.getBoundingClientRect(); return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height))); };
   const draw = () => {
     const vh = innerHeight, p = part(arch);
     if (!calm) {
-      art.style.transform = `translateY(${-p * Math.max(0, art.offsetHeight - arch.offsetHeight)}px)`;
+      art.style.transform = `translateY(${-p * Math.max(0, art.offsetHeight - arch.offsetHeight)}px)`; if (live) live.style.transform = art.style.transform;
       shrink(performance.now());
       const big = names[0].parentNode.getBoundingClientRect().top, side = Math.max(0, Math.min(1, (big - vh * .3) / (vh * .7))) * 15 - Math.max(0, Math.min(1, -big / vh)) * 7;
       names.forEach((l, n) => { l.style.transform = `translateX(${n ? side : -side}vw)`; });
