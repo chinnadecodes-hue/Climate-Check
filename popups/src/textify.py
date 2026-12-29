@@ -143,15 +143,29 @@ def textify_summary(code, sp):
 
 
 # ---------------------------------------------------------------- subtle green inside the cards (images and text untouched)
+_BG = 'radial-gradient(120% 90% at 20% 0,#0a6e6c,#004848)'
+_HAND = lambda W: (W+' .cl-title{color:#FAF9F6!important}'+W+' .cl-title span{color:#FF9A6E!important}'
+                   +W+' .cl-text p{color:#E3EFEC!important}'+W+' .cl-text strong{color:#FFFFFF!important}'
+                   +W+' .cl-text strong[style*="--k:1"],'+W+' .cl-text strong:nth-of-type(2){color:#FF9A6E!important}')
 GREEN = {
- 's-ticket': '#btv-widget .ct-paper{background-color:#D4E7E2!important}',
- 's-stamp':  '#btvs-widget .cs-big{background-color:#D4E7E2!important}#btvs-widget .cs-in{background:radial-gradient(rgba(0,86,86,.09) 1.2px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#DFEEEA,#C9E0DA)!important}',
- 's-note':   '#btvn-widget .pp-card.c-notebg{background:linear-gradient(135deg,#C8E0D9 0%,#D9EAE5 55%,#C3DCD5 100%)!important}#btvn-widget .cl-body{background-color:rgba(234,244,241,.92)!important}',
- 's-portrait': '#dykc-widget .dp-panel{background-color:#DCEBE7!important}',
- 's-petal':  '#dm-widget .pp-card.c-petal{background:linear-gradient(150deg,#E3F0EC 0%,#D1E5E0 60%,#BFD9D2 100%)!important}',
- 's-hist':   '#kx-widget .kx-card{background-color:#D4E7E2!important}#kx-widget .kx-notes{background-color:#EBF4F1!important}',
- 's-arch':   '#ka-widget .ka-card{background-color:#D4E7E2!important}#ka-widget .ka-notes{background-color:#EBF4F1!important}',
+ 's-ticket': '#btv-widget .ct-paper{background:'+_BG+'!important}#btv-widget .ct-main{background-image:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.6px)!important}'+_HAND('#btv-widget'),
+ 's-stamp':  '#btvs-widget .cs-big{background:'+_BG+'!important}#btvs-widget .cs-in{background:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.6px) 0 0/16px 16px,transparent!important;border-color:rgba(250,249,246,.75)!important}'
+             '#btvs-widget .cs-country,#btvs-widget .cs-cap{color:#FAF9F6!important}#btvs-widget .cs-val{color:#FF9A6E!important}'+_HAND('#btvs-widget'),
+ 's-note':   '#btvn-widget .pp-card.c-notebg{background:'+_BG+'!important}#btvn-widget .cl-body{background-color:rgba(0,0,0,.16)!important}'
+             '#btvn-widget .cn-name,#btvn-widget .cn-serial{color:#FAF9F6!important}#btvn-widget .cn-serial.s1{color:#FF9A6E!important}#btvn-widget .cn-micro{color:rgba(250,249,246,.5)!important}#btvn-widget .cn-den{color:#FF9A6E!important}'+_HAND('#btvn-widget'),
+ 's-portrait': '#dykc-widget .dp-panel{background:'+_BG+'!important}#dykc-widget .dp-panel li{color:#E3EFEC!important}#dykc-widget .dp-panel strong{color:#FF9A6E!important}',
+ 's-petal':  '#dm-widget .pp-card.c-petal{background:'+_BG+'!important}#dm-widget .cp-kick{color:#FF9A6E!important}#dm-widget .cp-title{color:#FAF9F6!important}#dm-widget .cp-title span{color:#FF9A6E!important}'
+             '#dm-widget .cp-text{color:#E3EFEC!important}#dm-widget .cp-text strong{color:#FFFFFF!important}#dm-widget .cp-col{color:#FF9A6E!important}',
+ 's-hist':   '#kx-widget .kx-card{background-color:#005656!important}#kx-widget .kx-kick{color:#FF9A6E!important;text-shadow:none!important}',
+ 's-arch':   '#ka-widget .ka-card{background-color:#005656!important}#ka-widget .ka-kick{color:#FF9A6E!important;text-shadow:none!important}',
 }
+# teal strokes inside drawn decorations (loops, doodles) turn cream so they show on the teal
+SVG_SWAP = {'s-ticket','s-stamp','s-note','s-hist','s-arch'}
+def swap_svg_teal(code):
+    def f(m):
+        u = m.group(0)
+        return u.replace('%23005656','%23FAF9F6').replace('%23005656'.lower(),'%23FAF9F6').replace('#005656','#FAF9F6')
+    return re.sub(r'url\((["\']?)data:image/svg\+xml[^)]*\)', f, code)
 
 def widget_code(sec):
     a = sec.index('<div class="row-trigger">') + len('<div class="row-trigger">')
@@ -193,8 +207,10 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
             code += ('<style>#kx-widget .kx-H{position:relative;z-index:1;display:grid;place-items:center;color:#DF642C}'
                      '#kx-widget .kx-kick .kx-H{width:20px;height:20px}#kx-widget .kx-kick .kx-H svg{display:block;width:auto;height:15px}</style>')
         f = sp['f']
+    if sid in SVG_SWAP:
+        code = swap_svg_teal(code)
     if sid in GREEN:
-        code += '<style>/* subtle green inside the card */' + GREEN[sid] + '</style>'
+        code += '<style>/* teal inside the card, light text */' + GREEN[sid] + '</style>'
     page = page[:start] + sec[:a] + code + sec[b:] + page[j:]
     std = code.replace('<div data-card="right" id="btvn-widget"', '<div id="btvn-widget"', 1)
     files[f] = std
