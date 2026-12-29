@@ -23,16 +23,15 @@ SQUARE_H = '<span class="kx-H" aria-hidden="true"><svg viewBox="0 0 776 1139"><p
 
 # ---------------------------------------------------------------- designs
 def trivia_word():
-    return f'<span class="tw tw-tv" aria-hidden="true"><span class="w">{L("TRIVIA")}</span><i class="q">?</i></span>'
+    return f'<span class="tw tw-tv" aria-hidden="true"><span class="w">{L("TRIVIA")}</span></span>'
 
 def trivia_css(W):
     return f'''{W} .tw-tv{{display:inline-flex;align-items:flex-end;padding:8px 6px 4px;font:800 54px/1 {LS};letter-spacing:.02em;color:{T};white-space:nowrap}}
 {W} .tw-tv .w{{display:inline-flex;perspective:420px}}
 {W} .tw-tv b{{display:inline-block;font-weight:inherit;transform-origin:50% 60%;backface-visibility:hidden;animation:twFlipIn .6s cubic-bezier(.2,1.4,.4,1) calc(.1s + var(--i) * .08s) both,twFlip 5.2s ease-in-out calc(2.2s + var(--i) * .1s) infinite}}
 {W} .tw-tv .q{{display:inline-block;margin:0 0 -.04em .06em;font:italic 700 1.25em/1 {PF};color:{O};transform-origin:50% 88%;animation:twPop .55s cubic-bezier(.3,1.7,.5,1) .7s both,twThink 2.8s ease-in-out 1.4s infinite}}
-{W} summary:hover .tw-tv b{{color:{O}}}{W} summary:hover .tw-tv .q{{color:{T}}}
 @keyframes twFlipIn{{from{{opacity:0;transform:rotateX(-90deg)}}to{{opacity:1;transform:none}}}}
-@keyframes twFlip{{0%,78%{{transform:rotateX(0)}}90%,100%{{transform:rotateX(360deg)}}}}
+@keyframes twFlip{{0%,76%{{transform:rotateX(0);color:{T}}}80%{{color:{O}}}90%{{transform:rotateX(360deg);color:{O}}}97%,100%{{transform:rotateX(360deg);color:{T}}}}}
 @keyframes twPop{{from{{opacity:0;transform:scale(0) rotate(-40deg)}}to{{opacity:1;transform:none}}}}
 @keyframes twThink{{0%,100%{{transform:rotate(0) translateY(0)}}30%{{transform:rotate(14deg) translateY(-4px)}}60%{{transform:rotate(-8deg) translateY(0)}}}}'''
 
@@ -83,7 +82,7 @@ def tmn_css(W):
 
 def kx_word():
     return (f'<span class="tw tw-kx" aria-hidden="true"><span class="k">Know the</span>'
-            f'<span class="n">{L("Historian")}</span><span class="who">P. V. Jagadisa Ayyar</span></span>')
+            f'<span class="n">{L("Historian")}</span></span>')
 
 def kx_css(W):
     return f'''{W} .tw-kx{{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px 4px;white-space:nowrap}}
@@ -99,7 +98,7 @@ def kx_css(W):
 
 def ka_word():
     return (f'<span class="tw tw-ka" aria-hidden="true"><span class="k">Know the</span>'
-            f'<span class="n">{L("ARCHAEOLOGIST")}</span><span class="who">Dr. Ghulam Yazdani</span></span>')
+            f'<span class="n">{L("ARCHAEOLOGIST")}</span></span>')
 
 def ka_css(W):
     return f'''{W} .tw-ka{{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px 4px;white-space:nowrap}}
@@ -142,6 +141,18 @@ def textify_summary(code, sp):
 </style>'''
     return code + css
 
+
+# ---------------------------------------------------------------- subtle green inside the cards (images and text untouched)
+GREEN = {
+ 's-ticket': '#btv-widget .ct-paper{background-color:#E9F2EF!important}',
+ 's-stamp':  '#btvs-widget .cs-big{background-color:#E9F2EF!important}#btvs-widget .cs-in{background:radial-gradient(rgba(0,86,86,.08) 1.2px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#F2F8F5,#E2EEEA)!important}',
+ 's-note':   '#btvn-widget .pp-card.c-notebg{background:linear-gradient(135deg,#DCECE6 0%,#E9F2EE 55%,#D9E9E3 100%)!important}#btvn-widget .cl-body{background-color:rgba(240,247,244,.9)!important}',
+ 's-portrait': '#dykc-widget .dp-panel{background-color:#EAF3F0!important}',
+ 's-petal':  '#dm-widget .pp-card.c-petal{background:linear-gradient(150deg,#F4F9F7 0%,#E9F2EF 60%,#DCEBE6 100%)!important}',
+ 's-hist':   '#kx-widget .kx-card{background-color:#E9F2EF!important}#kx-widget .kx-notes{background-color:#F2F8F5!important}',
+ 's-arch':   '#ka-widget .ka-card{background-color:#E9F2EF!important}#ka-widget .ka-notes{background-color:#F2F8F5!important}',
+}
+
 def widget_code(sec):
     a = sec.index('<div class="row-trigger">') + len('<div class="row-trigger">')
     b = sec.rindex('</div>')
@@ -171,16 +182,7 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
 </style>'''
         f = 'dont-miss-elementor.html'
     elif sid == 's-wide':
-        W = '#pleach-tmn-wrapper'
-        code = code.replace('<!-- ELEMENTOR HTML WIDGET START:', '<style>' + f'''
-/* ---------- no hand icon: just TOUCH ME, and Not appears on hover as before ---------- */
-{W} .pleach-tmn-circle{{display:none!important}}
-{W} .pleach-tmn-trigger-inner{{gap:.35rem!important}}
-{W} .pleach-tmn-touch-text{{font-size:1.6rem!important;letter-spacing:.14em!important}}
-{W} .pleach-tmn-strike-horizontal{{height:3px!important}}
-{W} .pleach-tmn-breathe{{font-size:2.3rem!important}}
-</style>
-<!-- ELEMENTOR HTML WIDGET START:''', 1)
+        # the original Touch Me Not button stays exactly as it was
         f = 'touch-me-not-elementor.html'
     else:
         sp = SPEC[sid]
@@ -191,6 +193,8 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
             code += ('<style>#kx-widget .kx-H{position:relative;z-index:1;display:grid;place-items:center;color:#DF642C}'
                      '#kx-widget .kx-kick .kx-H{width:20px;height:20px}#kx-widget .kx-kick .kx-H svg{display:block;width:auto;height:15px}</style>')
         f = sp['f']
+    if sid in GREEN:
+        code += '<style>/* subtle green inside the card */' + GREEN[sid] + '</style>'
     page = page[:start] + sec[:a] + code + sec[b:] + page[j:]
     std = code.replace('<div data-card="right" id="btvn-widget"', '<div id="btvn-widget"', 1)
     files[f] = std
@@ -214,11 +218,10 @@ files['school-style-elementor.html'] = SCHOOL
 
 
 BLURB = {
- 's-ticket': 'Entrance: just the word TRIVIA in teal with an orange question mark. The letters flip like a scoreboard. Its card is a cinema ticket.',
+ 's-ticket': 'Entrance: just the word TRIVIA in teal. The letters roll like a scoreboard and turn orange as they turn. Its card is a cinema ticket.',
  's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
- 's-wide': 'Entrance: just the words TOUCH ME, without the hand. Hover and they are struck through and Not appears, as before. Its card is a cinema-wide strip.',
- 's-hist': 'Entrance: KNOW THE in orange over Historian in teal, with his name below. The letters ink in one by one. Its card opens a book that turns its pages.',
- 's-arch': 'Entrance: KNOW THE in teal over ARCHAEOLOGIST in orange, with his name below. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
+ 's-hist': 'Entrance: KNOW THE in orange over Historian in teal. The letters ink in one by one. Its card opens a book that turns its pages.',
+ 's-arch': 'Entrance: KNOW THE in teal over ARCHAEOLOGIST in orange. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
  's-stamp': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on one big perforated stamp with a postmark.',
  's-note': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on a banknote with a security thread.',
 }
