@@ -17,11 +17,16 @@ They are CSS only (no script), so Elementor keeps them working.
 
 `popup-shapes-preview.html` is the review page with all of them.
 
+Two colour versions:
+- this folder: cards use the dark School & Style teal with light text
+- `light/`: the same pop-ups with a soft light-teal background inside the cards
+
 ## Rebuilding
 
 ```
 python3 src/school/build.py   # writes src/scratchpad/school-style-elementor.html
-python3 src/textify.py        # writes the review page and every *-elementor.html here
+python3 src/textify.py        # dark teal version, written here
+python3 src/textify.py light  # light teal version, written to light/
 ```
 
 `src/page.html` is the review page before the text-only entrances were added. `src/school/relief.png` is a temporary relief photo cut from a screenshot; swap it for the full-size upload.

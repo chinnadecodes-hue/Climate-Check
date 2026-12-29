@@ -5,7 +5,10 @@ writes the new review page and one Elementor file per pop-up into OUT."""
 import os, re
 
 D = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.abspath(os.path.join(D, '..'))  # the session scratchpad
+import sys
+THEME = sys.argv[1] if len(sys.argv) > 1 else 'dark'   # 'dark' (School & Style teal) or 'light' (soft teal)
+OUT = os.path.abspath(os.path.join(D, '..', *(['light'] if THEME == 'light' else [])))
+os.makedirs(OUT, exist_ok=True)
 PAGE = open(os.path.join(D, 'page.html')).read()
 SCHOOL = open(os.path.join(D, 'scratchpad', 'school-style-elementor.html')).read()
 
@@ -167,6 +170,18 @@ def swap_svg_teal(code):
         return u.replace('%23005656','%23FAF9F6').replace('%23005656'.lower(),'%23FAF9F6').replace('#005656','#FAF9F6')
     return re.sub(r'url\((["\']?)data:image/svg\+xml[^)]*\)', f, code)
 
+GREEN_LIGHT = {
+ 's-ticket': '#btv-widget .ct-paper{background-color:#D4E7E2!important}',
+ 's-stamp':  '#btvs-widget .cs-big{background-color:#D4E7E2!important}#btvs-widget .cs-in{background:radial-gradient(rgba(0,86,86,.09) 1.2px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#DFEEEA,#C9E0DA)!important}',
+ 's-note':   '#btvn-widget .pp-card.c-notebg{background:linear-gradient(135deg,#C8E0D9 0%,#D9EAE5 55%,#C3DCD5 100%)!important}#btvn-widget .cl-body{background-color:rgba(234,244,241,.92)!important}',
+ 's-portrait': '#dykc-widget .dp-panel{background-color:#DCEBE7!important}',
+ 's-petal':  '#dm-widget .pp-card.c-petal{background:linear-gradient(150deg,#E3F0EC 0%,#D1E5E0 60%,#BFD9D2 100%)!important}',
+ 's-hist':   '#kx-widget .kx-card{background-color:#D4E7E2!important}#kx-widget .kx-notes{background-color:#EBF4F1!important}',
+ 's-arch':   '#ka-widget .ka-card{background-color:#D4E7E2!important}#ka-widget .ka-notes{background-color:#EBF4F1!important}',
+}
+if THEME == 'light':
+    GREEN, SVG_SWAP = GREEN_LIGHT, set()
+
 def widget_code(sec):
     a = sec.index('<div class="row-trigger">') + len('<div class="row-trigger">')
     b = sec.rindex('</div>')
@@ -196,7 +211,19 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
 </style>'''
         f = 'dont-miss-elementor.html'
     elif sid == 's-wide':
-        # the original Touch Me Not button stays exactly as it was
+        # the original Touch Me Not button, a little smaller
+        code = code.replace('<!-- ELEMENTOR HTML WIDGET START:', '''<style>
+#pleach-tmn-wrapper .pleach-tmn-circle{width:48px!important;height:48px!important}
+#pleach-tmn-wrapper .pleach-tmn-trigger-icon{width:23px!important;height:23px!important}
+#pleach-tmn-wrapper .pleach-tmn-trigger-inner{gap:9px!important}
+#pleach-tmn-wrapper .pleach-tmn-touch-text{font-size:11px!important}
+#pleach-tmn-wrapper .pleach-tmn-breathe{font-size:17px!important}
+#pleach-tmn-wrapper .pleach-tmn-ring-1{animation:pleachRadiateSm 2.5s infinite cubic-bezier(.2,0,.2,1)!important}
+#pleach-tmn-wrapper .pleach-tmn-ring-2{animation:pleachRadiateSm 2.5s infinite cubic-bezier(.2,0,.2,1) 1.25s!important}
+#pleach-tmn-wrapper .pleach-tmn-circle::after{width:96px!important;height:96px!important}
+@keyframes pleachRadiateSm{0%{width:48px;height:48px;opacity:1}100%{width:88px;height:88px;opacity:0}}
+</style>
+<!-- ELEMENTOR HTML WIDGET START:''', 1)
         f = 'touch-me-not-elementor.html'
     else:
         sp = SPEC[sid]
