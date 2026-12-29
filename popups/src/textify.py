@@ -144,13 +144,13 @@ def textify_summary(code, sp):
 
 # ---------------------------------------------------------------- subtle green inside the cards (images and text untouched)
 GREEN = {
- 's-ticket': '#btv-widget .ct-paper{background-color:#E9F2EF!important}',
- 's-stamp':  '#btvs-widget .cs-big{background-color:#E9F2EF!important}#btvs-widget .cs-in{background:radial-gradient(rgba(0,86,86,.08) 1.2px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#F2F8F5,#E2EEEA)!important}',
- 's-note':   '#btvn-widget .pp-card.c-notebg{background:linear-gradient(135deg,#DCECE6 0%,#E9F2EE 55%,#D9E9E3 100%)!important}#btvn-widget .cl-body{background-color:rgba(240,247,244,.9)!important}',
- 's-portrait': '#dykc-widget .dp-panel{background-color:#EAF3F0!important}',
- 's-petal':  '#dm-widget .pp-card.c-petal{background:linear-gradient(150deg,#F4F9F7 0%,#E9F2EF 60%,#DCEBE6 100%)!important}',
- 's-hist':   '#kx-widget .kx-card{background-color:#E9F2EF!important}#kx-widget .kx-notes{background-color:#F2F8F5!important}',
- 's-arch':   '#ka-widget .ka-card{background-color:#E9F2EF!important}#ka-widget .ka-notes{background-color:#F2F8F5!important}',
+ 's-ticket': '#btv-widget .ct-paper{background-color:#D4E7E2!important}',
+ 's-stamp':  '#btvs-widget .cs-big{background-color:#D4E7E2!important}#btvs-widget .cs-in{background:radial-gradient(rgba(0,86,86,.09) 1.2px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#DFEEEA,#C9E0DA)!important}',
+ 's-note':   '#btvn-widget .pp-card.c-notebg{background:linear-gradient(135deg,#C8E0D9 0%,#D9EAE5 55%,#C3DCD5 100%)!important}#btvn-widget .cl-body{background-color:rgba(234,244,241,.92)!important}',
+ 's-portrait': '#dykc-widget .dp-panel{background-color:#DCEBE7!important}',
+ 's-petal':  '#dm-widget .pp-card.c-petal{background:linear-gradient(150deg,#E3F0EC 0%,#D1E5E0 60%,#BFD9D2 100%)!important}',
+ 's-hist':   '#kx-widget .kx-card{background-color:#D4E7E2!important}#kx-widget .kx-notes{background-color:#EBF4F1!important}',
+ 's-arch':   '#ka-widget .ka-card{background-color:#D4E7E2!important}#ka-widget .ka-notes{background-color:#EBF4F1!important}',
 }
 
 def widget_code(sec):
