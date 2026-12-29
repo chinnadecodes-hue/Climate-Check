@@ -18,7 +18,7 @@ They are CSS only (no script), so Elementor keeps them working.
 `popup-shapes-preview.html` is the review page with all of them.
 
 Two colour versions:
-- this folder: cards use the dark School & Style teal with light text
+- this folder: entrance titles in orange only; cards in plain teal with light text
 - `light/`: the same pop-ups with a soft light-teal background inside the cards
 
 ## Rebuilding

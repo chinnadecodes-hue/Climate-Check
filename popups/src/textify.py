@@ -146,7 +146,7 @@ def textify_summary(code, sp):
 
 
 # ---------------------------------------------------------------- subtle green inside the cards (images and text untouched)
-_BG = 'radial-gradient(120% 90% at 20% 0,#0a6e6c,#004848)'
+_BG = '#005656'
 _HAND = lambda W: (W+' .cl-title{color:#FAF9F6!important}'+W+' .cl-title span{color:#FF9A6E!important}'
                    +W+' .cl-text p{color:#E3EFEC!important}'+W+' .cl-text strong{color:#FFFFFF!important}'
                    +W+' .cl-text strong[style*="--k:1"],'+W+' .cl-text strong:nth-of-type(2){color:#FF9A6E!important}')
@@ -179,8 +179,30 @@ GREEN_LIGHT = {
  's-hist':   '#kx-widget .kx-card{background-color:#D4E7E2!important}#kx-widget .kx-notes{background-color:#EBF4F1!important}',
  's-arch':   '#ka-widget .ka-card{background-color:#D4E7E2!important}#ka-widget .ka-notes{background-color:#EBF4F1!important}',
 }
+# keep every card's inside teal: the orange Did You Know poster and the orange ticket stubs turn teal too
+GREEN['s-portrait'] = ('#dykc-widget .dp-card{background:#005656!important}#dykc-widget .dp-panel{background:rgba(0,0,0,.16)!important}'
+                       '#dykc-widget .dp-panel li{color:#E3EFEC!important}#dykc-widget .dp-panel strong{color:#FF9A6E!important}'
+                       '#dykc-widget .dp-topic{background:#E46D40!important;color:#fff!important}')
+for _sid, _w in (('s-ticket','#btv-widget'),('s-stamp','#btvs-widget'),('s-note','#btvn-widget')):
+    GREEN[_sid] = GREEN[_sid] + _w + ' .ct-stub{background:#004848!important}'
 if THEME == 'light':
     GREEN, SVG_SWAP = GREEN_LIGHT, set()
+
+# ---------------------------------------------------------------- every entrance title in orange only
+_O, _PEACH = '#E46D40', '#F6CBB9'
+ORANGE = {
+ 's-ticket': '#btv-widget .tw-tv,#btv-widget .tw-tv b{color:%(o)s!important}',
+ 's-stamp':  '#btvs-widget .tw-tv,#btvs-widget .tw-tv b{color:%(o)s!important}',
+ 's-note':   '#btvn-widget .tw-tv,#btvn-widget .tw-tv b{color:%(o)s!important}',
+ 's-hist':   '#kx-widget .tw-kx .k,#kx-widget .tw-kx .n b{color:%(o)s!important}',
+ 's-arch':   '#ka-widget .tw-ka .k,#ka-widget .tw-ka .n b{color:%(o)s!important}',
+ 's-portrait': '#dykc-widget .dyk-ttl b,#dykc-widget .dyk-ttl b.qm,#dykc-widget .dyk-stage:hover .dyk-ttl b,#dykc-widget .dyk-stage:hover .dyk-ttl b.qm{color:%(o)s!important;text-shadow:3px 3px 0 %(p)s!important}#dykc-widget .dyk-ttl em{color:%(o)s!important}',
+ 's-petal':  '#dm-widget .dm-icon .dm-lt{fill:%(o)s!important}',
+ 's-wide':   '#pleach-tmn-wrapper .pleach-tmn-breathe{color:%(o)s!important}',
+ 's-school': '#ss-widget .ss-ttl .l1 b,#ss-widget .ss-icon:hover .ss-ttl .l1 b,#ss-widget .ss-ttl .amp,#ss-widget .ss-icon:hover .ss-ttl .amp{color:%(o)s!important}'
+             '#ss-widget .ss-icon:hover .ss-ttl .l2 b{-webkit-text-stroke-color:%(o)s!important;background-image:linear-gradient(%(o)s,%(o)s)!important}',
+}
+ORANGE = {k: '<style>/* entrance title in orange only */' + v % {'o': _O, 'p': _PEACH} + '</style>' for k, v in ORANGE.items()}
 
 def widget_code(sec):
     a = sec.index('<div class="row-trigger">') + len('<div class="row-trigger">')
@@ -238,10 +260,12 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
         code = swap_svg_teal(code)
     if sid in GREEN:
         code += '<style>/* teal inside the card, light text */' + GREEN[sid] + '</style>'
+    code += ORANGE.get(sid, '')
     page = page[:start] + sec[:a] + code + sec[b:] + page[j:]
     std = code.replace('<div data-card="right" id="btvn-widget"', '<div id="btvn-widget"', 1)
     files[f] = std
 
+SCHOOL = SCHOOL + ORANGE['s-school']
 # School & Style row (new, row 09)
 row = f'''<section class="row " id="s-school">
   <div class="row-copy">
@@ -261,10 +285,10 @@ files['school-style-elementor.html'] = SCHOOL
 
 
 BLURB = {
- 's-ticket': 'Entrance: just the word TRIVIA in teal. The letters roll like a scoreboard and turn orange as they turn. Its card is a cinema ticket.',
+ 's-ticket': 'Entrance: just the word TRIVIA in orange. The letters roll like a scoreboard. Its card is a cinema ticket in plain teal.',
  's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
- 's-hist': 'Entrance: KNOW THE in orange over Historian in teal. The letters ink in one by one. Its card opens a book that turns its pages.',
- 's-arch': 'Entrance: KNOW THE in teal over ARCHAEOLOGIST in orange. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
+ 's-hist': 'Entrance: KNOW THE over Historian, all in orange. The letters ink in one by one. Its card opens a book that turns its pages.',
+ 's-arch': 'Entrance: KNOW THE over ARCHAEOLOGIST, all in orange. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
  's-stamp': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on one big perforated stamp with a postmark.',
  's-note': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on a banknote with a security thread.',
 }
