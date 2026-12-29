@@ -207,18 +207,20 @@ ORANGE = {k: '<style>/* entrance title in orange only */' + v % {'o': _O, 'p': _
 # ---------------------------------------------------------------- titles inside the cards: orange, one display font
 _TF = "'Fraunces','Playfair Display',Georgia,serif"
 _TIMPORT = "@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&display=swap');"
+# soft orange shades that sit well on the teal; names on the cream note paper keep a deeper orange
+_T1, _T2, _TP = ('#F7C9A9', '#FFB38F', '#C9572B') if THEME != 'light' else ('#B8481F', '#C9572B', '#C9572B')
 def _hand(W):
-    return (f"{W} .cl-title{{font:700 30px/1.1 {_TF}!important;letter-spacing:-.01em!important;color:{_O}!important}}"
-            f"{W} .cl-title span{{font-style:italic!important;font-weight:600!important;color:{_O}!important}}"
+    return (f"{W} .cl-title{{font:700 30px/1.1 {_TF}!important;letter-spacing:-.01em!important;color:{_T1}!important}}"
+            f"{W} .cl-title span{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}"
             f"@media (max-width:600px){{{W} .cl-title{{font-size:25px!important}}}}")
 TITLES = {
  's-ticket': _hand('#btv-widget') + '#btv-widget .cl-title{font-size:27px!important}', 's-stamp': _hand('#btvs-widget'), 's-note': _hand('#btvn-widget'),
- 's-petal':  f"#dm-widget .cp-title{{font:700 25px/1.1 {_TF}!important;font-variant:normal!important;letter-spacing:-.01em!important;color:{_O}!important}}#dm-widget .cp-title span{{font-style:italic!important;font-weight:600!important;color:{_O}!important}}",
- 's-hist':   f"#kx-widget .kx-name{{font:italic 700 25px/1.1 {_TF}!important;color:{_O}!important}}",
- 's-arch':   f"#ka-widget .ka-name{{font:italic 700 25px/1.1 {_TF}!important;color:{_O}!important}}",
- 's-portrait': f"#dykpc-in .dp-title{{font-family:{_TF}!important;font-weight:800!important;letter-spacing:-.01em!important;color:{_O}!important;text-shadow:none!important}}#dykpc-in .dp-title b,#dykpc-in .dp-title b.qm{{color:{_O}!important}}",
- 's-wide':   ".pleach-tmn-modal .pp-card.c-wide{background:#005656!important}" + f".pleach-tmn-modal .cw-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_O}!important}}.pleach-tmn-modal .cw-title b{{font-style:italic!important;font-weight:600!important;color:{_O}!important}}",
- 's-school': f"#ss-widget .ss-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_O}!important}}#ss-widget .ss-title i{{font-weight:600!important;color:{_O}!important}}",
+ 's-petal':  f"#dm-widget .cp-title{{font:700 25px/1.1 {_TF}!important;font-variant:normal!important;letter-spacing:-.01em!important;color:{_T1}!important}}#dm-widget .cp-title span{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}",
+ 's-hist':   f"#kx-widget .kx-name{{font:italic 700 25px/1.1 {_TF}!important;color:{_TP}!important}}",
+ 's-arch':   f"#ka-widget .ka-name{{font:italic 700 25px/1.1 {_TF}!important;color:{_TP}!important}}",
+ 's-portrait': f"#dykpc-in .dp-title{{font-family:{_TF}!important;font-weight:800!important;letter-spacing:-.01em!important;color:{_T1}!important;text-shadow:none!important}}#dykpc-in .dp-title b{{color:{_T1}!important}}#dykpc-in .dp-title b.qm{{color:{_T2}!important}}",
+ 's-wide':   ".pleach-tmn-modal .pp-card.c-wide{background:#005656!important}" + f".pleach-tmn-modal .cw-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}.pleach-tmn-modal .cw-title b{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}",
+ 's-school': f"#ss-widget .ss-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}#ss-widget .ss-title i{{font-weight:600!important;color:{_T2}!important}}",
 }
 for _k, _v in TITLES.items():
     ORANGE[_k] = ORANGE.get(_k, '') + '<style>' + _TIMPORT + '/* card title in orange */' + _v + '</style>'
