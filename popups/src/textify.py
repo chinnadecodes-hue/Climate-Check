@@ -12,7 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 PAGE = open(os.path.join(D, 'page.html')).read()
 SCHOOL = open(os.path.join(D, 'scratchpad', 'school-style-elementor.html')).read()
 
-FONTS = "@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@600;700&display=swap');"
+FONTS = "@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Fraunces:ital,wght@1,700&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@600;700&display=swap');"
 T, O = '#005656', '#E46D40'
 LS = "'League Spartan','Arial Black',sans-serif"
 PF = "'Playfair Display',Georgia,serif"
@@ -83,37 +83,37 @@ def tmn_css(W):
 @keyframes twGrow{{from{{opacity:0;transform:scaleY(0)}}to{{opacity:1;transform:none}}}}
 @keyframes twFold{{0%,74%,100%{{transform:none}}80%{{transform:scaleY(.2) scaleX(1.12)}}88%{{transform:scaleY(1.06)}}}}'''
 
-def kx_word():
-    return (f'<span class="tw tw-kx" aria-hidden="true"><span class="k">Know the</span>'
-            f'<span class="n">{L("Historian")}</span></span>')
+BIG_H = '<svg viewBox="0 0 776 1139" aria-hidden="true"><path d="M0 0H263V435H510V0H776V1139H510V700H263V1139H0Z"/></svg>'
+# a bold block A drawn to match the square H
+BIG_A = '<svg viewBox="0 0 900 1139" aria-hidden="true"><path fill-rule="evenodd" d="M300 0H600L900 1139H630L572 900H328L270 1139H0ZM450 290L368 660H532Z"/></svg>'
 
-def kx_css(W):
-    return f'''{W} .tw-kx{{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px 4px;white-space:nowrap}}
-{W} .tw-kx .k{{font:700 13px/1 {PP};letter-spacing:.46em;margin-right:-.46em;text-transform:uppercase;color:{O};animation:twDrop .5s ease .1s both}}
-{W} .tw-kx .n{{display:flex;margin:6px 0 4px;font:700 50px/1 {PF};color:{T}}}
-{W} .tw-kx .n b{{display:inline-block;font-weight:inherit;animation:twInkIn .55s ease calc(.3s + var(--i) * .07s) both,twGlint 6s ease-in-out calc(2.4s + var(--i) * .1s) infinite}}
-{W} .tw-kx .who{{font:italic 700 18px/1.2 {PF};color:{O};animation:twRise .5s ease 1.1s both}}
-{W} summary:hover .tw-kx .n b{{color:{O}}}
-@keyframes twDrop{{from{{opacity:0;transform:translateY(-10px)}}to{{opacity:1;transform:none}}}}
-@keyframes twRise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
-@keyframes twInkIn{{from{{opacity:0;filter:blur(6px);transform:translateX(-8px)}}to{{opacity:1;filter:none;transform:none}}}}
-@keyframes twGlint{{0%,82%,100%{{color:{T}}}88%{{color:{O}}}}}'''
+def _letter_word(cls, svg, name):
+    return (f'<span class="tw {cls}" aria-hidden="true"><span class="big">{svg}</span>'
+            f'<span class="lbl"><span class="k">Know the</span><span class="n">{name}</span></span></span>')
+
+def kx_word():
+    return _letter_word('tw-kx', BIG_H, 'Historian')
 
 def ka_word():
-    return (f'<span class="tw tw-ka" aria-hidden="true"><span class="k">Know the</span>'
-            f'<span class="n">{L("ARCHAEOLOGIST")}</span></span>')
+    return _letter_word('tw-ka', BIG_A, 'Archaeologist')
+
+def _letter_css(W, cls, h):
+    return f"""{W} .{cls}{{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:6px 10px 4px;white-space:nowrap}}
+{W} .{cls} .big{{display:block;line-height:0;animation:twLetIn .7s cubic-bezier(.2,1.4,.4,1) .1s both,twLetBob 4.6s ease-in-out 1.6s infinite}}
+{W} .{cls} .big svg{{display:block;width:auto;height:{h}px;fill:{O};transition:transform .3s ease}}
+{W} .{cls} .lbl{{position:absolute;left:50%;top:100%;display:flex;flex-direction:column;align-items:center;margin-top:6px;opacity:0;transform:translate(-50%,-8px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}}
+{W} .{cls} .k{{font:700 11px/1 {PP};letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:{O}}}
+{W} .{cls} .n{{margin-top:4px;font:italic 700 24px/1 'Fraunces',{PF};color:{O}}}
+{W} summary:hover .{cls} .lbl,{W} summary:focus-visible .{cls} .lbl{{opacity:1;transform:translate(-50%,0)}}
+{W} summary:hover .{cls} .big svg{{transform:scale(1.06)}}
+@keyframes twLetIn{{from{{opacity:0;transform:translateY(24px) scale(.6)}}to{{opacity:1;transform:none}}}}
+@keyframes twLetBob{{0%,100%{{transform:none}}50%{{transform:translateY(-5px)}}}}"""
+
+def kx_css(W):
+    return _letter_css(W, 'tw-kx', 104)
 
 def ka_css(W):
-    return f'''{W} .tw-ka{{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px 4px;white-space:nowrap}}
-{W} .tw-ka .k{{font:700 13px/1 {PP};letter-spacing:.46em;margin-right:-.46em;text-transform:uppercase;color:{T};animation:twDrop .5s ease .1s both}}
-{W} .tw-ka .n{{display:flex;margin:8px 0 6px;font:800 34px/1 {LS};letter-spacing:.02em;color:{O}}}
-{W} .tw-ka .n b{{display:inline-block;font-weight:inherit;transform-origin:50% 100%;animation:twDig .6s cubic-bezier(.2,1.3,.4,1) calc(.25s + var(--i) * .06s) both,twDust 4.8s ease-in-out calc(2.2s + var(--i) * .07s) infinite}}
-{W} .tw-ka .who{{font:italic 700 18px/1.2 {PF};color:{T};animation:twRise .5s ease 1.2s both}}
-{W} summary:hover .tw-ka .n b{{color:{T}}}
-@keyframes twDrop{{from{{opacity:0;transform:translateY(-10px)}}to{{opacity:1;transform:none}}}}
-@keyframes twRise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
-@keyframes twDig{{from{{opacity:0;filter:blur(5px);transform:translateY(80%)}}to{{opacity:1;filter:none;transform:none}}}}
-@keyframes twDust{{0%,80%,100%{{transform:none}}85%{{transform:rotate(-6deg) translateY(-3px)}}90%{{transform:rotate(4deg)}}95%{{transform:rotate(-1deg)}}}}'''
+    return _letter_css(W, 'tw-ka', 104)
 
 REDUCED = '@media (prefers-reduced-motion:reduce){{{W} .tw,{W} .tw *{{animation:none!important}}}}'
 
@@ -193,8 +193,8 @@ ORANGE = {
  's-ticket': '#btv-widget .tw-tv,#btv-widget .tw-tv b{color:%(o)s!important}',
  's-stamp':  '#btvs-widget .tw-tv,#btvs-widget .tw-tv b{color:%(o)s!important}',
  's-note':   '#btvn-widget .tw-tv,#btvn-widget .tw-tv b{color:%(o)s!important}',
- 's-hist':   '#kx-widget .tw-kx .k,#kx-widget .tw-kx .n b{color:%(o)s!important}',
- 's-arch':   '#ka-widget .tw-ka .k,#ka-widget .tw-ka .n b{color:%(o)s!important}',
+ 's-hist':   '#kx-widget .tw-kx .k,#kx-widget .tw-kx .n{color:%(o)s!important}#kx-widget .tw-kx .big svg{fill:%(o)s!important}',
+ 's-arch':   '#ka-widget .tw-ka .k,#ka-widget .tw-ka .n{color:%(o)s!important}#ka-widget .tw-ka .big svg{fill:%(o)s!important}',
  's-portrait': '#dykc-widget .dyk-ttl b,#dykc-widget .dyk-ttl b.qm,#dykc-widget .dyk-stage:hover .dyk-ttl b,#dykc-widget .dyk-stage:hover .dyk-ttl b.qm{color:%(o)s!important;text-shadow:3px 3px 0 %(p)s!important}#dykc-widget .dyk-ttl em{color:%(o)s!important}',
  's-petal':  '#dm-widget .dm-icon .dm-lt{fill:%(o)s!important}',
  's-wide':   '#pleach-tmn-wrapper .pleach-tmn-breathe{color:%(o)s!important}',
@@ -308,8 +308,8 @@ files['school-style-elementor.html'] = SCHOOL
 BLURB = {
  's-ticket': 'Entrance: just the word TRIVIA in orange. The letters roll like a scoreboard. Its card is a cinema ticket in plain teal.',
  's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
- 's-hist': 'Entrance: KNOW THE over Historian, all in orange. The letters ink in one by one. Its card opens a book that turns its pages.',
- 's-arch': 'Entrance: KNOW THE over ARCHAEOLOGIST, all in orange. The letters are dug up out of the ground. Inside, a brush sweeps the dust off his portrait.',
+ 's-hist': 'Entrance: just a big orange H. Hover over it and KNOW THE HISTORIAN appears underneath. Its card opens a book that turns its pages.',
+ 's-arch': 'Entrance: just a big orange A. Hover over it and KNOW THE ARCHAEOLOGIST appears underneath. Inside, a brush sweeps the dust off his portrait.',
  's-stamp': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on one big perforated stamp with a postmark.',
  's-note': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on a banknote with a security thread.',
 }
