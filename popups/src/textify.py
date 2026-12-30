@@ -146,7 +146,7 @@ def textify_summary(code, sp):
 
 
 # ---------------------------------------------------------------- subtle green inside the cards (images and text untouched)
-_BG = '#123F3E'   # a deeper, duller teal so the exact brand orange stands out
+_BG = '#005656'   # brand teal
 _HAND = lambda W: (W+' .cl-title{color:#FAF9F6!important}'+W+' .cl-title span{color:#FF9A6E!important}'
                    +W+' .cl-text p{color:#E3EFEC!important}'+W+' .cl-text strong{color:#FFFFFF!important}'
                    +W+' .cl-text strong[style*="--k:1"],'+W+' .cl-text strong:nth-of-type(2){color:#FF9A6E!important}')
@@ -159,8 +159,8 @@ GREEN = {
  's-portrait': '#dykc-widget .dp-panel{background:'+_BG+'!important}#dykc-widget .dp-panel li{color:#E3EFEC!important}#dykc-widget .dp-panel strong{color:#FF9A6E!important}',
  's-petal':  '#dm-widget .pp-card.c-petal{background:'+_BG+'!important}#dm-widget .cp-kick{color:#FF9A6E!important}#dm-widget .cp-title{color:#FAF9F6!important}#dm-widget .cp-title span{color:#FF9A6E!important}'
              '#dm-widget .cp-text{color:#E3EFEC!important}#dm-widget .cp-text strong{color:#FFFFFF!important}#dm-widget .cp-col{color:#FF9A6E!important}',
- 's-hist':   '#kx-widget .kx-card{background-color:#123F3E!important}#kx-widget .kx-kick{color:#FF9A6E!important;text-shadow:none!important}',
- 's-arch':   '#ka-widget .ka-card{background-color:#123F3E!important}#ka-widget .ka-kick{color:#FF9A6E!important;text-shadow:none!important}',
+ 's-hist':   '#kx-widget .kx-card{background-color:#005656!important}#kx-widget .kx-kick{color:#FF9A6E!important;text-shadow:none!important}',
+ 's-arch':   '#ka-widget .ka-card{background-color:#005656!important}#ka-widget .ka-kick{color:#FF9A6E!important;text-shadow:none!important}',
 }
 # teal strokes inside drawn decorations (loops, doodles) turn cream so they show on the teal
 SVG_SWAP = {'s-ticket','s-stamp','s-note','s-hist','s-arch'}
@@ -180,11 +180,10 @@ GREEN_LIGHT = {
  's-arch':   '#ka-widget .ka-card{background-color:#D4E7E2!important}#ka-widget .ka-notes{background-color:#EBF4F1!important}',
 }
 # keep every card's inside teal: the orange Did You Know poster and the orange ticket stubs turn teal too
-GREEN['s-portrait'] = ('#dykc-widget .dp-card{background:#123F3E!important}#dykc-widget .dp-panel{background:rgba(0,0,0,.16)!important}'
+GREEN['s-portrait'] = ('#dykc-widget .dp-card{background:#005656!important}#dykc-widget .dp-panel{background:rgba(0,0,0,.16)!important}'
                        '#dykc-widget .dp-panel li{color:#E3EFEC!important}#dykc-widget .dp-panel strong{color:#FF9A6E!important}'
                        '#dykc-widget .dp-topic{background:#E46D40!important;color:#fff!important}')
-for _sid, _w in (('s-ticket','#btv-widget'),('s-stamp','#btvs-widget'),('s-note','#btvn-widget')):
-    GREEN[_sid] = GREEN[_sid] + _w + ' .ct-stub{background:#0B302F!important}'
+# the ticket stubs keep their orange
 if THEME == 'light':
     GREEN, SVG_SWAP = GREEN_LIGHT, set()
 
@@ -208,7 +207,8 @@ ORANGE = {k: '<style>/* entrance title in orange only */' + v % {'o': _O, 'p': _
 _TF = "'Fraunces','Playfair Display',Georgia,serif"
 _TIMPORT = "@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&display=swap');"
 # soft orange shades that sit well on the teal; names on the cream note paper keep a deeper orange
-_T1, _T2, _TP = ('#E46D40', '#E46D40', '#E46D40') if THEME != 'light' else ('#E46D40', '#E46D40', '#E46D40')   # the exact entrance orange
+# cream titles with a soft orange accent on the teal; names on the cream note paper in teal
+_T1, _T2, _TP = ('#FAF9F6', '#F4A27C', '#005656') if THEME != 'light' else ('#E46D40', '#E46D40', '#E46D40')
 def _hand(W):
     return (f"{W} .cl-title{{font:700 30px/1.1 {_TF}!important;letter-spacing:-.01em!important;color:{_T1}!important}}"
             f"{W} .cl-title span{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}"
@@ -219,8 +219,8 @@ TITLES = {
  's-hist':   f"#kx-widget .kx-name{{font:italic 700 25px/1.1 {_TF}!important;color:{_TP}!important}}",
  's-arch':   f"#ka-widget .ka-name{{font:italic 700 25px/1.1 {_TF}!important;color:{_TP}!important}}",
  's-portrait': f"#dykpc-in .dp-title{{font-family:{_TF}!important;font-weight:800!important;letter-spacing:-.01em!important;color:{_T1}!important;text-shadow:none!important}}#dykpc-in .dp-title b{{color:{_T1}!important}}#dykpc-in .dp-title b.qm{{color:{_T2}!important}}",
- 's-wide':   ".pleach-tmn-modal .pp-card.c-wide{background:" + ("#123F3E" if THEME != "light" else "#005656") + "!important}" + f".pleach-tmn-modal .cw-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}.pleach-tmn-modal .cw-title b{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}",
- 's-school': ("#ss-widget .ss-card{background-color:#123F3E!important}#ss-widget .ss-body{background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,#123F3E!important}" if THEME != 'light' else '') + f"#ss-widget .ss-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}#ss-widget .ss-title i{{font-weight:600!important;color:{_T2}!important}}",
+ 's-wide':   ".pleach-tmn-modal .pp-card.c-wide{background:" + "#005656" + "!important}" + f".pleach-tmn-modal .cw-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}.pleach-tmn-modal .cw-title b{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}",
+ 's-school': ("#ss-widget .ss-card{background-color:#005656!important}#ss-widget .ss-body{background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,#005656!important}" if THEME != 'light' else '') + f"#ss-widget .ss-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}#ss-widget .ss-title i{{font-weight:600!important;color:{_T2}!important}}",
 }
 for _k, _v in TITLES.items():
     ORANGE[_k] = ORANGE.get(_k, '') + '<style>' + _TIMPORT + '/* card title in orange */' + _v + '</style>'
