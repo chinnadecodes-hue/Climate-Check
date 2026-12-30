@@ -207,8 +207,8 @@ ORANGE = {k: '<style>/* entrance title in orange only */' + v % {'o': _O, 'p': _
 _TF = "'Fraunces','Playfair Display',Georgia,serif"
 _TIMPORT = "@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&display=swap');"
 # soft orange shades that sit well on the teal; names on the cream note paper keep a deeper orange
-# cream titles with a soft orange accent on the teal; names on the cream note paper in teal
-_T1, _T2, _TP = ('#FAF9F6', '#F4A27C', '#005656') if THEME != 'light' else ('#E46D40', '#E46D40', '#E46D40')
+# titles all in the soft orange on the teal; names on the cream note paper in brand orange
+_T1, _T2, _TP = ('#F4A27C', '#F4A27C', '#E46D40') if THEME != 'light' else ('#E46D40', '#E46D40', '#E46D40')
 def _hand(W):
     return (f"{W} .cl-title{{font:700 30px/1.1 {_TF}!important;letter-spacing:-.01em!important;color:{_T1}!important}}"
             f"{W} .cl-title span{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}"
