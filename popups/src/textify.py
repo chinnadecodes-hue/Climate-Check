@@ -12,7 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 PAGE = open(os.path.join(D, 'page.html')).read()
 SCHOOL = open(os.path.join(D, 'scratchpad', 'school-style-elementor.html')).read()
 
-FONTS = "@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Fraunces:ital,wght@1,700&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@600;700&display=swap');"
+FONTS = "@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@600;700&display=swap');"
 T, O = '#005656', '#E46D40'
 LS = "'League Spartan','Arial Black',sans-serif"
 PF = "'Playfair Display',Georgia,serif"
@@ -103,7 +103,7 @@ def _letter_css(W, cls, h):
 {W} .{cls} .big svg{{display:block;width:auto;height:{h}px;fill:{O};transition:transform .3s ease}}
 {W} .{cls} .lbl{{position:absolute;left:50%;top:100%;display:flex;flex-direction:column;align-items:center;margin-top:6px;opacity:0;transform:translate(-50%,-8px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}}
 {W} .{cls} .k{{font:700 11px/1 {PP};letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:{O}}}
-{W} .{cls} .n{{margin-top:4px;font:italic 700 24px/1 'Fraunces',{PF};color:{O}}}
+{W} .{cls} .n{{margin-top:4px;font:italic 700 24px/1 {PF};color:{O}}}
 {W} summary:hover .{cls} .lbl,{W} summary:focus-visible .{cls} .lbl{{opacity:1;transform:translate(-50%,0)}}
 {W} summary:hover .{cls} .big svg{{transform:scale(1.06)}}
 @keyframes twLetIn{{from{{opacity:0;transform:translateY(24px) scale(.6)}}to{{opacity:1;transform:none}}}}
@@ -208,8 +208,8 @@ ORANGE = {
 ORANGE = {k: '<style>/* entrance title in orange only */' + v % {'o': _O, 'p': _PEACH} + '</style>' for k, v in ORANGE.items()}
 
 # ---------------------------------------------------------------- titles inside the cards: orange, one display font
-_TF = "'Fraunces','Playfair Display',Georgia,serif"
-_TIMPORT = "@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&display=swap');"
+_TF = "'Playfair Display',Georgia,serif"
+_TIMPORT = "@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap');"
 # soft orange shades that sit well on the teal; names on the cream note paper keep a deeper orange
 # titles all in the soft orange on the teal; names on the cream note paper in brand orange
 _T1, _T2, _TP = ('#F4A27C', '#F4A27C', '#E46D40') if THEME != 'light' else ('#E46D40', '#E46D40', '#E46D40')
@@ -226,6 +226,33 @@ TITLES = {
  's-wide':   "" + f".pleach-tmn-modal .cw-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}.pleach-tmn-modal .cw-title b{{font-style:italic!important;font-weight:600!important;color:{_T2}!important}}",
  's-school': ("#ss-widget .ss-card{background-color:#196B76!important}#ss-widget .ss-body{background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,#196B76!important}" if THEME != 'light' else '') + f"#ss-widget .ss-title{{font-family:{_TF}!important;font-weight:700!important;letter-spacing:-.01em!important;color:{_T1}!important}}#ss-widget .ss-title i{{font-weight:600!important;color:{_T2}!important}}",
 }
+# ---------------------------------------------------------------- only one circle and one underline per card
+_UNDER = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E"
+          "%3Cpath d='M6 46 C30 40 44 54 70 46 C96 38 110 54 136 46 C160 39 176 52 196 44' fill='none' stroke='%23E46D40' stroke-width='3' "
+          "stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")")
+def _once(W):
+    return (f'{W} .cl-text strong[style*="--k:2"]::after,{W} .cl-text strong[style*="--k:3"]::after{{display:none!important}}'
+            f'{W} .cl-text strong[style*="--k:1"]::after{{inset:auto -4px -9px -4px!important;height:12px!important;background-image:{_UNDER}!important}}')
+# ---------------------------------------------------------------- fonts: Playfair Display, Cinzel and Poppins (handwriting stays)
+_PP, _CZ, _PFD = "'Poppins',sans-serif", "'Cinzel',serif", "'Playfair Display',Georgia,serif"
+FONTFIX = {
+ 's-ticket': _once('#btv-widget'),
+ 's-stamp':  _once('#btvs-widget'),
+ 's-note':   _once('#btvn-widget') + f"#btvn-widget .cn-serial{{font-family:{_CZ}!important;font-weight:700!important;letter-spacing:.08em!important}}",
+ 's-petal':  f"#dm-widget .cp-kick{{font-family:{_CZ}!important;font-weight:700!important;letter-spacing:.14em!important}}",
+ 's-hist':   (f"#kx-widget .kx-card p,#kx-widget .kx-card p *,#kx-widget .kx-nw{{font-family:{_PP}!important}}"
+              f"#kx-widget .kx-tp-l,#kx-widget .kx-tp-l *,#kx-widget .kx-card .hd,#kx-widget .kx-card .no,#kx-widget .kx-card em{{font-family:{_PFD}!important}}"
+              "#kx-widget .kx-u2,#kx-widget .kx-u3{background-image:none!important}"),
+ 's-arch':   (f"#ka-widget .ka-card p,#ka-widget .ka-card p *{{font-family:{_PP}!important}}"
+              "#ka-widget .ka-u2,#ka-widget .ka-u3{background-image:none!important}"),
+ 's-portrait': (f"#dykpc-in .dp-panel,#dykpc-in .dp-panel *{{font-family:{_PP}!important}}#dykpc-in .dp-topic{{font-family:{_CZ}!important;font-weight:700!important}}"
+                f"#dykpc-in .dp-card text{{font-family:{_PFD}!important}}"),
+ 's-wide':   f".pleach-tmn-modal .cw-kick{{font-family:{_CZ}!important;font-weight:700!important}}",
+}
+# the cinema ticket photo: frame the carved lion sculpture rather than the dancer
+FONTFIX['s-ticket'] += "#btv-widget .cn-vig img{object-position:0% 50%!important;transform:scale(2.2);transform-origin:15% 58%}"
+for _k, _v in FONTFIX.items():
+    TITLES[_k] = TITLES.get(_k, '') + _v
 for _k, _v in TITLES.items():
     ORANGE[_k] = ORANGE.get(_k, '') + '<style>' + _TIMPORT + '/* card title in orange */' + _v + '</style>'
 
