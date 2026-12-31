@@ -184,6 +184,10 @@ GREEN['s-portrait'] = ('#dykc-widget .dp-card{background:#196B76!important}#dykc
                        '#dykc-widget .dp-panel li{color:#E3EFEC!important}#dykc-widget .dp-panel strong{color:#FF9A6E!important}'
                        '#dykc-widget .dp-topic{background:#E46D40!important;color:#fff!important}')
 # the ticket stubs keep their orange
+# the ticket and stamp cards now use the banknote layout, so they take the banknote's colours too
+for _g in (GREEN, GREEN_LIGHT):
+    _g['s-ticket'] = _g['s-note'].replace('#btvn-widget', '#btv-widget')
+    _g['s-stamp'] = _g['s-note'].replace('#btvn-widget', '#btvs-widget')
 if THEME == 'light':
     GREEN, SVG_SWAP = GREEN_LIGHT, set()
 
@@ -230,6 +234,51 @@ def widget_code(sec):
     b = sec.rindex('</div>')
     return a, b
 
+
+# ---------------------------------------------------------------- all three Trivia cards share the banknote layout
+# (image left, text right); only the divider between them differs: ticket tear-line, stamp perforation, banknote thread
+def _section_code(sid):
+    m = re.search(r'<section class="row[^"]*" id="' + sid + r'">', PAGE)
+    j = PAGE.index('</section>', m.end()); sec = PAGE[m.end():j]
+    a, b = widget_code(sec)
+    return sec[a:b]
+
+def _trivia_from_note(sid, W):
+    note = _section_code('s-note').replace(' data-card="right"', '')
+    own = _section_code(sid)
+    img = re.search(r'<img [^>]*>', own[own.index('class="btv-pop"'):]).group(0)
+    title = re.search(r'<h3 class="cl-title">.*?</h3>', own, re.S).group(0)
+    text = re.search(r'<div class="cl-text">.*?</div>', own, re.S).group(0)
+    label = re.search(r'<article class="pp-card[^"]*" aria-label="([^"]*)"', own).group(1)
+    code = note.replace('#btvn-widget', W).replace('id="btvn-widget"', 'id="' + W[1:] + '"')
+    code = re.sub(r'(<article class="pp-card c-notebg" aria-label=")[^"]*"', lambda m: m.group(1) + label + '"', code, count=1)
+    code = re.sub(r'(<span class="cn-vig">)<img [^>]*>', lambda m: m.group(1) + img, code, count=1)
+    code = re.sub(r'<h3 class="cl-title">.*?</h3>', lambda m: title, code, count=1, flags=re.S)
+    code = re.sub(r'<div class="cl-text">.*?</div>', lambda m: text, code, count=1, flags=re.S)
+    cap = 'Filmed here &#8226; 1984' if sid == 's-ticket' else 'Gangaikonda Cholapuram'
+    code = re.sub(r'<span class="cn-name">[^<]*</span>', '<span class="cn-name">' + cap + '</span>', code, count=1)
+    kind = 'CINEMA TICKET' if sid == 's-ticket' else 'STAMP'
+    code = re.sub(r'<!-- TRIVIA on a BANKNOTE.*?-->', '<!-- TRIVIA as a ' + kind + ' (CSS only): photo on the left, the handwritten note on the right, with a '
+                  + ('ticket tear-line' if sid == 's-ticket' else 'stamp perforation') + ' between them. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->', code, count=1, flags=re.S)
+    if sid == 's-ticket':
+        div = (f"{W} .cn-thread{{overflow:visible!important;background:none!important;box-shadow:none!important}}"
+               f"{W} .cn-thread::before{{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed rgba(250,249,246,.75);transform:translateX(-50%)}}"
+               f"{W} .cn-thread::after{{inset:0 auto 0 50%!important;width:30px;transform:translateX(-50%);animation:none!important;"
+               f"background:radial-gradient(circle at 50% 0,#FAF9F6 14px,transparent 14.5px),radial-gradient(circle at 50% 100%,#FAF9F6 14px,transparent 14.5px)!important}}"
+               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;height:8px;margin:0 -16px!important}}"
+               f"{W} .cn-thread::before{{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:3px dashed rgba(250,249,246,.75);transform:translateY(-50%)}}"
+               f"{W} .cn-thread::after{{inset:50% 0 auto 0!important;width:auto;height:30px;transform:translateY(-50%);"
+               f"background:radial-gradient(circle at 0 50%,#FAF9F6 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,#FAF9F6 14px,transparent 14.5px)!important}}}}")
+    else:
+        div = (f"{W} .cn-thread{{width:16px;justify-self:center;box-shadow:none!important;"
+               f"background:radial-gradient(circle,#FAF9F6 4.6px,transparent 5.1px) 50% 4px/16px 16px repeat-y!important}}"
+               f"{W} .cn-thread::after{{display:none}}"
+               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:16px;margin:0 -16px!important;"
+               f"background:radial-gradient(circle,#FAF9F6 4.6px,transparent 5.1px) 4px 50%/16px 16px repeat-x!important}}}}")
+    extra = (f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
+             f"{W} .cn-vig img{{filter:none!important}}" + div)
+    return code, extra
+
 page = PAGE
 files = {}
 for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
@@ -270,7 +319,11 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
         f = 'touch-me-not-elementor.html'
     else:
         sp = SPEC[sid]
+        _extra = ''
+        if sid in ('s-ticket', 's-stamp'):
+            code, _extra = _trivia_from_note(sid, sp['W'])
         code = textify_summary(code, sp)
+        code += '<style>/* same layout as the banknote; only the divider differs */' + _extra + '</style>' if _extra else ''
         if sid == 's-hist':
             img = '<img class="kx-tint" src="https://heritejindia.com/wp-content/uploads/2026/12/Historian-Icon.png" alt="">'
             code = code.replace(img, SQUARE_H)  # the one left is the card's small label
@@ -306,12 +359,12 @@ files['school-style-elementor.html'] = SCHOOL
 
 
 BLURB = {
- 's-ticket': 'Entrance: just the word TRIVIA in orange. The letters roll like a scoreboard. Its card is a cinema ticket in plain teal.',
+ 's-ticket': 'Entrance: just the word TRIVIA in orange. The letters roll like a scoreboard. Inside: photo on the left, the note on the right, with a ticket tear-line between them.',
  's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
  's-hist': 'Entrance: just a big orange H. Hover over it and KNOW THE HISTORIAN appears underneath. Its card opens a book that turns its pages.',
  's-arch': 'Entrance: just a big orange A. Hover over it and KNOW THE ARCHAEOLOGIST appears underneath. Inside, a brush sweeps the dust off his portrait.',
- 's-stamp': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on one big perforated stamp with a postmark.',
- 's-note': 'Entrance: the same TRIVIA words as the song card. Inside, the same handwriting, circles and underlines, set on a banknote with a security thread.',
+ 's-stamp': 'Entrance: the same TRIVIA words. Inside: the same layout as the other Trivia cards, with a stamp perforation between the photo and the note.',
+ 's-note': 'Entrance: the same TRIVIA words. Inside: photo on the left, the note on the right, with a banknote security thread between them.',
 }
 for sid, txt in BLURB.items():
     i = page.index(f'id="{sid}"'); a = page.index('<p class="row-blurb">', i) + len('<p class="row-blurb">'); b = page.index('</p>', a)
