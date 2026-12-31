@@ -3,9 +3,9 @@ with a block C entrance and a portrait that is laid brick by brick."""
 import re
 from urllib.parse import quote
 
-BIG_C = '<svg viewBox="0 0 820 1139" aria-hidden="true"><path d="M0 0H820V300H270V839H820V1139H0Z"/></svg>'
-SMALL_C = ('<span class="kc-C" aria-hidden="true"><svg viewBox="0 0 820 1139"><path fill="#DF642C" '
-           'd="M0 0H820V300H270V839H820V1139H0Z"/></svg></span>')
+BIG_C = '<svg viewBox="0 0 860 1139" aria-hidden="true"><path d="M784.4 188.6A450 570 0 1 0 784.4 951.4L598.6 777.4A200 310 0 1 1 598.6 362.6Z"/></svg>'
+SMALL_C = ('<span class="kc-C" aria-hidden="true"><svg viewBox="0 0 860 1139"><path fill="#DF642C" '
+           'd="M784.4 188.6A450 570 0 1 0 784.4 951.4L598.6 777.4A200 310 0 1 1 598.6 362.6Z"/></svg></span>')
 
 # placeholder portrait (replace the link in --kc-photo with the conservator's real photo)
 _SIL = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 190'><rect width='160' height='190' fill='#D9C9A8'/>"
