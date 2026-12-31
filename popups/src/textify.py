@@ -386,6 +386,11 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
     files[f] = std
 
 SCHOOL = SCHOOL + ORANGE['s-school']
+# Know the Conservator (new, row 10): built from the finished archaeologist pop-up
+import sys as _sys; _sys.path.insert(0, D)
+from conservator import build as _build_kc
+files['know-the-conservator-elementor.html'] = _build_kc(files['know-the-archaeologist-elementor.html'])
+
 # School & Style row (new, row 09)
 row = f'''<section class="row " id="s-school">
   <div class="row-copy">
@@ -399,6 +404,18 @@ row = f'''<section class="row " id="s-school">
 '''
 k = page.rindex('</section>') + len('</section>\n')
 page = page[:k] + row + page[k:]
+row_kc = f'''<section class="row flip" id="s-cons">
+  <div class="row-copy">
+    <span class="row-num">10</span>
+    <h2>Know the Conservator</h2>
+    <p class="row-shape"><span class="shape-ic"><svg viewBox="0 0 40 28"><path d="M4 24h32M4 18h14M22 18h14M10 12h20M4 6h14M22 6h14"/></svg></span>Card opens as a <b>notebook</b></p>
+    <p class="row-blurb">Entrance: just a big orange C. Hover over it and KNOW THE CONSERVATOR appears underneath. Inside, the portrait is laid brick by brick, then the notes are typed.</p>
+  </div>
+  <div class="row-trigger">{files['know-the-conservator-elementor.html']}</div>
+</section>
+'''
+k = page.rindex('</section>') + len('</section>\n')
+page = page[:k] + row_kc + page[k:]
 files['school-style-elementor.html'] = SCHOOL
 
 # relabel blurbs that still talk about icons

@@ -13,6 +13,7 @@ They are CSS only (no script), so Elementor keeps them working.
 | `touch-me-not-elementor.html` | Touch Me Not |
 | `know-the-historian-elementor.html` | Know the Historian |
 | `know-the-archaeologist-elementor.html` | Know the Archaeologist |
+| `know-the-conservator-elementor.html` | Know the Conservator (big C; portrait laid brick by brick; [bracketed] details and photo still to add) |
 | `school-style-elementor.html` | School & Style |
 
 `popup-shapes-preview.html` is the review page with all of them.
