@@ -243,6 +243,11 @@ def _section_code(sid):
     a, b = widget_code(sec)
     return sec[a:b]
 
+def square_photo(W):
+    return (f"{W} .cn-vig{{aspect-ratio:1!important;max-width:230px!important;border-radius:6px!important;border:5px solid #FAF9F6!important;"
+            f"box-shadow:0 12px 24px -8px rgba(0,0,0,.45)!important}}{W} .cn-vig img{{border-radius:2px}}"
+            f"@media (max-width:700px){{{W} .cn-vig{{max-width:200px!important}}}}")
+
 def _trivia_from_note(sid, W):
     note = _section_code('s-note').replace(' data-card="right"', '')
     own = _section_code(sid)
@@ -261,21 +266,33 @@ def _trivia_from_note(sid, W):
     code = re.sub(r'<!-- TRIVIA on a BANKNOTE.*?-->', '<!-- TRIVIA as a ' + kind + ' (CSS only): photo on the left, the handwritten note on the right, with a '
                   + ('ticket tear-line' if sid == 's-ticket' else 'stamp perforation') + ' between them. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->', code, count=1, flags=re.S)
     if sid == 's-ticket':
-        div = (f"{W} .cn-thread{{overflow:visible!important;background:none!important;box-shadow:none!important}}"
+        cut = "calc(56px + (100% - 60px) * .36)"   # the centre of the tear line
+        mask = (f"radial-gradient(circle 15px at {cut} 0,#0000 97%,#000),radial-gradient(circle 15px at {cut} 100%,#0000 97%,#000),"
+                "radial-gradient(circle 6px at 0 50%,#0000 96%,#000) 0 0/100% 22px repeat-y,radial-gradient(circle 6px at 100% 50%,#0000 96%,#000) 0 0/100% 22px repeat-y")
+        mmask = ("radial-gradient(circle 6px at 50% 0,#0000 96%,#000) 0 0/22px 100% repeat-x,radial-gradient(circle 6px at 50% 100%,#0000 96%,#000) 0 0/22px 100% repeat-x")
+        div = (f"{W} .btv-pop{{filter:drop-shadow(0 18px 22px rgba(1,61,57,.28)) drop-shadow(0 2px 2px rgba(1,61,57,.2))}}"
+               f"{W} .pp-card.c-notebg{{border-radius:18px!important;box-shadow:none!important;-webkit-mask:{mask};-webkit-mask-composite:source-in,source-in,source-in;mask:{mask};mask-composite:intersect}}"
+               f"{W} .cn-frame{{inset:12px 16px!important}}"
+               f"{W} .cn-thread{{overflow:visible!important;background:none!important;box-shadow:none!important}}"
                f"{W} .cn-thread::before{{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed rgba(250,249,246,.75);transform:translateX(-50%)}}"
-               f"{W} .cn-thread::after{{inset:0 auto 0 50%!important;width:30px;transform:translateX(-50%);animation:none!important;"
-               f"background:radial-gradient(circle at 50% 0,#FAF9F6 14px,transparent 14.5px),radial-gradient(circle at 50% 100%,#FAF9F6 14px,transparent 14.5px)!important}}"
-               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;height:8px;margin:0 -16px!important}}"
+               f"{W} .cn-thread::after{{display:none!important}}"
+               f"@media (max-width:700px){{{W} .pp-card.c-notebg{{-webkit-mask:{mmask};-webkit-mask-composite:source-in;mask:{mmask};mask-composite:intersect}}"
+               f"{W} .cn-frame{{inset:16px 12px!important}}"
+               f"{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:8px;margin:0 -16px!important}}"
                f"{W} .cn-thread::before{{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:3px dashed rgba(250,249,246,.75);transform:translateY(-50%)}}"
-               f"{W} .cn-thread::after{{inset:50% 0 auto 0!important;width:auto;height:30px;transform:translateY(-50%);"
-               f"background:radial-gradient(circle at 0 50%,#FAF9F6 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,#FAF9F6 14px,transparent 14.5px)!important}}}}")
+               f"{W} .cn-thread::after{{display:block!important;content:'';position:absolute;inset:50% -2px auto -2px;height:30px;transform:translateY(-50%);"
+               f"background:radial-gradient(circle at 0 50%,#FAF9F6 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,#FAF9F6 14px,transparent 14.5px)}}}}")
     else:
-        div = (f"{W} .cn-thread{{width:16px;justify-self:center;box-shadow:none!important;"
+        smask = "linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6.5px,#000 7px) -13px -13px/26px 26px round"
+        div = (f"{W} .btv-pop{{filter:drop-shadow(0 18px 22px rgba(1,61,57,.28)) drop-shadow(0 2px 2px rgba(1,61,57,.2))}}"
+               f"{W} .pp-card.c-notebg{{padding:13px;border-radius:0!important;box-shadow:none!important;-webkit-mask:{smask};-webkit-mask-composite:source-over;mask:{smask};mask-composite:add}}"
+               f"{W} .cn-frame{{inset:20px!important;border-radius:0!important;border-color:rgba(250,249,246,.85)!important}}"
+               f"{W} .cn-thread{{width:16px;justify-self:center;box-shadow:none!important;"
                f"background:radial-gradient(circle,#FAF9F6 4.6px,transparent 5.1px) 50% 4px/16px 16px repeat-y!important}}"
                f"{W} .cn-thread::after{{display:none}}"
                f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:16px;margin:0 -16px!important;"
                f"background:radial-gradient(circle,#FAF9F6 4.6px,transparent 5.1px) 4px 50%/16px 16px repeat-x!important}}}}")
-    extra = (f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
+    extra = (square_photo(W) + f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
              f"{W} .cn-vig img{{filter:none!important}}" + div)
     return code, extra
 
@@ -330,6 +347,8 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
             code += ('<style>#kx-widget .kx-H{position:relative;z-index:1;display:grid;place-items:center;color:#DF642C}'
                      '#kx-widget .kx-kick .kx-H{width:20px;height:20px}#kx-widget .kx-kick .kx-H svg{display:block;width:auto;height:15px}</style>')
         f = sp['f']
+    if sid == 's-note':
+        code += '<style>/* square photo */' + square_photo('#btvn-widget') + '</style>'
     if sid in SVG_SWAP:
         code = swap_svg_teal(code)
     if sid in GREEN:
