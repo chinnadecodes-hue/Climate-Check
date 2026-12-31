@@ -250,7 +250,7 @@ FONTFIX = {
  's-wide':   f".pleach-tmn-modal .cw-kick{{font-family:{_CZ}!important;font-weight:700!important}}",
 }
 # the cinema ticket photo: frame the carved lion sculpture rather than the dancer
-FONTFIX['s-ticket'] += "#btv-widget .cn-vig img{object-position:0% 50%!important;transform:scale(2.2);transform-origin:15% 58%}"
+FONTFIX['s-ticket'] += "#btv-widget .cn-vig img{object-position:11% 50%!important}"   # shows both the carved lion and the dancer
 for _k, _v in FONTFIX.items():
     TITLES[_k] = TITLES.get(_k, '') + _v
 for _k, _v in TITLES.items():
@@ -291,34 +291,27 @@ def _trivia_from_note(sid, W):
     code = re.sub(r'<span class="cn-name">[^<]*</span>', '<span class="cn-name">' + cap + '</span>', code, count=1)
     kind = 'CINEMA TICKET' if sid == 's-ticket' else 'STAMP'
     code = re.sub(r'<!-- TRIVIA on a BANKNOTE.*?-->', '<!-- TRIVIA as a ' + kind + ' (CSS only): photo on the left, the handwritten note on the right, with a '
-                  + ('ticket tear-line' if sid == 's-ticket' else 'stamp perforation') + ' between them. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->', code, count=1, flags=re.S)
+                  + ('black film strip' if sid == 's-ticket' else 'scalloped stamp edge') + ' between them. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->', code, count=1, flags=re.S)
     if sid == 's-ticket':
-        cut = "calc(56px + (100% - 60px) * .36)"   # the centre of the tear line
-        mask = (f"radial-gradient(circle 15px at {cut} 0,#0000 97%,#000),radial-gradient(circle 15px at {cut} 100%,#0000 97%,#000),"
-                "radial-gradient(circle 6px at 0 50%,#0000 96%,#000) 0 0/100% 22px repeat-y,radial-gradient(circle 6px at 100% 50%,#0000 96%,#000) 0 0/100% 22px repeat-y")
-        mmask = ("radial-gradient(circle 6px at 50% 0,#0000 96%,#000) 0 0/22px 100% repeat-x,radial-gradient(circle 6px at 50% 100%,#0000 96%,#000) 0 0/22px 100% repeat-x")
-        div = (f"{W} .btv-pop{{filter:drop-shadow(0 18px 22px rgba(1,61,57,.28)) drop-shadow(0 2px 2px rgba(1,61,57,.2))}}"
-               f"{W} .pp-card.c-notebg{{border-radius:18px!important;box-shadow:none!important;-webkit-mask:{mask};-webkit-mask-composite:source-in,source-in,source-in;mask:{mask};mask-composite:intersect}}"
-               f"{W} .cn-frame{{inset:12px 16px!important}}"
-               f"{W} .cn-thread{{overflow:visible!important;background:none!important;box-shadow:none!important}}"
-               f"{W} .cn-thread::before{{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed rgba(250,249,246,.75);transform:translateX(-50%)}}"
+        # a black film strip with sprocket holes between the photo and the note
+        holes_v = "repeating-linear-gradient(180deg,#FAF9F6 0 7px,transparent 7px 15px)"
+        holes_h = "repeating-linear-gradient(90deg,#FAF9F6 0 7px,transparent 7px 15px)"
+        div = (f"{W} .cn-in{{grid-template-columns:36% 26px 1fr!important}}"
+               f"{W} .cn-thread{{box-shadow:none!important;background-color:#161616!important;"
+               f"background-image:{holes_v},{holes_v}!important;background-size:6px 100%,6px 100%!important;"
+               f"background-position:4px 3px,calc(100% - 4px) 3px!important;background-repeat:no-repeat!important}}"
                f"{W} .cn-thread::after{{display:none!important}}"
-               f"@media (max-width:700px){{{W} .pp-card.c-notebg{{-webkit-mask:{mmask};-webkit-mask-composite:source-in;mask:{mmask};mask-composite:intersect}}"
-               f"{W} .cn-frame{{inset:16px 12px!important}}"
-               f"{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:8px;margin:0 -16px!important}}"
-               f"{W} .cn-thread::before{{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:3px dashed rgba(250,249,246,.75);transform:translateY(-50%)}}"
-               f"{W} .cn-thread::after{{display:block!important;content:'';position:absolute;inset:50% -2px auto -2px;height:30px;transform:translateY(-50%);"
-               f"background:radial-gradient(circle at 0 50%,#FAF9F6 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,#FAF9F6 14px,transparent 14.5px)}}}}")
+               f"@media (max-width:700px){{{W} .cn-in{{grid-template-columns:1fr!important}}"
+               f"{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:26px;margin:0 -16px!important;"
+               f"background-image:{holes_h},{holes_h}!important;background-size:100% 6px,100% 6px!important;"
+               f"background-position:3px 4px,3px calc(100% - 4px)!important}}}}")
     else:
-        smask = "linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6.5px,#000 7px) -13px -13px/26px 26px round"
-        div = (f"{W} .btv-pop{{filter:drop-shadow(0 18px 22px rgba(1,61,57,.28)) drop-shadow(0 2px 2px rgba(1,61,57,.2))}}"
-               f"{W} .pp-card.c-notebg{{padding:13px;border-radius:0!important;box-shadow:none!important;-webkit-mask:{smask};-webkit-mask-composite:source-over;mask:{smask};mask-composite:add}}"
-               f"{W} .cn-frame{{inset:20px!important;border-radius:0!important;border-color:rgba(250,249,246,.85)!important}}"
-               f"{W} .cn-thread{{width:16px;justify-self:center;box-shadow:none!important;"
-               f"background:radial-gradient(circle,#FAF9F6 4.6px,transparent 5.1px) 50% 4px/16px 16px repeat-y!important}}"
+        # the scalloped stamp edge between the photo and the note
+        div = (f"{W} .cn-thread{{width:12px;justify-self:center;box-shadow:none!important;"
+               f"background:radial-gradient(circle at 0 50%,rgba(250,249,246,.92) 5.5px,transparent 6px) 0 0/12px 16px repeat-y!important}}"
                f"{W} .cn-thread::after{{display:none}}"
-               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:16px;margin:0 -16px!important;"
-               f"background:radial-gradient(circle,#FAF9F6 4.6px,transparent 5.1px) 4px 50%/16px 16px repeat-x!important}}}}")
+               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:12px;margin:0 -16px!important;"
+               f"background:radial-gradient(circle at 50% 0,rgba(250,249,246,.92) 5.5px,transparent 6px) 0 0/16px 12px repeat-x!important}}}}")
     extra = (square_photo(W) + f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
              f"{W} .cn-vig img{{filter:none!important}}" + div)
     return code, extra
@@ -422,11 +415,11 @@ files['school-style-elementor.html'] = SCHOOL
 
 
 BLURB = {
- 's-ticket': 'Entrance: just the word TRIVIA in orange. The letters roll like a scoreboard. Inside: photo on the left, the note on the right, with a ticket tear-line between them.',
+ 's-ticket': 'Entrance: just the word TRIVIA in orange. The letters roll like a scoreboard. Inside: photo on the left, the note on the right, with a black film strip between them.',
  's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
  's-hist': 'Entrance: just a big orange H. Hover over it and KNOW THE HISTORIAN appears underneath. Its card opens a book that turns its pages.',
  's-arch': 'Entrance: just a big orange A. Hover over it and KNOW THE ARCHAEOLOGIST appears underneath. Inside, a brush sweeps the dust off his portrait.',
- 's-stamp': 'Entrance: the same TRIVIA words. Inside: the same layout as the other Trivia cards, with a stamp perforation between the photo and the note.',
+ 's-stamp': 'Entrance: the same TRIVIA words. Inside: the same layout as the other Trivia cards, with a scalloped stamp edge between the photo and the note.',
  's-note': 'Entrance: the same TRIVIA words. Inside: photo on the left, the note on the right, with a banknote security thread between them.',
 }
 for sid, txt in BLURB.items():
