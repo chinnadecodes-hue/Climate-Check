@@ -246,7 +246,7 @@ FONTFIX = {
  's-arch':   (f"#ka-widget .ka-card p,#ka-widget .ka-card p *{{font-family:{_PP}!important}}"
               "#ka-widget .ka-u2,#ka-widget .ka-u3{background-image:none!important}"),
  's-portrait': (f"#dykpc-in .dp-panel,#dykpc-in .dp-panel *{{font-family:{_PP}!important}}#dykpc-in .dp-topic{{font-family:{_CZ}!important;font-weight:700!important}}"
-                f"#dykpc-in .dp-card text{{font-family:{_PFD}!important}}"),
+                ""),   # the decorative question marks keep their original font
  's-wide':   f".pleach-tmn-modal .cw-kick{{font-family:{_CZ}!important;font-weight:700!important}}",
 }
 # the cinema ticket photo: frame the carved lion sculpture rather than the dancer
