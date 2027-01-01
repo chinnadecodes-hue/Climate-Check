@@ -312,14 +312,14 @@ def _trivia_from_note(sid, W):
                f"@media (prefers-reduced-motion:reduce){{{W} .cn-thread::after{{animation:none!important}}}}")
     else:
         # a stamp perforation: a narrow paper margin with a line of punched holes
-        # two stamp edges meeting: half-circle cuts on both sides of a thin gap, spaced like a real stamp's edge
-        cuts_v = "radial-gradient(circle,#FAF9F6 6.5px,transparent 7px) 50% 0/14px 26px repeat-y"
-        cuts_h = "radial-gradient(circle,#FAF9F6 6.5px,transparent 7px) 0 50%/26px 14px repeat-x"
-        div = (f"{W} .cn-thread{{width:14px;justify-self:center;overflow:visible!important;box-shadow:none!important;"
-               f"background:{cuts_v},linear-gradient(90deg,transparent 6px,#FAF9F6 6px 8px,transparent 8px)!important}}"
+        # a stamp edge: half-circle cuts along a thin line, the same size and spacing as a stamp's border
+        cuts_v = "radial-gradient(circle at 100% 50%,#FAF9F6 6.5px,transparent 7px) 0 0/8px 22px repeat-y"
+        cuts_h = "radial-gradient(circle at 50% 100%,#FAF9F6 6.5px,transparent 7px) 0 0/22px 8px repeat-x"
+        div = (f"{W} .cn-thread{{width:10px;justify-self:center;overflow:visible!important;box-shadow:none!important;"
+               f"background:{cuts_v},linear-gradient(90deg,transparent 8px,#FAF9F6 8px)!important}}"
                f"{W} .cn-thread::after{{display:none}}"
-               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:14px;margin:0 -16px!important;"
-               f"background:{cuts_h},linear-gradient(180deg,transparent 6px,#FAF9F6 6px 8px,transparent 8px)!important}}}}")
+               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:10px;margin:0 -16px!important;"
+               f"background:{cuts_h},linear-gradient(180deg,transparent 8px,#FAF9F6 8px)!important}}}}")
     extra = (square_photo(W) + f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
              f"{W} .cn-vig img{{filter:none!important}}" + div)
     return code, extra
