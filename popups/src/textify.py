@@ -374,7 +374,7 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
             code += ('<style>#kx-widget .kx-H{position:relative;z-index:1;display:grid;place-items:center;color:#DF642C}'
                      '#kx-widget .kx-kick .kx-H{width:20px;height:20px}#kx-widget .kx-kick .kx-H svg{display:block;width:auto;height:15px}</style>')
         f = sp['f']
-    _kick = {'s-ticket': 'Trivia <b>&middot; At the movies</b>', 's-stamp': 'Trivia <b>&middot; On a stamp</b>', 's-note': 'Trivia <b>&middot; On a banknote</b>'}.get(sid)
+    _kick = ('Trivia' if sid in ('s-ticket', 's-stamp', 's-note') else None)
     if _kick:
         code = code.replace('<h3 class="cl-title">', '<span class="cl-kick">' + _kick + '</span><h3 class="cl-title">', 1)
     if sid == 's-note':
