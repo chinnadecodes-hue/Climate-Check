@@ -312,19 +312,14 @@ def _trivia_from_note(sid, W):
                f"@media (prefers-reduced-motion:reduce){{{W} .cn-thread::after{{animation:none!important}}}}")
     else:
         # a stamp perforation: a narrow paper margin with a line of punched holes
-        holes = "radial-gradient(circle,#196B76 3.4px,transparent 3.9px)"
-        # the stamp's perforated outer edge (half-circle cuts all the way round)
-        smask = "linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6.5px,#000 7px) -13px -13px/26px 26px round"
-        edge = (f"{W} .btv-pop{{filter:drop-shadow(0 18px 22px rgba(1,61,57,.28)) drop-shadow(0 2px 2px rgba(1,61,57,.2))}}"
-                f"{W} .pp-card.c-notebg{{padding:13px;border-radius:0!important;box-shadow:none!important;"
-                f"-webkit-mask:{smask};-webkit-mask-composite:source-over;mask:{smask};mask-composite:add}}"
-                f"{W} .cn-frame{{inset:20px!important;border-radius:0!important}}")
-        div = edge + (f"{W} .cn-thread{{width:14px;justify-self:center;overflow:visible!important;"
-               f"background:{holes} 50% 4px/14px 12px repeat-y,#EEE8DC!important;"
-               f"box-shadow:-1px 0 0 rgba(0,0,0,.12),1px 0 0 rgba(0,0,0,.12)!important}}"
+        # two stamp edges meeting: half-circle cuts on both sides of a thin gap, spaced like a real stamp's edge
+        cuts_v = "radial-gradient(circle,#FAF9F6 6.5px,transparent 7px) 50% 0/14px 26px repeat-y"
+        cuts_h = "radial-gradient(circle,#FAF9F6 6.5px,transparent 7px) 0 50%/26px 14px repeat-x"
+        div = (f"{W} .cn-thread{{width:14px;justify-self:center;overflow:visible!important;box-shadow:none!important;"
+               f"background:{cuts_v},linear-gradient(90deg,transparent 6px,#FAF9F6 6px 8px,transparent 8px)!important}}"
                f"{W} .cn-thread::after{{display:none}}"
                f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:14px;margin:0 -16px!important;"
-               f"background:{holes} 4px 50%/12px 14px repeat-x,#EEE8DC!important;box-shadow:0 -1px 0 rgba(0,0,0,.12),0 1px 0 rgba(0,0,0,.12)!important}}}}")
+               f"background:{cuts_h},linear-gradient(180deg,transparent 6px,#FAF9F6 6px 8px,transparent 8px)!important}}}}")
     extra = (square_photo(W) + f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
              f"{W} .cn-vig img{{filter:none!important}}" + div)
     return code, extra
