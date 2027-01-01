@@ -296,7 +296,7 @@ def _trivia_from_note(sid, W):
     code = re.sub(r'<span class="cn-name">[^<]*</span>', '<span class="cn-name">' + cap + '</span>', code, count=1)
     kind = 'CINEMA TICKET' if sid == 's-ticket' else 'STAMP'
     code = re.sub(r'<!-- TRIVIA on a BANKNOTE.*?-->', '<!-- TRIVIA as a ' + kind + ' (CSS only): photo on the left, the handwritten note on the right, with a '
-                  + ('rolling film strip' if sid == 's-ticket' else 'stamp perforation') + ' between them. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->', code, count=1, flags=re.S)
+                  + ('rolling film strip' if sid == 's-ticket' else 'the photo set on a perforated stamp') + ' between them. Tap outside or the X to close. Paste this whole block into ONE Elementor HTML widget. -->', code, count=1, flags=re.S)
     if sid == 's-ticket':
         # a black film strip with one line of sprocket holes that rolls like a running reel
         div = (f"{W} .cn-in{{grid-template-columns:36% 18px 1fr!important}}"
@@ -312,14 +312,15 @@ def _trivia_from_note(sid, W):
                f"@media (prefers-reduced-motion:reduce){{{W} .cn-thread::after{{animation:none!important}}}}")
     else:
         # a stamp perforation: a narrow paper margin with a line of punched holes
-        # a stamp edge: half-circle cuts along a thin line, the same size and spacing as a stamp's border
-        cuts_v = "radial-gradient(circle at 100% 50%,#FAF9F6 6.5px,transparent 7px) 0 0/8px 22px repeat-y"
-        cuts_h = "radial-gradient(circle at 50% 100%,#FAF9F6 6.5px,transparent 7px) 0 0/22px 8px repeat-x"
-        div = (f"{W} .cn-thread{{width:10px;justify-self:center;overflow:visible!important;box-shadow:none!important;"
-               f"background:{cuts_v},linear-gradient(90deg,transparent 8px,#FAF9F6 8px)!important}}"
-               f"{W} .cn-thread::after{{display:none}}"
-               f"@media (max-width:700px){{{W} .cn-thread{{display:block!important;width:auto;justify-self:stretch;height:10px;margin:0 -16px!important;"
-               f"background:{cuts_h},linear-gradient(180deg,transparent 8px,#FAF9F6 8px)!important}}}}")
+        # the left side is a postage stamp: cream paper with half-circle cuts on all four sides around the photo
+        smask = "linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6.5px,#000 7px) -13px -13px/26px 26px round"
+        div = (f"{W} .cn-thread{{visibility:hidden!important}}"
+               f"{W} .cn-left{{justify-self:center;width:fit-content;padding:13px;background:#FAF9F6;gap:0!important;"
+               f"-webkit-mask:{smask};-webkit-mask-composite:source-over;mask:{smask};mask-composite:add}}"
+               f"{W} .cn-left::before{{content:'';position:absolute;inset:20px;border:1.5px solid rgba(25,107,118,.55);pointer-events:none}}"
+               f"{W} .cn-left .cn-vig{{max-width:200px!important;margin:16px 16px 0;border:0!important;border-radius:0!important;box-shadow:0 0 0 1px rgba(25,107,118,.25)!important}}"
+               f"{W} .cn-left .cn-name{{align-self:stretch;margin:10px 16px 14px;text-align:center;white-space:nowrap;color:#196B76!important;font-size:10px!important;letter-spacing:.12em!important}}"
+               f"@media (max-width:700px){{{W} .cn-thread{{display:none!important}}{W} .cn-left .cn-vig{{max-width:180px!important}}}}")
     extra = (square_photo(W) + f"{W} .cn-serial,{W} .cn-den,{W} .cn-micro,{W} .cn-guil,{W} .cn-spec{{display:none!important}}"
              f"{W} .cn-vig img{{filter:none!important}}" + div)
     return code, extra
@@ -430,7 +431,7 @@ BLURB = {
  's-petal': 'Entrance: just the words DON\u2019T MISS, hopping in a loop, without the museum and pin. Its card is shaped like a petal.',
  's-hist': 'Entrance: just a big orange H. Hover over it and KNOW THE HISTORIAN appears underneath. Its card opens a book that turns its pages.',
  's-arch': 'Entrance: just a big orange A. Hover over it and KNOW THE ARCHAEOLOGIST appears underneath. Inside, a brush sweeps the dust off his portrait.',
- 's-stamp': 'Entrance: the same TRIVIA words. Inside: the same layout as the other Trivia cards, with a stamp perforation between the photo and the note.',
+ 's-stamp': 'Entrance: the same TRIVIA words. Inside: the same layout as the other Trivia cards, with the photo set on a perforated postage stamp.',
  's-note': 'Entrance: the same TRIVIA words. Inside: photo on the left, the note on the right, with a banknote security thread between them.',
 }
 for sid, txt in BLURB.items():
