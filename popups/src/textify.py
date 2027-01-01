@@ -199,7 +199,7 @@ ORANGE = {
  's-note':   '#btvn-widget .tw-tv,#btvn-widget .tw-tv b{color:%(o)s!important}',
  's-hist':   '#kx-widget .tw-kx .k,#kx-widget .tw-kx .n{color:%(o)s!important}#kx-widget .tw-kx .big svg{fill:%(o)s!important}',
  's-arch':   '#ka-widget .tw-ka .k,#ka-widget .tw-ka .n{color:%(o)s!important}#ka-widget .tw-ka .big svg{fill:%(o)s!important}',
- 's-portrait': '#dykc-widget .dyk-ttl b,#dykc-widget .dyk-ttl b.qm,#dykc-widget .dyk-stage:hover .dyk-ttl b,#dykc-widget .dyk-stage:hover .dyk-ttl b.qm{color:%(o)s!important;text-shadow:3px 3px 0 %(p)s!important}#dykc-widget .dyk-ttl em{color:%(o)s!important}',
+ 's-portrait': '#dykc-widget .dyk-ttl b,#dykc-widget .dyk-ttl b.qm,#dykc-widget .dyk-stage:hover .dyk-ttl b,#dykc-widget .dyk-stage:hover .dyk-ttl b.qm{color:%(o)s!important;text-shadow:3px 3px 0 %(p)s!important}#dykc-widget .dyk-ttl em{display:none!important}',
  's-petal':  '#dm-widget .dm-icon .dm-lt{fill:%(o)s!important}',
  's-wide':   '#pleach-tmn-wrapper .pleach-tmn-breathe{color:%(o)s!important}',
  's-school': '#ss-widget .ss-ttl .l1 b,#ss-widget .ss-icon:hover .ss-ttl .l1 b,#ss-widget .ss-ttl .amp,#ss-widget .ss-icon:hover .ss-ttl .amp{color:%(o)s!important}'
@@ -251,6 +251,11 @@ FONTFIX = {
 }
 # the cinema ticket photo: frame the carved lion sculpture rather than the dancer
 FONTFIX['s-ticket'] += "#btv-widget .cn-vig img{object-position:11% 50%!important}"   # shows both the carved lion and the dancer
+_KICK = lambda W: (f"{W} .cl-kick{{display:flex;align-items:center;gap:10px;margin:0 0 2px;font:700 12px/1 {_CZ};letter-spacing:.28em;"
+                   f"text-transform:uppercase;color:#F4A27C}}{W} .cl-kick::before{{content:'';width:26px;height:2px;border-radius:2px;background:#E46D40}}"
+                   f"{W} .cl-kick b{{font-weight:700;color:#FAF9F6}}")
+for _k, _w in (('s-ticket', '#btv-widget'), ('s-stamp', '#btvs-widget'), ('s-note', '#btvn-widget')):
+    FONTFIX[_k] += _KICK(_w)
 for _k, _v in FONTFIX.items():
     TITLES[_k] = TITLES.get(_k, '') + _v
 for _k, _v in TITLES.items():
@@ -369,6 +374,9 @@ for m in list(re.finditer(r'<section class="row[^"]*" id="(s-[a-z]+)">', PAGE)):
             code += ('<style>#kx-widget .kx-H{position:relative;z-index:1;display:grid;place-items:center;color:#DF642C}'
                      '#kx-widget .kx-kick .kx-H{width:20px;height:20px}#kx-widget .kx-kick .kx-H svg{display:block;width:auto;height:15px}</style>')
         f = sp['f']
+    _kick = {'s-ticket': 'Trivia <b>&middot; At the movies</b>', 's-stamp': 'Trivia <b>&middot; On a stamp</b>', 's-note': 'Trivia <b>&middot; On a banknote</b>'}.get(sid)
+    if _kick:
+        code = code.replace('<h3 class="cl-title">', '<span class="cl-kick">' + _kick + '</span><h3 class="cl-title">', 1)
     if sid == 's-note':
         code += '<style>/* square photo */' + square_photo('#btvn-widget') + '</style>'
     if sid in SVG_SWAP:
