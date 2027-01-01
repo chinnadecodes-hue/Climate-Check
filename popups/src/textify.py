@@ -313,7 +313,13 @@ def _trivia_from_note(sid, W):
     else:
         # a stamp perforation: a narrow paper margin with a line of punched holes
         holes = "radial-gradient(circle,#196B76 3.4px,transparent 3.9px)"
-        div = (f"{W} .cn-thread{{width:14px;justify-self:center;overflow:visible!important;"
+        # the stamp's perforated outer edge (half-circle cuts all the way round)
+        smask = "linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 6.5px,#000 7px) -13px -13px/26px 26px round"
+        edge = (f"{W} .btv-pop{{filter:drop-shadow(0 18px 22px rgba(1,61,57,.28)) drop-shadow(0 2px 2px rgba(1,61,57,.2))}}"
+                f"{W} .pp-card.c-notebg{{padding:13px;border-radius:0!important;box-shadow:none!important;"
+                f"-webkit-mask:{smask};-webkit-mask-composite:source-over;mask:{smask};mask-composite:add}}"
+                f"{W} .cn-frame{{inset:20px!important;border-radius:0!important}}")
+        div = edge + (f"{W} .cn-thread{{width:14px;justify-self:center;overflow:visible!important;"
                f"background:{holes} 50% 4px/14px 12px repeat-y,#EEE8DC!important;"
                f"box-shadow:-1px 0 0 rgba(0,0,0,.12),1px 0 0 rgba(0,0,0,.12)!important}}"
                f"{W} .cn-thread::after{{display:none}}"
